@@ -1,0 +1,54 @@
+import re
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LINK_RE = re.compile(r"\]\(([^)]+)\)")
+
+
+class TestRepositoryIntegrity(unittest.TestCase):
+    def test_validate_skills_script_passes(self) -> None:
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "validate_skills.py")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(
+            result.returncode,
+            0,
+            msg=f"validate_skills.py failed:\nSTDOUT:\n{result.stdout}\nSTDERR:\n{result.stderr}",
+        )
+        self.assertIn("EN <-> VI parity", result.stdout)
+        self.assertIn("Errors: 0", result.stdout)
+
+    def test_markdown_local_links_resolve(self) -> None:
+        md_files = [
+            ROOT / "README.md",
+            ROOT / "README.vi.md",
+            ROOT / "docs" / "README.md",
+            ROOT / "docs" / "en" / "METHODOLOGY.md",
+            ROOT / "docs" / "vi" / "METHODOLOGY.md",
+        ]
+        for md_path in md_files:
+            text = md_path.read_text(encoding="utf-8")
+            for raw_link in LINK_RE.findall(text):
+                if raw_link.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                target_part = raw_link.split("#", 1)[0]
+                if not target_part:
+                    continue
+                resolved = (md_path.parent / target_part).resolve()
+                self.assertTrue(
+                    resolved.exists(),
+                    msg=f"Broken local link '{raw_link}' in {md_path.relative_to(ROOT)}",
+                )
+
+    def test_banner_asset_exists(self) -> None:
+        self.assertTrue((ROOT / "assets" / "banner.png").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
