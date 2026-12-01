@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Immutable WORM Audit Log Payload",
+  "type": "object",
+  "required": [
+    "audit_event_id",
+    "timestamp_utc",
+    "actor",
+    "action",
+    "target",
+    "state_delta",
+    "integrity_hash"
+  ],
+  "properties": {
+    "audit_event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "user_id",
+        "role_id",
+        "source_ip"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "string"
+        },
+        "role_id": {
+          "type": "string"
+        },
+        "source_ip": {
+          "type": "string"
+        },
+        "device_fingerprint": {
+          "type": "string"
+        }
+      }
+    },
+    "action": {
+      "type": "string"
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "entity_type",
+        "entity_id"
+      ]
+    },
+    "state_delta": {
+      "type": "object",
+      "description": "Masked before/after values; zero plaintext PII"
+    },
+    "integrity_hash": {
+      "type": "string",
+      "description": "SHA-256 tamper-evident digest"
+    }
+  },
+  "sod_rule": "approver_user_id != maker_user_id",
+  "retention_years_min": 5
+}

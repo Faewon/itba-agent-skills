@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.5.0",
+  "mandatory_6_layers": [
+    "1. Business & Compliance Rules (BR-xx)",
+    "2. Scope, BRD/SRS & Batch Jobs (FR-xx, SYS-xx, CRON-xx)",
+    "3. UI Screens, Validation & RBAC (SCR-xx, EVT-xx)",
+    "4. Database Schema (ERD) & Historical Backfill",
+    "5. API Contracts & External Partners (API-xx)",
+    "6. QA/UAT Regression (TC-xx), Effort & Schedule"
+  ],
+  "ccb_dispositions": [
+    "APPROVE",
+    "DEFER",
+    "REJECT"
+  ],
+  "stage_cost_multipliers": {
+    "Discovery": "1x",
+    "Mid-Sprint": "3-5x",
+    "UAT / Production": "10-15x"
+  }
+}

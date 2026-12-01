@@ -12,6 +12,7 @@ Checks:
 
 from __future__ import annotations
 
+import argparse
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -83,12 +84,18 @@ def validate_drawio_xml_text(xml_text: str) -> list[str]:
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
-        print("Usage: python3 scripts/validate_drawio_xml.py <file.drawio> [...]")
-        return 1
+    parser = argparse.ArgumentParser(
+        description="Validate Draw.io (.drawio mxGraphModel XML) files for root cells, unique IDs, vertex geometry, and valid edge references."
+    )
+    parser.add_argument(
+        "files",
+        nargs="+",
+        help="One or more .drawio XML files to validate.",
+    )
+    args = parser.parse_args()
 
     total_errors = 0
-    for arg in sys.argv[1:]:
+    for arg in args.files:
         path = Path(arg)
         if not path.exists():
             print(f"[FAIL] File not found: {path}")

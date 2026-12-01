@@ -18,7 +18,7 @@ metadata:
 
 # BA Đặc tả Yêu cầu Thay đổi (`CR-xx`) & Phân tích Tác động 6 Tầng
 
-## Purpose & Context
+## Mục tiêu & Ngữ cảnh
 Bảo vệ tài liệu baseline đã ký duyệt trước tình trạng phình phạm vi ngầm (scope creep) — thay thế việc sửa đè tài liệu gốc âm thầm qua tin nhắn chat bằng hồ sơ **Yêu cầu Thay đổi (`CR-xx`)** chính quy gồm **Bảng Đối chiếu Trước vs. Sau Thay đổi**, **Đánh giá Tác động Lan truyền 6 Tầng**, **Danh mục Nâng Phiên bản Tài liệu (`v1.0 -> v1.1`)**, và **Đề xuất Quyết định Hội đồng Thay đổi (CCB)** kiểm định tự động bởi [scripts/validate_cr_impact.py](./scripts/validate_cr_impact.py).
 
 Trong thực tế phần mềm, một yêu cầu tưởng chừng *"chỉ thêm 1 lựa chọn trên dropdown UI mất 5 phút"* giữa Sprint thường kéo theo đổi cấu trúc bảng CSDL, phải chạy script cập nhật hàng trăm nghìn bản ghi cũ, vỡ tương thích ngược với bản Mobile App cũ trên chợ ứng dụng, và phải chạy lại toàn bộ hồi quy UAT.
@@ -28,19 +28,19 @@ Trong thực tế phần mềm, một yêu cầu tưởng chừng *"chỉ thêm 
 - **Phân tích khoảng cách hiện trạng – mục tiêu (`GAP`) ở giai đoạn khảo sát dự án** → Dùng `ba-gap-ooa`.
 - **Hệ thống chạy sai so với đúng câu chữ đã ký trong `BRD/SRS v1.0`** → Tạo phiếu Lỗi (`Bug`) cho Dev sửa bảo hành, không lập `CR-xx`!
 
-## Input Discovery Gate
+## Cổng Kiểm tra Đầu vào
 Trước khi lập `CR-xx`, xác minh rõ 3 đầu vào:
 1. **Tài liệu Baseline Bị Ảnh hưởng** (phiên bản BRD/SRS đang hiệu lực, mã `FR-xx`/`BR-xx` gốc, phân biệt rõ đây là Thay đổi yêu cầu mới hay là Bug code sai đặc tả).
 2. **Lý do Nghiệp vụ / Pháp lý & Mức độ Khẩn cấp** (thông tư bắt buộc của NHNN, cơ hội doanh thu, hay tối ưu trải nghiệm).
 3. **Giai đoạn Hiện tại của Dự án** (Đang thiết kế, Đang code giữa Sprint, Đang chạy UAT, hay Đã lên Production — quyết định chi phí backfill dữ liệu và tương thích ngược API!).
 
-Nếu chưa có ước lượng man-day chi tiết từ Tech Lead, vẫn xuất đầy đủ hồ sơ từ [assets/change-request-template.md](./assets/change-request-template.md) và đánh dấu con số chờ chốt là `[CẦN XÁC NHẬN]` — **tuyệt đối không tự ý sửa đè vào bản `v1.0` đã ký mà không lưu vết `CR-xx`**.
+Nếu chưa có ước lượng man-day chi tiết từ Tech Lead, vẫn xuất đầy đủ hồ sơ từ [templates/change-request-template.md](./templates/change-request-template.md) và đánh dấu con số chờ chốt là `[CẦN XÁC NHẬN]` — **tuyệt đối không tự ý sửa đè vào bản `v1.0` đã ký mà không lưu vết `CR-xx`**.
 
-## Workflow
+## Quy trình thực hiện
 
 1. **Phân loại Bug vs. CR & Lập Bảng Đối chiếu Trước – Sau:**
    - Kiểm tra cổng phân loại tại [references/cr-6-layer-impact-rules.md](./references/cr-6-layer-impact-rules.md).
-   - Đặt song song cột **`Trước thay đổi (Baseline hiện tại)`** và **`Sau thay đổi (Đề xuất mới)`** gắn chính xác mã `BR-xx`, `FR-xx`, `SCR-xx`, `API-xx` theo mẫu [assets/change-request-template.md](./assets/change-request-template.md).
+   - Đặt song song cột **`Trước thay đổi (Baseline hiện tại)`** và **`Sau thay đổi (Đề xuất mới)`** gắn chính xác mã `BR-xx`, `FR-xx`, `SCR-xx`, `API-xx` theo mẫu [templates/change-request-template.md](./templates/change-request-template.md).
 
 2. **Thực hiện Đánh giá Tác động Đủ 6 Tầng Kỹ thuật & Nghiệp vụ:**
    - Bắt buộc rà soát đủ cả 6 tầng (nếu tầng nào không ảnh hưởng phải ghi rõ `Không ảnh hưởng — Đã kiểm tra`, cấm bỏ trống):
@@ -63,13 +63,15 @@ Nếu chưa có ước lượng man-day chi tiết từ Tech Lead, vẫn xuất 
      ```
    - Bổ sung ngay nếu thiếu đối chiếu Trước/Sau, bỏ sót bất kỳ tầng nào trong 6 tầng tác động, thiếu danh sách nâng phiên bản hoặc thiếu quyết định CCB.
 
+- **Cấu hình / Schema tĩnh (`assets/`):** [cr-impact-layers-config.json](./assets/cr-impact-layers-config.json) — Cấu hình ma trận tác động 6 tầng & quy tắc phê duyệt CCB.
+
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **KHÔNG BAO GIỜ âm thầm sửa đè tài liệu `BRD/SRS v1.0` đã ký duyệt** — mọi thay đổi phải gắn mã `CR-xx` trong bảng Lịch sử Phiên bản.
 - **KHÔNG BAO GIỜ đội lốt tính năng mới thành phiếu "Bug"** để né quy trình đánh giá nỗ lực & tiến độ của CCB.
 - **KHÔNG BAO GIỜ chỉ ước lượng thời gian sửa giao diện mà quên chi phí chuyển đổi dữ liệu cũ trong DB và tương thích ngược cho người dùng chưa cập nhật App.**
 - **KHÔNG BAO GIỜ xóa bỏ bừa bãi một tầng trong ma trận 6 tầng** — nếu không tác động phải ghi tường minh `Không ảnh hưởng (Đã kiểm tra)`.
 
-## Expected Deliverables
-1. **Tài liệu Yêu cầu Thay đổi & Phân tích Tác động 6 Tầng (`CR-xx`)** theo mẫu [assets/change-request-template.md](./assets/change-request-template.md).
+## Đầu ra chuẩn
+1. **Tài liệu Yêu cầu Thay đổi & Phân tích Tác động 6 Tầng (`CR-xx`)** theo mẫu [templates/change-request-template.md](./templates/change-request-template.md).
 2. **Kết quả kiểm định `PASS` (`0` lỗi)** từ [scripts/validate_cr_impact.py](./scripts/validate_cr_impact.py).
 3. **Bàn giao bước tiếp theo:** Khi CCB ký `PHÊ DUYỆT`, cập nhật đồng bộ các tài liệu liên quan (`ba-brd-writer`, `ba-srs-writer`, `ba-erd-data-model`, `ba-api-integration-spec`, `ba-uat-test-suite`) lên phiên bản kế tiếp.

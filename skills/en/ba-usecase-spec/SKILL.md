@@ -20,10 +20,10 @@ metadata:
 ## Purpose & Context
 Produces production- and interview-grade **UML Use Case Diagrams (PlantUML)** and **13-field Use Case Specifications (`UC-xx`)** directly traceable to `FR-xx`, `BR-xx`, and `NFR-xx`—backed by [scripts/validate_usecase_spec.py](./scripts/validate_usecase_spec.py) so developers and QA engineers receive unambiguous actor-system step flows with zero UML anti-patterns.
 
-## Bundled Resources (4-Pillar Standard)
+## Bundled Resources (5-Component Standard)
 - **Rules & Semantics Reference:** [references/usecase-rules-template.md](./references/usecase-rules-template.md) — Core distinction matrix (`Trigger` vs `Pre-Condition`, `Alternative` vs `Exception`, `<<include>>` vs `<<extend>>` vs `Generalization`) and 13-field guide.
-- **13-Field Spec Template:** [assets/usecase-spec-template.md](./assets/usecase-spec-template.md) — Ready-to-customize `UC-xx` Markdown template separating `Trigger` vs `Pre-Condition` and `4a` Alternative Flows vs `E1` Exception Flows.
-- **PlantUML Diagram Template:** [assets/usecase-diagram-template.puml](./assets/usecase-diagram-template.puml) — System Boundary `rectangle`, Primary/Secondary actors, `<<include>>`, `<<extend>>`, and Generalization (`--|>`).
+- **13-Field Spec Template:** [templates/usecase-spec-template.md](./templates/usecase-spec-template.md) — Ready-to-customize `UC-xx` Markdown template separating `Trigger` vs `Pre-Condition` and `4a` Alternative Flows vs `E1` Exception Flows.
+- **PlantUML Diagram Template:** [templates/usecase-diagram-template.puml](./templates/usecase-diagram-template.puml) — System Boundary `rectangle`, Primary/Secondary actors, `<<include>>`, `<<extend>>`, and Generalization (`--|>`).
 - **Spec & Diagram Validator CLI:** [scripts/validate_usecase_spec.py](./scripts/validate_usecase_spec.py) — Verifies `UC-\d+` IDs, mandatory fields, and flags the `<<include>> Login` anti-pattern.
 
 ## When NOT to Use (Negative Routing)
@@ -40,14 +40,14 @@ Produces production- and interview-grade **UML Use Case Diagrams (PlantUML)** an
    - Assign every Use Case a globally unique `UC-xx` ID (`UC-01`, `UC-02`...) mapped explicitly to `FR-xx` and `BR-xx`.
 
 2. **Generate PlantUML Use Case Diagram:**
-   - Start from [assets/usecase-diagram-template.puml](./assets/usecase-diagram-template.puml): wrap in `@startuml` / `@enduml` with `left to right direction` and `rectangle "<System Name>" { ... }`.
+   - Start from [templates/usecase-diagram-template.puml](./templates/usecase-diagram-template.puml): wrap in `@startuml` / `@enduml` with `left to right direction` and `rectangle "<System Name>" { ... }`.
    - Enforce strict UML relationship semantics from [references/usecase-rules-template.md](./references/usecase-rules-template.md):
      - `<<include>>`: Mandatory sub-behavior always executed (`Base ..> Included : <<include>>`).
      - `<<extend>>`: Optional/conditional behavior (`Extension ..> Base : <<extend>>` — arrow points **from Extension to Base**).
      - **Generalization (`--|>`)**: Specialized 1-of-N variant (`Child --|> Parent`, e.g., *Transfer by QR* `--|>` *Execute Transfer*).
 
 3. **Author the 13-Field Use Case Specification (`UC-xx`):**
-   - Populate all 13 fields in [assets/usecase-spec-template.md](./assets/usecase-spec-template.md): `UC ID`, `UC Name`, `Priority & Frequency`, `Linked Requirements`, `Brief Description`, `Primary Actor`, `Secondary Actor(s)`, `Trigger`, `Pre-Condition`, `Post-Condition` (Success + Minimal Failure Guarantee), `Main Flow`, `Alternative Flows` (`1a`, `4a`...), and `Exception Flows` (`E1`, `E2`...).
+   - Populate all 13 fields in [templates/usecase-spec-template.md](./templates/usecase-spec-template.md): `UC ID`, `UC Name`, `Priority & Frequency`, `Linked Requirements`, `Brief Description`, `Primary Actor`, `Secondary Actor(s)`, `Trigger`, `Pre-Condition`, `Post-Condition` (Success + Minimal Failure Guarantee), `Main Flow`, `Alternative Flows` (`1a`, `4a`...), and `Exception Flows` (`E1`, `E2`...).
    - Key every `Alternative Flow` (`4a`) and `Exception Flow` (`E1`) directly to the exact `Main Flow` step where it diverges, and state where it rejoins or terminates.
 
 4. **Run Deterministic Validation Loop:**
@@ -56,6 +56,8 @@ Produces production- and interview-grade **UML Use Case Diagrams (PlantUML)** an
      python3 ./scripts/validate_usecase_spec.py <usecase-spec.md> [usecase-diagram.puml]
      ```
    - Fix any missing mandatory fields or `<<include>> Login` violations until exit code `0`.
+
+- **Static Config / Schema (`assets/`):** [usecase-13-fields-schema.json](./assets/usecase-13-fields-schema.json) — 13-field Use Case schema & UML 2.5 arrow rules config.
 
 ## Anti-Patterns & Guardrails
 - **NEVER confuse `Trigger` with `Pre-Condition`:** `Trigger` is the initiating action/event (e.g., *User taps Submit* or *00:00 Cron Job*); `Pre-Condition` is the prior state that must already hold (e.g., *Authenticated session, account status = `Active`*).

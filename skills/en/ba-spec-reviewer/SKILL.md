@@ -20,9 +20,9 @@ metadata:
 ## Purpose & Context
 Acts as a senior ITBA Quality Gate prior to engineering implementation or UAT sign-off—combining a self-contained **16-rule severity checklist (`REV-01`..`REV-16`)** with a deterministic Python traceability auditor ([scripts/audit_spec_traceability.py](./scripts/audit_spec_traceability.py)) to catch orphan `FR-xx` requirements, broken `BR-xx` links, unresolved `[TO BE CONFIRMED]` markers, unquantified NFRs, security/idempotency gaps, and ERD/API/RBAC/UML/BPMN defects.
 
-## Bundled Resources (4-Pillar Standard)
+## Bundled Resources (5-Component Standard)
 - **16-Rule Review Rubric:** [references/review-rubric.md](./references/review-rubric.md) — Severity definitions (`Critical / Major / Minor`), strict `PASS / FAIL` thresholds, and the full self-contained `REV-01`..`REV-16` checklist covering BRD/SRS, UC/US, State/Activity/BPMN, ERD, API/Sequence, Screen/RBAC, and UAT traceability.
-- **Review Report Template:** [assets/review-report-template.md](./assets/review-report-template.md) — Executive Verdict (`PASS / FAIL`), Defect Counts table, Traceability Summary matrix, and Severity-ranked Defect Log (`REV-xx`).
+- **Review Report Template:** [templates/review-report-template.md](./templates/review-report-template.md) — Executive Verdict (`PASS / FAIL`), Defect Counts table, Traceability Summary matrix, and Severity-ranked Defect Log (`REV-xx`).
 - **Traceability Auditor CLI:** [scripts/audit_spec_traceability.py](./scripts/audit_spec_traceability.py) — Deterministic scanner verifying `BR-xx` ↔ `FR-xx` ↔ `UC-xx`/`US-xx`/`TC-xx` coverage and `[TO BE CONFIRMED]` / `[CẦN XÁC NHẬN]` markers.
 
 ## When NOT to Use (Negative Routing)
@@ -47,10 +47,12 @@ Acts as a senior ITBA Quality Gate prior to engineering implementation or UAT si
    - **Data, Integration, UI & UAT (`REV-13..REV-16`):** ERD PK/FK/audit/PII rules (`REV-13`), API error taxonomy + async Sequence failure branches (`REV-14`), 5-state UI screens + Role × Action RBAC matrix (`REV-15`), and `TC-xx` UAT coverage (`REV-16`).
 
 3. **Issue Executive Verdict & Severity-Ranked Defect Report:**
-   - Format output strictly using [assets/review-report-template.md](./assets/review-report-template.md).
+   - Format output strictly using [templates/review-report-template.md](./templates/review-report-template.md).
    - Apply the deterministic **Pass / Fail Rule** from [references/review-rubric.md](./references/review-rubric.md):
      - **PASS:** `0 Critical` defects **AND** `<= 2 Major` defects (with documented owner & target ETA).
      - **FAIL (Rework Required):** `>= 1 Critical` defect **OR** `>= 3 Major` defects.
+
+- **Static Config / Schema (`assets/`):** [review-rubric-config.json](./assets/review-rubric-config.json) — Machine-readable PASS/FAIL gate & severity rubric config.
 
 ## Anti-Patterns & Guardrails
 - **NEVER issue a vague "looks good overall" review:** Every verdict must cite exact file/section locations and rule IDs (`REV-01`..`REV-16`).
@@ -59,6 +61,6 @@ Acts as a senior ITBA Quality Gate prior to engineering implementation or UAT si
 - **NEVER skip running `./scripts/audit_spec_traceability.py`** when `.md` specification files exist in the workspace.
 
 ## Expected Deliverables
-1. **Executive Verdict (`PASS` / `FAIL`)** with exact `Critical / Major / Minor` defect counts following [assets/review-report-template.md](./assets/review-report-template.md).
+1. **Executive Verdict (`PASS` / `FAIL`)** with exact `Critical / Major / Minor` defect counts following [templates/review-report-template.md](./templates/review-report-template.md).
 2. **Cross-Artifact Traceability Summary** backed by [scripts/audit_spec_traceability.py](./scripts/audit_spec_traceability.py).
 3. **Severity-Ranked Defect Log (`REV-xx`)** with concrete remediation steps and re-audit exit criteria.

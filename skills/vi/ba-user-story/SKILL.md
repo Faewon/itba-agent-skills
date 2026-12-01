@@ -20,9 +20,9 @@ metadata:
 ## Mục tiêu & Ngữ cảnh
 Chuyển hóa yêu cầu chức năng (`FR-xx`) và quy tắc nghiệp vụ (`BR-xx`) thành **User Story (`US-xx`)** sẵn sàng đưa vào Sprint kèm **Tiêu chí chấp nhận BDD (`Giả sử / Khi / Thì` hoặc `Given / When / Then`)** đo lường được ngay cho Dev ước lượng và QC viết kịch bản kiểm thử — đi kèm công cụ kiểm chứng tự động ([scripts/validate_user_stories.py](./scripts/validate_user_stories.py)).
 
-## Tài nguyên Đi kèm (Chuẩn 4 Trụ cột Độc lập)
+## Tài nguyên Đi kèm (Chuẩn 5 Thành phần Độc lập)
 - **Cẩm nang INVEST & BDD:** [references/invest-gwt-guide.md](./references/invest-gwt-guide.md) — Bảng cổng chất lượng INVEST, 5 kỹ thuật tách lát cắt dọc (*Vertical Slicing*) và ví dụ thực chiến eKYC.
-- **Mẫu Backlog User Story:** [assets/user-story-backlog-template.md](./assets/user-story-backlog-template.md) — Khung Backlog nhiều story minh họa tách kênh Mobile App vs. Ops Portal, bảng kiểm INVEST và kịch bản `Giả sử/Khi/Thì`.
+- **Mẫu Backlog User Story:** [templates/user-story-backlog-template.md](./templates/user-story-backlog-template.md) — Khung Backlog nhiều story minh họa tách kênh Mobile App vs. Ops Portal, bảng kiểm INVEST và kịch bản `Giả sử/Khi/Thì`.
 - **Script kiểm chứng Backlog:** [scripts/validate_user_stories.py](./scripts/validate_user_stories.py) — Kiểm tra mã `US-\d+`, cấu trúc câu Story chuẩn và tối thiểu `>= 2` khối AC `Giả sử/Khi/Thì` (`Given/When/Then`) cho mỗi Story.
 
 ## Khi nào KHÔNG dùng (Negative Routing)
@@ -39,7 +39,7 @@ Chuyển hóa yêu cầu chức năng (`FR-xx`) và quy tắc nghiệp vụ (`BR
    - Ghi đích danh vai trò nghiệp vụ — tuyệt đối không viết chung chung *"Là người dùng"* khi thực tế là *Khách hàng Cá nhân*, *Chuyên viên Hậu kiểm* hay *Cấp Phê duyệt*.
 
 2. **Viết Câu User Story Đúng Cấu trúc Chuẩn:**
-   - Bám sát mẫu [assets/user-story-backlog-template.md](./assets/user-story-backlog-template.md):
+   - Bám sát mẫu [templates/user-story-backlog-template.md](./templates/user-story-backlog-template.md):
      `Là <vai trò cụ thể>, tôi muốn <hành động/tính năng>, để <giá trị/lợi ích nghiệp vụ đo được>.`
 
 3. **Viết 2–5 Tiêu chí Chấp nhận BDD (`Giả sử / Khi / Thì` hoặc `Given / When / Then`):**
@@ -53,6 +53,8 @@ Chuyển hóa yêu cầu chức năng (`FR-xx`) và quy tắc nghiệp vụ (`BR
      python3 ./scripts/validate_user_stories.py <backlog.md>
      ```
    - Sửa mọi lỗi thiếu mã `US-xx`, sai cấu trúc câu Story hoặc thiếu khối `Giả sử/Khi/Thì` đến khi đạt exit code `0`.
+
+- **Cấu hình / Schema tĩnh (`assets/`):** [invest-splitting-config.json](./assets/invest-splitting-config.json) — Cấu hình tiêu chí INVEST & 5 mẫu tách nhỏ User Story theo chiều dọc.
 
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **KHÔNG viết task kỹ thuật đội lốt User Story** (VD: *"Là Dev, tôi muốn tạo bảng SQL"* hoặc cắt ngang *"Làm giao diện trước, nối API sau"*).

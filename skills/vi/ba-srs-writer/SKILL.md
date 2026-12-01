@@ -36,12 +36,12 @@ Trước khi viết SRS, rà soát tài liệu BRD, biên bản họp hoặc quy
 3. **Quy tắc tính toán & giờ khóa sổ (Cut-off):** Công thức phí/lãi/thuế, quy tắc làm tròn (`ROUND_HALF_UP` / `ROUND_HALF_EVEN`), độ chính xác thập phân và thời điểm khóa sổ cuối ngày (`EOD Cut-off`).
 4. **Chỉ tiêu vận hành & khôi phục:** Lưu lượng đỉnh (`TPS`/`CCU`), độ trễ phân vị (`p95`/`p99`), `RTO` và `RPO`.
 
-**Nguyên tắc Không Bịa Đặt:** Tuyệt đối không tự suy diễn biểu phí, lãi suất, giờ khóa sổ đối soát hoặc cam kết SLA. Vẫn khởi tạo khung tài liệu hoàn chỉnh từ [assets/srs-template.md](./assets/srs-template.md) nhưng đánh dấu rõ `[CẦN XÁC NHẬN]` kèm câu hỏi cụ thể cho Product Owner, Tài chính Kế toán hoặc Kiến trúc sư Hệ thống.
+**Nguyên tắc Không Bịa Đặt:** Tuyệt đối không tự suy diễn biểu phí, lãi suất, giờ khóa sổ đối soát hoặc cam kết SLA. Vẫn khởi tạo khung tài liệu hoàn chỉnh từ [templates/srs-template.md](./templates/srs-template.md) nhưng đánh dấu rõ `[CẦN XÁC NHẬN]` kèm câu hỏi cụ thể cho Product Owner, Tài chính Kế toán hoặc Kiến trúc sư Hệ thống.
 
 ## Quy trình Thực hiện (Workflow)
 
 1. **Xác lập Bối cảnh Hệ thống & Giao diện Ngoại vi (`EXT-xx`):**
-   - Khởi tạo tài liệu theo mẫu [assets/srs-template.md](./assets/srs-template.md) và áp dụng tiêu chuẩn chất lượng ISO/IEC/IEEE 29148 tại [references/ieee29148-srs-rules.md](./references/ieee29148-srs-rules.md).
+   - Khởi tạo tài liệu theo mẫu [templates/srs-template.md](./templates/srs-template.md) và áp dụng tiêu chuẩn chất lượng ISO/IEC/IEEE 29148 tại [references/ieee29148-srs-rules.md](./references/ieee29148-srs-rules.md).
    - Định nghĩa đầy đủ các kết nối ngoại vi (`EXT-xx`): giao thức (`HTTPS REST`, `gRPC`, `SFTP`, `Kafka`), chiều gọi (`Inbound`/`Outbound`), cơ chế xác thực (`mTLS 1.3`, `OAuth2`, `HMAC-SHA256`), ngưỡng timeout và cơ chế ngắt mạch (Circuit Breaker). Việc khóa chặt ranh giới tích hợp ngay từ đầu giúp ngăn chặn rủi ro phát sinh phạm vi ngầm trong Sprint.
 
 2. **Phân rã `FR-xx` thành Đặc tả Hệ thống Nguyên tử (`SYS-xx`):**
@@ -66,6 +66,8 @@ Trước khi viết SRS, rà soát tài liệu BRD, biên bản họp hoặc quy
 6. **Kiểm tra Chất lượng Tự động bằng Script:**
    - Chạy công cụ kiểm định [scripts/validate_srs_doc.py](./scripts/validate_srs_doc.py) trên tệp SRS vừa biên soạn (dùng cờ `--allow-tbc` cho bản nháp đang khảo sát; chạy không cờ trước khi trình ký chính thức) và xử lý triệt để mọi lỗi truy vết hoặc thiếu thông số.
 
+- **Cấu hình / Schema tĩnh (`assets/`):** [srs-cron-rto-config.json](./assets/srs-cron-rto-config.json) — Cấu hình chuẩn Cron job & ngưỡng khôi phục RTO/RPO theo IEEE 29148.
+
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **TUYỆT ĐỐI KHÔNG để tồn tại `SYS-xx` mồ côi không gắn mã `FR-xx`:** Mọi hành vi hệ thống không truy vết được về yêu cầu nghiệp vụ đều là rủi ro phình đại phạm vi (scope creep).
 - **TUYỆT ĐỐI KHÔNG dùng kiểu `FLOAT`/`DOUBLE` hoặc bỏ trống quy tắc làm tròn tiền tệ:** Bắt buộc khai báo `DECIMAL` và quy tắc làm tròn cụ thể.
@@ -74,7 +76,7 @@ Trước khi viết SRS, rà soát tài liệu BRD, biên bản họp hoặc quy
 - **TUYỆT ĐỐI KHÔNG nhồi nhét bố cục pixel UI hoặc câu lệnh DDL vật lý dài dòng vào SRS:** Giữ SRS tập trung vào hợp đồng hành vi hệ thống và chuyển giao chi tiết màn hình / CSDL sang các kỹ năng Pha 4.
 
 ## Sản phẩm Đầu ra Kỳ vọng (Expected Deliverables)
-1. **Tài liệu SRS / Enterprise FSD chuẩn ISO/IEC/IEEE 29148** theo khung [assets/srs-template.md](./assets/srs-template.md) vượt qua kiểm định [scripts/validate_srs_doc.py](./scripts/validate_srs_doc.py).
+1. **Tài liệu SRS / Enterprise FSD chuẩn ISO/IEC/IEEE 29148** theo khung [templates/srs-template.md](./templates/srs-template.md) vượt qua kiểm định [scripts/validate_srs_doc.py](./scripts/validate_srs_doc.py).
 2. **Ma trận Truy vết Yêu cầu (`FR-xx` ↔ `BR-xx` ↔ `SYS-xx` ↔ `CRON-xx`)** và danh mục điểm mở `[CẦN XÁC NHẬN]`.
 3. **Bàn giao Hạ nguồn (Pha 4 Technical Design):**
    - Đặc tả màn hình, 5 trạng thái UI & kiểm tra trường dữ liệu → `ba-screen-ui-spec`

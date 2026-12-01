@@ -92,5 +92,5 @@ stop
 Chạy script kiểm chứng độc lập ngay trong thư mục skill cho mọi file State Diagram `.puml`:
 
 ```bash
-python3 ./scripts/validate_state_puml.py ./assets/state-template.puml
+python3 ./scripts/validate_state_puml.py ./templates/state-template.puml
 ```

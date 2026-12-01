@@ -14,7 +14,7 @@ Verifies Screen Specification Markdown (.md) files for:
 4. Button / Event Action table referencing debounce/double-click protection and UC-xx/API-xx bindings.
 
 Usage:
-  python3 scripts/validate_screen_spec.py assets/screen-spec-template.md
+  python3 scripts/validate_screen_spec.py templates/screen-spec-template.md
 """
 
 from __future__ import annotations

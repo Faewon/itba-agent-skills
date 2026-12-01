@@ -20,7 +20,7 @@ metadata:
 Chuyển đổi biên bản khảo sát, tài liệu Stakeholder/Scope hoặc đề bài nghiệp vụ thành bản **BRD** chặt chẽ, truy vết xuyên suốt từ mục tiêu kinh doanh (`OBJ-xx`) đến luật nghiệp vụ (`BR-xx`), yêu cầu chức năng (`FR-xx`) và yêu cầu phi chức năng lượng hóa (`NFR-xx`).
 
 ### Bộ tài nguyên đi kèm (4-Pillar Kit)
-- **Mẫu tài liệu BRD chuẩn:** [assets/brd-template.md](./assets/brd-template.md)
+- **Mẫu tài liệu BRD chuẩn:** [templates/brd-template.md](./templates/brd-template.md)
 - **Chuẩn lượng hóa NFR & MoSCoW:** [references/brd-nfr-moscow.md](./references/brd-nfr-moscow.md)
 - **Checklist Bảo mật & Tuân thủ theo ngành:** [references/domain-guardrails.md](./references/domain-guardrails.md)
 - **Script kiểm chứng tự động:** [scripts/validate_brd.py](./scripts/validate_brd.py)
@@ -35,10 +35,10 @@ Chuyển đổi biên bản khảo sát, tài liệu Stakeholder/Scope hoặc đ
 
 1. **Discovery Gate (Kiểm tra độ đủ đầu vào):**
    - Rà soát xem đã có **Mục tiêu kinh doanh (`OBJ-xx`)**, **Stakeholder chính**, và **In-Scope / Out-of-Scope** chưa.
-   - Nếu thiếu thông tin, vẫn dựng đầy đủ khung BRD từ [assets/brd-template.md](./assets/brd-template.md) nhưng gắn nhãn `[CẦN XÁC NHẬN]` rõ ràng — **tuyệt đối không tự bịa KPI, SLA hay chính sách**.
+   - Nếu thiếu thông tin, vẫn dựng đầy đủ khung BRD từ [templates/brd-template.md](./templates/brd-template.md) nhưng gắn nhãn `[CẦN XÁC NHẬN]` rõ ràng — **tuyệt đối không tự bịa KPI, SLA hay chính sách**.
 
 2. **Biên soạn đủ 7 phần cốt lõi của BRD:**
-   - Bám sát [assets/brd-template.md](./assets/brd-template.md): Tổng quan & `OBJ-01..` → Phạm vi (In/Out, tách **App vs. Ops Portal**) → Key Stakeholders → **Business Rules (`BR-01..`)** → **Functional Requirements (`FR-01..`, MoSCoW)** → **Non-Functional Requirements (`NFR-01..`, lượng hóa)** → Giả định, Cảnh báo Bảo mật & Câu hỏi mở.
+   - Bám sát [templates/brd-template.md](./templates/brd-template.md): Tổng quan & `OBJ-01..` → Phạm vi (In/Out, tách **App vs. Ops Portal**) → Key Stakeholders → **Business Rules (`BR-01..`)** → **Functional Requirements (`FR-01..`, MoSCoW)** → **Non-Functional Requirements (`NFR-01..`, lượng hóa)** → Giả định, Cảnh báo Bảo mật & Câu hỏi mở.
 
 3. **Tách rạch ròi 3 nhóm yêu cầu (`BR` vs. `FR` vs. `NFR`):**
    - **`BR-xx` (Business Rule):** Luật/chính sách bắt buộc (VD: *"Khách hàng dưới 18 tuổi không được mở tài khoản eKYC"*).
@@ -56,6 +56,8 @@ Chuyển đổi biên bản khảo sát, tài liệu Stakeholder/Scope hoặc đ
      ```
    - Sửa triệt để nếu thiếu mã `OBJ-/BR-/FR-/NFR-`, lạm phát `Must > 70%` hoặc còn dòng NFR mơ hồ cho tới khi exit code bằng `0`.
 
+- **Cấu hình / Schema tĩnh (`assets/`):** [brd-moscow-nfr-config.json](./assets/brd-moscow-nfr-config.json) — Cấu hình trần MoSCoW (<=70%) & danh mục lượng hóa NFR.
+
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **KHÔNG viết NFR mơ hồ** kiểu *"Hệ thống chạy nhanh, bảo mật cao, dễ dùng"* — phải lượng hóa (`p95 < 1.0s`, `1,000 CCU`, uptime `>= 99.9%`, `RPO <= 15 phút`, `RTO <= 2h`, `AES-256` / `TLS 1.3`, `Idempotency Key`).
 - **KHÔNG gắn quá 70% dòng FR là `Must`:** Phải phân bổ hợp lý sang `Should`, `Could`, `Won't` để bảo vệ phạm vi MVP.
@@ -64,6 +66,6 @@ Chuyển đổi biên bản khảo sát, tài liệu Stakeholder/Scope hoặc đ
 - **KHÔNG tự bịa chỉ số SLA hay quy định pháp lý:** Gắn `[CẦN XÁC NHẬN]` cho mọi thông số chưa chốt.
 
 ## Đầu ra chuẩn
-1. **Tài liệu BRD hoàn chỉnh** theo [assets/brd-template.md](./assets/brd-template.md), pass [scripts/validate_brd.py](./scripts/validate_brd.py).
+1. **Tài liệu BRD hoàn chỉnh** theo [templates/brd-template.md](./templates/brd-template.md), pass [scripts/validate_brd.py](./scripts/validate_brd.py).
 2. **Ghi chú rà soát Security / Data Integrity & Danh sách `[CẦN XÁC NHẬN]`**.
 3. **Bước tiếp theo:** Chuyển sang `ba-gap-ooa`, `ba-bpmn-architect`, `ba-srs-writer` hoặc `ba-usecase-spec`.

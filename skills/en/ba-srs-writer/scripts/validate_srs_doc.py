@@ -11,7 +11,7 @@ Checks Markdown SRS documents (EN & VI) for:
 5. Unresolved `[TO BE CONFIRMED]` / `[CẦN XÁC NHẬN]` placeholders (blocked unless `--allow-tbc` is passed).
 
 Usage:
-  python3 scripts/validate_srs_doc.py assets/srs-template.md
+  python3 scripts/validate_srs_doc.py templates/srs-template.md
   python3 scripts/validate_srs_doc.py --allow-tbc draft-srs.md
 """
 

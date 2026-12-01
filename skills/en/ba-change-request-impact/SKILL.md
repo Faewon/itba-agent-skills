@@ -34,13 +34,13 @@ Before drafting `CR-xx`, verify:
 2. **Business / Regulatory Driver & Urgency** (compliance deadline, revenue impact, or UX enhancement).
 3. **Current Delivery Stage** (In Design, Mid-Sprint Build, In UAT, or Live in Production—determines data backfill and API versioning cost!).
 
-If engineering effort estimates or downstream partner impacts are pending Tech Lead input, generate the complete `CR-xx` pack from [assets/change-request-template.md](./assets/change-request-template.md) and tag open estimates as `[TO BE CONFIRMED]`—**never silently edit a v1.0 signed-off BRD/SRS in place without a `CR-xx` audit trail**.
+If engineering effort estimates or downstream partner impacts are pending Tech Lead input, generate the complete `CR-xx` pack from [templates/change-request-template.md](./templates/change-request-template.md) and tag open estimates as `[TO BE CONFIRMED]`—**never silently edit a v1.0 signed-off BRD/SRS in place without a `CR-xx` audit trail**.
 
 ## Workflow
 
 1. **Classify Request Type & Capture Exact Before vs. After Diff:**
    - First confirm **Bug vs. Change Request** per [references/cr-6-layer-impact-rules.md](./references/cr-6-layer-impact-rules.md).
-   - Document side-by-side **`As-Specified (Current Baseline)`** vs. **`Proposed (Target Change)`** citing exact `BR-xx`, `FR-xx`, `SCR-xx`, and `API-xx` IDs in [assets/change-request-template.md](./assets/change-request-template.md).
+   - Document side-by-side **`As-Specified (Current Baseline)`** vs. **`Proposed (Target Change)`** citing exact `BR-xx`, `FR-xx`, `SCR-xx`, and `API-xx` IDs in [templates/change-request-template.md](./templates/change-request-template.md).
 
 2. **Execute the Mandatory 6-Layer Impact Assessment:**
    - Evaluate every layer explicitly (write `No Impact — Verified` when unaffected, never omit a layer!):
@@ -63,6 +63,8 @@ If engineering effort estimates or downstream partner impacts are pending Tech L
      ```
    - Fix any missing Before/After diff, skipped impact layer, missing version-bump manifest, or missing CCB disposition.
 
+- **Static Config / Schema (`assets/`):** [cr-impact-layers-config.json](./assets/cr-impact-layers-config.json) — 6-layer CR impact matrix & CCB disposition config.
+
 ## Anti-Patterns & Guardrails
 - **NEVER overwrite a signed-off baseline BRD/SRS silently**—always link revisions (`v1.1`) to an approved `CR-xx` ID in the Document Revision History.
 - **NEVER disguise a new stakeholder feature wish as a QA "Bug"** to bypass CCB effort/timeline review.
@@ -70,6 +72,6 @@ If engineering effort estimates or downstream partner impacts are pending Tech L
 - **NEVER leave an impact layer blank**—explicitly write `None (Verified)` if a layer has zero ripple effect.
 
 ## Expected Deliverables
-1. **Formal Change Request & 6-Layer Impact Analysis (`CR-xx`)** following [assets/change-request-template.md](./assets/change-request-template.md).
+1. **Formal Change Request & 6-Layer Impact Analysis (`CR-xx`)** following [templates/change-request-template.md](./templates/change-request-template.md).
 2. **Deterministic Validator Pass (`0` errors)** from [scripts/validate_cr_impact.py](./scripts/validate_cr_impact.py).
 3. **Next Step Handoff:** Once CCB signs `APPROVE`, update affected specs (`ba-brd-writer`, `ba-srs-writer`, `ba-erd-data-model`, `ba-api-integration-spec`, `ba-uat-test-suite`) with incremented version numbers.

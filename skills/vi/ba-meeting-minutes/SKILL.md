@@ -20,7 +20,7 @@ metadata:
 Chuẩn hóa ghi chú thô hoặc transcript sau mỗi buổi họp khảo sát (*Elicitation*) thành **Biên bản họp (MoM)** và **Email xác nhận** có giá trị đối chiếu nghiệp vụ để làm căn cứ viết BRD—đảm bảo **không bỏ sót quyết định, người phụ trách, deadline hay câu hỏi chưa chốt**.
 
 ### Bộ tài nguyên đi kèm (4-Pillar Kit)
-- **Biểu mẫu đầu ra chuẩn:** [assets/mom-template.md](./assets/mom-template.md)
+- **Biểu mẫu đầu ra chuẩn:** [templates/mom-template.md](./templates/mom-template.md)
 - **Khung chuẩn & Mẫu Email xác nhận:** [references/elicitation-template.md](./references/elicitation-template.md)
 - **Ví dụ chuyển đổi Ghi chú thô → MoM:** [references/worked-example-mom.md](./references/worked-example-mom.md)
 - **Script kiểm chứng tự động:** [scripts/validate_mom.py](./scripts/validate_mom.py)
@@ -37,7 +37,7 @@ Chuẩn hóa ghi chú thô hoặc transcript sau mỗi buổi họp khảo sát 
    - Ghi nhận Tên dự án, chủ đề buổi họp, ngày/giờ, hình thức/địa điểm (online/offline), thành phần tham dự (`Họ tên + Vai trò`).
    - Bất kỳ thông tin nào không có trong ghi chú thô → gắn `[CẦN XÁC NHẬN]`, **tuyệt đối không tự điền bừa**.
 
-2. **Phân loại rạch ròi 4 khối nội dung theo [assets/mom-template.md](./assets/mom-template.md):**
+2. **Phân loại rạch ròi 4 khối nội dung theo [templates/mom-template.md](./templates/mom-template.md):**
    - **Hiện trạng & Khó khăn (As-Is):** Quy trình thủ công và các điểm nghẽn hiện tại khách hàng đang gặp.
    - **Yêu cầu & Kỳ vọng (To-Be):** Mong muốn nghiệp vụ — đánh dấu rõ *(Đề xuất — chờ chốt)* với các ý tưởng chưa được phê duyệt.
    - **Các quyết định đã chốt (`DEC-01..`):** Chỉ đưa vào các điểm đã được thống nhất dứt khoát tại buổi họp.
@@ -58,6 +58,8 @@ Chuẩn hóa ghi chú thô hoặc transcript sau mỗi buổi họp khảo sát 
      ```
    - Khắc phục mọi lỗi thiếu `DEC-xx` / `OQ-xx`, thiếu Owner, deadline mơ hồ hoặc thiếu mục Email xác nhận cho đến khi exit code bằng `0`.
 
+- **Cấu hình / Schema tĩnh (`assets/`):** [mom-governance-config.json](./assets/mom-governance-config.json) — Cấu hình tiền tố biên bản họp, trạng thái & từ khóa hạn chót bị cấm.
+
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **KHÔNG tự bịa quyết định chưa có trong ghi chú:** Nếu ghi chú nói *"Thanh toán trước: chị Lan chưa quyết"*, bắt buộc đưa vào **Câu hỏi mở (`OQ-xx`)** gắn `[CẦN XÁC NHẬN]`, tuyệt đối không tự viết thành *"Hệ thống hỗ trợ thanh toán trước"*.
 - **KHÔNG trộn lẫn Đề xuất đang bàn với Quyết định đã chốt (`DEC-xx`):** Đây là nguyên nhân số 1 gây tranh chấp phình phạm vi (*scope creep*).
@@ -65,6 +67,6 @@ Chuẩn hóa ghi chú thô hoặc transcript sau mỗi buổi họp khảo sát 
 - **KHÔNG ghi deadline mơ hồ** kiểu `sớm`, `gấp`, `ASAP`, `tuần sau` mà không có ngày cụ thể hoặc `[CẦN XÁC NHẬN]`.
 
 ## Đầu ra chuẩn
-1. **Biên bản họp khảo sát (MoM)** theo [assets/mom-template.md](./assets/mom-template.md), pass [scripts/validate_mom.py](./scripts/validate_mom.py).
+1. **Biên bản họp khảo sát (MoM)** theo [templates/mom-template.md](./templates/mom-template.md), pass [scripts/validate_mom.py](./scripts/validate_mom.py).
 2. **Dự thảo Email xác nhận sau buổi họp** sẵn sàng gửi khách hàng.
 3. **Bước tiếp theo:** Chuyển các quyết định đã chốt (`DEC-xx`) sang `ba-gap-ooa` hoặc `ba-brd-writer`.

@@ -33,6 +33,44 @@ def wrap_box_lines(label: str, text: str, width: int = 86) -> list[str]:
     return out
 
 
+def recommend_skill_pipeline(domain_id: str, category: str) -> list[str]:
+    if domain_id == "DOM-09":
+        return [
+            "ba-stakeholder-scope",
+            "ba-gap-ooa",
+            "ba-erd-data-model",
+            "ba-data-migration-cutover",
+            "ba-sql-analytics-report",
+            "ba-uat-test-suite",
+            "ba-spec-reviewer",
+        ]
+    if category in ("Finance", "Insurance"):
+        return [
+            "ba-stakeholder-scope",
+            "ba-elicitation-plan",
+            "ba-brd-writer",
+            "ba-bpmn-architect",
+            "ba-srs-writer",
+            "ba-rbac-audit-spec",
+            "ba-erd-data-model",
+            "ba-api-integration-spec",
+            "ba-spec-reviewer",
+            "ba-uat-test-suite",
+        ]
+    return [
+        "ba-stakeholder-scope",
+        "ba-elicitation-plan",
+        "ba-gap-ooa",
+        "ba-brd-writer",
+        "ba-usecase-spec",
+        "ba-screen-ui-spec",
+        "ba-erd-data-model",
+        "ba-user-story",
+        "ba-spec-reviewer",
+        "ba-uat-test-suite",
+    ]
+
+
 def build_blueprint(query: str, project_name: str | None = None) -> tuple[str, str]:
     domain_hits = bm25_search(query, domain="domains", top_k=1)
     if domain_hits:
@@ -93,6 +131,14 @@ def build_blueprint(query: str, project_name: str | None = None) -> tuple[str, s
             ascii_lines.append(pad(f"{prefix}{ln}"))
     ascii_lines.append(pad(""))
 
+    pipeline = recommend_skill_pipeline(dom["id"], dom["category"])
+    pipeline_str = " -> ".join(pipeline)
+
+    ascii_lines.append(pad("  RECOMMENDED SKILL PIPELINE:"))
+    for ln in textwrap.wrap(pipeline_str, width=W - 11):
+        ascii_lines.append(pad(f"     {ln}"))
+    ascii_lines.append(pad(""))
+
     ascii_lines.append(pad("  PRE-DELIVERY QUALITY GATES:"))
     for hit in rev_hits[:5]:
         r = hit["data"]
@@ -134,7 +180,10 @@ def build_blueprint(query: str, project_name: str | None = None) -> tuple[str, s
         r = hit["data"]
         md_lines.append(f"- **`{r['id']}` ({r['stage']}):** {r['anti_pattern']} → *{r['correct_practice']}*")
     md_lines.append("")
-    md_lines.append("## 7. Pre-Delivery Review Checklist")
+    md_lines.append("## 7. Recommended ITBA Skill Pipeline")
+    md_lines.append("`" + "` -> `".join(pipeline) + "`")
+    md_lines.append("")
+    md_lines.append("## 8. Pre-Delivery Review Checklist")
     for hit in rev_hits[:5]:
         r = hit["data"]
         md_lines.append(f"- [ ] **[{r['severity']}] `{r['id']}`:** {r['check_rule']}")

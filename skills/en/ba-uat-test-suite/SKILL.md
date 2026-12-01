@@ -33,7 +33,7 @@ Before generating the UAT Test Suite, verify:
 2. **UAT Sandbox Constraints** (mock vs. live partner OTP/OCR/payment gateways, test user accounts per RBAC role).
 3. **Sign-Off Governance** (Business Owner, Compliance/Risk, Operations, and QA approvers).
 
-If sandbox endpoints or defect SLA targets are unconfirmed, populate [assets/uat-test-suite-template.md](./assets/uat-test-suite-template.md) and tag open items as `[TO BE CONFIRMED]` (pass `--allow-tbc` during draft validation; resolve `100%` before final sign-off).
+If sandbox endpoints or defect SLA targets are unconfirmed, populate [templates/uat-test-suite-template.md](./templates/uat-test-suite-template.md) and tag open items as `[TO BE CONFIRMED]` (pass `--allow-tbc` during draft validation; resolve `100%` before final sign-off).
 
 ## Workflow
 
@@ -41,7 +41,7 @@ If sandbox endpoints or defect SLA targets are unconfirmed, populate [assets/uat
    - Specify **Entry Criteria** (e.g., `100%` SIT executed, `0` Blocker/Critical SIT defects open, UAT test accounts & mock gateways provisioned) and **Exit Criteria** (`100%` `Must` `FR-xx` cases `PASS`, `0` Critical & `0` Major open UAT defects) per [references/uat-bva-rtm-rules.md](./references/uat-bva-rtm-rules.md).
 
 2. **Build the Bi-Directional RTM (`OBJ -> BR -> FR -> UC/US -> TC`):**
-   - Map every in-scope `FR-xx` and `BR-xx` to concrete `TC-xx` identifiers in the RTM table of [assets/uat-test-suite-template.md](./assets/uat-test-suite-template.md)—*why:* guarantees zero orphan requirements slip into Go-Live untested.
+   - Map every in-scope `FR-xx` and `BR-xx` to concrete `TC-xx` identifiers in the RTM table of [templates/uat-test-suite-template.md](./templates/uat-test-suite-template.md)—*why:* guarantees zero orphan requirements slip into Go-Live untested.
 
 3. **Design `TC-xx` Cases Across All 6 Mandatory Risk Categories:**
    - Every feature module must go beyond Happy Path:
@@ -63,6 +63,8 @@ If sandbox endpoints or defect SLA targets are unconfirmed, populate [assets/uat
      ```
    - Fix any untested `FR-xx`, missing Negative/Boundary categories, missing Entry/Exit or Sign-off sections, or unresolved `[TO BE CONFIRMED]` markers.
 
+- **Static Config / Schema (`assets/`):** [uat-6-categories-config.json](./assets/uat-6-categories-config.json) — 6-category UAT coverage, BVA offsets & defect SLA config.
+
 ## Anti-Patterns & Guardrails
 - **NEVER deliver a Happy-Path-only UAT script**—always include Negative, Boundary (`min-1`/`min`/`max`/`max+1`), RBAC/SoD, and Concurrency/Idempotency cases.
 - **NEVER use unmasked production customer PII** (real CCCD, phone numbers, emails — risk of sending real SMS/emails to live customers!).
@@ -70,6 +72,6 @@ If sandbox endpoints or defect SLA targets are unconfirmed, populate [assets/uat
 - **NEVER sign off UAT while Critical/Major defects or `[TO BE CONFIRMED]` items remain open.**
 
 ## Expected Deliverables
-1. **Complete UAT Test Plan, RTM, 6-Category `TC-xx` Suite & Sign-Off Pack** following [assets/uat-test-suite-template.md](./assets/uat-test-suite-template.md).
+1. **Complete UAT Test Plan, RTM, 6-Category `TC-xx` Suite & Sign-Off Pack** following [templates/uat-test-suite-template.md](./templates/uat-test-suite-template.md).
 2. **Deterministic Coverage Pass (`0` errors)** from [scripts/validate_uat_coverage.py](./scripts/validate_uat_coverage.py).
 3. **Next Step Handoff:** Pair with `ba-data-migration-cutover` for Go-Live smoke checks or `ba-change-request-impact` if UAT uncovers post-baseline scope changes (`CR-xx`).

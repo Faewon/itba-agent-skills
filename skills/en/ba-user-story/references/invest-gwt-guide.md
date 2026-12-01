@@ -44,5 +44,5 @@
 ## 4. Automated Backlog Validation Command
 
 ```bash
-python3 ./scripts/validate_user_stories.py ./assets/user-story-backlog-template.md
+python3 ./scripts/validate_user_stories.py ./templates/user-story-backlog-template.md
 ```

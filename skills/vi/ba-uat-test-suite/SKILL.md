@@ -17,7 +17,7 @@ metadata:
 
 # BA Kế hoạch UAT, Bộ Kịch bản Kiểm thử 6 Nhóm (`TC-xx`) & Ma trận RTM Toàn trình
 
-## Purpose & Context
+## Mục tiêu & Ngữ cảnh
 Chuẩn hóa giai đoạn **Đánh giá Giải pháp & Kiểm thử Chấp nhận Người dùng (UAT)** trước giờ phát hành — kết hợp **Tiêu chí Bắt đầu / Kết thúc UAT (Entry/Exit Criteria)**, **Bộ Test Case 6 nhóm rủi ro (`TC-xx`)**, **Ma trận Dữ liệu Test ẩn danh**, **Ma trận Truy vết 2 chiều (`OBJ -> BR -> FR -> UC/US -> TC`)**, và **Biên bản Nghiệm thu (Sign-Off Pack)** được kiểm chứng tự động bởi [scripts/validate_uat_coverage.py](./scripts/validate_uat_coverage.py).
 
 Lý do phổ biến nhất khiến lỗi nghiêm trọng lọt qua UAT lên Production là kịch bản UAT chỉ kiểm tra mỗi luồng suôn sẻ (Happy Path) mà bỏ qua điểm biên (`17 tuổi 364 ngày` vs. `đủ 18 tuổi`), không thử trường hợp người khởi tạo tự bấm duyệt (vi phạm 4 mắt), và không thử bấm đúp gửi trùng `Idempotency-Key`.
@@ -27,21 +27,21 @@ Lý do phổ biến nhất khiến lỗi nghiêm trọng lọt qua UAT lên Prod
 - **Viết User Story (`US-xx`) và tiêu chí chấp nhận `Given/When/Then` cấp độ Sprint** → Dùng `ba-user-story`.
 - **Thiết kế đối soát SQL chuyển đổi dữ liệu lịch sử & kịch bản Cutover đêm Go-Live** → Dùng `ba-data-migration-cutover`.
 
-## Input Discovery Gate
+## Cổng Kiểm tra Đầu vào
 Trước khi lập bộ tài liệu UAT, kiểm tra rõ 3 nhóm thông tin:
 1. **Tài liệu Baseline đã chốt** (`FR-xx`, `BR-xx`, `UC-xx`/`US-xx`, bảng validation màn hình, bảng mã lỗi API).
 2. **Cấu hình Môi trường UAT Sandbox** (giả lập hay kết nối thật cổng SMS OTP/OCR/Napas, danh sách tài khoản test cho từng quyền RBAC).
 3. **Hội đồng Nghiệm thu Ký duyệt** (Product Owner, Vận hành, Tuân thủ/Quản trị rủi ro, QA Lead).
 
-Nếu chưa chốt cấu hình sandbox hoặc SLA xử lý lỗi, vẫn dựng đầy đủ tài liệu theo mẫu [assets/uat-test-suite-template.md](./assets/uat-test-suite-template.md) và đánh dấu điểm chờ chốt là `[CẦN XÁC NHẬN]` (dùng cờ `--allow-tbc` khi kiểm tra bản nháp; giải quyết sạch `100%` trước khi ký nghiệm thu).
+Nếu chưa chốt cấu hình sandbox hoặc SLA xử lý lỗi, vẫn dựng đầy đủ tài liệu theo mẫu [templates/uat-test-suite-template.md](./templates/uat-test-suite-template.md) và đánh dấu điểm chờ chốt là `[CẦN XÁC NHẬN]` (dùng cờ `--allow-tbc` khi kiểm tra bản nháp; giải quyết sạch `100%` trước khi ký nghiệm thu).
 
-## Workflow
+## Quy trình thực hiện
 
 1. **Thiết lập Phạm vi, Môi trường & Tiêu chí Bắt đầu / Kết thúc UAT:**
    - Quy định rõ **Tiêu chí Bắt đầu (Entry Criteria)** (`100%` ca kiểm thử SIT đã chạy, `0` lỗi Blocker/Critical tồn đọng, đủ dữ liệu & tài khoản phân quyền UAT) và **Tiêu chí Kết thúc (Exit Criteria)** (`100%` ca `Must-Have` `FR-xx` đạt `PASS`, `0` lỗi Critical & `0` lỗi Major mở) theo [references/uat-bva-rtm-rules.md](./references/uat-bva-rtm-rules.md).
 
 2. **Lập Ma trận Truy vết Yêu cầu 2 Chiều (RTM):**
-   - Ánh xạ mọi `FR-xx` và `BR-xx` sang danh sách mã `TC-xx` tương ứng ngay ở bảng đầu của [assets/uat-test-suite-template.md](./assets/uat-test-suite-template.md) để đảm bảo không sót bất kỳ chức năng nào chưa được nghiệm thu.
+   - Ánh xạ mọi `FR-xx` và `BR-xx` sang danh sách mã `TC-xx` tương ứng ngay ở bảng đầu của [templates/uat-test-suite-template.md](./templates/uat-test-suite-template.md) để đảm bảo không sót bất kỳ chức năng nào chưa được nghiệm thu.
 
 3. **Thiết kế Bộ Kịch bản `TC-xx` Phủ Đủ 6 Nhóm Bắt buộc:**
    1. **Luồng chính (Happy Path / Tích cực):** Xử lý thành công đầu-cuối theo luồng chuẩn.
@@ -62,13 +62,15 @@ Nếu chưa chốt cấu hình sandbox hoặc SLA xử lý lỗi, vẫn dựng �
      ```
    - Bổ sung ngay nếu phát hiện `FR-xx` chưa có `TC-xx`, thiếu nhóm kiểm thử Tiêu cực/Giá trị biên, thiếu mục Entry/Exit hoặc thiếu bảng Ký duyệt.
 
+- **Cấu hình / Schema tĩnh (`assets/`):** [uat-6-categories-config.json](./assets/uat-6-categories-config.json) — Cấu hình 6 nhóm kịch bản UAT, mốc giá trị biên BVA & SLA xử lý lỗi.
+
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **KHÔNG BAO GIỜ viết kịch bản UAT chỉ toàn ca Happy Path** — bắt buộc có ca Tiêu cực, Giá trị biên (`min-1`/`min`/`max`/`max+1`), Phân quyền 4 mắt, và Chống bấm đúp.
 - **KHÔNG BAO GIỜ chép dữ liệu PII thật từ Production** sang môi trường UAT mà chưa ẩn danh hóa.
 - **KHÔNG BAO GIỜ ghi Kết quả mong đợi mơ hồ** kiểu *"Hệ thống chạy đúng"* hay *"Báo lỗi hợp lệ"* — phải ghi rõ trạng thái đích, tác động số dư/audit và mã lỗi cụ thể.
 - **KHÔNG BAO GIỜ ký biên bản nghiệm thu UAT khi còn lỗi Critical/Major mở hoặc còn nhãn `[CẦN XÁC NHẬN]`.**
 
-## Expected Deliverables
-1. **Hồ sơ Kế hoạch UAT, Ma trận RTM, Bộ Kịch bản `TC-xx` 6 nhóm & Biên bản Nghiệm thu** theo mẫu [assets/uat-test-suite-template.md](./assets/uat-test-suite-template.md).
+## Đầu ra chuẩn
+1. **Hồ sơ Kế hoạch UAT, Ma trận RTM, Bộ Kịch bản `TC-xx` 6 nhóm & Biên bản Nghiệm thu** theo mẫu [templates/uat-test-suite-template.md](./templates/uat-test-suite-template.md).
 2. **Kết quả kiểm định `PASS` (`0` lỗi)** từ [scripts/validate_uat_coverage.py](./scripts/validate_uat_coverage.py).
 3. **Bàn giao bước tiếp theo:** Chuyển danh sách ca smoke test sang `ba-data-migration-cutover` hoặc lập `CR-xx` qua `ba-change-request-impact` nếu khách hàng yêu cầu đổi nghiệp vụ trong lúc UAT.

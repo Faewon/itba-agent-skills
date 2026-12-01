@@ -4,14 +4,14 @@
 
 # ITBA Agent Skills
 
-**Trọn Bộ 19 Agent Skills Song Ngữ (VI / EN) Chuẩn 4 Trụ Cột & Knowledge Engine Offline cho IT Business Analyst & System Analyst**
+**Trọn Bộ 19 Agent Skills Song Ngữ (VI / EN) Chuẩn 5 Thành Phần & Knowledge Engine Offline cho IT Business Analyst & System Analyst**
 
 *Biến yêu cầu thô thành BRD, SRS (IEEE 29148), BPMN 2.0 Draw.io XML, ERD chân chim 3NF, API Mapping & Sequence Diagram, Ma trận Phân quyền RBAC/4-Mắt, SQL Đối soát, UAT & Change Request trên 6 nền tảng AI.*
 
 <br/>
 
 <p align="center">
-  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(4--Pillar)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
   <a href="#danh-mục-19-skills-vi--en--38-gói-tự-thân"><img src="https://img.shields.io/badge/Skills-19%20x%20VI%2FEN%20(38%20Packages)-059669.svg?style=for-the-badge" alt="19 Bilingual Skills"/></a>
   <a href="#knowledge-engine-offline--xem-trước-blueprint"><img src="https://img.shields.io/badge/Knowledge_Base-96%20Structured%20Rules-111827.svg?style=for-the-badge" alt="96 Structured Rules"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
@@ -21,7 +21,7 @@
 **Ngôn ngữ:** [English](README.md) | **Tiếng Việt**
 
 [Blueprint Preview](#knowledge-engine-offline--xem-trước-blueprint) •
-[Chuẩn 4 Trụ cột](#cấu-trúc-chuẩn-4-trụ-cột-tự-thân-của-mỗi-skill) •
+[Cấu trúc 5 Thành phần](#cấu-trúc-chuẩn-5-thành-phần-tự-thân-của-mỗi-skill) •
 [Danh mục 19 Skills](#danh-mục-19-skills-vi--en--38-gói-tự-thân) •
 [Phạm vi ngành (10)](#phạm-vi-ngành-hỗ-trợ-10-miền-nghiệp-vụ) •
 [Kiến trúc](#kiến-trúc-hệ-thống) •
@@ -38,20 +38,21 @@
 >
 > Dùng prompt rời rạc cho công việc ITBA & System Analyst rất dễ thủng chuẩn kỹ thuật: mỗi phiên chat mới AI quên bảng `Stakeholder Register` 10 cột, trộn đề xuất chưa chốt vào quyết định họp, viết NFR cảm tính (*"nhanh, bảo mật"*), dùng `FLOAT` lưu tiền tệ gây sai số làm tròn, cấp trùng quyền khởi tạo & tự duyệt (vi phạm nguyên tắc 4 mắt), hoặc tự bịa quy định thay vì gắn nhãn `[CẦN XÁC NHẬN]`.
 >
-> **ITBA Agent Skills v1.5** đóng gói **19 bộ skill tự thân đủ 4 trụ cột** (đồng bộ 2 bản Tiếng Việt & English — **38 gói độc lập**), **5 bảng tri thức CSV (96 quy tắc trên 10 miền nghiệp vụ)** kèm **bộ máy tìm kiếm BM25 & sinh Blueprint offline**, và **hệ thống script kiểm định tự động** phủ kín 7 giai đoạn SDLC.
+> **ITBA Agent Skills v1.5** đóng gói **19 bộ skill tự thân đủ 5 thành phần** (đồng bộ 2 bản Tiếng Việt & English — **38 gói độc lập**), **5 bảng tri thức CSV (96 quy tắc trên 10 miền nghiệp vụ)** kèm **bộ máy tìm kiếm BM25 & sinh Blueprint offline**, và **hệ thống script kiểm định tự động** phủ kín 7 giai đoạn SDLC.
 
 ---
 
-## Cấu trúc Chuẩn 4 Trụ cột Tự thân của Mỗi Skill
+## Cấu trúc Chuẩn 5 Thành phần Tự thân của Mỗi Skill
 
-Mọi thư mục skill trong `skills/vi/<skill-name>/` và `skills/en/<skill-name>/` đều đóng gói đủ 4 thành phần chuẩn `agentskills.io` để hoạt động độc lập hoàn toàn ngay cả khi cài rời sang dự án khác:
+Mọi thư mục skill trong `skills/vi/<skill-name>/` và `skills/en/<skill-name>/` đều đóng gói đủ 5 thành phần chuẩn để hoạt động độc lập hoàn toàn ngay cả khi cài rời sang dự án khác:
 
 ```text
 <skill-name>/
-├── SKILL.md            # [1] Bắt buộc (<= 500 dòng): Frontmatter chuẩn, chống kích hoạt nhầm, quy trình & Anti-Patterns
-├── references/         # [2] Tài liệu chuyên sâu (1 cấp thư mục): Quy chuẩn kỹ thuật, rubric & ví dụ thực tế
-├── assets/             # [3] Template đầu ra sạch (.md, .drawio, .puml, .yaml, .sql) để AI điền trực tiếp
-└── scripts/            # [4] Script kiểm định Python 3 chuẩn (0 dependency, hỗ trợ --help & trả mã thoát 0/1)
+├── SKILL.md            # Bắt buộc: YAML metadata + hướng dẫn quy trình & Anti-Patterns (<= 500 dòng)
+├── scripts/            # Script kiểm định Python 3 chuẩn (0 dependency, hỗ trợ --help & mã thoát 0/1)
+├── references/         # Tài liệu chuyên sâu, quy chuẩn kỹ thuật, rubric & ví dụ thực tế (1 cấp thư mục)
+├── assets/             # File tĩnh, JSON schema, bảng cấu hình regex/style & thông số nghiệp vụ
+└── templates/          # Boilerplate & file mẫu đầu ra sạch (.md, .drawio, .puml, .yaml, .sql)
 ```
 
 ---
@@ -106,7 +107,7 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 
 ## Danh mục 19 Skills (VI / EN = 38 Gói Tự thân)
 
-Hai thư mục `skills/vi/` và `skills/en/` đóng gói trọn bộ **19 skill chuẩn 4 trụ cột (38 gói)** được CI khóa đồng bộ cấu trúc 100%:
+Hai thư mục `skills/vi/` và `skills/en/` đóng gói trọn bộ **19 skill chuẩn 5 thành phần (38 gói)** được CI khóa đồng bộ cấu trúc 100%:
 
 | Giai đoạn SDLC | Skill | Chuẩn nghiệp vụ & Kỹ thuật áp dụng | Script kiểm định nhúng sẵn (`scripts/`) | VI | EN |
 | :---: | :--- | :--- | :--- | :---: | :---: |
@@ -159,7 +160,7 @@ flowchart TD
         Blue["ba_blueprint.py (Xuất ASCII + MASTER.md)"]
     end
 
-    subgraph Pipeline["3. TỔ HỢP 19 SKILLS CHUẨN 4 TRỤ CỘT (skills/vi & skills/en — 38 Gói)"]
+    subgraph Pipeline["3. TỔ HỢP 19 SKILLS CHUẨN 5 THÀNH PHẦN (skills/vi & skills/en — 38 Gói)"]
         P1["1-2. Khảo sát & Phân tích: stakeholder · elicitation · mom · gap-ooa · bpmn · brd"]
         P2["3. Đặc tả Chức năng: srs · usecase · uml-state-activity · user-story"]
         P3["4. Thiết kế Kỹ thuật: screen-ui · rbac-audit · erd-data-model · api-integration"]
@@ -167,7 +168,7 @@ flowchart TD
     end
 
     subgraph Auditors["4. BỘ KIỂM ĐỊNH TỰ ĐỘNG & CI"]
-        V1["validate_skills.py (Chuẩn 4 Trụ cột & Đồng bộ EN<->VI)"]
+        V1["validate_skills.py (Chuẩn 5 Thành phần & Đồng bộ EN<->VI)"]
         V2["validate_data.py (Toàn vẹn CSV RFC-4180)"]
         V3["Kiểm định State · ERD · Sequence · Draw.io XML · Truy vết RTM"]
     end
@@ -185,21 +186,24 @@ flowchart TD
 ## Cài đặt Đa Nền tảng
 
 ### Yêu cầu hệ thống
-- `bash` (cho `scripts/install.sh`)
+- `bash` (macOS / Linux / Git Bash) hoặc PowerShell 5.1+ / 7+ (Windows `scripts/install.ps1`)
 - Python 3.9+ (chỉ dùng thư viện chuẩn — không cần cài gói ngoài)
 
-### Cài đặt 1 lệnh
+### Cài đặt 1 lệnh (macOS / Linux & Windows)
 
 ```bash
 git clone https://github.com/Faewon/itba-agent-skills.git
 cd itba-agent-skills
 
-# Cài bản Tiếng Việt vào global cho Antigravity (~/.gemini/config/skills/)
+# macOS / Linux: cài trọn bộ 19 skill Tiếng Việt vào global cho Antigravity
 ./scripts/install.sh --lang vi --target antigravity --global
 
-# Hoặc cài vào dự án cho Claude Code, Cursor, Copilot, Codex, Windsurf hoặc tất cả
-./scripts/install.sh --lang vi --target claude --workspace /path/to/your-project
-./scripts/install.sh --lang vi --target all --workspace /path/to/your-project
+# Cài chọn lọc vài skill lẻ vào thư mục dự án
+./scripts/install.sh --lang vi --target claude --skill ba-brd-writer,ba-erd-data-model --workspace /path/to/project
+
+# Windows PowerShell: cài toàn bộ hoặc cài chọn lọc theo tên skill
+.\scripts\install.ps1 -Lang vi -Target cursor -Global
+.\scripts\install.ps1 -Lang vi -Target claude -Skill ba-srs-writer,ba-api-integration-spec -Workspace C:\Projects\MyApp
 ```
 
 | `--target` | Đường dẫn Global (`--global`) | Đường dẫn Dự án (`--workspace <dir>`) |
@@ -227,6 +231,7 @@ Chạy trọn bộ kiểm chứng tại thư mục gốc repository:
 ```bash
 python3 scripts/validate_skills.py
 python3 scripts/validate_data.py
+python3 scripts/validate_triggers.py
 python3 scripts/validate_state_puml.py examples/ekyc-onboarding/lifecycle.puml
 python3 scripts/validate_erd_puml.py examples/ekyc-onboarding/erd.puml
 python3 scripts/validate_sequence_puml.py examples/ekyc-onboarding/api-sequence.puml
@@ -235,7 +240,7 @@ python3 scripts/audit_spec_traceability.py examples/ekyc-onboarding/ --require-t
 python3 -m unittest discover -s tests -v
 ```
 
-GitHub Actions tự động chạy toàn bộ kiểm tra chuẩn 4 trụ cột, dữ liệu CSV, hồ sơ mẫu và unit tests trên mỗi `push` và `pull_request` qua [`.github/workflows/skills-checks.yml`](.github/workflows/skills-checks.yml).
+GitHub Actions tự động chạy toàn bộ kiểm tra chuẩn 5 thành phần, dữ liệu CSV, hồ sơ mẫu và unit tests trên mỗi `push` và `pull_request` qua [`.github/workflows/skills-checks.yml`](.github/workflows/skills-checks.yml).
 
 ---
 

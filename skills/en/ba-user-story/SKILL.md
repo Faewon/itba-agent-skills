@@ -20,9 +20,9 @@ metadata:
 ## Purpose & Context
 Translates functional requirements (`FR-xx`) and business rules (`BR-xx`) into sprint-ready **Agile User Stories (`US-xx`)** with unambiguous **BDD `Given/When/Then` Acceptance Criteria (AC)** that developers can estimate and QA engineers can automate directly—backed by [scripts/validate_user_stories.py](./scripts/validate_user_stories.py).
 
-## Bundled Resources (4-Pillar Standard)
+## Bundled Resources (5-Component Standard)
 - **INVEST & BDD Reference:** [references/invest-gwt-guide.md](./references/invest-gwt-guide.md) — INVEST quality gate table, 5 vertical story-splitting heuristics, and worked eKYC examples.
-- **Agile Backlog Template:** [assets/user-story-backlog-template.md](./assets/user-story-backlog-template.md) — Multi-story `US-xx` backlog template demonstrating App vs. Ops vertical slicing, INVEST checklists, and `Given/When/Then` ACs.
+- **Agile Backlog Template:** [templates/user-story-backlog-template.md](./templates/user-story-backlog-template.md) — Multi-story `US-xx` backlog template demonstrating App vs. Ops vertical slicing, INVEST checklists, and `Given/When/Then` ACs.
 - **Backlog Validator CLI:** [scripts/validate_user_stories.py](./scripts/validate_user_stories.py) — Verifies `US-\d+` IDs, canonical story format, and `>= 2` complete `Given/When/Then` blocks per story.
 
 ## When NOT to Use (Negative Routing)
@@ -39,7 +39,7 @@ Translates functional requirements (`FR-xx`) and business rules (`BR-xx`) into s
    - Name the exact persona/role—never write generic *"As a user"* when the actor is *Retail Applicant*, *Operations Verifier*, or *Compliance Approver*.
 
 2. **Author the Canonical Story Statement:**
-   - Follow [assets/user-story-backlog-template.md](./assets/user-story-backlog-template.md):
+   - Follow [templates/user-story-backlog-template.md](./templates/user-story-backlog-template.md):
      `As a <specific role>, I want <concrete capability>, so that <measurable business value>.`
 
 3. **Write 2–5 Testable BDD Acceptance Criteria (`Given / When / Then`):**
@@ -53,6 +53,8 @@ Translates functional requirements (`FR-xx`) and business rules (`BR-xx`) into s
      python3 ./scripts/validate_user_stories.py <backlog.md>
      ```
    - Fix any missing `US-xx` IDs, malformed story statements, or incomplete `Given/When/Then` blocks until exit code `0`.
+
+- **Static Config / Schema (`assets/`):** [invest-splitting-config.json](./assets/invest-splitting-config.json) — INVEST gate & vertical story-splitting patterns config.
 
 ## Anti-Patterns & Guardrails
 - **NEVER write technical tasks disguised as User Stories** (e.g., *"As a Developer, I want to create a PostgreSQL table"* or horizontal *"Build UI only"* slices—slice vertically by end-to-end user/ops value).

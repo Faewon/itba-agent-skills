@@ -20,8 +20,8 @@ metadata:
 ## Purpose & Context
 Helps IT Business Analysts identify all project stakeholders, define tailored engagement strategies using the **Power–Interest Matrix**, and establish clear **In-Scope / Out-of-Scope** boundaries before elicitation workshops or BRD authoring.
 
-### Bundled Resources (4-Pillar Kit)
-- **Output Template:** [assets/stakeholder-scope-template.md](./assets/stakeholder-scope-template.md)
+### Bundled Resources (5-Component Kit)
+- **Output Template:** [templates/stakeholder-scope-template.md](./templates/stakeholder-scope-template.md)
 - **10-Column Spec & Matrix Playbook:** [references/stakeholder-10-cols.md](./references/stakeholder-10-cols.md)
 - **Worked eKYC Example:** [references/worked-example-ekyc.md](./references/worked-example-ekyc.md)
 - **Deterministic Validator:** [scripts/validate_stakeholder_register.py](./scripts/validate_stakeholder_register.py)
@@ -47,7 +47,7 @@ Helps IT Business Analysts identify all project stakeholders, define tailored en
      - **Low Power – Low Interest:** Provide lightweight updates as needed; never ignore them completely to prevent unexpected resistance during rollout.
 
 3. **Generate the 10-Column `Stakeholder Register`:**
-   - Author from [assets/stakeholder-scope-template.md](./assets/stakeholder-scope-template.md) with all 10 columns:
+   - Author from [templates/stakeholder-scope-template.md](./templates/stakeholder-scope-template.md) with all 10 columns:
      `No. | Name | Role | Category | Needs / Expectations | Power | Interest | Engagement Strategy | Frequency | Strategy Owner`.
 
 4. **Define Scope Boundaries (In-Scope / Out-of-Scope) by Channel:**
@@ -61,6 +61,8 @@ Helps IT Business Analysts identify all project stakeholders, define tailored en
      python3 ./scripts/validate_stakeholder_register.py <path/to/stakeholder-scope.md>
      ```
    - Fix any reported column, `Strategy Owner`, or scope boundary errors until exit code is `0`.
+
+- **Static Config / Schema (`assets/`):** [stakeholder-register-config.json](./assets/stakeholder-register-config.json) — Static 10-column register & Power–Interest config.
 
 ## Anti-Patterns & Guardrails
 - **NEVER assign a client-side stakeholder to the `Strategy Owner` column:** This column must **only** contain project delivery team members (`PM`, `BA`, `Tech Lead`) who actively execute the engagement strategy—never Sponsors, Customers, or client-side POs.

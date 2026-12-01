@@ -20,10 +20,10 @@ metadata:
 ## Purpose & Context
 Models single-object lifecycles (**UML State Machine Diagrams**) and step-by-step Use Case execution flows (**UML Swimlane Activity Diagrams**) as version-controllable **PlantUML** code—backed by a deterministic directed-graph auditor ([scripts/validate_state_puml.py](./scripts/validate_state_puml.py)) that catches dead-end states, trapped cycles, unreachable states, and missing terminal paths before developers write code.
 
-## Bundled Resources (4-Pillar Standard)
+## Bundled Resources (5-Component Standard)
 - **Reference Guide:** [references/plantuml-state-activity.md](./references/plantuml-state-activity.md) — State Transition Table standard, eKYC State Machine pattern, and the 10 core Activity constructs.
-- **State Machine Template:** [assets/state-template.puml](./assets/state-template.puml) — Validated PlantUML State Machine (`[*]`, `Pending`, `UnderReview`, `Approved`, `Rejected`, `Expired`, `Cancelled` → `[*]`).
-- **Activity Diagram Template:** [assets/activity-template.puml](./assets/activity-template.puml) — Multi-actor Swimlane Activity template with loops, decisions, and parallel `fork` / `end fork`.
+- **State Machine Template:** [templates/state-template.puml](./templates/state-template.puml) — Validated PlantUML State Machine (`[*]`, `Pending`, `UnderReview`, `Approved`, `Rejected`, `Expired`, `Cancelled` → `[*]`).
+- **Activity Diagram Template:** [templates/activity-template.puml](./templates/activity-template.puml) — Multi-actor Swimlane Activity template with loops, decisions, and parallel `fork` / `end fork`.
 - **Graph Validator CLI:** [scripts/validate_state_puml.py](./scripts/validate_state_puml.py) — Standalone forward/reverse BFS auditor verifying reachability from `[*]` and termination to `[*]`.
 
 ## When NOT to Use (Negative Routing)
@@ -37,7 +37,7 @@ Models single-object lifecycles (**UML State Machine Diagrams**) and step-by-ste
 
 1. **For State Diagrams (Single-Object Lifecycle Modeling):**
    - Identify the **single target Object** (e.g., `OnboardingApplication`, `Order`, `PaymentAccount`) and trace it to `FR-xx` / `BR-xx`.
-   - Start from [assets/state-template.puml](./assets/state-template.puml) and enumerate all persistence states, explicitly covering non-happy paths: **Draft / Pending**, **UnderReview**, **Approved / Active**, **Rejected**, **Expired / Timeout**, and **Cancelled / Closed**.
+   - Start from [templates/state-template.puml](./templates/state-template.puml) and enumerate all persistence states, explicitly covering non-happy paths: **Draft / Pending**, **UnderReview**, **Approved / Active**, **Rejected**, **Expired / Timeout**, and **Cancelled / Closed**.
    - Define guarded transitions using `StateA --> StateB : event_trigger [guard_condition] / side_effect_action`.
    - Always include an initial transition from `[*]` and terminal transitions to `[*]`, paired with a Markdown **State Transition Table**.
 
@@ -49,9 +49,11 @@ Models single-object lifecycles (**UML State Machine Diagrams**) and step-by-ste
    - Fix any reported **unreachable states** (no path from `[*]`), **dead-end / trapped-cycle states** (no path to `[*]`), or missing `@startuml` / `@enduml` tags, then re-run until exit code `0`.
 
 3. **For Activity Diagrams (Use Case → Swimlane Control Flow):**
-   - Map each step of a `UC-xx` Specification into PlantUML Swimlanes (`|Customer|`, `|System|`, `|Operations Reviewer|`) based on [assets/activity-template.puml](./assets/activity-template.puml).
+   - Map each step of a `UC-xx` Specification into PlantUML Swimlanes (`|Customer|`, `|System|`, `|Operations Reviewer|`) based on [templates/activity-template.puml](./templates/activity-template.puml).
    - Apply the 10 standard Activity constructs documented in [references/plantuml-state-activity.md](./references/plantuml-state-activity.md): `start`, `stop`, `:Action;`, sequential arrows, `if (...) then (Yes) ... else (No) ... endif`, merge points, `fork / fork again / end fork`, Swimlanes, and bounded `repeat / repeat while` loops.
    - Ensure every decision guard is mutually exclusive and every branch reaches a valid merge or `stop`.
+
+- **Static Config / Schema (`assets/`):** [plantuml-theme.cfg](./assets/plantuml-theme.cfg) — Editorial PlantUML skinparam theme config.
 
 ## Anti-Patterns & Guardrails
 - **NEVER leave a dead-end or trapped-cycle state** (a state with zero directed paths reaching `[*]`) — every non-terminal state must have a valid progression, retry, timeout, cancellation, or termination path.

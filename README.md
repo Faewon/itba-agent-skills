@@ -4,14 +4,14 @@
 
 # ITBA Agent Skills
 
-**Complete 19-Skill Bilingual (EN / VI) 4-Pillar Agent Skills Suite & Offline Knowledge Engine for IT Business Analysts & System Analysts**
+**Complete 19-Skill Bilingual (EN / VI) 5-Component Agent Skills Suite & Offline Knowledge Engine for IT Business Analysts & System Analysts**
 
 *Turn raw stakeholder briefs into traceable BRDs, IEEE 29148 SRS, BPMN 2.0 Draw.io XML, Crow's Foot ERDs, OpenAPI & Sequence contracts, RBAC/SoD matrices, SQL reconciliation specs, UAT suites, and 6-layer Change Requests across 6 AI coding platforms.*
 
 <br/>
 
 <p align="center">
-  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(4--Pillar)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
   <a href="#skill-catalog-19-skills-x-en--vi--38-packages"><img src="https://img.shields.io/badge/Skills-19%20x%20EN%2FVI%20(38%20Packages)-059669.svg?style=for-the-badge" alt="19 Bilingual Skills"/></a>
   <a href="#offline-knowledge-engine--blueprint-preview"><img src="https://img.shields.io/badge/Knowledge_Base-96%20Structured%20Rules-111827.svg?style=for-the-badge" alt="96 Structured Rules"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
@@ -21,7 +21,7 @@
 **Language:** **English** | [Tiếng Việt](README.vi.md)
 
 [Blueprint Preview](#offline-knowledge-engine--blueprint-preview) •
-[4-Pillar Anatomy](#self-contained-4-pillar-skill-anatomy) •
+[Skill Anatomy](#complete-5-component-skill-anatomy) •
 [Skill Catalog (19)](#skill-catalog-19-skills-x-en--vi--38-packages) •
 [Industry Coverage](#industry-coverage-10-domains) •
 [Architecture](#system-architecture) •
@@ -38,20 +38,21 @@
 >
 > Ad-hoc AI prompts fail on real enterprise IT Business Analysis & System Analysis: every new chat forgets your 10-column `Stakeholder Register`, blurs undecided proposals into confirmed decisions, writes unmeasurable NFRs (*"fast, secure"*), uses `FLOAT` on monetary columns, allows Maker = Checker self-approval in RBAC, or hallucinates policies instead of flagging `[TO BE CONFIRMED]`.
 >
-> **ITBA Agent Skills v1.5** packages **19 self-contained 4-pillar skills** (in both English and Vietnamese — **38 portable packages**), a **5-table CSV Knowledge Base (96 verified rules across 10 domains)** with an **offline BM25 search & blueprint engine**, and **deterministic Python validators** across the entire 7-phase SDLC.
+> **ITBA Agent Skills v1.5** packages **19 self-contained 5-component skills** (in both English and Vietnamese — **38 portable packages**), a **5-table CSV Knowledge Base (96 verified rules across 10 domains)** with an **offline BM25 search & blueprint engine**, and **deterministic Python validators** across the entire 7-phase SDLC.
 
 ---
 
-## Self-Contained 4-Pillar Skill Anatomy
+## Complete 5-Component Skill Anatomy
 
-Every single skill package in `skills/en/<skill-name>/` and `skills/vi/<skill-name>/` ships all four `agentskills.io` pillars so it runs standalone anywhere without broken relative links:
+Every single skill package in `skills/en/<skill-name>/` and `skills/vi/<skill-name>/` follows the complete 5-component layout so it runs standalone anywhere without broken relative links:
 
 ```text
 <skill-name>/
-├── SKILL.md            # [1] Required (<= 500 lines): agentskills.io metadata, negative routing, workflow & anti-patterns
-├── references/         # [2] On-demand domain depth (1-level deep): engineering rules, rubrics & worked examples
-├── assets/             # [3] Clean output templates (.md, .drawio, .puml, .yaml, .sql)
-└── scripts/            # [4] Standalone Python 3 stdlib validator (0 external dependencies, --help & exit code 0/1)
+├── SKILL.md            # Required: YAML metadata + workflow instructions (<= 500 lines)
+├── scripts/            # Executable Python 3 stdlib validators (0 external dependencies, --help & exit 0/1)
+├── references/         # Extra docs, engineering rules, rubrics, and worked examples (1-level deep)
+├── assets/             # Static files, JSON schemas, regex/style presets, and domain configs
+└── templates/          # Clean boilerplate & output templates (.md, .drawio, .puml, .yaml, .sql)
 ```
 
 ---
@@ -112,7 +113,7 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 
 ## Skill Catalog (19 Skills x EN / VI = 38 Packages)
 
-Both `skills/en/` and `skills/vi/` ship **19 4-pillar skills (38 packages)** locked in 100% CI-enforced parity:
+Both `skills/en/` and `skills/vi/` ship **19 5-component skills (38 packages)** locked in 100% CI-enforced parity:
 
 | SDLC Phase | Skill | Core Deliverable & Guardrails | Embedded Validator (`scripts/`) | EN | VI |
 | :---: | :--- | :--- | :--- | :---: | :---: |
@@ -165,7 +166,7 @@ flowchart TD
         Blue["ba_blueprint.py (ASCII + MASTER.md Generator)"]
     end
 
-    subgraph Pipeline["3. 19-SKILL 4-PILLAR BILINGUAL SUITE (skills/en & skills/vi — 38 Packages)"]
+    subgraph Pipeline["3. 19-SKILL 5-COMPONENT BILINGUAL SUITE (skills/en & skills/vi — 38 Packages)"]
         P1["1-2. Discovery & Analysis: stakeholder · elicitation · mom · gap-ooa · bpmn · brd"]
         P2["3. Functional Spec: srs · usecase · uml-state-activity · user-story"]
         P3["4. Tech Design: screen-ui · rbac-audit · erd-data-model · api-integration"]
@@ -173,7 +174,7 @@ flowchart TD
     end
 
     subgraph Auditors["4. DETERMINISTIC VALIDATORS & CI"]
-        V1["validate_skills.py (4-Pillar Anatomy & EN<->VI Parity)"]
+        V1["validate_skills.py (5-Component Anatomy & EN<->VI Parity)"]
         V2["validate_data.py (RFC-4180 CSV Integrity)"]
         V3["State · ERD · Sequence · Draw.io XML · End-to-End RTM Auditors"]
     end
@@ -191,21 +192,24 @@ flowchart TD
 ## Multi-Platform Installation
 
 ### Requirements
-- `bash` (for `scripts/install.sh`)
+- `bash` (macOS / Linux / Git Bash) or PowerShell 5.1+ / 7+ (Windows `scripts/install.ps1`)
 - Python 3.9+ (standard library only — zero external packages required)
 
-### Install in One Command
+### Install in One Command (Linux / macOS & Windows)
 
 ```bash
 git clone https://github.com/Faewon/itba-agent-skills.git
 cd itba-agent-skills
 
-# Install English 4-pillar skills globally for Antigravity (~/.gemini/config/skills/)
+# macOS / Linux: install all 19 English 5-component skills globally for Antigravity
 ./scripts/install.sh --lang en --target antigravity --global
 
-# Install Vietnamese skills into a project for Claude Code, Cursor, Copilot, Codex, Windsurf, or all
-./scripts/install.sh --lang vi --target claude --workspace /path/to/your-project
-./scripts/install.sh --lang en --target all --workspace /path/to/your-project
+# Install only selected skills into a project workspace
+./scripts/install.sh --lang vi --target claude --skill ba-brd-writer,ba-erd-data-model --workspace /path/to/project
+
+# Windows PowerShell: install globally or selectively into a workspace
+.\scripts\install.ps1 -Lang vi -Target cursor -Global
+.\scripts\install.ps1 -Lang en -Target claude -Skill ba-srs-writer,ba-api-integration-spec -Workspace C:\Projects\MyApp
 ```
 
 | `--target` | Global Path (`--global`) | Workspace Path (`--workspace <dir>`) |
@@ -233,6 +237,7 @@ Run the full verification suite from the repository root:
 ```bash
 python3 scripts/validate_skills.py
 python3 scripts/validate_data.py
+python3 scripts/validate_triggers.py
 python3 scripts/validate_state_puml.py examples/ekyc-onboarding/lifecycle.puml
 python3 scripts/validate_erd_puml.py examples/ekyc-onboarding/erd.puml
 python3 scripts/validate_sequence_puml.py examples/ekyc-onboarding/api-sequence.puml
@@ -241,7 +246,7 @@ python3 scripts/audit_spec_traceability.py examples/ekyc-onboarding/ --require-t
 python3 -m unittest discover -s tests -v
 ```
 
-GitHub Actions executes 4-pillar skill validation, CSV validation, showcase audits, and all unit tests automatically on every `push` and `pull_request` via [`.github/workflows/skills-checks.yml`](.github/workflows/skills-checks.yml).
+GitHub Actions executes 5-component skill validation, CSV validation, showcase audits, and all unit tests automatically on every `push` and `pull_request` via [`.github/workflows/skills-checks.yml`](.github/workflows/skills-checks.yml).
 
 ---
 

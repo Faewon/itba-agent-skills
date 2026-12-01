@@ -9,7 +9,7 @@ LINK_RE = re.compile(r"\]\(([^)]+)\)")
 
 
 class TestRepositoryIntegrity(unittest.TestCase):
-    def test_validate_skills_script_passes_all_38_four_pillar_packages(self) -> None:
+    def test_validate_skills_script_passes_all_38_five_component_packages(self) -> None:
         result = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "validate_skills.py")],
             capture_output=True,
@@ -21,7 +21,7 @@ class TestRepositoryIntegrity(unittest.TestCase):
             0,
             msg=f"validate_skills.py failed:\nSTDOUT:\n{result.stdout}\nSTDERR:\n{result.stderr}",
         )
-        self.assertIn("EN <-> VI 4-pillar parity (19 skills matched)", result.stdout)
+        self.assertIn("EN <-> VI 5-component parity (19 skills matched)", result.stdout)
         self.assertIn("Checked 38 skills across en, vi | Errors: 0", result.stdout)
 
     def test_markdown_local_links_resolve(self) -> None:

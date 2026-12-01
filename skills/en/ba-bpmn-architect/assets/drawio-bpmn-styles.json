@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.5.0",
+  "required_root_cells": [
+    {
+      "id": "0"
+    },
+    {
+      "id": "1",
+      "parent": "0"
+    }
+  ],
+  "styles": {
+    "white_box_pool": "swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=30;fillColor=#F8FAFC;strokeColor=#0F172A;",
+    "black_box_pool": "rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#334155;fontStyle=1;",
+    "lane": "swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=24;fillColor=#FFFFFF;strokeColor=#64748B;",
+    "start_event": "ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;",
+    "end_event": "ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=3;",
+    "task": "rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;",
+    "xor_gateway": "rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;",
+    "sequence_flow": "edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#0F172A;",
+    "message_flow": "edgeStyle=orthogonalEdgeStyle;dashed=1;dashPattern=6 4;html=1;startArrow=oval;startFill=0;endArrow=open;strokeColor=#0284C7;"
+  }
+}

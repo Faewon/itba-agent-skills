@@ -33,7 +33,7 @@ Before authoring the migration and cutover specification, verify:
 2. **Retention & Cut-Off Policy** (which active vs. closed/dormant historical records migrate to live Target OLTP vs. Cold Archive).
 3. **Maintenance Window & Continuity Constraints** (maximum allowable downtime, upstream partner queues, and Finance sign-off owners).
 
-If schemas, dirty-data statistics, or downtime windows are incomplete, generate the structured plan from [assets/migration-cutover-template.md](./assets/migration-cutover-template.md) and tag unverified parameters as `[TO BE CONFIRMED]`—**never invent default dummy PII values or assume financial rounding tolerances above `0.00`**.
+If schemas, dirty-data statistics, or downtime windows are incomplete, generate the structured plan from [templates/migration-cutover-template.md](./templates/migration-cutover-template.md) and tag unverified parameters as `[TO BE CONFIRMED]`—**never invent default dummy PII values or assume financial rounding tolerances above `0.00`**.
 
 ## Workflow
 
@@ -44,7 +44,7 @@ If schemas, dirty-data statistics, or downtime windows are incomplete, generate 
    - *Why:* Loading child balances before deduplicating parent CIFs creates orphan balances or foreign-key batch aborts mid-cutover.
 
 2. **Author Field-Level Source-to-Target Data Mapping (`MAP-xx`) & Cleansing (`CLN-xx`):**
-   - Populate the DMS table in [assets/migration-cutover-template.md](./assets/migration-cutover-template.md) for every target column: `Source Table.Col + Type`, `Target Table.Col + Type/Constraint`, `Transformation / Enum Translation`, and `Null / Dirty-Data Handling`.
+   - Populate the DMS table in [templates/migration-cutover-template.md](./templates/migration-cutover-template.md) for every target column: `Source Table.Col + Type`, `Target Table.Col + Type/Constraint`, `Transformation / Enum Translation`, and `Null / Dirty-Data Handling`.
    - Define explicit **Pre-Cutover Cleansing vs. Quarantine Rules (`CLN-xx`)**:
      - Never stuff dummy constants like `'000000000000'` into `UNIQUE` National ID or phone columns (breaks on the second dirty row!). Use explicit nullable flags (`kyc_reverify_required = TRUE`) or route corrupt non-financial drafts to an auditable `etl_quarantine` table.
 
@@ -70,6 +70,8 @@ If schemas, dirty-data statistics, or downtime windows are incomplete, generate 
      ```
    - Fix any missing DMS mappings, cleansing rules, Count/Sum reconciliation checks, Data Freeze steps, Go/No-Go gates, or Rollback procedures.
 
+- **Static Config / Schema (`assets/`):** [reconciliation-gates-config.json](./assets/reconciliation-gates-config.json) — Zero-variance reconciliation gates & cutover buffer config.
+
 ## Anti-Patterns & Guardrails
 - **NEVER allow non-zero financial balance variance (`> 0.00`) during migration:** Even a `1 VND` / `$0.01` ledger mismatch without a signed accounting adjustment voucher fails statutory audit.
 - **NEVER migrate into Production without at least 1 full-volume Dress Rehearsal (Mock Run)** to measure real ETL throughput against the maintenance window.
@@ -78,6 +80,6 @@ If schemas, dirty-data statistics, or downtime windows are incomplete, generate 
 - **NEVER schedule Go/No-Go at 100% of the maintenance window:** Reserve at least `45–60 minutes` before morning business open to execute Rollback & smoke-test Legacy if `No-Go` is triggered.
 
 ## Expected Deliverables
-1. **Data Migration & Cutover Runbook** following [assets/migration-cutover-template.md](./assets/migration-cutover-template.md) (`Scope`, `DMS Mapping Table`, `Cleansing Rules`, `Count & Sum Reconciliation`, `Cutover Timeline`, `Go/No-Go & Rollback Plan`).
+1. **Data Migration & Cutover Runbook** following [templates/migration-cutover-template.md](./templates/migration-cutover-template.md) (`Scope`, `DMS Mapping Table`, `Cleansing Rules`, `Count & Sum Reconciliation`, `Cutover Timeline`, `Go/No-Go & Rollback Plan`).
 2. **Deterministic Validator Pass (`0` errors)** from [scripts/validate_migration_plan.py](./scripts/validate_migration_plan.py).
 3. **Next Step Handoff:** Pair with `ba-sql-analytics-report` for detailed reconciliation SQL scripts and `ba-uat-test-suite` for post-migration UAT smoke test cases (`TC-xx`).

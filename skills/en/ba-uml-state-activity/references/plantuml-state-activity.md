@@ -92,5 +92,5 @@ stop
 Run the standalone validator inside this skill directory on every State Diagram `.puml` file:
 
 ```bash
-python3 ./scripts/validate_state_puml.py ./assets/state-template.puml
+python3 ./scripts/validate_state_puml.py ./templates/state-template.puml
 ```

@@ -20,7 +20,7 @@ metadata:
 Chuyển mô tả quy trình nghiệp vụ hoặc BRD thành sơ đồ **BPMN 2.0** chuẩn mực, tách bạch White-box vs. Black-box Pool/Lane rõ ràng và xuất file **`.drawio` (`mxGraphModel` XML)** mở chỉnh sửa trực tiếp trên Draw.io hoặc VS Code (`hediet.vscode-drawio`) không lỗi hình học hay mũi tên đứt gãy.
 
 ### Bộ tài nguyên đi kèm (4-Pillar Kit)
-- **File mẫu Draw.io chỉnh sửa được:** [assets/bpmn-starter.drawio](./assets/bpmn-starter.drawio)
+- **File mẫu Draw.io chỉnh sửa được:** [templates/bpmn-starter.drawio](./templates/bpmn-starter.drawio)
 - **Quy chuẩn BPMN 2.0 & `mxGraphModel`:** [references/bpmn-drawio-rules.md](./references/bpmn-drawio-rules.md)
 - **Script kiểm chứng XML tự động:** [scripts/validate_drawio_xml.py](./scripts/validate_drawio_xml.py)
 
@@ -42,7 +42,7 @@ Chuyển mô tả quy trình nghiệp vụ hoặc BRD thành sơ đồ **BPMN 2.
    - Bọc các bước tài chính nguyên tử (*All-or-Nothing* như *Trừ tiền + Cấp số TK*) trong **Transaction Subprocess** kèm nhánh hủy/hoàn tác (*Compensation*).
    - Cân bằng cặp Gateway mở/đóng (`XOR`, `AND`) và gắn nhãn điều kiện rõ ràng trên mọi nhánh rẽ `XOR` để không gây kẹt luồng (*deadlock*).
 
-3. **Sinh file `.drawio` (`mxGraphModel`) XML từ [assets/bpmn-starter.drawio](./assets/bpmn-starter.drawio):**
+3. **Sinh file `.drawio` (`mxGraphModel`) XML từ [templates/bpmn-starter.drawio](./templates/bpmn-starter.drawio):**
    - Bắt buộc có 2 cell gốc `<mxCell id="0"/>` và `<mxCell id="1" parent="0"/>` theo [references/bpmn-drawio-rules.md](./references/bpmn-drawio-rules.md).
    - Mọi `id` phải duy nhất toàn sơ đồ; mọi vertex có đủ `<mxGeometry x="..." y="..." width="..." height="..." as="geometry"/>`; mọi edge có `source` và `target` trỏ tới `id` tồn tại.
 
@@ -52,6 +52,8 @@ Chuyển mô tả quy trình nghiệp vụ hoặc BRD thành sơ đồ **BPMN 2.
      python3 ./scripts/validate_drawio_xml.py <output.drawio>
      ```
    - Nếu phát hiện lỗi cú pháp XML, trùng ID, thiếu `<mxGeometry>` hoặc cạnh trỏ sai ID → tự sửa XML và chạy lại `./scripts/validate_drawio_xml.py` cho đến khi exit code bằng `0`.
+
+- **Cấu hình / Schema tĩnh (`assets/`):** [drawio-bpmn-styles.json](./assets/drawio-bpmn-styles.json) — Bộ cấu hình style chuẩn Draw.io mxCell cho BPMN 2.0.
 
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **KHÔNG vẽ mũi tên nét liền (Sequence Flow) xuyên qua ranh giới 2 Pool:** Giao tiếp liên Pool bắt buộc dùng **Message Flow nét đứt**.

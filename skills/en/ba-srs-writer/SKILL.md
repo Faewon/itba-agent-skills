@@ -37,12 +37,12 @@ Before authoring, inspect the provided BRD, meeting notes, or domain policies fo
 3. **Calculation & Cut-Off Rules:** Fee/interest formulas, rounding modes (e.g., `HALF_EVEN` vs. `HALF_UP`), currency precision, and end-of-day (EOD) settlement cut-off times.
 4. **Operational & Recovery Targets:** Peak throughput (`TPS`/`CCU`), latency percentiles (`p95`/`p99`), `RTO`, and `RPO`.
 
-**Zero-Hallucination Rule:** Never invent tax rates, fee percentages, rounding modes, EOD cut-off clocks, or SLA commitments. Generate the structural specification using [assets/srs-template.md](./assets/srs-template.md) and mark every unverified parameter explicitly as `[TO BE CONFIRMED]` with a specific question for Product, Finance, or Infrastructure stakeholders.
+**Zero-Hallucination Rule:** Never invent tax rates, fee percentages, rounding modes, EOD cut-off clocks, or SLA commitments. Generate the structural specification using [templates/srs-template.md](./templates/srs-template.md) and mark every unverified parameter explicitly as `[TO BE CONFIRMED]` with a specific question for Product, Finance, or Infrastructure stakeholders.
 
 ## Workflow
 
 1. **Establish System Context & External Interfaces:**
-   - Start from [assets/srs-template.md](./assets/srs-template.md) and apply the ISO/IEC/IEEE 29148 decomposition criteria in [references/ieee29148-srs-rules.md](./references/ieee29148-srs-rules.md).
+   - Start from [templates/srs-template.md](./templates/srs-template.md) and apply the ISO/IEC/IEEE 29148 decomposition criteria in [references/ieee29148-srs-rules.md](./references/ieee29148-srs-rules.md).
    - Map all external interfaces (`EXT-xx`): protocol (`HTTPS REST`, `gRPC`, `SFTP`, `Kafka`), direction (`Inbound`/`Outbound`), payload format, authentication scheme (`mTLS`, `OAuth2`, `HMAC-SHA256`), and timeout/circuit-breaker ownership. Clarifying system boundaries upfront prevents hidden integration scope during sprint execution.
 
 2. **Decompose `FR-xx` into Atomic, Testable `SYS-xx` Specifications:**
@@ -67,6 +67,8 @@ Before authoring, inspect the provided BRD, meeting notes, or domain policies fo
 6. **Run Deterministic SRS Validation:**
    - Execute [scripts/validate_srs_doc.py](./scripts/validate_srs_doc.py) against the generated SRS Markdown file (use `--allow-tbc` during early discovery drafts; run without flags before baseline sign-off) and fix all reported traceability, cron, or NFR gaps.
 
+- **Static Config / Schema (`assets/`):** [srs-cron-rto-config.json](./assets/srs-cron-rto-config.json) — IEEE 29148 Cron job & DR (RTO/RPO) preset config.
+
 ## Anti-Patterns & Guardrails
 - **NEVER orphan a `SYS-xx` requirement:** Every `SYS-xx` must trace upward to an approved `FR-xx`; unlinked system specs represent gold-plating or undocumented scope creep.
 - **NEVER use `FLOAT` or unspecified rounding in financial formulas:** Always state exact decimal precision, currency unit, and tie-breaking rounding rule.
@@ -75,7 +77,7 @@ Before authoring, inspect the provided BRD, meeting notes, or domain policies fo
 - **NEVER embed UI pixel layouts or raw SQL DDL inside the SRS:** Keep the SRS focused on system-level functional/non-functional contracts and delegate screen wireframes and physical schemas to downstream Phase 4 skills.
 
 ## Expected Deliverables
-1. **ISO/IEC/IEEE 29148 SRS / Enterprise FSD Document** structured per [assets/srs-template.md](./assets/srs-template.md) and passing [scripts/validate_srs_doc.py](./scripts/validate_srs_doc.py).
+1. **ISO/IEC/IEEE 29148 SRS / Enterprise FSD Document** structured per [templates/srs-template.md](./templates/srs-template.md) and passing [scripts/validate_srs_doc.py](./scripts/validate_srs_doc.py).
 2. **Requirements Traceability Matrix (`FR-xx` ↔ `BR-xx` ↔ `SYS-xx` ↔ `CRON-xx`)** and itemized `[TO BE CONFIRMED]` log.
 3. **Downstream Phase 4 Handoff:**
    - Screen layouts & field validations → `ba-screen-ui-spec`

@@ -20,7 +20,7 @@ metadata:
 Chuyển hóa kết quả khảo sát (`Stakeholder Register`, `Biên bản họp`) thành phân tích hệ thống chặt chẽ thông qua **ma trận GAP 5 khía cạnh (`GAP-01..`)** và **bộ phân tích đối tượng OOA 5 bước** (`Object = Attributes + Methods`, tách biệt rõ với `Actors`)—tạo nền tảng trực tiếp để thiết kế ERD và đặc tả Use Case.
 
 ### Bộ tài nguyên đi kèm (4-Pillar Kit)
-- **Biểu mẫu đầu ra chuẩn:** [assets/gap-ooa-template.md](./assets/gap-ooa-template.md)
+- **Biểu mẫu đầu ra chuẩn:** [templates/gap-ooa-template.md](./templates/gap-ooa-template.md)
 - **Checklist 5 khía cạnh & Quy tắc lọc OOA:** [references/gap-5-dimensions-ooa.md](./references/gap-5-dimensions-ooa.md)
 - **Script kiểm chứng tự động:** [scripts/validate_gap_ooa.py](./scripts/validate_gap_ooa.py)
 
@@ -34,7 +34,7 @@ Chuyển hóa kết quả khảo sát (`Stakeholder Register`, `Biên bản họ
 ## Quy trình thực hiện
 
 1. **Thực hiện GAP Analysis đủ 5 khía cạnh (`GAP-01..`):**
-   - Dựa trên [assets/gap-ooa-template.md](./assets/gap-ooa-template.md) và [references/gap-5-dimensions-ooa.md](./references/gap-5-dimensions-ooa.md), đối chiếu As-Is vs. To-Be trên **đủ 5 khía cạnh bắt buộc**:
+   - Dựa trên [templates/gap-ooa-template.md](./templates/gap-ooa-template.md) và [references/gap-5-dimensions-ooa.md](./references/gap-5-dimensions-ooa.md), đối chiếu As-Is vs. To-Be trên **đủ 5 khía cạnh bắt buộc**:
      1. **Quy trình (Process)**
      2. **Hệ thống / Chức năng (System / Features)**
      3. **Dữ liệu (Data)**
@@ -57,6 +57,8 @@ Chuyển hóa kết quả khảo sát (`Stakeholder Register`, `Biên bản họ
      python3 ./scripts/validate_gap_ooa.py <duong-dan/gap-ooa.md>
      ```
    - Bổ sung ngay nếu thiếu bất kỳ khía cạnh GAP nào hoặc thiếu cột `Attributes` / `Methods` cho tới khi exit code bằng `0`.
+
+- **Cấu hình / Schema tĩnh (`assets/`):** [gap-ooa-rules-config.json](./assets/gap-ooa-rules-config.json) — Cấu hình 5 khía cạnh GAP & quy tắc lọc đối tượng OOA 5 bước.
 
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **KHÔNG nhảy cóc viết Giải pháp vào cột `Khoảng cách (GAP)`:** Cột `GAP` chỉ nêu *điểm thiếu/lệch* giữa As-Is và To-Be; phương án xử lý đặt riêng ở cột `Giải pháp đề xuất`.

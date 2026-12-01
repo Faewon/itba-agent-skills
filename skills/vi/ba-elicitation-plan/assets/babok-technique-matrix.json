@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.5.0",
+  "techniques": [
+    {
+      "id": "EL-01",
+      "name": "Document Analysis",
+      "timing": "Pre-Interview",
+      "best_for": "Existing SOPs, regulatory circulars, legacy forms"
+    },
+    {
+      "id": "EL-02",
+      "name": "Stakeholder Interview",
+      "timing": "Discovery",
+      "best_for": "Sponsor KPIs, sensitive risk/compliance rules"
+    },
+    {
+      "id": "EL-03",
+      "name": "Facilitated Workshop",
+      "timing": "Cross-Team Alignment",
+      "best_for": "Resolving conflicting Ops vs. IT handoffs"
+    },
+    {
+      "id": "EL-04",
+      "name": "Observation / Job Shadowing",
+      "timing": "As-Is Audit",
+      "best_for": "Uncovering hidden Excel workarounds in Ops"
+    },
+    {
+      "id": "EL-05",
+      "name": "Survey / Questionnaire",
+      "timing": "High-Volume Input",
+      "best_for": "Gathering quantitative input from 50+ branch staff"
+    }
+  ],
+  "persona_question_focus": {
+    "Sponsor": [
+      "Business KPIs",
+      "Budget & Go-Live deadline",
+      "Out-of-Scope boundaries"
+    ],
+    "Operations_Risk": [
+      "Exception cases",
+      "Maker-Checker rules",
+      "SLA & peak volumes"
+    ],
+    "IT_Core": [
+      "Legacy APIs & schemas",
+      "Security/PII constraints",
+      "Integration timeouts"
+    ]
+  },
+  "max_closed_yes_no_ratio": 0.4
+}

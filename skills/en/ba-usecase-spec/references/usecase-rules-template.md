@@ -10,7 +10,7 @@
 
 ## 2. The 13 Mandatory Use Case Specification Fields
 
-Every production `UC-xx` specification (see [assets/usecase-spec-template.md](../assets/usecase-spec-template.md)) must cover:
+Every production `UC-xx` specification (see [templates/usecase-spec-template.md](../templates/usecase-spec-template.md)) must cover:
 1. **Use Case ID** (`UC-01`, `UC-02`...)
 2. **Use Case Name** (Strong Verb + Business Object, e.g., *Execute Domestic Instant Fund Transfer*)
 3. **Priority & Frequency** (MoSCoW priority + expected volume)
@@ -53,5 +53,5 @@ UC01 --> EKYC
 Validate both the Markdown specification and the PlantUML Use Case diagram:
 
 ```bash
-python3 ./scripts/validate_usecase_spec.py ./assets/usecase-spec-template.md ./assets/usecase-diagram-template.puml
+python3 ./scripts/validate_usecase_spec.py ./templates/usecase-spec-template.md ./templates/usecase-diagram-template.puml
 ```

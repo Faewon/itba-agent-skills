@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.5.0",
+  "invest_criteria": [
+    "Independent",
+    "Negotiable",
+    "Valuable",
+    "Estimable",
+    "Small",
+    "Testable"
+  ],
+  "min_gwt_scenarios_per_story": 2,
+  "recommended_gwt_scenarios_per_story": "2-4",
+  "vertical_splitting_patterns": [
+    "Workflow Steps (Capture vs. Verify vs. Approve)",
+    "Business Rule Variations (STP Auto vs. Manual Escalation)",
+    "Channel Separation (Customer App vs. Ops Portal)",
+    "Data Input Types (CCCD vs. Passport)",
+    "Operations (Create/View first, Export/Bulk later)"
+  ]
+}

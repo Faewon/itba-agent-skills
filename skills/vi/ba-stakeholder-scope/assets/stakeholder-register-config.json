@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.5.0",
+  "power_interest_quadrants": [
+    {
+      "quadrant": "Manage Closely",
+      "power": "High",
+      "interest": "High",
+      "cadence": "Weekly / Gate Sign-off"
+    },
+    {
+      "quadrant": "Keep Satisfied",
+      "power": "High",
+      "interest": "Low",
+      "cadence": "Bi-weekly / Milestone"
+    },
+    {
+      "quadrant": "Keep Informed",
+      "power": "Low",
+      "interest": "High",
+      "cadence": "Bi-weekly / Sprint Demo"
+    },
+    {
+      "quadrant": "Monitor",
+      "power": "Low",
+      "interest": "Low",
+      "cadence": "As needed / Release Notes"
+    }
+  ],
+  "required_columns_10": [
+    "ID",
+    "Stakeholder / Role",
+    "Organization / Dept",
+    "Power",
+    "Interest",
+    "Quadrant",
+    "Expectations / Concerns",
+    "Engagement Strategy",
+    "Communication Frequency",
+    "Strategy Owner"
+  ],
+  "allowed_strategy_owners": [
+    "PM",
+    "BA",
+    "Tech Lead",
+    "Delivery Manager",
+    "Scrum Master"
+  ],
+  "it_team_default_frequency": "As needed",
+  "channel_split_required": [
+    "Customer App / End-User Channel",
+    "Ops Portal / Back-Office Channel"
+  ]
+}

@@ -19,8 +19,8 @@ metadata:
 ## Purpose & Context
 Converts textual process descriptions or BRDs into **BPMN 2.0 compliant** process models with clean White-box vs. Black-box Pool/Lane separation and produces **editable `.drawio` (`mxGraphModel`) XML** files that open directly in Draw.io or VS Code (`hediet.vscode-drawio`) without broken geometry or dangling edges.
 
-### Bundled Resources (4-Pillar Kit)
-- **Editable Starter Template:** [assets/bpmn-starter.drawio](./assets/bpmn-starter.drawio)
+### Bundled Resources (5-Component Kit)
+- **Editable Starter Template:** [templates/bpmn-starter.drawio](./templates/bpmn-starter.drawio)
 - **BPMN 2.0 & `mxGraphModel` Rules:** [references/bpmn-drawio-rules.md](./references/bpmn-drawio-rules.md)
 - **Deterministic XML Validator:** [scripts/validate_drawio_xml.py](./scripts/validate_drawio_xml.py)
 
@@ -42,7 +42,7 @@ Converts textual process descriptions or BRDs into **BPMN 2.0 compliant** proces
    - Wrap atomic all-or-nothing financial steps (e.g., *Debit + Credit + Issue Account*) inside a **Transaction Subprocess** with Cancel/Compensation handling.
    - Balance split Gateways (`XOR` / `AND`) with explicit labels on every outgoing `XOR` condition so no token deadlocks occur.
 
-3. **Generate Valid `.drawio` (`mxGraphModel`) XML from [assets/bpmn-starter.drawio](./assets/bpmn-starter.drawio):**
+3. **Generate Valid `.drawio` (`mxGraphModel`) XML from [templates/bpmn-starter.drawio](./templates/bpmn-starter.drawio):**
    - Always include required root cells `<mxCell id="0"/>` and `<mxCell id="1" parent="0"/>` per [references/bpmn-drawio-rules.md](./references/bpmn-drawio-rules.md).
    - Ensure globally unique `id` attributes, explicit `<mxGeometry x="..." y="..." width="..." height="..." as="geometry"/>` on every vertex, and valid `source` / `target` IDs on every edge.
 
@@ -52,6 +52,8 @@ Converts textual process descriptions or BRDs into **BPMN 2.0 compliant** proces
      python3 ./scripts/validate_drawio_xml.py <output.drawio>
      ```
    - If any XML parse error, duplicate ID, missing `<mxGeometry>`, or dangling edge is reported, fix the XML and re-run `./scripts/validate_drawio_xml.py` until exit code is `0`.
+
+- **Static Config / Schema (`assets/`):** [drawio-bpmn-styles.json](./assets/drawio-bpmn-styles.json) — Canonical Draw.io mxCell style presets for BPMN 2.0.
 
 ## Anti-Patterns & Guardrails
 - **NEVER draw solid Sequence Flows crossing Pool boundaries:** Cross-pool API/message exchanges must always use dashed **Message Flows**.

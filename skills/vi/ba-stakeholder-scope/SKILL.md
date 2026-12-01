@@ -20,7 +20,7 @@ metadata:
 Giúp ITBA xác định đầy đủ các bên liên quan, xây dựng chiến lược tương tác theo **Ma trận Power – Interest**, và khoanh vùng phạm vi (**In-Scope / Out-of-Scope**) rạch ròi theo phân hệ trước khi khảo sát sâu hoặc viết BRD.
 
 ### Bộ tài nguyên đi kèm (4-Pillar Kit)
-- **Biểu mẫu đầu ra chuẩn:** [assets/stakeholder-scope-template.md](./assets/stakeholder-scope-template.md)
+- **Biểu mẫu đầu ra chuẩn:** [templates/stakeholder-scope-template.md](./templates/stakeholder-scope-template.md)
 - **Quy chuẩn 10 cột & Ma trận Power–Interest:** [references/stakeholder-10-cols.md](./references/stakeholder-10-cols.md)
 - **Ví dụ thực chiến eKYC:** [references/worked-example-ekyc.md](./references/worked-example-ekyc.md)
 - **Script kiểm chứng tự động:** [scripts/validate_stakeholder_register.py](./scripts/validate_stakeholder_register.py)
@@ -46,7 +46,7 @@ Giúp ITBA xác định đầy đủ các bên liên quan, xây dựng chiến l
      - **Low Power – Low Interest:** Cập nhật thông tin vừa đủ theo mốc, không bỏ quên hoàn toàn để tránh thành *"ngòi nổ tiềm ẩn"* khi Go-live.
 
 3. **Xuất bảng `Stakeholder Register` 10 cột chuẩn:**
-   - Khởi tạo theo [assets/stakeholder-scope-template.md](./assets/stakeholder-scope-template.md) với đủ 10 cột:
+   - Khởi tạo theo [templates/stakeholder-scope-template.md](./templates/stakeholder-scope-template.md) với đủ 10 cột:
      `STT | Tên | Vai trò | Phân loại | Nhu cầu | Mức độ ảnh hưởng | Mức độ quan tâm | Chiến lược quản lý | Tần suất trao đổi | Người thực thi chiến lược`.
 
 4. **Khoanh vùng Scope (In-Scope / Out-of-Scope) & Tách kênh hệ thống:**
@@ -60,6 +60,8 @@ Giúp ITBA xác định đầy đủ các bên liên quan, xây dựng chiến l
      python3 ./scripts/validate_stakeholder_register.py <duong-dan/stakeholder-scope.md>
      ```
    - Sửa triệt để nếu thiếu cột, gán sai `Người thực thi chiến lược` hoặc thiếu In/Out Scope cho tới khi exit code bằng `0`.
+
+- **Cấu hình / Schema tĩnh (`assets/`):** [stakeholder-register-config.json](./assets/stakeholder-register-config.json) — Cấu hình tĩnh bảng 10 cột & ma trận Power–Interest.
 
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **KHÔNG điền stakeholder phía khách hàng vào cột `Người thực thi chiến lược`:** Cột này **chỉ** được ghi thành viên đội dự án phát triển (`PM`, `BA`, `Tech Lead`) — tuyệt đối không ghi Sponsor, Khách hàng hay PO phía nghiệp vụ.

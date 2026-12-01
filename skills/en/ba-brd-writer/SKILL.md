@@ -19,8 +19,8 @@ metadata:
 ## Purpose & Context
 Transforms elicitation notes, stakeholder/scope artifacts, or raw problem statements into a traceable **Business Requirements Document (BRD)** linking Business Objectives (`OBJ-xx`) to Business Rules (`BR-xx`), Functional Requirements (`FR-xx`), and quantified Non-Functional Requirements (`NFR-xx`).
 
-### Bundled Resources (4-Pillar Kit)
-- **BRD Document Template:** [assets/brd-template.md](./assets/brd-template.md)
+### Bundled Resources (5-Component Kit)
+- **BRD Document Template:** [templates/brd-template.md](./templates/brd-template.md)
 - **NFR Quantification & MoSCoW Playbook:** [references/brd-nfr-moscow.md](./references/brd-nfr-moscow.md)
 - **Industry Compliance & Security Guardrails:** [references/domain-guardrails.md](./references/domain-guardrails.md)
 - **Deterministic Validator:** [scripts/validate_brd.py](./scripts/validate_brd.py)
@@ -35,10 +35,10 @@ Transforms elicitation notes, stakeholder/scope artifacts, or raw problem statem
 
 1. **Discovery Gate (Input Completeness Check):**
    - Verify whether **Business Objectives (`OBJ-xx`)**, **Key Stakeholders**, and **In-Scope / Out-of-Scope** are present.
-   - If any input is missing, still generate the full BRD structure from [assets/brd-template.md](./assets/brd-template.md) and mark missing facts as `[TO BE CONFIRMED]` — **never invent KPIs, SLAs, or policies**.
+   - If any input is missing, still generate the full BRD structure from [templates/brd-template.md](./templates/brd-template.md) and mark missing facts as `[TO BE CONFIRMED]` — **never invent KPIs, SLAs, or policies**.
 
 2. **Author All 7 Core BRD Sections:**
-   - Follow [assets/brd-template.md](./assets/brd-template.md): Executive Summary & `OBJ-01..` → Scope (In/Out, split **Customer App vs. Ops Portal**) → Key Stakeholders → **Business Rules (`BR-01..`)** → **Functional Requirements (`FR-01..`, MoSCoW)** → **Non-Functional Requirements (`NFR-01..`, quantified)** → Assumptions, Security Pushback Notes & Open Questions.
+   - Follow [templates/brd-template.md](./templates/brd-template.md): Executive Summary & `OBJ-01..` → Scope (In/Out, split **Customer App vs. Ops Portal**) → Key Stakeholders → **Business Rules (`BR-01..`)** → **Functional Requirements (`FR-01..`, MoSCoW)** → **Non-Functional Requirements (`NFR-01..`, quantified)** → Assumptions, Security Pushback Notes & Open Questions.
 
 3. **Strictly Separate `BR`, `FR`, and `NFR`:**
    - **`BR-xx` (Business Rule):** Mandatory business/regulatory constraints (e.g., *"Applicants under 18 cannot open an eKYC account"*).
@@ -56,6 +56,8 @@ Transforms elicitation notes, stakeholder/scope artifacts, or raw problem statem
      ```
    - Resolve missing `OBJ-/BR-/FR-/NFR-` IDs, MoSCoW `Must` inflation (`>70%`), or unquantified NFRs until exit code is `0`.
 
+- **Static Config / Schema (`assets/`):** [brd-moscow-nfr-config.json](./assets/brd-moscow-nfr-config.json) — MoSCoW ceiling (<=70%) & quantified NFR benchmark config.
+
 ## Anti-Patterns & Guardrails
 - **NEVER write vague NFRs** like *"fast, secure, user-friendly"* — quantify every `NFR-xx` (`p95 < 1.0s`, `1,000 CCU`, `>= 99.9%` uptime, `RPO <= 15 min`, `RTO <= 2h`, `TLS 1.3` / `AES-256`, `Idempotency Key`).
 - **NEVER tag >70% of FR rows as `Must`:** Rebalance secondary features into `Should`, `Could`, or `Won't` to prevent MVP scope inflation.
@@ -64,6 +66,6 @@ Transforms elicitation notes, stakeholder/scope artifacts, or raw problem statem
 - **NEVER fabricate regulatory thresholds or SLA commitments:** Tag unconfirmed targets with `[TO BE CONFIRMED]`.
 
 ## Expected Deliverables
-1. **Complete BRD** adhering to [assets/brd-template.md](./assets/brd-template.md) and verified by [scripts/validate_brd.py](./scripts/validate_brd.py).
+1. **Complete BRD** adhering to [templates/brd-template.md](./templates/brd-template.md) and verified by [scripts/validate_brd.py](./scripts/validate_brd.py).
 2. **Security / Data Integrity Audit Notes & Open Questions (`[TO BE CONFIRMED]`)**.
 3. **Next Step Handoff:** Proceed to `ba-gap-ooa`, `ba-bpmn-architect`, `ba-srs-writer`, or `ba-usecase-spec`.

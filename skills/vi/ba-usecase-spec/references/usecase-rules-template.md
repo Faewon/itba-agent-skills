@@ -10,7 +10,7 @@
 
 ## 2. Danh mục 13 Trường Bắt buộc của Đặc tả Use Case (`UC-xx`)
 
-Mọi bảng đặc tả `UC-xx` chuẩn dự án (xem mẫu đầy đủ tại `assets/usecase-spec-template.md`) phải bao phủ đủ 13 mục:
+Mọi bảng đặc tả `UC-xx` chuẩn dự án (xem mẫu đầy đủ tại `templates/usecase-spec-template.md`) phải bao phủ đủ 13 mục:
 1. **Mã Use Case (`UC-01`, `UC-02`...)**
 2. **Tên Use Case** (Động từ mạnh + Tân ngữ nghiệp vụ, VD: *Chuyển tiền Nhanh Liên ngân hàng 24/7*)
 3. **Độ ưu tiên & Tần suất** (MoSCoW + sản lượng ước tính)
@@ -53,5 +53,5 @@ UC01 --> EKYC
 Kiểm tra đồng thời file Markdown Đặc tả Use Case và sơ đồ PlantUML:
 
 ```bash
-python3 ./scripts/validate_usecase_spec.py ./assets/usecase-spec-template.md ./assets/usecase-diagram-template.puml
+python3 ./scripts/validate_usecase_spec.py ./templates/usecase-spec-template.md ./templates/usecase-diagram-template.puml
 ```

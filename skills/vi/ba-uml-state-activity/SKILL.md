@@ -21,10 +21,10 @@ metadata:
 ## Mục tiêu & Ngữ cảnh
 Mô hình hóa vòng đời của một đối tượng nghiệp vụ (**UML State Machine Diagram**) và luồng xử lý từng bước từ Use Case (**UML Swimlane Activity Diagram**) dưới dạng mã **PlantUML** quản lý được bằng Git — đi kèm bộ kiểm chứng đồ thị có hướng ([scripts/validate_state_puml.py](./scripts/validate_state_puml.py)) tự động bắt lỗi trạng thái cụt (*dead-end*), vòng lặp kẹt (*trapped cycle*) và trạng thái cô lập (*unreachable*) trước khi bàn giao cho đội phát triển.
 
-## Tài nguyên Đi kèm (Chuẩn 4 Trụ cột Độc lập)
+## Tài nguyên Đi kèm (Chuẩn 5 Thành phần Độc lập)
 - **Tài liệu tham chiếu:** [references/plantuml-state-activity.md](./references/plantuml-state-activity.md) — Chuẩn Bảng chuyển đổi trạng thái, mẫu vòng đời eKYC và 10 ký hiệu Activity cốt lõi.
-- **Mẫu State Diagram:** [assets/state-template.puml](./assets/state-template.puml) — Khung PlantUML vòng đời chuẩn (`[*]`, `Pending`, `UnderReview`, `Approved`, `Rejected`, `Expired`, `Cancelled` → `[*]`) đã pass kiểm chứng.
-- **Mẫu Activity Diagram:** [assets/activity-template.puml](./assets/activity-template.puml) — Khung Activity phân làn Swimlane tích hợp vòng lặp, rẽ nhánh và xử lý song song `fork` / `end fork`.
+- **Mẫu State Diagram:** [templates/state-template.puml](./templates/state-template.puml) — Khung PlantUML vòng đời chuẩn (`[*]`, `Pending`, `UnderReview`, `Approved`, `Rejected`, `Expired`, `Cancelled` → `[*]`) đã pass kiểm chứng.
+- **Mẫu Activity Diagram:** [templates/activity-template.puml](./templates/activity-template.puml) — Khung Activity phân làn Swimlane tích hợp vòng lặp, rẽ nhánh và xử lý song song `fork` / `end fork`.
 - **Script kiểm chứng đồ thị:** [scripts/validate_state_puml.py](./scripts/validate_state_puml.py) — Công cụ duyệt BFS hai chiều kiểm tra tính liên thông từ `[*]` đến `[*]`.
 
 ## Khi nào KHÔNG dùng (Negative Routing)
@@ -38,7 +38,7 @@ Mô hình hóa vòng đời của một đối tượng nghiệp vụ (**UML Sta
 
 1. **Với State Diagram (Mô hình hóa Vòng đời 1 Đối tượng):**
    - Chốt đúng **1 Object mục tiêu** (VD: `HoSoMoTaiKhoan`, `DonHang`, `TaiKhoanThanhToan`) gắn với mã `FR-xx` / `BR-xx`.
-   - Khởi tạo từ mẫu [assets/state-template.puml](./assets/state-template.puml) và liệt kê đầy đủ trạng thái, bắt buộc bao phủ nhóm ngoại lệ: **Nháp / Chờ xử lý (`Pending`)**, **Đang thẩm định (`UnderReview`)**, **Đã duyệt (`Approved`)**, **Từ chối (`Rejected`)**, **Hết hạn (`Expired`)** và **Đã hủy (`Cancelled`)**.
+   - Khởi tạo từ mẫu [templates/state-template.puml](./templates/state-template.puml) và liệt kê đầy đủ trạng thái, bắt buộc bao phủ nhóm ngoại lệ: **Nháp / Chờ xử lý (`Pending`)**, **Đang thẩm định (`UnderReview`)**, **Đã duyệt (`Approved`)**, **Từ chối (`Rejected`)**, **Hết hạn (`Expired`)** và **Đã hủy (`Cancelled`)**.
    - Ghi rõ cú pháp chuyển tiếp: `StateA --> StateB : su_kien [dieu_kien_guard] / hanh_dong_he_thong`.
    - Bắt buộc có điểm khởi đầu `[*]`, ít nhất một điểm kết thúc `[*]`, và xuất kèm **Bảng Chuyển đổi Trạng thái**.
 
@@ -50,9 +50,11 @@ Mô hình hóa vòng đời của một đối tượng nghiệp vụ (**UML Sta
    - Nếu phát hiện **unreachable state** (không đi tới được từ `[*]`), **dead-end / trapped state** (không có đường thoát về `[*]`), hoặc thiếu `@startuml` / `@enduml` → bổ sung cạnh chuyển trạng thái còn thiếu và chạy lại đến khi đạt exit code `0`.
 
 3. **Với Activity Diagram (Ánh xạ Đặc tả Use Case sang Luồng Hoạt động):**
-   - Ánh xạ từng bước của `UC-xx` vào đúng làn Swimlane (`|Khách hàng|`, `|Hệ thống|`, `|Chuyên viên Thẩm định|`) dựa trên [assets/activity-template.puml](./assets/activity-template.puml).
+   - Ánh xạ từng bước của `UC-xx` vào đúng làn Swimlane (`|Khách hàng|`, `|Hệ thống|`, `|Chuyên viên Thẩm định|`) dựa trên [templates/activity-template.puml](./templates/activity-template.puml).
    - Áp dụng chuẩn 10 ký hiệu Activity trong [references/plantuml-state-activity.md](./references/plantuml-state-activity.md): `start`, `stop`, `:Hành động;`, mũi tên tuần tự, `if (...) then (Có) ... else (Không) ... endif`, điểm gộp luồng, `fork / fork again / end fork`, Swimlane và vòng lặp có giới hạn `repeat / repeat while`.
    - Mọi nhánh rẽ điều kiện phải loại trừ lẫn nhau, gắn nhãn rõ ràng và kết thúc hợp lệ.
+
+- **Cấu hình / Schema tĩnh (`assets/`):** [plantuml-theme.cfg](./assets/plantuml-theme.cfg) — File cấu hình giao diện PlantUML skinparam chuẩn mực.
 
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **KHÔNG để trạng thái cụt (dead-end) hoặc vòng lặp kẹt:** Mọi trạng thái chưa kết thúc phải có đường đi tiếp, retry, timeout, hủy hoặc đóng về `[*]`.

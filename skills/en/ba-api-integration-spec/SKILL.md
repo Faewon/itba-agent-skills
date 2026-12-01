@@ -34,14 +34,14 @@ Before authoring the API specification, verify:
 2. **Partner / Upstream Payload Documentation & SLA** (timeout ceiling, rate limit, retry window).
 3. **State-Mutation & Financial Safety Rules** (whether `POST`/`PUT` mutates money/applications requiring `Idempotency-Key`).
 
-If vendor payload docs, SLA timeouts, or error codes are incomplete, scaffold the contract from [assets/api-spec-template.md](./assets/api-spec-template.md) and [assets/openapi-template.yaml](./assets/openapi-template.yaml), tagging unknowns as `[TO BE CONFIRMED]`—**never invent third-party endpoint URLs or cryptographic header names**.
+If vendor payload docs, SLA timeouts, or error codes are incomplete, scaffold the contract from [templates/api-spec-template.md](./templates/api-spec-template.md) and [templates/openapi-template.yaml](./templates/openapi-template.yaml), tagging unknowns as `[TO BE CONFIRMED]`—**never invent third-party endpoint URLs or cryptographic header names**.
 
 ## Workflow
 
 1. **Define Endpoint Contract, Auth & Idempotency Headers (`API-xx`):**
-   - Document `Method`, `Path` (`/api/v1/...`), `Auth Scope`, `Rate Limit`, and `SLA Timeout` using [assets/api-spec-template.md](./assets/api-spec-template.md) and [references/api-mapping-resilience-rules.md](./references/api-mapping-resilience-rules.md).
+   - Document `Method`, `Path` (`/api/v1/...`), `Auth Scope`, `Rate Limit`, and `SLA Timeout` using [templates/api-spec-template.md](./templates/api-spec-template.md) and [references/api-mapping-resilience-rules.md](./references/api-mapping-resilience-rules.md).
    - Mandate `Idempotency-Key` (`UUIDv4`, `24h` TTL) on all state-mutating `POST` / financial / onboarding endpoints—*why:* prevents duplicate charges or duplicate accounts when mobile/gateway retries after a read timeout.
-   - Generate a companion OpenAPI 3.1 contract stub from [assets/openapi-template.yaml](./assets/openapi-template.yaml).
+   - Generate a companion OpenAPI 3.1 contract stub from [templates/openapi-template.yaml](./templates/openapi-template.yaml).
 
 2. **Author the Source-to-Target Field Mapping Matrix:**
    - Map every request and response attribute explicitly: `JSON Path | Type & Format | Required? | Validation / Enum | Null / Default Rule | Transformation Logic | Target DB Table.Column`.
@@ -53,11 +53,13 @@ If vendor payload docs, SLA timeouts, or error codes are incomplete, scaffold th
    - Study the complete eKYC OCR integration walkthrough in [references/worked-example-ekyc-ocr-api.md](./references/worked-example-ekyc-ocr-api.md).
 
 4. **Model & Validate the PlantUML Sequence Diagram:**
-   - Author a `.puml` sequence diagram from [assets/sequence-template.puml](./assets/sequence-template.puml) showing `alt` (success vs. validation error vs. timeout fallback) and `opt` (idempotency cache hit) fragments.
+   - Author a `.puml` sequence diagram from [templates/sequence-template.puml](./templates/sequence-template.puml) showing `alt` (success vs. validation error vs. timeout fallback) and `opt` (idempotency cache hit) fragments.
    - Run [scripts/validate_sequence_puml.py](./scripts/validate_sequence_puml.py) and fix any unclosed `alt`/`opt`/`loop` blocks or mismatched `activate`/`deactivate` lifelines until exit code `0`:
      ```bash
      python3 scripts/validate_sequence_puml.py <path-to-sequence.puml>
      ```
+
+- **Static Config / Schema (`assets/`):** [http-error-catalog.json](./assets/http-error-catalog.json) — Standard HTTP/Domain error catalog & webhook security config.
 
 ## Anti-Patterns & Guardrails
 - **NEVER document only the `200 OK` JSON sample**—always include the Field Mapping table (with `null` behavior) and `4xx`/`5xx` Error Catalog.
@@ -67,7 +69,7 @@ If vendor payload docs, SLA timeouts, or error codes are incomplete, scaffold th
 - **NEVER ship unvalidated Sequence `.puml` files** with unclosed `alt`/`opt` blocks.
 
 ## Expected Deliverables
-1. **API Integration Specification (`API-xx`)** following [assets/api-spec-template.md](./assets/api-spec-template.md).
-2. **OpenAPI 3.1 Contract Stub (`.yaml`)** based on [assets/openapi-template.yaml](./assets/openapi-template.yaml).
+1. **API Integration Specification (`API-xx`)** following [templates/api-spec-template.md](./templates/api-spec-template.md).
+2. **OpenAPI 3.1 Contract Stub (`.yaml`)** based on [templates/openapi-template.yaml](./templates/openapi-template.yaml).
 3. **Validated PlantUML Sequence Diagram (`.puml`)** passing [scripts/validate_sequence_puml.py](./scripts/validate_sequence_puml.py).
 4. **Next Step Handoff:** Hand off `API-xx` error & concurrency cases to `ba-uat-test-suite` (`TC-xx`) and audit with `ba-spec-reviewer`.

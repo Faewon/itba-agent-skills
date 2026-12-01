@@ -38,12 +38,12 @@ Trước khi lập đặc tả quản trị phân quyền và kiểm toán, ki�
 3. **Danh mục nghiệp vụ rủi ro cao:** Duyệt ngoại lệ eKYC, hoàn tiền/điều chỉnh số dư, nâng hạn mức giao dịch, mở khóa tài khoản, xuất tệp dữ liệu hàng loạt và cấp quyền nhân sự.
 4. **Hạ tầng kênh thông báo & Thời hạn lưu trữ pháp lý:** Cổng ZNS/SMS/Push đã ký kết và thời hạn lưu trữ Audit Log bắt buộc (5 năm, 7 năm hoặc 10 năm theo quy định NHNN / PCI-DSS).
 
-**Nguyên tắc Không Bịa Đặt:** Tuyệt đối không tự giả định một vai trò được phép vừa tạo vừa duyệt giao dịch tài chính, không tự bịa hạn mức phê duyệt hay thời hạn lưu trữ pháp lý. Sử dụng mẫu [assets/rbac-notification-audit-template.md](./assets/rbac-notification-audit-template.md) và gắn nhãn `[CẦN XÁC NHẬN]` cho mọi chính sách chờ Khối Rủi ro / Pháp chế chốt.
+**Nguyên tắc Không Bịa Đặt:** Tuyệt đối không tự giả định một vai trò được phép vừa tạo vừa duyệt giao dịch tài chính, không tự bịa hạn mức phê duyệt hay thời hạn lưu trữ pháp lý. Sử dụng mẫu [templates/rbac-notification-audit-template.md](./templates/rbac-notification-audit-template.md) và gắn nhãn `[CẦN XÁC NHẬN]` cho mọi chính sách chờ Khối Rủi ro / Pháp chế chốt.
 
 ## Quy trình Thực hiện (Workflow)
 
 1. **Xây dựng Ma trận Phân quyền Kết hợp RBAC + ABAC:**
-   - Khởi tạo từ mẫu [assets/rbac-notification-audit-template.md](./assets/rbac-notification-audit-template.md) và áp dụng nguyên tắc đặc quyền tối thiểu tại [references/rbac-sod-notification-audit.md](./references/rbac-sod-notification-audit.md).
+   - Khởi tạo từ mẫu [templates/rbac-notification-audit-template.md](./templates/rbac-notification-audit-template.md) và áp dụng nguyên tắc đặc quyền tối thiểu tại [references/rbac-sod-notification-audit.md](./references/rbac-sod-notification-audit.md).
    - Ánh xạ từng dòng `Vai trò × Tài nguyên bảo vệ` trên đủ **6 thao tác chuẩn** (`Tạo/Khởi tạo`, `Xem`, `Cập nhật`, `Xóa`, `Phê duyệt`, `Xuất dữ liệu`) kèm cột **Phạm vi Dữ liệu ABAC** (`Bản ghi cá nhân`, `Chi nhánh phụ trách`, `Tenant hiện tại`, `Toàn hệ thống che PII`).
    - Lý do kỹ thuật: Chỉ dùng RBAC thuần túy mà thiếu điều kiện lọc phạm vi ABAC sẽ dẫn tới lỗ hổng `BOLA (OWASP API1)`, khiến nhân viên Chi nhánh A truy cập trái phép hồ sơ của Chi nhánh B.
 
@@ -63,6 +63,8 @@ Trước khi lập đặc tả quản trị phân quyền và kiểm toán, ki�
 5. **Kiểm định Tự động Vi phạm SoD & Quản trị:**
    - Chạy công cụ [scripts/validate_rbac_matrix.py](./scripts/validate_rbac_matrix.py) để tự động phát hiện mọi dòng vai trò vi phạm SoD (vừa có quyền `Tạo/Khởi tạo` vừa có quyền `Phê duyệt`), thiếu kênh dự phòng `EVT-xx` hoặc thiếu chính sách che giấu PII / lưu trữ WORM.
 
+- **Cấu hình / Schema tĩnh (`assets/`):** [audit-log-schema.json](./assets/audit-log-schema.json) — JSON Schema chuẩn cho Audit Log bất biến WORM & luật 4 mắt SoD.
+
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **TUYỆT ĐỐI KHÔNG cấp đồng thời quyền `Tạo/Khởi tạo` VÀ `Phê duyệt` cho cùng một vai trò con người** trên các nghiệp vụ tiền tệ, KYC hoặc cấp quyền (vi phạm nguyên tắc 4-Mắt SoD).
 - **TUYỆT ĐỐI KHÔNG biến `IAM_ADMIN` / `IT_ADMIN` thành "Siêu tài khoản" được duyệt chi tiền hoặc xem toàn bộ PII khách hàng** mà không qua quy trình phê duyệt khẩn cấp (Break-Glass).
@@ -71,7 +73,7 @@ Trước khi lập đặc tả quản trị phân quyền và kiểm toán, ki�
 - **TUYỆT ĐỐI KHÔNG hiển thị số dư chi tiết hoặc thông tin định danh trên tiêu đề Push Notification màn hình khóa.**
 
 ## Sản phẩm Đầu ra Kỳ vọng (Expected Deliverables)
-1. **Tài liệu Đặc tả Phân quyền RBAC/ABAC, SoD, Thông báo & Nhật ký Kiểm toán** theo mẫu [assets/rbac-notification-audit-template.md](./assets/rbac-notification-audit-template.md) đạt kiểm định [scripts/validate_rbac_matrix.py](./scripts/validate_rbac_matrix.py).
+1. **Tài liệu Đặc tả Phân quyền RBAC/ABAC, SoD, Thông báo & Nhật ký Kiểm toán** theo mẫu [templates/rbac-notification-audit-template.md](./templates/rbac-notification-audit-template.md) đạt kiểm định [scripts/validate_rbac_matrix.py](./scripts/validate_rbac_matrix.py).
 2. **Danh mục Ngoại lệ SoD / Break-Glass & Câu hỏi Chờ Xác nhận (`[CẦN XÁC NHẬN]`)**.
 3. **Bàn giao Hạ nguồn:**
    - Quy tắc ẩn/khóa nút bấm giao diện & hộp thoại xem PII → `ba-screen-ui-spec`

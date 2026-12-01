@@ -12,7 +12,7 @@ Checks governance specification Markdown (.md) files (EN & VI) for:
 4. Immutable Audit Trail section with PII masking (`masked` / `che giấu`) and WORM/retention policy.
 
 Usage:
-  python3 scripts/validate_rbac_matrix.py assets/rbac-notification-audit-template.md
+  python3 scripts/validate_rbac_matrix.py templates/rbac-notification-audit-template.md
 """
 
 from __future__ import annotations

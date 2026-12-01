@@ -11,6 +11,7 @@ Checks:
 
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from collections import defaultdict, deque
@@ -122,12 +123,21 @@ def audit_state_puml_text(text: str) -> list[str]:
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
-        print("Usage: python3 scripts/validate_state_puml.py <file.puml> [...]")
-        return 1
+    parser = argparse.ArgumentParser(
+        description=(
+            "Validate PlantUML State Machine (.puml) files for @startuml/@enduml delimiters, "
+            "initial/terminal [*] transitions, reachability, and zero dead-end/trapped states."
+        )
+    )
+    parser.add_argument(
+        "files",
+        nargs="+",
+        help="One or more PlantUML State Diagram (.puml) files to validate",
+    )
+    args = parser.parse_args()
 
     total_errors = 0
-    for arg in sys.argv[1:]:
+    for arg in args.files:
         path = Path(arg)
         if not path.exists():
             print(f"[FAIL] File not found: {path}")

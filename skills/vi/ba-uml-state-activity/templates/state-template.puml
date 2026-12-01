@@ -1,6 +1,6 @@
 @startuml
 ' Mẫu Vòng đời 1 Đối tượng: Hồ sơ Đăng ký / Đơn hàng / Yêu cầu Phê duyệt
-' Kiểm chứng tự động bằng: python3 ./scripts/validate_state_puml.py ./assets/state-template.puml
+' Kiểm chứng tự động bằng: python3 ./scripts/validate_state_puml.py ./templates/state-template.puml
 hide empty description
 
 state "Pending (Chờ xử lý)" as Pending

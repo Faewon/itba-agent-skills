@@ -1,17 +1,18 @@
-# ITBA Methodology, 4-Pillar Skill Standard & Quality Gates
+# ITBA Methodology, 5-Component Skill Standard & Quality Gates
 
 Internal specification governing all **19 bilingual skills (38 self-contained skill packages)** in `itba-agent-skills` so every artifact across discovery, analysis, modeling, technical system design, data/migration, UAT, and change governance supports **bi-directional traceability** and deterministic auditing.
 
 ---
 
-## 1. The 4-Pillar Self-Contained Skill Standard
+## 1. The 5-Component Self-Contained Skill Standard
 
-Every skill directory in `skills/en/<skill-name>/` and `skills/vi/<skill-name>/` ships all four pillars so it operates identically inside this repository or installed standalone in `~/.claude/skills/`, `~/.cursor/skills/`, or `~/.gemini/config/skills/`:
+Every skill directory in `skills/en/<skill-name>/` and `skills/vi/<skill-name>/` ships all five components so it operates identically inside this repository or installed standalone in `~/.claude/skills/`, `~/.cursor/skills/`, or `~/.gemini/config/skills/`:
 
 1. **`SKILL.md` (`<= 500` lines):** `agentskills.io` YAML frontmatter (`name`, `description`, `license`, `compatibility`, `metadata`) + Negative Routing + Input Discovery Gate + Imperative Workflow + Anti-Patterns.
-2. **`references/` (1-level deep):** Domain rules, checklists, notation standards, and worked examples loaded on-demand.
-3. **`assets/`:** Clean starter templates (`.md`, `.drawio`, `.puml`, `.yaml`, `.sql`) populated directly during execution.
-4. **`scripts/`:** Zero-dependency Python 3 validators supporting `--help` and returning deterministic `0`/`1` exit codes.
+2. **`scripts/`:** Zero-dependency Python 3 validators supporting `--help` and returning deterministic `0`/`1` exit codes.
+3. **`references/` (1-level deep):** Domain rules, checklists, notation standards, and worked examples loaded on-demand.
+4. **`assets/`:** Static files, JSON schemas, regex/style presets, and domain configuration catalogs.
+5. **`templates/`:** Clean boilerplate & output templates (`.md`, `.drawio`, `.puml`, `.yaml`, `.sql`) populated directly during execution.
 
 ---
 

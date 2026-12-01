@@ -1,17 +1,18 @@
-# Phương pháp luận ITBA, Chuẩn 4 Trụ cột & Quality Gates
+# Phương pháp luận ITBA, Chuẩn 5 Thành phần & Quality Gates
 
 Tài liệu quy chuẩn nội bộ áp dụng đồng nhất cho toàn bộ **19 bộ skill song ngữ (38 gói tự thân)** trong `itba-agent-skills`, đảm bảo đầu ra xuyên suốt 7 giai đoạn SDLC có thể **truy vết 2 chiều (Bi-directional RTM)** và kiểm chứng tự động.
 
 ---
 
-## 1. Chuẩn Giải phẫu 4 Trụ cột cho Mọi Skill (4-Pillar Self-Contained Standard)
+## 1. Chuẩn Cấu trúc 5 Thành phần cho Mọi Skill (5-Component Self-Contained Standard)
 
-Mỗi thư mục skill trong `skills/vi/<skill-name>/` và `skills/en/<skill-name>/` đóng gói đầy đủ 4 thành phần để chạy độc lập ngay cả khi cài rời sang `~/.claude/skills/`, `~/.cursor/skills/` hoặc `~/.gemini/config/skills/`:
+Mỗi thư mục skill trong `skills/vi/<skill-name>/` và `skills/en/<skill-name>/` đóng gói đầy đủ 5 thành phần để chạy độc lập ngay cả khi cài rời sang `~/.claude/skills/`, `~/.cursor/skills/` hoặc `~/.gemini/config/skills/`:
 
 1. **`SKILL.md` (`<= 500` dòng):** Frontmatter chuẩn `agentskills.io` (`name`, `description`, `license`, `compatibility`, `metadata`) + Ranh giới chống kích hoạt nhầm + Cổng kiểm tra đầu vào + Quy trình từng bước + `Anti-Patterns`.
-2. **`references/` (1 cấp thư mục):** Quy chuẩn chuyên sâu, checklist chấm điểm và ví dụ thực tế (chỉ nạp khi cần).
-3. **`assets/`:** File mẫu đầu ra sạch (`.md`, `.drawio`, `.puml`, `.yaml`, `.sql`) để AI điền trực tiếp.
-4. **`scripts/`:** Script kiểm định cố định viết bằng Python 3 chuẩn (0 thư viện ngoài), hỗ trợ `--help` và trả mã thoát `0`/`1`.
+2. **`scripts/`:** Script kiểm định cố định viết bằng Python 3 chuẩn (0 thư viện ngoài), hỗ trợ `--help` và trả mã thoát `0`/`1`.
+3. **`references/` (1 cấp thư mục):** Quy chuẩn chuyên sâu, checklist chấm điểm và ví dụ thực tế (chỉ nạp khi cần).
+4. **`assets/`:** File tĩnh, JSON schema, bảng cấu hình regex/style & thông số nghiệp vụ.
+5. **`templates/`:** Boilerplate & file mẫu đầu ra sạch (`.md`, `.drawio`, `.puml`, `.yaml`, `.sql`) để AI điền trực tiếp.
 
 ---
 

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.5.0",
+  "id_prefixes": [
+    "OBJ-",
+    "BR-",
+    "FR-",
+    "NFR-"
+  ],
+  "moscow_priorities": [
+    "Must",
+    "Should",
+    "Could",
+    "Won't"
+  ],
+  "max_must_have_ratio": 0.7,
+  "vague_nfr_blocklist": [
+    "fast",
+    "quick",
+    "secure",
+    "scalable",
+    "user-friendly",
+    "nhanh",
+    "bảo mật tốt",
+    "dễ dùng",
+    "ổn định"
+  ],
+  "mandatory_nfr_dimensions": [
+    "Performance (p95)",
+    "Scalability (CCU)",
+    "Availability (SLA %)",
+    "Security & PII (TLS/AES)",
+    "Data Integrity (Idempotency)"
+  ],
+  "security_pushback_triggers": [
+    "chat-upload KYC",
+    "plaintext PII",
+    "no idempotency on financial POST",
+    "self-approval"
+  ]
+}

@@ -19,8 +19,8 @@ metadata:
 ## Purpose & Context
 Standardizes raw discovery notes or workshop transcripts into an auditable **Meeting Minutes (MoM)** record and **Client Confirmation Email** that serve as the contractual baseline for downstream GAP Analysis and BRD authoring—without losing decisions, owners, deadlines, or unresolved questions.
 
-### Bundled Resources (4-Pillar Kit)
-- **Output Template:** [assets/mom-template.md](./assets/mom-template.md)
+### Bundled Resources (5-Component Kit)
+- **Output Template:** [templates/mom-template.md](./templates/mom-template.md)
 - **Authoring Structure & Email Guide:** [references/elicitation-template.md](./references/elicitation-template.md)
 - **Worked Raw-Notes-to-MoM Example:** [references/worked-example-mom.md](./references/worked-example-mom.md)
 - **Deterministic Validator:** [scripts/validate_mom.py](./scripts/validate_mom.py)
@@ -37,7 +37,7 @@ Standardizes raw discovery notes or workshop transcripts into an auditable **Mee
    - Capture Project name, meeting topic, date/time, format/channel (online/onsite), and attendees (`Full Name + Role`).
    - Mark any missing metadata as `[TO BE CONFIRMED]` — **never fabricate facts, attendees, or timestamps**.
 
-2. **Separate Raw Notes into 4 Strict Buckets (using [assets/mom-template.md](./assets/mom-template.md)):**
+2. **Separate Raw Notes into 4 Strict Buckets (using [templates/mom-template.md](./templates/mom-template.md)):**
    - **Current State & Pain Points (As-Is):** Existing bottlenecks and manual workarounds reported by stakeholders.
    - **Requirements & Expectations (To-Be):** Desired capabilities—explicitly tag unapproved ideas as *(Proposal — pending confirmation)*.
    - **Confirmed Decisions (`DEC-01..`):** Only items explicitly agreed upon during the meeting.
@@ -58,6 +58,8 @@ Standardizes raw discovery notes or workshop transcripts into an auditable **Mee
      ```
    - Resolve any missing `DEC-xx` / `OQ-xx` IDs, unnamed owners, vague deadlines, or missing email sections until exit code is `0`.
 
+- **Static Config / Schema (`assets/`):** [mom-governance-config.json](./assets/mom-governance-config.json) — MoM ID prefixes, status enums & anti-vague-deadline config.
+
 ## Anti-Patterns & Guardrails
 - **NEVER hallucinate unstated agreements:** If raw notes say *"Online prepayment: Lan hasn't decided"*, place it in **Open Questions (`OQ-xx`)** with `[TO BE CONFIRMED]`—never write *"System supports prepayment"*.
 - **NEVER mix tentative proposals into Confirmed Decisions (`DEC-xx`):** Blurring proposals and decisions is the #1 root cause of scope creep.
@@ -65,6 +67,6 @@ Standardizes raw discovery notes or workshop transcripts into an auditable **Mee
 - **NEVER accept vague deadlines** like `ASAP`, `soon`, or `next week` without a concrete date or `[TO BE CONFIRMED]`.
 
 ## Expected Deliverables
-1. **Structured Meeting Minutes (MoM)** adhering to [assets/mom-template.md](./assets/mom-template.md) and verified by [scripts/validate_mom.py](./scripts/validate_mom.py).
+1. **Structured Meeting Minutes (MoM)** adhering to [templates/mom-template.md](./templates/mom-template.md) and verified by [scripts/validate_mom.py](./scripts/validate_mom.py).
 2. **Client Confirmation Email Draft** ready to send.
 3. **Next Step Handoff:** Feed confirmed `DEC-xx` items into `ba-gap-ooa` or `ba-brd-writer`.

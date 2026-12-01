@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
-Validate all Agent Skills in skills/en/ and skills/vi/ against the 4-Pillar
+Validate all Agent Skills in skills/en/ and skills/vi/ against the 5-Component
 Self-Contained agentskills.io Standard:
-  1. SKILL.md (valid frontmatter: name, description, license, compatibility, metadata;
-     <= 500 lines; Anti-Patterns guardrails; valid relative ./ links)
-  2. references/ (>= 1 .md file, 1-level deep only)
-  3. assets/     (>= 1 template/resource file)
-  4. scripts/    (>= 1 standalone Python validator compiling cleanly & supporting --help)
-  5. Strict EN <-> VI parity across skill names, assets/, and scripts/.
+  1. SKILL.md   (valid frontmatter: name, description, license, compatibility, metadata;
+                 <= 500 lines; Anti-Patterns guardrails; valid relative ./ links)
+  2. scripts/   (>= 1 standalone Python validator compiling cleanly & supporting --help)
+  3. references/(>= 1 .md doc/guide/example, 1-level deep only)
+  4. assets/    (>= 1 static config/schema file; any .json must parse cleanly)
+  5. templates/ (>= 1 boilerplate/output template file)
+  6. Strict EN <-> VI parity across skill names, scripts/, assets/, and templates/.
 """
 
 from __future__ import annotations
 
+import json
 import py_compile
 import re
 import subprocess
@@ -44,7 +46,7 @@ def parse_frontmatter(text: str) -> tuple[dict[str, object], str] | tuple[None, 
 
     data: dict[str, object] = {}
     current_key: str | None = None
-    mode: str | None = None  # "scalar" | "map"
+    mode: str | None = None
     scalar_buf: list[str] = []
     map_buf: dict[str, str] = {}
 
@@ -145,31 +147,10 @@ def validate_skill(skill_dir: Path) -> list[str]:
         if not target.exists():
             errors.append(f"Broken relative link in SKILL.md: '{rel_link}'.")
 
-    # Pillar 2: references/ (1-level deep, >=1 .md file)
-    refs_dir = skill_dir / "references"
-    if not refs_dir.is_dir():
-        errors.append("Missing required 'references/' directory (Pillar 2).")
-    else:
-        ref_files = [p for p in refs_dir.iterdir() if p.is_file() and p.suffix == ".md"]
-        nested_dirs = [p for p in refs_dir.iterdir() if p.is_dir() and not p.name.startswith("__")]
-        if not ref_files:
-            errors.append("'references/' must contain at least one .md reference file.")
-        if nested_dirs:
-            errors.append("'references/' must remain 1-level deep (no nested subdirectories).")
-
-    # Pillar 3: assets/ (>=1 template/asset file)
-    assets_dir = skill_dir / "assets"
-    if not assets_dir.is_dir():
-        errors.append("Missing required 'assets/' directory (Pillar 3).")
-    else:
-        asset_files = [p for p in assets_dir.iterdir() if p.is_file()]
-        if not asset_files:
-            errors.append("'assets/' must contain at least one output template file.")
-
-    # Pillar 4: scripts/ (>=1 standalone Python script compiling cleanly & supporting --help)
+    # Component 2: scripts/ (>=1 standalone Python script compiling cleanly & supporting --help)
     scripts_dir = skill_dir / "scripts"
     if not scripts_dir.is_dir():
-        errors.append("Missing required 'scripts/' directory (Pillar 4).")
+        errors.append("Missing required 'scripts/' directory.")
     else:
         py_files = sorted(p for p in scripts_dir.iterdir() if p.is_file() and p.suffix == ".py")
         if not py_files:
@@ -190,6 +171,42 @@ def validate_skill(skill_dir: Path) -> list[str]:
                 errors.append(
                     f"Script '{py_file.name} --help' failed with exit code {proc.returncode}: {proc.stderr.strip()}"
                 )
+
+    # Component 3: references/ (1-level deep, >=1 .md file)
+    refs_dir = skill_dir / "references"
+    if not refs_dir.is_dir():
+        errors.append("Missing required 'references/' directory.")
+    else:
+        ref_files = [p for p in refs_dir.iterdir() if p.is_file() and p.suffix == ".md"]
+        nested_dirs = [p for p in refs_dir.iterdir() if p.is_dir() and not p.name.startswith("__")]
+        if not ref_files:
+            errors.append("'references/' must contain at least one .md reference file.")
+        if nested_dirs:
+            errors.append("'references/' must remain 1-level deep (no nested subdirectories).")
+
+    # Component 4: assets/ (>=1 static config/schema file; valid JSON if .json)
+    assets_dir = skill_dir / "assets"
+    if not assets_dir.is_dir():
+        errors.append("Missing required 'assets/' directory.")
+    else:
+        asset_files = [p for p in assets_dir.iterdir() if p.is_file()]
+        if not asset_files:
+            errors.append("'assets/' must contain at least one static file or config.")
+        for af in asset_files:
+            if af.suffix.lower() == ".json":
+                try:
+                    json.loads(af.read_text(encoding="utf-8"))
+                except json.JSONDecodeError as exc:
+                    errors.append(f"Invalid JSON in assets/{af.name}: {exc}")
+
+    # Component 5: templates/ (>=1 boilerplate/output template file)
+    templates_dir = skill_dir / "templates"
+    if not templates_dir.is_dir():
+        errors.append("Missing required 'templates/' directory.")
+    else:
+        template_files = [p for p in templates_dir.iterdir() if p.is_file()]
+        if not template_files:
+            errors.append("'templates/' must contain at least one boilerplate or output template file.")
 
     return errors
 
@@ -221,7 +238,7 @@ def main() -> int:
             else:
                 print(f"[PASS] {lang}/{sdir.name}")
 
-    # Parity check between en and vi (skill names + assets/ + scripts/)
+    # Parity check between en and vi (skill names + scripts/ + assets/ + templates/)
     only_en = sorted(lang_skill_sets["en"] - lang_skill_sets["vi"])
     only_vi = sorted(lang_skill_sets["vi"] - lang_skill_sets["en"])
     if only_en:
@@ -234,7 +251,7 @@ def main() -> int:
     shared_skills = sorted(lang_skill_sets["en"] & lang_skill_sets["vi"])
     structural_mismatches = 0
     for sname in shared_skills:
-        for sub in ("assets", "scripts"):
+        for sub in ("scripts", "assets", "templates"):
             en_sub = SKILLS_ROOT / "en" / sname / sub
             vi_sub = SKILLS_ROOT / "vi" / sname / sub
             en_files = {p.name for p in en_sub.iterdir() if p.is_file()} if en_sub.is_dir() else set()
@@ -247,7 +264,7 @@ def main() -> int:
                 )
 
     if not only_en and not only_vi and structural_mismatches == 0:
-        print(f"[PASS] EN <-> VI 4-pillar parity ({len(shared_skills)} skills matched)")
+        print(f"[PASS] EN <-> VI 5-component parity ({len(shared_skills)} skills matched)")
 
     print(f"\nChecked {total_checked} skills across {', '.join(LANGS)} | Errors: {total_errors}")
     return 1 if total_errors else 0

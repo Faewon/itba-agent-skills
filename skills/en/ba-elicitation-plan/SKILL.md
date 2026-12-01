@@ -33,13 +33,13 @@ Before generating the elicitation plan, verify what pre-discovery context is ava
 2. **Available Pre-Read Artifacts** (existing SOPs, circulars, legacy user manuals, incident logs, or As-Is flowcharts).
 3. **Target Stakeholder Roster** (known departments, decision-makers, SMEs, and technical owners).
 
-If any input is missing or unverified, still build the full plan using [assets/elicitation-plan-template.md](./assets/elicitation-plan-template.md), but tag unknown metrics, policies, SLAs, or stakeholder names explicitly as `[TO BE CONFIRMED]`—**never invent organizational hierarchies, regulatory thresholds, or legacy system capabilities**.
+If any input is missing or unverified, still build the full plan using [templates/elicitation-plan-template.md](./templates/elicitation-plan-template.md), but tag unknown metrics, policies, SLAs, or stakeholder names explicitly as `[TO BE CONFIRMED]`—**never invent organizational hierarchies, regulatory thresholds, or legacy system capabilities**.
 
 ## Workflow
 
 1. **Perform Pre-Interview Document Analysis First (`DOC-xx` vs. `GAP-xx`):**
    - Never waste executive or SME interview minutes asking facts already written in internal SOPs or public regulations.
-   - Extract **Verified Baseline Facts (`DOC-xx`)** and log contradictions, outdated rules, or missing edge cases as **Pre-Read Gaps (`GAP-xx`)** inside [assets/elicitation-plan-template.md](./assets/elicitation-plan-template.md).
+   - Extract **Verified Baseline Facts (`DOC-xx`)** and log contradictions, outdated rules, or missing edge cases as **Pre-Read Gaps (`GAP-xx`)** inside [templates/elicitation-plan-template.md](./templates/elicitation-plan-template.md).
    - *Why:* Grounding questions in existing documentation (e.g., *"SOP v2.1 states manual review takes 24h, yet ticket logs show 72h spikes—what triggers the bottleneck?"*) earns immediate stakeholder credibility.
 
 2. **Select BABOK v3 Elicitation Techniques & Session Sequence:**
@@ -48,7 +48,7 @@ If any input is missing or unverified, still build the full plan using [assets/e
    - *Why:* Mixing frontline operators and senior executives in the very first session suppresses honest discussion of manual workarounds and operational pain points.
 
 3. **Build a Role-Segmented Open/Probing Question Bank (`Q-xx`):**
-   - Structure every question in [assets/elicitation-plan-template.md](./assets/elicitation-plan-template.md) with a traceable ID (`Q-01`, `Q-02`, ...), linked `GAP-xx`, target persona, primary open question, and conditional follow-up probe:
+   - Structure every question in [templates/elicitation-plan-template.md](./templates/elicitation-plan-template.md) with a traceable ID (`Q-01`, `Q-02`, ...), linked `GAP-xx`, target persona, primary open question, and conditional follow-up probe:
      - **Sponsor / Executive (`EXEC`):** Business KPIs (`OBJ-xx`), target ROI, regulatory penalties/deadlines, budget/timeline guardrails, and explicit MVP scope trade-offs (*What is out-of-scope for Day 1?*).
      - **Operations / Risk / Compliance (`OPS-RISK`):** Exception handling, Maker-Checker segregation of duties, fraud/AML scenarios, peak vs. average daily volumes, cut-off times, SLA breach escalations, and unofficial Excel/chat workarounds.
      - **IT / Core Systems / Security (`IT-CORE`):** Legacy API vs. batch file reality, Core Banking EOD maintenance windows, source-of-truth schemas, idempotency, rate limits, PII encryption, and audit logging constraints.
@@ -65,6 +65,8 @@ If any input is missing or unverified, still build the full plan using [assets/e
      ```
    - Fix any missing structural sections, unmapped `Q-xx` roles, or excessive closed Yes/No question ratios (`> 40%`) before circulating the agenda to stakeholders.
 
+- **Static Config / Schema (`assets/`):** [babok-technique-matrix.json](./assets/babok-technique-matrix.json) — BABOK elicitation technique & persona focus config.
+
 ## Anti-Patterns & Guardrails
 - **NEVER ask >40% closed Yes/No questions (`Do you want...`, `Is there...`, `Should the system...` without open follow-up probes):** Closed questions confirm BA biases instead of uncovering edge cases.
 - **NEVER ask technical schema/API payload questions to Business Sponsors, or business ROI policy questions to junior DBAs:** Misaligned questions destroy interview momentum and yield guesswork answers.
@@ -73,6 +75,6 @@ If any input is missing or unverified, still build the full plan using [assets/e
 - **NEVER fabricate baseline metrics, volumes, or regulatory thresholds:** Keep unconfirmed figures marked `[TO BE CONFIRMED]` until verified in session.
 
 ## Expected Deliverables
-1. **Complete Elicitation Plan & Interview Guide** following [assets/elicitation-plan-template.md](./assets/elicitation-plan-template.md) (`Objectives`, `Pre-Read Document Analysis & Gaps`, `Session & Technique Schedule`, `Role-Segmented Question Bank Q-xx`, and `Session Preparation Checklist`).
+1. **Complete Elicitation Plan & Interview Guide** following [templates/elicitation-plan-template.md](./templates/elicitation-plan-template.md) (`Objectives`, `Pre-Read Document Analysis & Gaps`, `Session & Technique Schedule`, `Role-Segmented Question Bank Q-xx`, and `Session Preparation Checklist`).
 2. **Validation Pass Output** from [scripts/validate_elicitation_plan.py](./scripts/validate_elicitation_plan.py) (`0` errors, closed-question ratio `<= 40%`).
 3. **Next Step Handoff:** Execute the sessions, capture outcomes using `ba-meeting-minutes` (`DEC-xx` & `OQ-xx`), formalize scope with `ba-stakeholder-scope`, and author traceable requirements with `ba-brd-writer`.

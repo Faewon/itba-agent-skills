@@ -1,6 +1,6 @@
 @startuml
 ' Single-Object Lifecycle Template: Application / Order / Approval Record
-' Validated cleanly via: python3 ./scripts/validate_state_puml.py ./assets/state-template.puml
+' Validated cleanly via: python3 ./scripts/validate_state_puml.py ./templates/state-template.puml
 hide empty description
 
 state "Pending" as Pending

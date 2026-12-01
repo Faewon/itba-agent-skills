@@ -19,8 +19,8 @@ metadata:
 ## Purpose & Context
 Bridges discovery outputs (`Stakeholder Register`, `Meeting Minutes`) into structured system analysis by isolating concrete **As-Is vs. To-Be gaps (`GAP-01..`)** across all 5 operational dimensions and decomposing the problem domain into clean **Domain Objects (`Attributes + Methods`), Relationships, and External Actors**—forming the direct precursor to ERD and Use Case specifications.
 
-### Bundled Resources (4-Pillar Kit)
-- **Output Template:** [assets/gap-ooa-template.md](./assets/gap-ooa-template.md)
+### Bundled Resources (5-Component Kit)
+- **Output Template:** [templates/gap-ooa-template.md](./templates/gap-ooa-template.md)
 - **5-Dimension Checklist & OOA Rules:** [references/gap-5-dimensions-ooa.md](./references/gap-5-dimensions-ooa.md)
 - **Deterministic Validator:** [scripts/validate_gap_ooa.py](./scripts/validate_gap_ooa.py)
 
@@ -34,7 +34,7 @@ Bridges discovery outputs (`Stakeholder Register`, `Meeting Minutes`) into struc
 ## Workflow
 
 1. **Run 5-Dimension GAP Analysis (`GAP-01..`):**
-   - Using [assets/gap-ooa-template.md](./assets/gap-ooa-template.md) and [references/gap-5-dimensions-ooa.md](./references/gap-5-dimensions-ooa.md), evaluate As-Is vs. To-Be across **all 5 mandatory dimensions**:
+   - Using [templates/gap-ooa-template.md](./templates/gap-ooa-template.md) and [references/gap-5-dimensions-ooa.md](./references/gap-5-dimensions-ooa.md), evaluate As-Is vs. To-Be across **all 5 mandatory dimensions**:
      1. **Process**
      2. **System / Features**
      3. **Data**
@@ -57,6 +57,8 @@ Bridges discovery outputs (`Stakeholder Register`, `Meeting Minutes`) into struc
      python3 ./scripts/validate_gap_ooa.py <path/to/gap-ooa.md>
      ```
    - Fix any missing GAP dimensions or incomplete OOA `Attributes`/`Methods` columns until exit code is `0`.
+
+- **Static Config / Schema (`assets/`):** [gap-ooa-rules-config.json](./assets/gap-ooa-rules-config.json) — 5-dimension GAP & 5-step OOA classification config.
 
 ## Anti-Patterns & Guardrails
 - **NEVER write the Solution inside the `Identified Gap` column:** First articulate *what is missing or broken* between As-Is and To-Be; put the technical or operational fix strictly in `Proposed Action / Solution`.

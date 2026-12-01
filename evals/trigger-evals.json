@@ -1,0 +1,62 @@
+{
+  "version": "1.5.0",
+  "description": "Bilingual (EN/VI) Level-1 frontmatter trigger disambiguation benchmark across all 19 ITBA Agent Skills.",
+  "cases": [
+    {"id": "TR-01", "lang": "en", "expected_skill": "ba-stakeholder-scope", "prompt": "Build a 10-column stakeholder register, power interest matrix, and App vs Ops Portal scope"},
+    {"id": "TR-02", "lang": "vi", "expected_skill": "ba-stakeholder-scope", "prompt": "Lập bảng stakeholder register 10 cột, ma trận power interest và khoanh vùng phạm vi in-scope out-of-scope"},
+
+    {"id": "TR-03", "lang": "en", "expected_skill": "ba-elicitation-plan", "prompt": "Prepare an elicitation plan and interview questionnaire for stakeholder discovery before our meeting"},
+    {"id": "TR-04", "lang": "vi", "expected_skill": "ba-elicitation-plan", "prompt": "Lập kế hoạch khảo sát, chọn kỹ thuật BABOK và bộ câu hỏi phỏng vấn trước buổi họp"},
+
+    {"id": "TR-05", "lang": "en", "expected_skill": "ba-meeting-minutes", "prompt": "Turn these raw meeting notes into structured meeting minutes with DEC-xx decisions, action items, and confirmation email"},
+    {"id": "TR-06", "lang": "vi", "expected_skill": "ba-meeting-minutes", "prompt": "Viết biên bản họp khảo sát từ ghi chú thô, tách quyết định DEC-xx, action item, câu hỏi mở và email xác nhận"},
+
+    {"id": "TR-07", "lang": "en", "expected_skill": "ba-gap-ooa", "prompt": "Run a 5-dimension As-Is vs To-Be GAP analysis and 5-step OOA separating Actors from Objects"},
+    {"id": "TR-08", "lang": "vi", "expected_skill": "ba-gap-ooa", "prompt": "Phân tích GAP analysis 5 khía cạnh hiện trạng mục tiêu và mô hình OOA phân biệt Actor với Object"},
+
+    {"id": "TR-09", "lang": "en", "expected_skill": "ba-bpmn-architect", "prompt": "Draw a BPMN 2.0 process flow with White-box Pool, Black-box Pool, swimlanes, and export drawio XML"},
+    {"id": "TR-10", "lang": "vi", "expected_skill": "ba-bpmn-architect", "prompt": "Vẽ sơ đồ quy trình BPMN 2.0 phân làn Pool hộp trắng hộp đen và xuất file drawio XML sửa được"},
+
+    {"id": "TR-11", "lang": "en", "expected_skill": "ba-brd-writer", "prompt": "Write a Business Requirements Document BRD with OBJ-xx, BR-xx, MoSCoW FR-xx function list and quantified NFR-xx"},
+    {"id": "TR-12", "lang": "vi", "expected_skill": "ba-brd-writer", "prompt": "Viết tài liệu BRD đầy đủ mã BR-xx, FR-xx ưu tiên MoSCoW và lượng hóa NFR-xx"},
+
+    {"id": "TR-13", "lang": "en", "expected_skill": "ba-srs-writer", "prompt": "Write an ISO IEEE 29148 Software Requirements Specification SRS FSD with SYS-xx modules, decision tables, and CRON-xx batch jobs"},
+    {"id": "TR-14", "lang": "vi", "expected_skill": "ba-srs-writer", "prompt": "Viết tài liệu đặc tả hệ thống SRS FSD chuẩn IEEE 29148 gồm phân hệ SYS-xx, bảng quyết định và tiến trình CRON-xx"},
+
+    {"id": "TR-15", "lang": "en", "expected_skill": "ba-usecase-spec", "prompt": "Create a PlantUML Use Case diagram with include extend relationships and detailed UC-xx use case specification"},
+    {"id": "TR-16", "lang": "vi", "expected_skill": "ba-usecase-spec", "prompt": "Vẽ sơ đồ Use Case PlantUML include extend và viết đặc tả chi tiết UC-xx tách Trigger và Pre-Condition"},
+
+    {"id": "TR-17", "lang": "en", "expected_skill": "ba-uml-state-activity", "prompt": "Design a PlantUML State Diagram state machine and Swimlane Activity Diagram with dead-end state audit"},
+    {"id": "TR-18", "lang": "vi", "expected_skill": "ba-uml-state-activity", "prompt": "Vẽ State Diagram vòng đời trạng thái và Activity Diagram PlantUML kiểm tra trạng thái cụt"},
+
+    {"id": "TR-19", "lang": "en", "expected_skill": "ba-user-story", "prompt": "Break features into Agile backlog User Stories US-xx with Given When Then acceptance criteria and INVEST splitting"},
+    {"id": "TR-20", "lang": "vi", "expected_skill": "ba-user-story", "prompt": "Viết User Story US-xx cho sprint backlog kèm tiêu chí chấp nhận Given When Then và kiểm tra INVEST"},
+
+    {"id": "TR-21", "lang": "en", "expected_skill": "ba-screen-ui-spec", "prompt": "Write a UI screen specification SCR-xx with wireframe, 5 UI states Empty Loading Error, and field validation matrix"},
+    {"id": "TR-22", "lang": "vi", "expected_skill": "ba-screen-ui-spec", "prompt": "Viết đặc tả màn hình giao diện UI SCR-xx, wireframe, 5 trạng thái màn hình và bảng kiểm tra trường dữ liệu"},
+
+    {"id": "TR-23", "lang": "en", "expected_skill": "ba-rbac-audit-spec", "prompt": "Design an RBAC ABAC permission matrix with 4-eyes Maker-Checker SoD, notification matrix EVT-xx, and immutable audit log"},
+    {"id": "TR-24", "lang": "vi", "expected_skill": "ba-rbac-audit-spec", "prompt": "Thiết kế ma trận phân quyền RBAC ABAC kiểm tra 4 mắt Maker-Checker SoD, ma trận thông báo và nhật ký audit log"},
+
+    {"id": "TR-25", "lang": "en", "expected_skill": "ba-erd-data-model", "prompt": "Design a 3NF PlantUML Crow's Foot ERD entity relationship diagram and enterprise database Data Dictionary"},
+    {"id": "TR-26", "lang": "vi", "expected_skill": "ba-erd-data-model", "prompt": "Vẽ sơ đồ ERD chân chim 3NF thiết kế bảng CSDL và viết từ điển dữ liệu Data Dictionary"},
+
+    {"id": "TR-27", "lang": "en", "expected_skill": "ba-api-integration-spec", "prompt": "Author a REST API integration contract, OpenAPI 3.1 stub, field mapping, webhook HMAC, and PlantUML sequence diagram"},
+    {"id": "TR-28", "lang": "vi", "expected_skill": "ba-api-integration-spec", "prompt": "Viết đặc tả tích hợp API REST Webhook, OpenAPI 3.1, mapping trường dữ liệu và sơ đồ tuần tự sequence diagram"},
+
+    {"id": "TR-29", "lang": "en", "expected_skill": "ba-sql-analytics-report", "prompt": "Write diagnostic reconciliation SQL queries and a BI operational report specification RPT-xx with KPI formulas"},
+    {"id": "TR-30", "lang": "vi", "expected_skill": "ba-sql-analytics-report", "prompt": "Viết truy vấn SQL phân tích đối soát dữ liệu và đặc tả báo cáo BI RPT-xx kèm công thức KPI"},
+
+    {"id": "TR-31", "lang": "en", "expected_skill": "ba-data-migration-cutover", "prompt": "Draft a legacy data migration DMS mapping, 0.00 balance reconciliation, and Go-Live cutover rollback runbook"},
+    {"id": "TR-32", "lang": "vi", "expected_skill": "ba-data-migration-cutover", "prompt": "Lập đặc tả chuyển đổi dữ liệu data migration DMS, đối soát số dư 0.00 và kịch bản cutover rollback go-live"},
+
+    {"id": "TR-33", "lang": "en", "expected_skill": "ba-spec-reviewer", "prompt": "Review and audit this BRD SRS specification against the severity checklist for requirement gaps and pass fail verdict"},
+    {"id": "TR-34", "lang": "vi", "expected_skill": "ba-spec-reviewer", "prompt": "Review rà soát soát lỗi tài liệu BRD SRS theo checklist mức độ nghiêm trọng và kết luận Đạt hay Chưa đạt"},
+
+    {"id": "TR-35", "lang": "en", "expected_skill": "ba-uat-test-suite", "prompt": "Create a UAT test plan, 6-category UAT test cases TC-xx with boundary value analysis, full RTM, and UAT sign-off"},
+    {"id": "TR-36", "lang": "vi", "expected_skill": "ba-uat-test-suite", "prompt": "Lập kế hoạch UAT, viết bộ test case nghiệm thu TC-xx giá trị biên BVA, ma trận RTM và biên bản sign-off"},
+
+    {"id": "TR-37", "lang": "en", "expected_skill": "ba-change-request-impact", "prompt": "Write a post-baseline Change Request CR-xx with Before After diff and 6-layer technical impact analysis for CCB"},
+    {"id": "TR-38", "lang": "vi", "expected_skill": "ba-change-request-impact", "prompt": "Viết yêu cầu thay đổi Change Request CR-xx đối chiếu trước sau và phân tích tác động 6 tầng trình CCB"}
+  ]
+}

@@ -20,9 +20,9 @@ metadata:
 ## Mục tiêu & Ngữ cảnh
 Đóng vai trò Cổng Kiểm soát Chất lượng (Senior ITBA Quality Gate) trước khi bàn giao sang đội Phát triển hoặc trình ký nghiệm thu — kết hợp **bộ 16 quy tắc soát lỗi độc lập (`REV-01`..`REV-16`)** với công cụ kiểm chứng truy vết tự động ([scripts/audit_spec_traceability.py](./scripts/audit_spec_traceability.py)) để bắt trọn các yêu cầu `FR-xx` mồ côi, liên kết `BR-xx` gãy, nhãn `[CẦN XÁC NHẬN]` còn treo, NFR cảm tính, lỗ hổng `Idempotency-Key`/PII và lỗi thiết kế ERD, API, RBAC, UML/BPMN.
 
-## Tài nguyên Đi kèm (Chuẩn 4 Trụ cột Độc lập)
+## Tài nguyên Đi kèm (Chuẩn 5 Thành phần Độc lập)
 - **Bộ tiêu chuẩn 16 quy tắc:** [references/review-rubric.md](./references/review-rubric.md) — Định nghĩa mức độ lỗi (`Critical / Major / Minor`), ngưỡng phán quyết `ĐẠT / CHƯA ĐẠT` và bảng kiểm độc lập `REV-01`..`REV-16` bao phủ BRD/SRS, UC/US, State/Activity/BPMN, ERD, API/Sequence, Screen/RBAC và UAT.
-- **Mẫu Báo cáo Review:** [assets/review-report-template.md](./assets/review-report-template.md) — Khung Báo cáo Kết luận (`PASS / FAIL`), bảng đếm lỗi, bảng tóm tắt truy vết và danh mục lỗi xếp theo mức độ nghiêm trọng (`REV-xx`).
+- **Mẫu Báo cáo Review:** [templates/review-report-template.md](./templates/review-report-template.md) — Khung Báo cáo Kết luận (`PASS / FAIL`), bảng đếm lỗi, bảng tóm tắt truy vết và danh mục lỗi xếp theo mức độ nghiêm trọng (`REV-xx`).
 - **Script kiểm chứng truy vết:** [scripts/audit_spec_traceability.py](./scripts/audit_spec_traceability.py) — Quét tự động chuỗi liên kết `BR-xx` ↔ `FR-xx` ↔ `UC-xx`/`US-xx`/`TC-xx` và đếm nhãn `[CẦN XÁC NHẬN]` / `[TO BE CONFIRMED]`.
 
 ## Khi nào KHÔNG dùng (Negative Routing)
@@ -47,10 +47,12 @@ metadata:
    - **Dữ liệu, API, Giao diện & UAT (`REV-13..REV-16`):** Khóa PK/FK, cột audit và nhãn PII trên ERD (`REV-13`), bảng mã lỗi API và nhánh lỗi Sequence Diagram (`REV-14`), đủ 5 trạng thái màn hình + bảng phân quyền RBAC (`REV-15`), và độ phủ `TC-xx` UAT (`REV-16`).
 
 3. **Xuất Báo cáo Lỗi Phân hạng & Phán quyết `ĐẠT / CHƯA ĐẠT`:**
-   - Trình bày báo cáo theo đúng cấu trúc [assets/review-report-template.md](./assets/review-report-template.md).
+   - Trình bày báo cáo theo đúng cấu trúc [templates/review-report-template.md](./templates/review-report-template.md).
    - Áp dụng nghiêm ngặt quy tắc chốt cổng tại [references/review-rubric.md](./references/review-rubric.md):
      - **ĐẠT (`PASS`):** `0 Critical` **VÀ** `<= 2 Major` (có gắn người phụ trách và hạn xử lý rõ ràng).
      - **CHƯA ĐẠT (`FAIL`):** Có từ `1 Critical` trở lên **HOẶC** `>= 3 Major`.
+
+- **Cấu hình / Schema tĩnh (`assets/`):** [review-rubric-config.json](./assets/review-rubric-config.json) — Cấu hình ngưỡng PASS/FAIL & phân loại mức độ lỗi kiểm toán đặc tả.
 
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **KHÔNG nhận xét chung chung kiểu *"tài liệu nhìn chung đầy đủ"*:** Mọi phát hiện phải chỉ đích danh tên file, mục/dòng và mã quy tắc (`REV-01`..`REV-16`).
@@ -59,6 +61,6 @@ metadata:
 - **KHÔNG bỏ qua bước chạy `./scripts/audit_spec_traceability.py`** khi trong workspace đã có các file đặc tả `.md`.
 
 ## Đầu ra chuẩn
-1. **Kết luận Tổng quát (`ĐẠT (PASS)` / `CHƯA ĐẠT (FAIL)`)** kèm thống kê `Critical / Major / Minor` theo mẫu [assets/review-report-template.md](./assets/review-report-template.md).
+1. **Kết luận Tổng quát (`ĐẠT (PASS)` / `CHƯA ĐẠT (FAIL)`)** kèm thống kê `Critical / Major / Minor` theo mẫu [templates/review-report-template.md](./templates/review-report-template.md).
 2. **Bảng Tóm tắt Độ phủ Truy vết** trích xuất từ [scripts/audit_spec_traceability.py](./scripts/audit_spec_traceability.py).
 3. **Danh mục Lỗi Ưu tiên (`REV-xx`)** kèm hướng khắc phục cụ thể và checklist tái thẩm định.

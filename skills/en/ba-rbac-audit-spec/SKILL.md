@@ -39,12 +39,12 @@ Before authoring governance specifications, check upstream BRD/SRS artifacts for
 3. **High-Risk / Financial Actions:** Credit limit overrides, manual KYC approvals, refunds/reversals, account freeze/unfreeze, bulk PII exports, and role assignments.
 4. **Notification Channels & Compliance Retention:** Contracted providers (APNs/FCM, Zalo ZNS, Brandname SMS, SES) and statutory audit retention period (5 years, 7 years, or 10 years per SBV/PCI-DSS/SOX).
 
-**Zero-Hallucination Rule:** Never assume a role is allowed to self-approve financial changes, and never invent SMS/ZNS cost routing or legal retention periods. Use [assets/rbac-notification-audit-template.md](./assets/rbac-notification-audit-template.md) and flag unconfirmed thresholds or role mappings with `[TO BE CONFIRMED]`.
+**Zero-Hallucination Rule:** Never assume a role is allowed to self-approve financial changes, and never invent SMS/ZNS cost routing or legal retention periods. Use [templates/rbac-notification-audit-template.md](./templates/rbac-notification-audit-template.md) and flag unconfirmed thresholds or role mappings with `[TO BE CONFIRMED]`.
 
 ## Workflow
 
 1. **Construct the RBAC + ABAC Permission Matrix:**
-   - Start from [assets/rbac-notification-audit-template.md](./assets/rbac-notification-audit-template.md) and apply the least-privilege patterns in [references/rbac-sod-notification-audit.md](./references/rbac-sod-notification-audit.md).
+   - Start from [templates/rbac-notification-audit-template.md](./templates/rbac-notification-audit-template.md) and apply the least-privilege patterns in [references/rbac-sod-notification-audit.md](./references/rbac-sod-notification-audit.md).
    - Map every `Role × Protected Resource` row across **6 atomic actions** (`Create/Initiate`, `Read`, `Update`, `Delete`, `Approve/Authorize`, `Export`) plus an explicit **ABAC Data Scope** column (`Own Record`, `Assigned Branch`, `Assigned Tenant`, `Global Masked`, `Global Unmasked`).
    - Why: Pure RBAC without ABAC scope causes Broken Object Level Authorization (`BOLA / OWASP API1`), letting Branch A staff view or edit Branch B customer records.
 
@@ -67,6 +67,8 @@ Before authoring governance specifications, check upstream BRD/SRS artifacts for
 5. **Run Deterministic SoD & Governance Validation:**
    - Execute [scripts/validate_rbac_matrix.py](./scripts/validate_rbac_matrix.py) against the specification file to catch any role row combining `Create/Initiate` + `Approve/Authorize` on sensitive resources, missing `EVT-xx` fallback channels, or unmasked PII in audit logs.
 
+- **Static Config / Schema (`assets/`):** [audit-log-schema.json](./assets/audit-log-schema.json) — JSON Schema for immutable WORM Audit Log & 4-eyes SoD rule.
+
 ## Anti-Patterns & Guardrails
 - **NEVER grant a single human role both `Create/Initiate` AND `Approve/Authorize` on financial, KYC, or privilege-management resources** (violates 4-Eyes SoD).
 - **NEVER grant `SYSTEM_ADMIN` unrestricted access to approve business payouts or view unmasked customer PII** without break-glass approval and security alerts.
@@ -75,7 +77,7 @@ Before authoring governance specifications, check upstream BRD/SRS artifacts for
 - **NEVER send PII or full account balances in lock-screen Push Notification titles:** Keep push previews generic and require authenticated app unlock for full details.
 
 ## Expected Deliverables
-1. **RBAC/ABAC, SoD, Notification & Audit Specification** adhering to [assets/rbac-notification-audit-template.md](./assets/rbac-notification-audit-template.md) and passing [scripts/validate_rbac_matrix.py](./scripts/validate_rbac_matrix.py).
+1. **RBAC/ABAC, SoD, Notification & Audit Specification** adhering to [templates/rbac-notification-audit-template.md](./templates/rbac-notification-audit-template.md) and passing [scripts/validate_rbac_matrix.py](./scripts/validate_rbac_matrix.py).
 2. **SoD Exception / Break-Glass Register & `[TO BE CONFIRMED]` Governance Questions**.
 3. **Downstream Handoff:**
    - UI button visibility, disabled tooltips & PII reveal modals → `ba-screen-ui-spec`

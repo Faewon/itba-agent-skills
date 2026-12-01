@@ -32,7 +32,7 @@ Before designing the ERD and Data Dictionary, verify:
 2. **Financial, Regulatory & PII Constraints** (currencies, precision scale, PII columns requiring encryption at rest, audit retention).
 3. **Deletion & Mutability Policy** (soft-deletable master records vs. immutable append-only financial/audit tables).
 
-If cardinality thresholds, retention periods, or encryption standards are missing, scaffold the schema using [assets/erd-template.puml](./assets/erd-template.puml) and [assets/data-dictionary-template.md](./assets/data-dictionary-template.md), marking unconfirmed constraints as `[TO BE CONFIRMED]`—**never guess business cardinality or silently allow `FLOAT` on money**.
+If cardinality thresholds, retention periods, or encryption standards are missing, scaffold the schema using [templates/erd-template.puml](./templates/erd-template.puml) and [templates/data-dictionary-template.md](./templates/data-dictionary-template.md), marking unconfirmed constraints as `[TO BE CONFIRMED]`—**never guess business cardinality or silently allow `FLOAT` on money**.
 
 ## Workflow
 
@@ -48,7 +48,7 @@ If cardinality thresholds, retention periods, or encryption standards are missin
    - Review the complete banking schema in [references/worked-example-ekyc-erd.md](./references/worked-example-ekyc-erd.md).
 
 3. **Author the Companion Data Dictionary:**
-   - Populate [assets/data-dictionary-template.md](./assets/data-dictionary-template.md) documenting `Column`, `SQL Type`, `Key/Index`, `Nullable`, `Default`, `Allowed Values / FK Target`, `PII Security Class`, and `Business Rule Mapping`.
+   - Populate [templates/data-dictionary-template.md](./templates/data-dictionary-template.md) documenting `Column`, `SQL Type`, `Key/Index`, `Nullable`, `Default`, `Allowed Values / FK Target`, `PII Security Class`, and `Business Rule Mapping`.
 
 4. **Self-Healing ERD Validation Loop:**
    - Save the PlantUML diagram to a `.puml` file and run [scripts/validate_erd_puml.py](./scripts/validate_erd_puml.py):
@@ -56,6 +56,8 @@ If cardinality thresholds, retention periods, or encryption standards are missin
      python3 scripts/validate_erd_puml.py <path-to-erd.puml>
      ```
    - Fix any missing PK, undeclared relationship endpoint, orphan entity, unresolved `M:N` connector, or `FLOAT`/`DOUBLE` monetary column until exit code `0`.
+
+- **Static Config / Schema (`assets/`):** [sql-type-mapping.json](./assets/sql-type-mapping.json) — Cross-DBMS SQL type matrix & PII encryption config.
 
 ## Anti-Patterns & Guardrails
 - **NEVER use `FLOAT`, `REAL`, or `DOUBLE` on monetary columns** (`amount`, `balance`, `fee`, `price`, `total`)—always use `DECIMAL(19,4)`.
@@ -65,6 +67,6 @@ If cardinality thresholds, retention periods, or encryption standards are missin
 - **NEVER omit Foreign Key indexes** on high-volume child tables (`transactions`, `order_items`, `audit_logs`).
 
 ## Expected Deliverables
-1. **Validated PlantUML Crow's Foot ERD (`.puml`)** structured from [assets/erd-template.puml](./assets/erd-template.puml) and passing [scripts/validate_erd_puml.py](./scripts/validate_erd_puml.py).
-2. **Enterprise Data Dictionary (`.md`)** structured from [assets/data-dictionary-template.md](./assets/data-dictionary-template.md) with `[TO BE CONFIRMED]` flags for open retention/PII rules.
+1. **Validated PlantUML Crow's Foot ERD (`.puml`)** structured from [templates/erd-template.puml](./templates/erd-template.puml) and passing [scripts/validate_erd_puml.py](./scripts/validate_erd_puml.py).
+2. **Enterprise Data Dictionary (`.md`)** structured from [templates/data-dictionary-template.md](./templates/data-dictionary-template.md) with `[TO BE CONFIRMED]` flags for open retention/PII rules.
 3. **Next Step Handoff:** Feed entities and column specs into `ba-api-integration-spec`, `ba-sql-analytics-report`, or `ba-data-migration-cutover`.

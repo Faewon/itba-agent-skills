@@ -8,11 +8,14 @@ LANG_CODE="en"
 TARGET="antigravity"
 MODE=""
 WORKSPACE_PATH=""
+SKILLS_FILTER=""
+LIST_ONLY="false"
 
 usage() {
   echo "Usage:"
-  echo "  $0 [--lang en|vi] [--target antigravity|claude|cursor|copilot|codex|windsurf|all] --global"
-  echo "  $0 [--lang en|vi] [--target antigravity|claude|cursor|copilot|codex|windsurf|all] --workspace /path/to/project"
+  echo "  $0 [--lang en|vi] --list"
+  echo "  $0 [--lang en|vi] [--target antigravity|claude|cursor|copilot|codex|windsurf|all] [--skill name1,name2] --global"
+  echo "  $0 [--lang en|vi] [--target antigravity|claude|cursor|copilot|codex|windsurf|all] [--skill name1,name2] --workspace /path/to/project"
   exit 1
 }
 
@@ -28,6 +31,15 @@ while [[ $# -gt 0 ]]; do
       TARGET="$2"
       shift 2
       ;;
+    --skill|--skills)
+      [[ $# -ge 2 ]] || usage
+      SKILLS_FILTER="$2"
+      shift 2
+      ;;
+    --list)
+      LIST_ONLY="true"
+      shift
+      ;;
     --global)
       MODE="global"
       shift
@@ -38,6 +50,9 @@ while [[ $# -gt 0 ]]; do
       WORKSPACE_PATH="$2"
       shift 2
       ;;
+    -h|--help)
+      usage
+      ;;
     *)
       usage
       ;;
@@ -45,8 +60,20 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ "$LANG_CODE" != "en" && "$LANG_CODE" != "vi" ]]; then
-  echo "Error: --lang must be 'en' or 'vi'."
+  echo "Error: --lang must be 'en' or 'vi'." >&2
   exit 1
+fi
+
+SRC_SKILLS="$REPO_ROOT/skills/$LANG_CODE"
+
+if [[ "$LIST_ONLY" == "true" ]]; then
+  echo "Available ITBA Agent Skills ($LANG_CODE):"
+  for skill_path in "$SRC_SKILLS"/*; do
+    if [[ -d "$skill_path" && -f "$skill_path/SKILL.md" ]]; then
+      echo "  - $(basename "$skill_path")"
+    fi
+  done
+  exit 0
 fi
 
 if [[ -z "$MODE" ]]; then
@@ -78,6 +105,27 @@ resolve_dest() {
   fi
 }
 
+SELECTED_PATHS=()
+if [[ -n "$SKILLS_FILTER" ]]; then
+  IFS=',' read -r -a REQUESTED <<< "$SKILLS_FILTER"
+  for req in "${REQUESTED[@]}"; do
+    trimmed="${req// /}"
+    [[ -n "$trimmed" ]] || continue
+    cand="$SRC_SKILLS/$trimmed"
+    if [[ ! -d "$cand" || ! -f "$cand/SKILL.md" ]]; then
+      echo "Error: skill '$trimmed' not found in $SRC_SKILLS (use --list to view available skills)." >&2
+      exit 1
+    fi
+    SELECTED_PATHS+=("$cand")
+  done
+else
+  for skill_path in "$SRC_SKILLS"/*; do
+    if [[ -d "$skill_path" && -f "$skill_path/SKILL.md" ]]; then
+      SELECTED_PATHS+=("$skill_path")
+    fi
+  done
+fi
+
 TARGETS=()
 if [[ "$TARGET" == "all" ]]; then
   TARGETS=(antigravity claude cursor copilot codex windsurf)
@@ -85,19 +133,15 @@ else
   TARGETS=("$TARGET")
 fi
 
-SRC_SKILLS="$REPO_ROOT/skills/$LANG_CODE"
-
 for t in "${TARGETS[@]}"; do
   DEST="$(resolve_dest "$t")"
   mkdir -p "$DEST"
   count=0
-  for skill_path in "$SRC_SKILLS"/*; do
-    if [[ -d "$skill_path" && -f "$skill_path/SKILL.md" ]]; then
-      skill_name="$(basename "$skill_path")"
-      rm -rf "$DEST/$skill_name"
-      cp -r "$skill_path" "$DEST/$skill_name"
-      count=$((count + 1))
-    fi
+  for skill_path in "${SELECTED_PATHS[@]}"; do
+    skill_name="$(basename "$skill_path")"
+    rm -rf "$DEST/$skill_name"
+    cp -r "$skill_path" "$DEST/$skill_name"
+    count=$((count + 1))
   done
-  echo "Installed [$LANG_CODE -> $t]: $count skills -> $DEST"
+  echo "Installed [$LANG_CODE -> $t]: $count skill(s) -> $DEST"
 done

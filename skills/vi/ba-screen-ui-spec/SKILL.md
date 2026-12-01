@@ -36,12 +36,12 @@ Trước khi biên soạn `SCR-xx`, kiểm tra các thông tin đầu vào từ 
 3. **Ràng buộc dữ liệu nghiệp vụ:** Giới hạn ký tự, chuẩn định dạng CCCD / số tài khoản / số điện thoại, quy tắc định dạng tiền tệ, che giấu thông tin nhạy cảm (PII) và ngôn ngữ hiển thị.
 4. **Quy tắc cho phép sửa theo trạng thái & vai trò:** Trường nào bị khóa sau khi gửi duyệt hoặc chỉ hiển thị cho cấp phê duyệt.
 
-**Nguyên tắc Không Bịa Đặt:** Không tự ý đặt quy tắc regex pháp lý (mã số thuế, số tài khoản chuyên biệt) hoặc câu chữ cam kết pháp lý khi chưa có căn cứ. Sử dụng khung [assets/screen-spec-template.md](./assets/screen-spec-template.md) và đánh dấu `[CẦN XÁC NHẬN]` tại mọi quy tắc hoặc nội dung thông báo cần PO/Pháp chế chốt.
+**Nguyên tắc Không Bịa Đặt:** Không tự ý đặt quy tắc regex pháp lý (mã số thuế, số tài khoản chuyên biệt) hoặc câu chữ cam kết pháp lý khi chưa có căn cứ. Sử dụng khung [templates/screen-spec-template.md](./templates/screen-spec-template.md) và đánh dấu `[CẦN XÁC NHẬN]` tại mọi quy tắc hoặc nội dung thông báo cần PO/Pháp chế chốt.
 
 ## Quy trình Thực hiện (Workflow)
 
 1. **Định danh `SCR-xx` & Vẽ Bố cục Wireframe ASCII Cấu trúc:**
-   - Khởi tạo từ [assets/screen-spec-template.md](./assets/screen-spec-template.md) kết hợp bộ quy chuẩn kỹ thuật tại [references/ui-validation-states-rules.md](./references/ui-validation-states-rules.md).
+   - Khởi tạo từ [templates/screen-spec-template.md](./templates/screen-spec-template.md) kết hợp bộ quy chuẩn kỹ thuật tại [references/ui-validation-states-rules.md](./references/ui-validation-states-rules.md).
    - Phác thảo **Wireframe hộp ASCII / Markdown** đánh dấu rõ từng vùng hiển thị (`Header`, `Thanh tiến trình`, `Vùng biểu mẫu`, `Thanh nút bấm cố định`, `Popup/Drawer`) kèm nhãn neo `[FLD-xx]` và `[BTN-xx]`.
    - Lý do kỹ thuật: Thiết kế Figma thường chỉ vẽ trạng thái đẹp nhất (Happy Path); sơ đồ neo mã `[FLD-xx]` dạng văn bản giúp đối chiếu 1:1 với bảng kiểm tra dữ liệu và dễ dàng kiểm soát thay đổi qua Git.
 
@@ -68,6 +68,8 @@ Trước khi biên soạn `SCR-xx`, kiểm tra các thông tin đầu vào từ 
 5. **Chạy Kiểm định Đặc tả Màn hình Tự động:**
    - Thực thi [scripts/validate_screen_spec.py](./scripts/validate_screen_spec.py) trên tệp đặc tả để kiểm tra mã `SCR-xx`, độ phủ 5 trạng thái UI, cấu trúc bảng kiểm tra trường và cơ chế chống bấm đúp.
 
+- **Cấu hình / Schema tĩnh (`assets/`):** [field-validation-presets.json](./assets/field-validation-presets.json) — Bộ cấu hình sẵn Regex, mặt nạ che PII & 5 trạng thái UI chuẩn.
+
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **TUYỆT ĐỐI KHÔNG chỉ mô tả trạng thái thành công (Happy Path):** Bỏ sót trạng thái `Empty`, `Loading`, `Error` hoặc `Read-Only` là nguyên nhân hàng đầu gây lỗi giao diện trên Production.
 - **TUYỆT ĐỐI KHÔNG viết thông báo lỗi chung chung kiểu `"Dữ liệu không hợp lệ"`:** Câu báo lỗi phải chỉ rõ cách sửa (ví dụ: *"Vui lòng nhập số CCCD gồm đúng 12 chữ số"*).
@@ -76,7 +78,7 @@ Trước khi biên soạn `SCR-xx`, kiểm tra các thông tin đầu vào từ 
 - **TUYỆT ĐỐI KHÔNG hiển thị lộ thiên toàn bộ dữ liệu PII trên màn hình vận hành:** Phải che số CCCD (`********1234`), số thẻ, số điện thoại mặc định và ghi Audit Log nếu nhân viên bấm xem chi tiết.
 
 ## Sản phẩm Đầu ra Kỳ vọng (Expected Deliverables)
-1. **Tài liệu Đặc tả Màn hình (`SCR-xx`)** tuân thủ mẫu [assets/screen-spec-template.md](./assets/screen-spec-template.md) và vượt qua kiểm định [scripts/validate_screen_spec.py](./scripts/validate_screen_spec.py).
+1. **Tài liệu Đặc tả Màn hình (`SCR-xx`)** tuân thủ mẫu [templates/screen-spec-template.md](./templates/screen-spec-template.md) và vượt qua kiểm định [scripts/validate_screen_spec.py](./scripts/validate_screen_spec.py).
 2. **Danh sách Nội dung Giao diện / Quy tắc Chờ Xác nhận (`[CẦN XÁC NHẬN]`)**.
 3. **Bàn giao Hạ nguồn:**
    - Đồng bộ hợp đồng dữ liệu & mã lỗi HTTP → `ba-api-integration-spec`

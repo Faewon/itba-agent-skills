@@ -36,12 +36,12 @@ Before specifying `SCR-xx` screens, inspect upstream artifacts for:
 3. **Domain Field Constraints:** Official character limits, National ID / IBAN / phone formats, currency input formatting, PII masking rules, and localization languages.
 4. **Role & Editability Rules:** Which fields lock after approval or depend on user permission scope.
 
-**Zero-Hallucination Rule:** Never invent regulatory regex rules (e.g., tax codes, bank account lengths) or legal consent copy when unverified. Build the full specification using [assets/screen-spec-template.md](./assets/screen-spec-template.md) and tag uncertain rules or copy strings as `[TO BE CONFIRMED]`.
+**Zero-Hallucination Rule:** Never invent regulatory regex rules (e.g., tax codes, bank account lengths) or legal consent copy when unverified. Build the full specification using [templates/screen-spec-template.md](./templates/screen-spec-template.md) and tag uncertain rules or copy strings as `[TO BE CONFIRMED]`.
 
 ## Workflow
 
 1. **Assign `SCR-xx` Metadata & Render Structural ASCII Wireframe:**
-   - Initialize from [assets/screen-spec-template.md](./assets/screen-spec-template.md) and follow the engineering standards in [references/ui-validation-states-rules.md](./references/ui-validation-states-rules.md).
+   - Initialize from [templates/screen-spec-template.md](./templates/screen-spec-template.md) and follow the engineering standards in [references/ui-validation-states-rules.md](./references/ui-validation-states-rules.md).
    - Draw a clean **ASCII / Markdown Box Wireframe** labeling every visual zone (`Header`, `Stepper`, `Form Body`, `Sticky CTA Bar`, `Modal/Drawer`) with `[FLD-xx]` and `[BTN-xx]` anchors.
    - Why: Figma mockups show only the "happy populated screen" at a single resolution; text-based structural anchors bind visual components 1:1 to validation and API rows in Git-diffable Markdown.
 
@@ -68,6 +68,8 @@ Before specifying `SCR-xx` screens, inspect upstream artifacts for:
 5. **Validate Screen Spec Completeness:**
    - Run [scripts/validate_screen_spec.py](./scripts/validate_screen_spec.py) on the generated Markdown file to verify `SCR-xx` identifiers, all 5 UI states, mandatory Field Validation Matrix columns, and Button/Action bindings.
 
+- **Static Config / Schema (`assets/`):** [field-validation-presets.json](./assets/field-validation-presets.json) — Reusable UI field regex, mask & 5-state presets config.
+
 ## Anti-Patterns & Guardrails
 - **NEVER ship a "Happy-Path Only" screen spec:** Omitting `Empty`, `Loading`, `Error`, or `Disabled/Read-Only` states forces frontend developers to improvise UX during bug triage.
 - **NEVER write `"Invalid input"` as an inline error message:** Write actionable, field-specific copy (e.g., *"Enter a valid 12-digit Citizen ID number"*).
@@ -76,7 +78,7 @@ Before specifying `SCR-xx` screens, inspect upstream artifacts for:
 - **NEVER display unmasked sensitive PII by default on Ops screens:** Mask National IDs (`********1234`), cards (`4111 **** **** 1234`), and phones unless an audited *"Reveal"* action is triggered.
 
 ## Expected Deliverables
-1. **Screen Specification Document (`SCR-xx`)** adhering to [assets/screen-spec-template.md](./assets/screen-spec-template.md) and passing [scripts/validate_screen_spec.py](./scripts/validate_screen_spec.py).
+1. **Screen Specification Document (`SCR-xx`)** adhering to [templates/screen-spec-template.md](./templates/screen-spec-template.md) and passing [scripts/validate_screen_spec.py](./scripts/validate_screen_spec.py).
 2. **Traceability & Open UX Copy Log (`[TO BE CONFIRMED]`)**.
 3. **Downstream Handoff:**
    - Backend endpoint payload & error code alignment → `ba-api-integration-spec`

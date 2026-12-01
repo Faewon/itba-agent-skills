@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.5.0",
+  "error_envelope_format": "RFC-7807 / Standard JSON {error_code, message, correlation_id, details}",
+  "idempotency_header": {
+    "name": "Idempotency-Key",
+    "format": "UUIDv4",
+    "ttl_hours": 24,
+    "conflict_status": 409
+  },
+  "webhook_security": {
+    "signature_header": "X-Signature-256",
+    "algorithm": "HMAC-SHA256",
+    "max_replay_skew_seconds": 300
+  },
+  "standard_status_codes": [
+    {
+      "http": 400,
+      "code": "ERR_VALIDATION_SCHEMA",
+      "retryable": false
+    },
+    {
+      "http": 401,
+      "code": "ERR_AUTH_TOKEN_EXPIRED",
+      "retryable": false
+    },
+    {
+      "http": 403,
+      "code": "ERR_SOD_OR_RBAC_DENIED",
+      "retryable": false
+    },
+    {
+      "http": 404,
+      "code": "ERR_RESOURCE_NOT_FOUND",
+      "retryable": false
+    },
+    {
+      "http": 409,
+      "code": "ERR_IDEMPOTENCY_CONFLICT",
+      "retryable": false
+    },
+    {
+      "http": 422,
+      "code": "ERR_BUSINESS_RULE_BR",
+      "retryable": false
+    },
+    {
+      "http": 429,
+      "code": "ERR_RATE_LIMIT_EXCEEDED",
+      "retryable": true
+    },
+    {
+      "http": 504,
+      "code": "ERR_UPSTREAM_TIMEOUT",
+      "retryable": true
+    }
+  ]
+}
