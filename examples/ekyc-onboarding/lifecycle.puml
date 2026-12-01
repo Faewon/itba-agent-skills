@@ -1,0 +1,16 @@
+@startuml
+[*] --> Draft : start_onboarding
+Draft --> PendingOTP : submit_phone
+PendingOTP --> Draft : otp_expired [retries < 3]
+PendingOTP --> Expired : otp_timeout
+PendingOTP --> PendingEKYC : otp_verified
+PendingEKYC --> AutoApproved : ocr_and_liveness_pass
+PendingEKYC --> PendingOpsReview : manual_review_flagged
+PendingOpsReview --> Approved : ops_approve [approver != verifier]
+PendingOpsReview --> Rejected : ops_reject [reason_selected]
+AutoApproved --> Active : activate_account
+Approved --> Active : activate_account
+Active --> [*]
+Rejected --> [*]
+Expired --> [*]
+@enduml

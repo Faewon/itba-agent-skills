@@ -1,6 +1,6 @@
 {
   "name": "itba-agent-skills",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "standard": "agentskills.io",
   "description": "Bilingual (EN/VI) Agent Skills suite & offline BM25 knowledge engine for IT Business Analysts (ITBA) and Business Analysts (BA).",
   "license": "MIT",
@@ -31,6 +31,7 @@
     "validate_data": "scripts/validate_data.py",
     "validate_state_puml": "scripts/validate_state_puml.py",
     "validate_drawio_xml": "scripts/validate_drawio_xml.py",
+    "audit_spec_traceability": "scripts/audit_spec_traceability.py",
     "install": "scripts/install.sh"
   }
 }

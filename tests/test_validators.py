@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from audit_spec_traceability import audit_traceability, collect_md_files  # noqa: E402
 from validate_drawio_xml import validate_drawio_xml_text  # noqa: E402
 from validate_state_puml import audit_state_puml_text  # noqa: E402
 
@@ -88,6 +89,22 @@ class TestDrawioXmlValidator(unittest.TestCase):
         joined = "\n".join(errs)
         self.assertIn("missing '<mxGeometry>'", joined)
         self.assertIn("non-existent target='missing_node'", joined)
+
+
+class TestEndToEndShowcaseAndTraceability(unittest.TestCase):
+    def test_ekyc_showcase_passes_all_three_auditors(self) -> None:
+        showcase = ROOT / "examples" / "ekyc-onboarding"
+        puml_errs = audit_state_puml_text((showcase / "lifecycle.puml").read_text(encoding="utf-8"))
+        self.assertEqual(puml_errs, [])
+
+        xml_errs = validate_drawio_xml_text((showcase / "process.drawio").read_text(encoding="utf-8"))
+        self.assertEqual(xml_errs, [])
+
+        md_files = collect_md_files([str(showcase)])
+        summary, trace_errs = audit_traceability(md_files, allow_tbc=False)
+        self.assertEqual(trace_errs, [])
+        self.assertEqual(summary["orphan_fr"], [])
+        self.assertEqual(summary["tbc_count"], 0)
 
 
 if __name__ == "__main__":

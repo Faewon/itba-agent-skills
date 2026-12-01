@@ -76,24 +76,29 @@ def build_blueprint(query: str, project_name: str | None = None) -> tuple[str, s
     ascii_lines.append(pad("  QUANTIFIED NFR TARGETS:"))
     for hit in nfr_hits:
         r = hit["data"]
-        for ln in textwrap.wrap(f"[{r['id']} {r['category']}] {r['quantified_target']}", width=W - 11):
-            ascii_lines.append(pad(f"     - {ln}"))
+        wrapped = textwrap.wrap(f"[{r['id']} {r['category']}] {r['quantified_target']}", width=W - 11)
+        for i, ln in enumerate(wrapped):
+            prefix = "     - " if i == 0 else "       "
+            ascii_lines.append(pad(f"{prefix}{ln}"))
     ascii_lines.append(pad(""))
 
     ascii_lines.append(pad("  ANTI-PATTERNS TO AVOID:"))
-    for ln in textwrap.wrap(f"[DOMAIN] {dom['domain_anti_patterns']}", width=W - 11):
-        ascii_lines.append(pad(f"     x {ln}"))
+    for i, ln in enumerate(textwrap.wrap(f"[DOMAIN] {dom['domain_anti_patterns']}", width=W - 11)):
+        prefix = "     x " if i == 0 else "       "
+        ascii_lines.append(pad(f"{prefix}{ln}"))
     for hit in ap_hits[:3]:
         r = hit["data"]
-        for ln in textwrap.wrap(f"[{r['id']}] {r['anti_pattern']}", width=W - 11):
-            ascii_lines.append(pad(f"     x {ln}"))
+        for i, ln in enumerate(textwrap.wrap(f"[{r['id']}] {r['anti_pattern']}", width=W - 11)):
+            prefix = "     x " if i == 0 else "       "
+            ascii_lines.append(pad(f"{prefix}{ln}"))
     ascii_lines.append(pad(""))
 
     ascii_lines.append(pad("  PRE-DELIVERY QUALITY GATES:"))
     for hit in rev_hits[:5]:
         r = hit["data"]
-        for ln in textwrap.wrap(f"[ ] ({r['severity']}) {r['check_rule']}", width=W - 11):
-            ascii_lines.append(pad(f"     {ln}"))
+        for i, ln in enumerate(textwrap.wrap(f"({r['severity']}) {r['check_rule']}", width=W - 14)):
+            prefix = "     [ ] " if i == 0 else "         "
+            ascii_lines.append(pad(f"{prefix}{ln}"))
     ascii_lines.append(pad(""))
     ascii_lines.append(border)
 
