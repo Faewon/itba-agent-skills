@@ -1,60 +1,77 @@
-# ITBA Agent Skills (`itba-agent-skills`)
+# itba-agent-skills
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Language:** **English** | [Tiếng Việt](README.vi.md)
 
-**An open-standard [`agentskills.io`](https://agentskills.io) Agent Skills suite for IT Business Analysts (ITBA) & Business Analysts (BA)** — packaging the end-to-end business analysis lifecycle (discovery, elicitation, requirements engineering, UML/BPMN modeling, and cross-artifact auditing) into modular, reusable skills compatible with **Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **OpenAI Codex**, and **Gemini CLI**.
+Bilingual (English and Vietnamese) Agent Skills for IT Business Analysts (ITBA) and Business Analysts (BA) packaged in the open `agentskills.io` `SKILL.md` format. Each skill pairs step-by-step analysis rules with anti-hallucination guardrails (`[TO BE CONFIRMED]`), checklists, templates, and worked examples so AI coding agents produce consistent BA artifacts.
 
----
+## Requirements
 
-## Core Design Principles
+- `bash` (to run `scripts/install.sh`)
+- Python 3.10+ (standard library only, to run `scripts/validate_skills.py`)
+- An agent harness that loads `SKILL.md` directories (e.g., Antigravity, Gemini CLI, Claude Code, Cursor, GitHub Copilot, or OpenAI Codex)
 
-1. **Atomic Chained Workflow:** One skill per BA discipline, connected by standardized inputs, outputs, and stage **Quality Gates**.
-2. **Anti-Hallucination & Socratic Guardrails:** Missing facts are always flagged `[TO BE CONFIRMED]` and collected into Open Questions (`OQ-xx`) instead of letting the AI invent business rules.
-3. **Production-Ready References (`references/` & `assets/`):** Each skill bundles actionable checklists, templates, domain guardrails (Banking/FinTech, SaaS, Healthcare), and worked examples for consistent, review-ready output.
-4. **Deterministic Python Validation (`scripts/`):** Automated validation for skill schemas, EN/VI parity, PlantUML state graphs, and requirements traceability (`BR ↔ FR ↔ UC`).
-5. **Dual-Language Distribution (`skills/en/` & `skills/vi/`):** Full native-quality English and Vietnamese editions maintained in lockstep.
+## Installation
 
----
-
-## Skill Catalog (English & Vietnamese)
-
-```mermaid
-flowchart LR
-    S1["1. ba-stakeholder-scope"] --> S2["2. ba-meeting-minutes"]
-    S2 --> S3["3. ba-gap-ooa"]
-    S3 --> S4["4. ba-brd-writer"]
-    S4 --> S5["5. ba-user-story"]
-    S4 --> S6["6. ba-bpmn-architect"]
-    S4 --> S7["7. ba-uml-state-activity"]
-    S4 --> S8["8. ba-usecase-spec"]
-    S5 & S6 & S7 & S8 --> S9["9. ba-spec-reviewer"]
-```
-
-| Stage | Skill | English (`skills/en/`) | Tiếng Việt (`skills/vi/`) | Status |
-| :--- | :--- | :--- | :--- | :---: |
-| **1. Discovery** | `ba-stakeholder-scope` | [EN SKILL](skills/en/ba-stakeholder-scope/SKILL.md) | [VI SKILL](skills/vi/ba-stakeholder-scope/SKILL.md) | ✅ Ready |
-| **1. Discovery** | `ba-meeting-minutes` | [EN SKILL](skills/en/ba-meeting-minutes/SKILL.md) | [VI SKILL](skills/vi/ba-meeting-minutes/SKILL.md) | ✅ Ready |
-| **2. Analysis** | `ba-brd-writer` | [EN SKILL](skills/en/ba-brd-writer/SKILL.md) | [VI SKILL](skills/vi/ba-brd-writer/SKILL.md) | ✅ Ready |
-| **2. Analysis** | `ba-gap-ooa` | Planned | Planned | 🔜 Next |
-| **3. Modeling** | `ba-bpmn-architect` | Planned | Planned | 🔜 Next |
-| **3. Modeling** | `ba-uml-state-activity` | Planned | Planned | 🔜 Next |
-| **3. Modeling** | `ba-usecase-spec` | Planned | Planned | 🔜 Next |
-| **4. Backlog & QA** | `ba-user-story` | Planned | Planned | 🔜 Next |
-| **4. Backlog & QA** | `ba-spec-reviewer` | Planned | Planned | 🔜 Next |
-
----
-
-## Quick Installation & Validation
+Clone the repository and install either the English (`en`, default) or Vietnamese (`vi`) edition:
 
 ```bash
-# Install English skills globally (~/.gemini/config/skills/)
+git clone https://github.com/Faewon/itba-agent-skills.git
+cd itba-agent-skills
+
+# Install English skills globally into ~/.gemini/config/skills/
 ./scripts/install.sh --lang en --global
 
-# Or install Vietnamese skills into a specific project (.agents/skills/)
+# Or install Vietnamese skills into a project workspace (<project>/.agents/skills/)
 ./scripts/install.sh --lang vi --workspace /path/to/your-project
+```
 
-# Validate all EN & VI skills + parity check
+> **Note:** `scripts/install.sh` replaces any existing skill directory in the destination that shares the same name.
+
+## Quick start
+
+After installing, prompt your AI agent with raw project context and let it activate the matching skill:
+
+```text
+Analyze stakeholders and define In-Scope vs. Out-of-Scope (App vs. Ops Portal)
+for our online eKYC account opening project.
+```
+
+To convert raw meeting notes into structured minutes and a client confirmation email:
+
+```text
+Create meeting minutes and a confirmation email from these raw discovery notes:
+- Discovery call, Medi Clinic, Nov 15, 9:00-10:00 (Lan - Manager, Tu - IT, Hung - BA)
+- Phase 1: Web only, Mobile App later
+- Online prepayment: Lan undecided
+- Tu to check SMS reminder cost by Nov 20; Hung to send draft BRD by Nov 25
+```
+
+## What it does
+
+Both `skills/en/` and `skills/vi/` ship the same set of atomic skills in lockstep:
+
+| Skill | Purpose | Included references & assets | EN | VI |
+| :--- | :--- | :--- | :---: | :---: |
+| `ba-stakeholder-scope` | Power–Interest Matrix (4 quadrants), 10-column Stakeholder Register, and App vs. Ops Portal scope boundaries | 10-column spec, eKYC worked example | [EN](skills/en/ba-stakeholder-scope/SKILL.md) | [VI](skills/vi/ba-stakeholder-scope/SKILL.md) |
+| `ba-meeting-minutes` | Structured elicitation MoM separating confirmed decisions (`DEC-xx`), action items, open questions (`OQ-xx`), and confirmation email | MoM & email template, clinic booking worked example | [EN](skills/en/ba-meeting-minutes/SKILL.md) | [VI](skills/vi/ba-meeting-minutes/SKILL.md) |
+| `ba-brd-writer` | Traceable BRD (`BR-xx`, `FR-xx`, `NFR-xx`), MoSCoW prioritization, quantified NFRs, and Security/Data Integrity pushback gates | BRD template, NFR/MoSCoW guide, Banking/SaaS/Healthcare guardrails | [EN](skills/en/ba-brd-writer/SKILL.md) | [VI](skills/vi/ba-brd-writer/SKILL.md) |
+
+## Documentation
+
+- [Methodology, ID conventions & Quality Gates (EN)](docs/en/METHODOLOGY.md)
+- [Quy chuẩn ITBA, mã định danh & Quality Gates (VI)](docs/vi/METHODOLOGY.md)
+- [Tài liệu tiếng Việt (`README.vi.md`)](README.vi.md)
+
+## Testing
+
+Validate YAML frontmatter, Progressive Disclosure line limits (`<= 500` lines), Anti-Patterns sections, relative reference links, and `en` ↔ `vi` parity:
+
+```bash
 python3 scripts/validate_skills.py
 ```
 
-Read the full ID conventions and stage quality gates in [`docs/en/METHODOLOGY.md`](docs/en/METHODOLOGY.md).
+## License
+
+MIT License — see [LICENSE](LICENSE).

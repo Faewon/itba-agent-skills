@@ -1,60 +1,77 @@
-# ITBA Agent Skills (`itba-agent-skills`)
+# itba-agent-skills
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Ngôn ngữ:** [English](README.md) | **Tiếng Việt**
 
-**Bộ Agent Skills chuẩn mở [`agentskills.io`](https://agentskills.io) dành cho IT Business Analyst (ITBA) & Business Analyst (BA)** — đóng gói trọn vẹn quy trình phân tích nghiệp vụ từ khảo sát, đặc tả, mô hình hóa đến kiểm chứng chéo thành các module độc lập, tái sử dụng trên **Antigravity**, **Claude Code**, **Cursor**, **GitHub Copilot**, **OpenAI Codex** và **Gemini CLI**.
+Bộ Agent Skills song ngữ (Tiếng Việt và English) dành cho IT Business Analyst (ITBA) và Business Analyst (BA) theo chuẩn mở `agentskills.io` (`SKILL.md`). Mỗi skill kết hợp quy trình phân tích từng bước với quy tắc chống tự bịa (`[CẦN XÁC NHẬN]`), checklist, template và ví dụ mẫu để AI xuất tài liệu BA nhất quán ngay từ bản nháp đầu tiên.
 
----
+## Yêu cầu hệ thống
 
-## Kiến trúc & Nguyên tắc thiết kế
+- `bash` (để chạy `scripts/install.sh`)
+- Python 3.10+ (chỉ dùng thư viện chuẩn, để chạy `scripts/validate_skills.py`)
+- Công cụ AI hỗ trợ nạp thư mục `SKILL.md` (như Antigravity, Gemini CLI, Claude Code, Cursor, GitHub Copilot hoặc OpenAI Codex)
 
-1. **Một Skill — Một nhiệm vụ (Atomic Workflow):** Mỗi skill đảm nhận đúng một mắt xích trong vòng đời ITBA, nối tiếp nhau qua đầu vào/đầu ra chuẩn hóa và có **Quality Gate** trước khi chuyển bước.
-2. **Chống suy diễn nghiệp vụ (Anti-Hallucination Gate):** Mọi thông tin thiếu hoặc chưa được khách hàng chốt đều bắt buộc gắn nhãn `[CẦN XÁC NHẬN]` và gom vào danh sách câu hỏi mở (`OQ-xx`) thay vì tự bịa.
-3. **Tài liệu tham chiếu thực chiến (`references/` & `assets/`):** Mỗi skill đi kèm checklist, bảng mẫu, domain guardrails (Banking/FinTech, SaaS, Healthcare) và ví dụ mẫu đầy đủ để AI cho đầu ra nhất quán ngay từ bản nháp đầu tiên.
-4. **Kiểm chứng tự động bằng Python (`scripts/`):** Kiểm tra cấu trúc skill, đối chiếu đồng bộ 2 bản `en` / `vi`, kiểm tra đồ thị trạng thái PlantUML và độ phủ mã truy vết (`BR ↔ FR ↔ UC`).
-5. **Tách riêng 2 phiên bản (`skills/en/` & `skills/vi/`):** Bản tiếng Anh và bản tiếng Việt độc lập hoàn toàn, cài đặt linh hoạt theo ngôn ngữ dự án.
+## Cài đặt
 
----
-
-## Danh mục Skills (Tiếng Việt & English)
-
-```mermaid
-flowchart LR
-    S1["1. ba-stakeholder-scope"] --> S2["2. ba-meeting-minutes"]
-    S2 --> S3["3. ba-gap-ooa"]
-    S3 --> S4["4. ba-brd-writer"]
-    S4 --> S5["5. ba-user-story"]
-    S4 --> S6["6. ba-bpmn-architect"]
-    S4 --> S7["7. ba-uml-state-activity"]
-    S4 --> S8["8. ba-usecase-spec"]
-    S5 & S6 & S7 & S8 --> S9["9. ba-spec-reviewer"]
-```
-
-| Giai đoạn | Skill | Tiếng Việt (`skills/vi/`) | English (`skills/en/`) | Trạng thái |
-| :--- | :--- | :--- | :--- | :---: |
-| **1. Discovery** | `ba-stakeholder-scope` | [VI SKILL](skills/vi/ba-stakeholder-scope/SKILL.md) | [EN SKILL](skills/en/ba-stakeholder-scope/SKILL.md) | ✅ Sẵn sàng |
-| **1. Discovery** | `ba-meeting-minutes` | [VI SKILL](skills/vi/ba-meeting-minutes/SKILL.md) | [EN SKILL](skills/en/ba-meeting-minutes/SKILL.md) | ✅ Sẵn sàng |
-| **2. Analysis** | `ba-brd-writer` | [VI SKILL](skills/vi/ba-brd-writer/SKILL.md) | [EN SKILL](skills/en/ba-brd-writer/SKILL.md) | ✅ Sẵn sàng |
-| **2. Analysis** | `ba-gap-ooa` | Đang lên kế hoạch | Đang lên kế hoạch | 🔜 Tiếp theo |
-| **3. Modeling** | `ba-bpmn-architect` | Đang lên kế hoạch | Đang lên kế hoạch | 🔜 Tiếp theo |
-| **3. Modeling** | `ba-uml-state-activity` | Đang lên kế hoạch | Đang lên kế hoạch | 🔜 Tiếp theo |
-| **3. Modeling** | `ba-usecase-spec` | Đang lên kế hoạch | Đang lên kế hoạch | 🔜 Tiếp theo |
-| **4. Backlog & QA** | `ba-user-story` | Đang lên kế hoạch | Đang lên kế hoạch | 🔜 Tiếp theo |
-| **4. Backlog & QA** | `ba-spec-reviewer` | Đang lên kế hoạch | Đang lên kế hoạch | 🔜 Tiếp theo |
-
----
-
-## Cài đặt & Kiểm thử nhanh
+Clone repository và cài bản Tiếng Việt (`vi`) hoặc English (`en`, mặc định):
 
 ```bash
+git clone https://github.com/Faewon/itba-agent-skills.git
+cd itba-agent-skills
+
 # Cài bản Tiếng Việt vào global (~/.gemini/config/skills/)
 ./scripts/install.sh --lang vi --global
 
-# Hoặc cài bản English vào thư mục dự án hiện tại (.agents/skills/)
+# Hoặc cài bản English vào một dự án cụ thể (<project>/.agents/skills/)
 ./scripts/install.sh --lang en --workspace /path/to/your-project
+```
 
-# Kiểm tra tính hợp lệ toàn bộ skills EN + VI và kiểm tra đồng bộ
+> **Lưu ý:** `scripts/install.sh` sẽ ghi đè thư mục skill trùng tên đã tồn tại tại thư mục đích.
+
+## Bắt đầu nhanh
+
+Sau khi cài đặt, gửi ngữ cảnh bài toán hoặc ghi chú thô để AI tự kích hoạt skill tương ứng:
+
+```text
+Phân tích Stakeholder theo ma trận Power-Interest, lập bảng Stakeholder Register 10 cột
+và tách phạm vi In-Scope / Out-of-Scope (App vs. Ops Portal) cho dự án mở tài khoản eKYC.
+```
+
+Hoặc chuyển ghi chú họp khảo sát thành biên bản chuẩn kèm email xác nhận:
+
+```text
+Lập biên bản họp và email xác nhận khách hàng từ ghi chú thô sau:
+- Họp khảo sát Phòng khám Medi, 15/11, 9h-10h (chị Lan - QL, anh Tú - IT, Hùng - BA)
+- Chốt: Giai đoạn 1 làm Web, App để sau
+- Thanh toán trước: chị Lan chưa quyết
+- Anh Tú kiểm tra chi phí SMS trước 20/11; Hùng gửi BRD nháp trước 25/11
+```
+
+## Các skill hiện có
+
+Hai thư mục `skills/vi/` và `skills/en/` duy trì đồng bộ 100% cùng bộ skill độc lập:
+
+| Skill | Chức năng chính | Tài liệu tham chiếu & template đi kèm | VI | EN |
+| :--- | :--- | :--- | :---: | :---: |
+| `ba-stakeholder-scope` | Ma trận Power–Interest (4 nhóm), bảng `Stakeholder Register` 10 cột và tách phạm vi App vs. Ops Portal | Quy chuẩn 10 cột, ví dụ mẫu dự án eKYC | [VI](skills/vi/ba-stakeholder-scope/SKILL.md) | [EN](skills/en/ba-stakeholder-scope/SKILL.md) |
+| `ba-meeting-minutes` | Biên bản họp khảo sát tách rõ quyết định (`DEC-xx`), action items, câu hỏi mở (`OQ-xx`) và email xác nhận | Mẫu MoM & email, ví dụ mẫu phòng khám | [VI](skills/vi/ba-meeting-minutes/SKILL.md) | [EN](skills/en/ba-meeting-minutes/SKILL.md) |
+| `ba-brd-writer` | Viết BRD chuẩn mã `BR-xx`, `FR-xx`, `NFR-xx`, ưu tiên MoSCoW, lượng hóa NFR và kiểm soát Bảo mật / Toàn vẹn dữ liệu | Mẫu BRD, chuẩn NFR/MoSCoW, Domain Guardrails (Banking/SaaS/Healthcare) | [VI](skills/vi/ba-brd-writer/SKILL.md) | [EN](skills/en/ba-brd-writer/SKILL.md) |
+
+## Tài liệu
+
+- [Quy chuẩn ITBA, mã định danh & Quality Gates (VI)](docs/vi/METHODOLOGY.md)
+- [Methodology, ID conventions & Quality Gates (EN)](docs/en/METHODOLOGY.md)
+- [English README (`README.md`)](README.md)
+
+## Kiểm thử
+
+Kiểm tra YAML frontmatter, giới hạn độ dài Progressive Disclosure (`<= 500` dòng), mục Anti-Patterns, liên kết nội bộ và đồng bộ `en` ↔ `vi`:
+
+```bash
 python3 scripts/validate_skills.py
 ```
 
-Xem quy ước đặt mã, chuẩn truy vết và Quality Gate tại [`docs/vi/METHODOLOGY.md`](docs/vi/METHODOLOGY.md).
+## Giấy phép
+
+MIT License — xem chi tiết tại [LICENSE](LICENSE).
