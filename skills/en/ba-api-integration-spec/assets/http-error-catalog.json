@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.5.0",
+  "schema_version": "1.0.0",
   "error_envelope_format": "RFC-7807 / Standard JSON {error_code, message, correlation_id, details}",
   "idempotency_header": {
     "name": "Idempotency-Key",

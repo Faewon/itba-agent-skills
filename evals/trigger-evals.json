@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.0.0",
   "description": "Bilingual (EN/VI) Level-1 frontmatter trigger disambiguation benchmark across all 19 ITBA Agent Skills.",
   "cases": [
     {"id": "TR-01", "lang": "en", "expected_skill": "ba-stakeholder-scope", "prompt": "Build a 10-column stakeholder register, power interest matrix, and App vs Ops Portal scope"},
@@ -57,6 +57,12 @@
     {"id": "TR-36", "lang": "vi", "expected_skill": "ba-uat-test-suite", "prompt": "Lập kế hoạch UAT, viết bộ test case nghiệm thu TC-xx giá trị biên BVA, ma trận RTM và biên bản sign-off"},
 
     {"id": "TR-37", "lang": "en", "expected_skill": "ba-change-request-impact", "prompt": "Write a post-baseline Change Request CR-xx with Before After diff and 6-layer technical impact analysis for CCB"},
-    {"id": "TR-38", "lang": "vi", "expected_skill": "ba-change-request-impact", "prompt": "Viết yêu cầu thay đổi Change Request CR-xx đối chiếu trước sau và phân tích tác động 6 tầng trình CCB"}
+    {"id": "TR-38", "lang": "vi", "expected_skill": "ba-change-request-impact", "prompt": "Viết yêu cầu thay đổi Change Request CR-xx đối chiếu trước sau và phân tích tác động 6 tầng trình CCB"},
+
+    {"id": "TR-39", "lang": "en", "expected_skill": "ba-project-orchestrator", "prompt": "Run full BA workflow autopilot end-to-end across 6 quality gates and track deliverables in ba-spec MASTER.md"},
+    {"id": "TR-40", "lang": "vi", "expected_skill": "ba-project-orchestrator", "prompt": "Chạy quy trình BA trọn gói điều phối dự án BA autopilot qua 6 cổng chất lượng và theo dõi MASTER.md"},
+
+    {"id": "TR-41", "lang": "en", "expected_skill": "ba-wireframe-prototype", "prompt": "Generate an offline clickable low-fi HTML wireframe interactive prototype with 5-state switcher for demo screen flow"},
+    {"id": "TR-42", "lang": "vi", "expected_skill": "ba-wireframe-prototype", "prompt": "Tạo wireframe HTML đen trắng prototype tương tác offline bấm chuyển 5 trạng thái để demo luồng màn hình"}
   ]
 }

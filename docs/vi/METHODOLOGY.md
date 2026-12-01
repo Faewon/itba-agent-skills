@@ -1,6 +1,6 @@
 # Phương pháp luận ITBA, Chuẩn 5 Thành phần & Quality Gates
 
-Tài liệu quy chuẩn nội bộ áp dụng đồng nhất cho toàn bộ **19 bộ skill song ngữ (38 gói tự thân)** trong `itba-agent-skills`, đảm bảo đầu ra xuyên suốt 7 giai đoạn SDLC có thể **truy vết 2 chiều (Bi-directional RTM)** và kiểm chứng tự động.
+Tài liệu quy chuẩn nội bộ áp dụng đồng nhất cho toàn bộ **21 bộ skill song ngữ (42 gói tự thân)** trong `itba-agent-skills`, đảm bảo đầu ra xuyên suốt 7 giai đoạn SDLC có thể **truy vết 2 chiều (Bi-directional RTM)** và kiểm chứng tự động.
 
 ---
 

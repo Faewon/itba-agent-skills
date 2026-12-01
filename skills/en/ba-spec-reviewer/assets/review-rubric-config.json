@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.5.0",
+  "schema_version": "1.0.0",
   "pass_fail_gate": {
     "max_critical_for_pass": 0,
     "max_major_for_pass": 2

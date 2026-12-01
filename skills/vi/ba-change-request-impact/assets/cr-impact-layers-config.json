@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.5.0",
+  "schema_version": "1.0.0",
   "mandatory_6_layers": [
     "1. Business & Compliance Rules (BR-xx)",
     "2. Scope, BRD/SRS & Batch Jobs (FR-xx, SYS-xx, CRON-xx)",

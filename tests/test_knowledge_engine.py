@@ -45,7 +45,7 @@ class TestKnowledgeEngine(unittest.TestCase):
         passed, total, errors = evaluate_triggers()
         self.assertEqual(errors, [])
         self.assertEqual(passed, total)
-        self.assertGreaterEqual(total, 38)
+        self.assertGreaterEqual(total, 42)
 
 
 if __name__ == "__main__":

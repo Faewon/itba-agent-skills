@@ -43,7 +43,7 @@ class TestAllEmbeddedSkillValidators(unittest.TestCase):
                         check=False,
                     ).stdout
                     for t in templates:
-                        if t.suffix not in (".md", ".puml", ".drawio", ".sql"):
+                        if t.suffix not in (".md", ".puml", ".drawio", ".sql", ".html"):
                             continue
                         if sc.name == "validate_erd_puml.py" and t.suffix != ".puml":
                             continue
@@ -54,6 +54,8 @@ class TestAllEmbeddedSkillValidators(unittest.TestCase):
                         if sc.name == "validate_drawio_xml.py" and t.suffix != ".drawio":
                             continue
                         if sc.name == "validate_usecase_spec.py" and t.suffix != ".md":
+                            continue
+                        if sc.name == "validate_wireframe_html.py" and t.suffix != ".html":
                             continue
 
                         cmd = [sys.executable, str(sc), str(t)]
@@ -69,7 +71,7 @@ class TestAllEmbeddedSkillValidators(unittest.TestCase):
                             ),
                         )
                         checked += 1
-        self.assertGreaterEqual(checked, 38)
+        self.assertGreaterEqual(checked, 42)
 
     def _run_negative(self, skill: str, script: str, filename: str, content: str) -> subprocess.CompletedProcess:
         with tempfile.TemporaryDirectory() as tmp:
@@ -156,6 +158,25 @@ Move active rows to new DB.
 | MAP-01 | src.id | dst.id |
 """
         res = self._run_negative("ba-data-migration-cutover", "validate_migration_plan.py", "bad-mig.md", bad_mig)
+        self.assertEqual(res.returncode, 1)
+
+    def test_negative_orchestrator_blocks_ready_for_dev_when_gate_pending(self) -> None:
+        bad_master = """# MASTER
+- Selected Track: Track A
+- Overall Status: READY_FOR_DEV
+| Gate 1 | a.md | PENDING |
+| Gate 2 | b.md | DONE |
+| Gate 3 | c.md | DONE |
+| Gate 4 | d.md | DONE |
+| Gate 5 | e.md | N/A |
+| Gate 6 | f.md | PENDING |
+"""
+        res = self._run_negative("ba-project-orchestrator", "validate_master_tracker.py", "MASTER.md", bad_master)
+        self.assertEqual(res.returncode, 1)
+
+    def test_negative_wireframe_catches_cdn_and_missing_states(self) -> None:
+        bad_html = '<!DOCTYPE html><html><head><script src="https://cdn.jsdelivr.net/npm/x"></script></head><body>SCR-01<div data-state="success"></div></body></html>'
+        res = self._run_negative("ba-wireframe-prototype", "validate_wireframe_html.py", "bad.html", bad_html)
         self.assertEqual(res.returncode, 1)
 
 

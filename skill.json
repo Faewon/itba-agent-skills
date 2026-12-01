@@ -1,8 +1,8 @@
 {
   "name": "itba-agent-skills",
-  "version": "1.5.0",
+  "version": "1.0.0",
   "standard": "agentskills.io",
-  "description": "Complete 19-skill bilingual (EN/VI) 5-component Agent Skills suite & offline BM25 knowledge engine for IT Business Analysts (ITBA) and System Analysts (SA).",
+  "description": "Complete 21-skill bilingual (EN/VI) 5-component Agent Skills suite, offline BM25 knowledge engine & Word/Excel exporter for IT Business Analysts (ITBA) and System Analysts (SA).",
   "license": "MIT",
   "repository": "https://github.com/Faewon/itba-agent-skills",
   "editions": {
@@ -10,8 +10,8 @@
     "vi": "skills/vi"
   },
   "skill_count": {
-    "unique_skills": 19,
-    "bilingual_packages": 38
+    "unique_skills": 21,
+    "bilingual_packages": 42
   },
   "supported_targets": [
     "antigravity",
@@ -31,6 +31,7 @@
   "scripts": {
     "search": "scripts/search.py",
     "blueprint": "scripts/ba_blueprint.py",
+    "export_office": "scripts/export_office.py",
     "validate_skills": "scripts/validate_skills.py",
     "validate_data": "scripts/validate_data.py",
     "validate_triggers": "scripts/validate_triggers.py",

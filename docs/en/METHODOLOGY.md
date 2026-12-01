@@ -1,6 +1,6 @@
 # ITBA Methodology, 5-Component Skill Standard & Quality Gates
 
-Internal specification governing all **19 bilingual skills (38 self-contained skill packages)** in `itba-agent-skills` so every artifact across discovery, analysis, modeling, technical system design, data/migration, UAT, and change governance supports **bi-directional traceability** and deterministic auditing.
+Internal specification governing all **21 bilingual skills (42 self-contained skill packages)** in `itba-agent-skills` so every artifact across discovery, analysis, modeling, technical system design, data/migration, UAT, and change governance supports **bi-directional traceability** and deterministic auditing.
 
 ---
 

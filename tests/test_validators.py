@@ -1,11 +1,15 @@
 import sys
+import tempfile
 import unittest
+import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from audit_spec_traceability import audit_traceability, collect_md_files  # noqa: E402
+from export_office import export_markdown_to_docx, export_tables_to_xlsx  # noqa: E402
 from validate_drawio_xml import validate_drawio_xml_text  # noqa: E402
 from validate_erd_puml import validate_erd_text  # noqa: E402
 from validate_sequence_puml import validate_sequence_text  # noqa: E402
@@ -199,6 +203,32 @@ class TestEndToEndShowcaseAndTraceability(unittest.TestCase):
         self.assertEqual(summary["untested_fr"], [])
         self.assertGreaterEqual(len(summary["found_tc"]), 6)
         self.assertEqual(summary["tbc_count"], 0)
+
+    def test_vietnamese_clinic_showcase_passes_all_auditors(self) -> None:
+        clinic = ROOT / "examples" / "dat-lich-phong-kham"
+        self.assertEqual(audit_state_puml_text((clinic / "lifecycle.puml").read_text(encoding="utf-8")), [])
+        _, erd_errs = validate_erd_text((clinic / "erd.puml").read_text(encoding="utf-8"))
+        self.assertEqual(erd_errs, [])
+        md_files = collect_md_files([str(clinic)])
+        summary, trace_errs = audit_traceability(md_files, allow_tbc=False, require_tc=True)
+        self.assertEqual(trace_errs, [])
+        self.assertEqual(summary["orphan_fr"], [])
+        self.assertEqual(summary["untested_fr"], [])
+
+    def test_office_exporter_generates_valid_ooxml_docx_and_xlsx(self) -> None:
+        md_files = collect_md_files([str(ROOT / "examples" / "ekyc-onboarding")])
+        with tempfile.TemporaryDirectory() as tmp:
+            docx_out = Path(tmp) / "spec.docx"
+            xlsx_out = Path(tmp) / "tables.xlsx"
+            blocks = export_markdown_to_docx(md_files, docx_out)
+            sheets = export_tables_to_xlsx(md_files, xlsx_out)
+            self.assertGreater(blocks, 20)
+            self.assertGreaterEqual(sheets, 5)
+            for archive in (docx_out, xlsx_out):
+                with zipfile.ZipFile(archive) as zf:
+                    for name in zf.namelist():
+                        if name.endswith((".xml", ".rels")):
+                            ET.fromstring(zf.read(name))
 
 
 if __name__ == "__main__":

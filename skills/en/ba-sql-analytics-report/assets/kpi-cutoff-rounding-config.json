@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.5.0",
+  "schema_version": "1.0.0",
   "default_timezone": "Asia/Ho_Chi_Minh (UTC+07:00)",
   "cutoff_modes": {
     "realtime": "T+0 (read-replica lag <= 30s)",

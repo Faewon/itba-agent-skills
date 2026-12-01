@@ -1,0 +1,64 @@
+@startuml
+title Sơ đồ ERD Logic — Hệ thống Đặt lịch Phòng khám Medi (3NF)
+hide circle
+skinparam linetype ortho
+
+entity "patient" as patient {
+  * patient_id : UUID <<PK>>
+  --
+  * phone_enc : VARCHAR(256) <<PII-AES256>>
+  * phone_hash : CHAR(64) <<UK>>
+  * full_name : VARCHAR(150)
+  * date_of_birth : DATE
+  * created_at : TIMESTAMPTZ
+  deleted_at : TIMESTAMPTZ
+}
+
+entity "doctor" as doctor {
+  * doctor_id : UUID <<PK>>
+  --
+  * full_name : VARCHAR(150)
+  * specialty_code : VARCHAR(32)
+  * consultation_fee : DECIMAL(19,4)
+  * status : VARCHAR(16)
+  * created_at : TIMESTAMPTZ
+}
+
+entity "schedule_slot" as schedule_slot {
+  * slot_id : UUID <<PK>>
+  --
+  * doctor_id : UUID <<FK>>
+  * slot_start_at : TIMESTAMPTZ
+  * slot_end_at : TIMESTAMPTZ
+  * status : VARCHAR(16)
+  locked_until : TIMESTAMPTZ
+  * version : INT
+}
+
+entity "appointment" as appointment {
+  * appointment_id : UUID <<PK>>
+  --
+  * patient_id : UUID <<FK>>
+  * slot_id : UUID <<FK, UK>>
+  * idempotency_key : VARCHAR(64) <<UK>>
+  * status : VARCHAR(20)
+  * booked_at : TIMESTAMPTZ
+  cancelled_at : TIMESTAMPTZ
+}
+
+entity "medical_record" as medical_record {
+  * record_id : UUID <<PK>>
+  --
+  * appointment_id : UUID <<FK, UK>>
+  * doctor_id : UUID <<FK>>
+  * diagnosis_enc : TEXT <<PII-AES256>>
+  * prescription_enc : TEXT <<PII-AES256>>
+  * recorded_at : TIMESTAMPTZ
+}
+
+doctor ||--o{ schedule_slot : mo_lich
+patient ||--o{ appointment : dat_lich
+schedule_slot ||--o| appointment : gan_khung_gio
+appointment ||--o| medical_record : sinh_benh_an
+doctor ||--o{ medical_record : chan_doan
+@enduml

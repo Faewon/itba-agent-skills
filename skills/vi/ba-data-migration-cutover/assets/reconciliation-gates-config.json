@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.5.0",
+  "schema_version": "1.0.0",
   "reconciliation_tiers": [
     {
       "id": "REC-01",

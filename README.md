@@ -4,15 +4,15 @@
 
 # ITBA Agent Skills
 
-**Complete 19-Skill Bilingual (EN / VI) 5-Component Agent Skills Suite & Offline Knowledge Engine for IT Business Analysts & System Analysts**
+**Complete 21-Skill Bilingual (EN / VI) 5-Component Agent Skills Suite, Offline Knowledge Engine & Office Exporter for IT Business Analysts & System Analysts**
 
-*Turn raw stakeholder briefs into traceable BRDs, IEEE 29148 SRS, BPMN 2.0 Draw.io XML, Crow's Foot ERDs, OpenAPI & Sequence contracts, RBAC/SoD matrices, SQL reconciliation specs, UAT suites, and 6-layer Change Requests across 6 AI coding platforms.*
+*Turn raw stakeholder briefs into traceable BRDs, IEEE 29148 SRS, BPMN 2.0 Draw.io XML, Crow's Foot ERDs, OpenAPI & Sequence contracts, interactive HTML wireframes, RBAC/SoD matrices, SQL reconciliation specs, UAT suites, and Word/Excel handover packs across 6 AI coding platforms.*
 
 <br/>
 
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
-  <a href="#skill-catalog-19-skills-x-en--vi--38-packages"><img src="https://img.shields.io/badge/Skills-19%20x%20EN%2FVI%20(38%20Packages)-059669.svg?style=for-the-badge" alt="19 Bilingual Skills"/></a>
+  <a href="#skill-catalog-21-skills-x-en--vi--42-packages"><img src="https://img.shields.io/badge/Skills-21%20x%20EN%2FVI%20(42%20Packages)-059669.svg?style=for-the-badge" alt="21 Bilingual Skills"/></a>
   <a href="#offline-knowledge-engine--blueprint-preview"><img src="https://img.shields.io/badge/Knowledge_Base-96%20Structured%20Rules-111827.svg?style=for-the-badge" alt="96 Structured Rules"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
@@ -22,12 +22,12 @@
 
 [Blueprint Preview](#offline-knowledge-engine--blueprint-preview) •
 [Skill Anatomy](#complete-5-component-skill-anatomy) •
-[Skill Catalog (19)](#skill-catalog-19-skills-x-en--vi--38-packages) •
-[Industry Coverage](#industry-coverage-10-domains) •
-[Architecture](#system-architecture) •
+[Skill Catalog (21)](#skill-catalog-21-skills-x-en--vi--42-packages) •
+[Word / Excel Export](#offline-word-docx--excel-xlsx-export) •
 [Installation](#multi-platform-installation) •
 [Testing & CI](#validation--ci) •
-[Docs Index](docs/README.md)
+[Changelog](CHANGELOG.md) •
+[Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -38,7 +38,7 @@
 >
 > Ad-hoc AI prompts fail on real enterprise IT Business Analysis & System Analysis: every new chat forgets your 10-column `Stakeholder Register`, blurs undecided proposals into confirmed decisions, writes unmeasurable NFRs (*"fast, secure"*), uses `FLOAT` on monetary columns, allows Maker = Checker self-approval in RBAC, or hallucinates policies instead of flagging `[TO BE CONFIRMED]`.
 >
-> **ITBA Agent Skills v1.5** packages **19 self-contained 5-component skills** (in both English and Vietnamese — **38 portable packages**), a **5-table CSV Knowledge Base (96 verified rules across 10 domains)** with an **offline BM25 search & blueprint engine**, and **deterministic Python validators** across the entire 7-phase SDLC.
+> **ITBA Agent Skills v1.0** packages **21 self-contained 5-component skills** (in both English and Vietnamese — **42 portable packages**), a **5-table CSV Knowledge Base (96 verified rules across 10 domains)** with an **offline BM25 search & blueprint engine**, a **zero-dependency Word (`.docx`) / Excel (`.xlsx`) exporter**, and **deterministic Python validators** across the entire 7-phase SDLC.
 
 ---
 
@@ -111,12 +111,13 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 
 ---
 
-## Skill Catalog (19 Skills x EN / VI = 38 Packages)
+## Skill Catalog (21 Skills x EN / VI = 42 Packages)
 
-Both `skills/en/` and `skills/vi/` ship **19 5-component skills (38 packages)** locked in 100% CI-enforced parity:
+Both `skills/en/` and `skills/vi/` ship **21 5-component skills (42 packages)** locked in 100% CI-enforced parity:
 
 | SDLC Phase | Skill | Core Deliverable & Guardrails | Embedded Validator (`scripts/`) | EN | VI |
 | :---: | :--- | :--- | :--- | :---: | :---: |
+| **0. Autopilot** | **`ba-project-orchestrator`** | End-to-end 6-Gate BA coordinator selecting Greenfield / Migration / CR track & tracking `ba-spec/MASTER.md` | `validate_master_tracker.py` | [EN](skills/en/ba-project-orchestrator/SKILL.md) | [VI](skills/vi/ba-project-orchestrator/SKILL.md) |
 | **1. Discovery** | **`ba-stakeholder-scope`** | 4-quadrant Power–Interest Matrix, 10-col `Stakeholder Register` (`Strategy Owner = delivery team`), App vs. Ops scope | `validate_stakeholder_register.py` | [EN](skills/en/ba-stakeholder-scope/SKILL.md) | [VI](skills/vi/ba-stakeholder-scope/SKILL.md) |
 | **1. Discovery** | **`ba-elicitation-plan`** | Pre-interview BABOK technique plan, document analysis gaps, role-segmented open probing question bank (`Q-xx`) | `validate_elicitation_plan.py` | [EN](skills/en/ba-elicitation-plan/SKILL.md) | [VI](skills/vi/ba-elicitation-plan/SKILL.md) |
 | **1. Discovery** | **`ba-meeting-minutes`** | Elicitation MoM separating `DEC-xx`, owner+deadline Action Items, `[TO BE CONFIRMED]` `OQ-xx`, and client confirmation email | `validate_mom.py` | [EN](skills/en/ba-meeting-minutes/SKILL.md) | [VI](skills/vi/ba-meeting-minutes/SKILL.md) |
@@ -128,6 +129,7 @@ Both `skills/en/` and `skills/vi/` ship **19 5-component skills (38 packages)** 
 | **3. Functional** | **`ba-uml-state-activity`** | PlantUML State Machines & Swimlane Activity Diagrams + directed-graph dead-end/unreachable state audit | `validate_state_puml.py` | [EN](skills/en/ba-uml-state-activity/SKILL.md) | [VI](skills/vi/ba-uml-state-activity/SKILL.md) |
 | **3. Functional** | **`ba-user-story`** | Agile Backlog (`US-xx`) with testable `Given/When/Then` BDD Acceptance Criteria and **INVEST** story splitting | `validate_user_stories.py` | [EN](skills/en/ba-user-story/SKILL.md) | [VI](skills/vi/ba-user-story/SKILL.md) |
 | **4. Tech Design** | **`ba-screen-ui-spec`** | Screen Spec (`SCR-xx`), ASCII Wireframes, 5 UI States (`Empty/Loading/Success/Error/Read-Only`), Field Validation & Debounce Matrix | `validate_screen_spec.py` | [EN](skills/en/ba-screen-ui-spec/SKILL.md) | [VI](skills/vi/ba-screen-ui-spec/SKILL.md) |
+| **4. Tech Design** | **`ba-wireframe-prototype`** | Single-file offline interactive monochrome HTML Wireframe with live 5-State Switcher (`Empty/Loading/Success/Error/Read-Only`) | `validate_wireframe_html.py` | [EN](skills/en/ba-wireframe-prototype/SKILL.md) | [VI](skills/vi/ba-wireframe-prototype/SKILL.md) |
 | **4. Tech Design** | **`ba-rbac-audit-spec`** | RBAC/ABAC Permission Matrix, 4-Eyes Maker–Checker SoD guard, Multi-Channel Notification Matrix (`EVT-xx`), WORM Audit Log | `validate_rbac_matrix.py` | [EN](skills/en/ba-rbac-audit-spec/SKILL.md) | [VI](skills/vi/ba-rbac-audit-spec/SKILL.md) |
 | **4. Tech Design** | **`ba-erd-data-model`** | PlantUML Crow's Foot 3NF ERD + Data Dictionary (`PK/FK`, junction tables, `DECIMAL(19,4)` money, PII encryption, Soft Delete) | `validate_erd_puml.py` | [EN](skills/en/ba-erd-data-model/SKILL.md) | [VI](skills/vi/ba-erd-data-model/SKILL.md) |
 | **4. Tech Design** | **`ba-api-integration-spec`** | REST/Webhook Contract (`API-xx`), OpenAPI 3.1 stub, Source-to-Target Mapping, Error Catalog, `Idempotency-Key` & Sequence Diagram | `validate_sequence_puml.py` | [EN](skills/en/ba-api-integration-spec/SKILL.md) | [VI](skills/vi/ba-api-integration-spec/SKILL.md) |
@@ -166,7 +168,7 @@ flowchart TD
         Blue["ba_blueprint.py (ASCII + MASTER.md Generator)"]
     end
 
-    subgraph Pipeline["3. 19-SKILL 5-COMPONENT BILINGUAL SUITE (skills/en & skills/vi — 38 Packages)"]
+    subgraph Pipeline["3. 21-SKILL 5-COMPONENT BILINGUAL SUITE (skills/en & skills/vi — 42 Packages)"]
         P1["1-2. Discovery & Analysis: stakeholder · elicitation · mom · gap-ooa · bpmn · brd"]
         P2["3. Functional Spec: srs · usecase · uml-state-activity · user-story"]
         P3["4. Tech Design: screen-ui · rbac-audit · erd-data-model · api-integration"]
@@ -201,7 +203,7 @@ flowchart TD
 git clone https://github.com/Faewon/itba-agent-skills.git
 cd itba-agent-skills
 
-# macOS / Linux: install all 19 English 5-component skills globally for Antigravity
+# macOS / Linux: install all 21 English 5-component skills globally for Antigravity
 ./scripts/install.sh --lang en --target antigravity --global
 
 # Install only selected skills into a project workspace
@@ -224,9 +226,21 @@ cd itba-agent-skills
 
 ---
 
-## Verified End-to-End Showcase
+## Offline Word (`.docx`) & Excel (`.xlsx`) Export
 
-Explore [`examples/ekyc-onboarding/`](examples/ekyc-onboarding/) for a complete 8-artifact verified package (`brd.md`, `srs.md`, `use-cases.md`, `uat-cases.md`, `lifecycle.puml`, `erd.puml`, `api-sequence.puml`, `process.drawio`) audited across full `OBJ -> BR -> FR -> SYS -> UC/US -> TC` traceability in CI.
+Export any Markdown BRD, SRS, Stakeholder Register, Field Mapping, or UAT RTM directory into stakeholder-ready OpenXML Word & multi-sheet Excel files offline (zero external packages):
+
+```bash
+python3 scripts/export_office.py --docx examples/ekyc-onboarding/ -o ./out/ekyc-spec.docx
+python3 scripts/export_office.py --xlsx examples/ekyc-onboarding/ -o ./out/ekyc-tables.xlsx
+```
+
+---
+
+## Verified End-to-End Showcases (EN & VI)
+
+- **English FinTech Showcase — [`examples/ekyc-onboarding/`](examples/ekyc-onboarding/):** 8 verified artifacts (`brd.md`, `srs.md`, `use-cases.md`, `uat-cases.md`, `lifecycle.puml`, `erd.puml`, `api-sequence.puml`, `process.drawio`).
+- **Vietnamese Healthcare Showcase — [`examples/dat-lich-phong-kham/`](examples/dat-lich-phong-kham/):** 5 verified artifacts (`brd.md`, `use-cases.md`, `erd.puml`, `lifecycle.puml`, `uat-cases.md`).
 
 ---
 

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.5.0",
+  "schema_version": "1.0.0",
   "standard": "ISO/IEC/IEEE 29148",
   "id_prefixes": [
     "SYS-",

@@ -1,0 +1,16 @@
+@startuml
+title Vòng đời Lịch hẹn Khám Bệnh (Appointment Lifecycle)
+
+[*] --> HoldLocked : chon_khung_gio [slot == AVAILABLE]
+HoldLocked --> Expired : het_5_phut_ttl [chua_xac_nhan]
+HoldLocked --> Confirmed : xac_nhan_dat_lich
+Confirmed --> Cancelled : benh_nhan_huy [con >= 120 phut]
+Confirmed --> NoShow : qua_gio_kham [chua_check_in]
+Confirmed --> CheckedIn : le_tan_check_in
+CheckedIn --> Completed : bac_si_hoan_tat_kham
+
+Expired --> [*]
+Cancelled --> [*]
+NoShow --> [*]
+Completed --> [*]
+@enduml

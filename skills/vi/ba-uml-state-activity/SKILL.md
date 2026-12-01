@@ -11,7 +11,7 @@ license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: "1.5.0"
+  version: "1.0.0"
   category: behavioral-modeling
   sdlc_phase: phase-3-functional-spec
 ---

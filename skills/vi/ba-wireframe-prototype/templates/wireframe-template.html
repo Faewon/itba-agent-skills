@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCR-01 — Wireframe BA Tương tác Low-Fi</title>
+  <style>
+    * { box-sizing: border-box; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #F8FAFC; color: #0F172A; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 20px; background: #0F172A; color: #FFF; }
+    .toolbar button { background: #1E293B; color: #E2E8F0; border: 1px solid #475569; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+    .toolbar button.active { background: #FFFFFF; color: #0F172A; font-weight: 700; }
+    .layout { max-width: 1120px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    .wire-card { background: #FFFFFF; border: 2px solid #0F172A; border-radius: 6px; padding: 20px; }
+    .badge { display: inline-block; font-family: monospace; font-size: 12px; border: 1px solid #0F172A; padding: 2px 8px; border-radius: 3px; background: #F1F5F9; }
+    .state-panel { display: none; margin-top: 16px; }
+    .state-panel.active { display: block; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+    input { width: 100%; padding: 8px 10px; border: 1.5px solid #94A3B8; border-radius: 4px; background: #FFF; }
+    input:disabled { background: #F1F5F9; color: #64748B; }
+    .btn { margin-top: 16px; padding: 9px 16px; border: 2px solid #0F172A; background: #0F172A; color: #FFF; border-radius: 4px; cursor: pointer; font-weight: 600; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .skeleton { height: 34px; background: #E2E8F0; border-radius: 4px; margin: 10px 0; }
+    .error-box { border: 1.5px solid #991B1B; background: #FEF2F2; color: #991B1B; padding: 10px 12px; border-radius: 4px; font-size: 13px; margin-bottom: 12px; }
+    .field-err { color: #991B1B; font-size: 12px; margin-top: 4px; }
+    .notes { background: #F1F5F9; border: 1.5px dashed #64748B; border-radius: 6px; padding: 16px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <strong>Chế độ Wireframe BA:</strong>
+    <span class="badge" style="color:#0F172A;">SCR-01</span>
+    <button type="button" class="active" onclick="setState('success', this)">1. Có dữ liệu</button>
+    <button type="button" onclick="setState('empty', this)">2. Trống (Empty)</button>
+    <button type="button" onclick="setState('loading', this)">3. Đang tải</button>
+    <button type="button" onclick="setState('error', this)">4. Báo lỗi</button>
+    <button type="button" onclick="setState('readonly', this)">5. Chỉ xem</button>
+  </header>
+
+  <main class="layout">
+    <section class="wire-card">
+      <div class="badge">SCR-01 · FR-01 · BR-01</div>
+      <h2>Biểu mẫu Gửi Giao dịch / Hồ sơ</h2>
+
+      <div class="state-panel active" data-state="success">
+        <label>Số CCCD khách hàng (12 số) *</label>
+        <input type="text" value="********1234" />
+        <label>Số tiền giao dịch (VND) *</label>
+        <input type="text" value="5.000.000" />
+        <button class="btn" type="button">Gửi yêu cầu (Debounce 500ms)</button>
+      </div>
+
+      <div class="state-panel" data-state="empty">
+        <p>Chưa có hồ sơ nào trong danh sách. Nhấn nút bên dưới để tạo mới.</p>
+        <button class="btn" type="button">Tạo hồ sơ đầu tiên</button>
+      </div>
+
+      <div class="state-panel" data-state="loading">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <button class="btn" type="button" disabled>Đang xử lý...</button>
+      </div>
+
+      <div class="state-panel" data-state="error">
+        <div class="error-box">ERR_UNDERAGE_BR01: Khách hàng phải đủ &gt;= 18 tuổi hoặc hệ thống đối tác phản hồi quá hạn.</div>
+        <label>Số tiền giao dịch (VND) *</label>
+        <input type="text" value="999.999.999" style="border-color:#991B1B;" />
+        <div class="field-err">Số tiền vượt quá hạn mức ngày (50.000.000 VND).</div>
+        <button class="btn" type="button">Thử gửi lại</button>
+      </div>
+
+      <div class="state-panel" data-state="readonly">
+        <label>Số CCCD (Đã che PII)</label>
+        <input type="text" value="********1234" disabled />
+        <label>Trạng thái hồ sơ</label>
+        <input type="text" value="ĐÃ PHÊ DUYỆT (Khóa Audit)" disabled />
+      </div>
+    </section>
+
+    <aside class="notes">
+      <h3>Ghi chú Truy vết BA</h3>
+      <ul>
+        <li><strong>Màn hình:</strong> <code>SCR-01</code></li>
+        <li><strong>Mã liên kết:</strong> <code>FR-01</code>, <code>BR-01</code>, <code>API-01</code></li>
+        <li><strong>Chống bấm đúp:</strong> Debounce 500ms + <code>Idempotency-Key</code>.</li>
+        <li><strong>Điểm chờ chốt:</strong> Xác nhận câu báo lỗi với Pháp chế <code>[CẦN XÁC NHẬN]</code>.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script>
+    function setState(state, btn) {
+      document.querySelectorAll('.state-panel').forEach(el => el.classList.toggle('active', el.dataset.state === state));
+      document.querySelectorAll('.toolbar button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

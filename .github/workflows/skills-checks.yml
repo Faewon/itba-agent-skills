@@ -26,5 +26,8 @@ jobs:
           python3 scripts/validate_sequence_puml.py examples/ekyc-onboarding/api-sequence.puml
           python3 scripts/validate_drawio_xml.py examples/ekyc-onboarding/process.drawio
           python3 scripts/audit_spec_traceability.py examples/ekyc-onboarding/ --require-tc
+          python3 scripts/validate_state_puml.py examples/dat-lich-phong-kham/lifecycle.puml
+          python3 scripts/validate_erd_puml.py examples/dat-lich-phong-kham/erd.puml
+          python3 scripts/audit_spec_traceability.py examples/dat-lich-phong-kham/ --require-tc
       - name: Run Repository & Engine Unit Tests
         run: python3 -m unittest discover -s tests -v
