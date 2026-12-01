@@ -1,0 +1,36 @@
+{
+  "name": "itba-agent-skills",
+  "version": "1.2.0",
+  "standard": "agentskills.io",
+  "description": "Bilingual (EN/VI) Agent Skills suite & offline BM25 knowledge engine for IT Business Analysts (ITBA) and Business Analysts (BA).",
+  "license": "MIT",
+  "repository": "https://github.com/Faewon/itba-agent-skills",
+  "editions": {
+    "en": "skills/en",
+    "vi": "skills/vi"
+  },
+  "supported_targets": [
+    "antigravity",
+    "claude",
+    "cursor",
+    "copilot",
+    "codex",
+    "windsurf"
+  ],
+  "knowledge_base": {
+    "domains": "data/domains.csv",
+    "nfr_benchmarks": "data/nfr-benchmarks.csv",
+    "anti_patterns": "data/ba-anti-patterns.csv",
+    "glossary": "data/glossary-itba.csv",
+    "review_checklist": "data/review-checklist.csv"
+  },
+  "scripts": {
+    "search": "scripts/search.py",
+    "blueprint": "scripts/ba_blueprint.py",
+    "validate_skills": "scripts/validate_skills.py",
+    "validate_data": "scripts/validate_data.py",
+    "validate_state_puml": "scripts/validate_state_puml.py",
+    "validate_drawio_xml": "scripts/validate_drawio_xml.py",
+    "install": "scripts/install.sh"
+  }
+}

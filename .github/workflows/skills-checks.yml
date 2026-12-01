@@ -1,4 +1,4 @@
-name: Skills & Documentation Checks
+name: Skills, Data & Documentation Checks
 
 on: [push, pull_request]
 
@@ -15,5 +15,7 @@ jobs:
           python-version: "3.12"
       - name: Validate Agent Skills & EN/VI Parity
         run: python3 scripts/validate_skills.py
-      - name: Run Repository Integrity Tests
+      - name: Validate CSV Knowledge Base
+        run: python3 scripts/validate_data.py
+      - name: Run Repository & Engine Unit Tests
         run: python3 -m unittest discover -s tests -v

@@ -1,0 +1,13 @@
+id,artifact,severity,keywords,check_rule,fail_impact
+REV-01,BRD / SRS,Critical,"id,traceability,br,fr,uc,rtm","Every Must-Have FR-xx has a unique ID and maps to at least one UC-xx or US-xx","Orphan requirements get missed during development and UAT"
+REV-02,BRD / SRS,Critical,"security,pii,zalo,chat,encryption,idempotency","No workflow violates PII security or data integrity; financial APIs specify Idempotency Key","Compliance breach, data leak, or duplicate financial debits"
+REV-03,BRD / SRS,Critical,"open question,tbc,can xac nhan,unconfirmed","Zero unresolved [TO BE CONFIRMED] / [CẦN XÁC NHẬN] markers remain in sign-off version","Developers guess business logic during implementation"
+REV-04,BRD / SRS,Major,"nfr,quantified,ccu,latency,sla,measurable","Every NFR-xx includes concrete measurable metrics (latency, CCU, uptime, encryption)","Untestable NFRs cause production outages under peak load"
+REV-05,BRD / SRS,Major,"scope,app,ops portal,in-scope,out-of-scope","Customer App and Ops Portal responsibilities are explicitly separated; Out-of-Scope is documented","Scope creep and back-office leaks into end-user UI"
+REV-06,Stakeholder,Major,"stakeholder,strategy owner,it frequency,power interest","Strategy Owner contains only delivery roles (PM/BA/Tech Lead); IT frequency is 'As needed'","Broken engagement ownership and wasted stakeholder time"
+REV-07,OOA,Major,"ooa,actor,object,attribute","No attribute or app name is listed as an Object; external-only roles stay in Actors","Flawed domain model leading to database rework"
+REV-08,State Diagram,Critical,"state diagram,dead-end,unreachable,timeout,plantuml","Zero dead-end states, zero unreachable states, and explicit timeout/cancel/reject transitions","Applications stuck forever in unrecoverable states"
+REV-09,BPMN 2.0,Major,"bpmn,pool,sequence flow,message flow,gateway","No solid Sequence Flow crosses Pool boundaries; all split Gateways merge cleanly","Ambiguous integration boundaries and process deadlocks"
+REV-10,Use Case,Major,"use case,trigger,pre-condition,alternative,exception","Trigger vs. Pre-Condition and Alternative vs. Exception Flow are strictly separated","Missing error handling and ambiguous test cases"
+REV-11,User Story,Minor,"user story,invest,acceptance criteria,given when then","Every User Story includes 2-4 testable Given/When/Then Acceptance Criteria and passes INVEST","Sprint spillover and QA rejection"
+REV-12,Documentation,Minor,"formatting,numbering,consistency,version","Document metadata (version, date, author) and step numbering (4a, 6a) are consistent","Confusion during stakeholder sign-off and handover"
