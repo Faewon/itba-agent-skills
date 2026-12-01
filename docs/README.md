@@ -13,8 +13,10 @@ Start at [README.md](../README.md) (English) or [README.vi.md](../README.vi.md) 
 | Standard IDs (`BR`/`FR`/`NFR`/`UC`) & Quality Gates (EN) | [docs/en/METHODOLOGY.md](en/METHODOLOGY.md) |
 | Quy chuẩn đặt mã & Quality Gates (VI) | [docs/vi/METHODOLOGY.md](vi/METHODOLOGY.md) |
 | Skill schema & EN ↔ VI parity validator | [scripts/validate_skills.py](../scripts/validate_skills.py) |
+| PlantUML State Diagram graph auditor | [scripts/validate_state_puml.py](../scripts/validate_state_puml.py) |
+| Draw.io (`mxGraphModel`) XML validator | [scripts/validate_drawio_xml.py](../scripts/validate_drawio_xml.py) |
 | Global / workspace installer | [scripts/install.sh](../scripts/install.sh) |
-| Automated unit & link tests | [tests/test_validate_skills.py](../tests/test_validate_skills.py) |
+| Automated unit & link tests | [tests/test_validate_skills.py](../tests/test_validate_skills.py) · [tests/test_validators.py](../tests/test_validators.py) |
 
 ## Repository Conventions
 

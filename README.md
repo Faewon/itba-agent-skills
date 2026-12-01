@@ -41,9 +41,9 @@
 
 > [!WARNING]
 > **Scope & Current Status**
-> - **Implemented & verified (Milestone 1):** 3 atomic skills shipped in both `skills/en/` and `skills/vi/` (`ba-stakeholder-scope`, `ba-meeting-minutes`, `ba-brd-writer` — 6 skill directories total), plus schema/parity validation (`scripts/validate_skills.py`), installer (`scripts/install.sh`), unit tests (`tests/`), and CI workflow.
-> - **Planned (Milestones 2–3):** Modeling skills (`ba-gap-ooa`, `ba-bpmn-architect`, `ba-uml-state-activity`, `ba-usecase-spec`), backlog authoring (`ba-user-story`), and cross-artifact traceability auditor (`ba-spec-reviewer`).
-> - Skills guide AI agents using verified checklists and templates; human BA review and stakeholder sign-off remain mandatory before production handover.
+> - **Implemented & verified (Milestones 1–2):** 7 atomic skills shipped in both `skills/en/` and `skills/vi/` (`ba-stakeholder-scope`, `ba-meeting-minutes`, `ba-gap-ooa`, `ba-brd-writer`, `ba-bpmn-architect`, `ba-uml-state-activity`, `ba-usecase-spec` — 14 skill directories total), plus schema/parity validation (`scripts/validate_skills.py`), PlantUML State Graph auditor (`scripts/validate_state_puml.py`), Draw.io XML validator (`scripts/validate_drawio_xml.py`), installer (`scripts/install.sh`), unit tests (`tests/`), and CI workflow.
+> - **Planned (Milestone 3):** Backlog authoring (`ba-user-story`) and cross-artifact traceability auditor (`ba-spec-reviewer` + `audit_spec_traceability.py`).
+> - Skills guide AI agents using verified checklists, templates, and validators; human BA review and stakeholder sign-off remain mandatory before production handover.
 
 ---
 
@@ -51,11 +51,15 @@
 
 Both `skills/en/` and `skills/vi/` maintain 100% structural and semantic parity, enforced automatically in CI:
 
-| Skill | What it actually enforces | Bundled references & assets | EN | VI |
+| Skill | What it actually enforces | Bundled references & validators | EN | VI |
 | :--- | :--- | :--- | :---: | :---: |
 | **`ba-stakeholder-scope`** | Classifies stakeholders on the 4-quadrant Power–Interest Matrix, generates a 10-column `Stakeholder Register`, enforces `Strategy Owner = delivery team only`, sets IT frequency to *"As needed"*, and splits **Customer App vs. Ops Portal** scope. | `stakeholder-10-cols.md`, `worked-example-ekyc.md` | [EN](skills/en/ba-stakeholder-scope/SKILL.md) | [VI](skills/vi/ba-stakeholder-scope/SKILL.md) |
 | **`ba-meeting-minutes`** | Separates raw elicitation notes into As-Is, To-Be, confirmed decisions (`DEC-xx`), owner-tracked Action Items, and unresolved `[TO BE CONFIRMED]` Open Questions (`OQ-xx`), plus a client confirmation email. | `elicitation-template.md`, `worked-example-mom.md` | [EN](skills/en/ba-meeting-minutes/SKILL.md) | [VI](skills/vi/ba-meeting-minutes/SKILL.md) |
+| **`ba-gap-ooa`** | Runs 5-dimension GAP Analysis (Process, System, Data, Integration, Operations/Training) without conflating gaps with solutions, plus 5-step OOA separating external `Actors` from persistent `Objects`. | `gap-5-dimensions-ooa.md` | [EN](skills/en/ba-gap-ooa/SKILL.md) | [VI](skills/vi/ba-gap-ooa/SKILL.md) |
 | **`ba-brd-writer`** | Produces traceable BRDs with `OBJ-xx`, `BR-xx`, `FR-xx` (MoSCoW + channel split), and quantified `NFR-xx` (`CCU`, `< 1s` p95, `Idempotency Key`, `TLS 1.3`/`AES-256`), with Security & Data Integrity pushback gates. | `brd-template.md`, `brd-nfr-moscow.md`, `domain-guardrails.md` | [EN](skills/en/ba-brd-writer/SKILL.md) | [VI](skills/vi/ba-brd-writer/SKILL.md) |
+| **`ba-bpmn-architect`** | Models BPMN 2.0 (White-box vs. Black-box Pools, Sequence vs. Message Flows, Transactions, balanced Gateways) and exports editable `.drawio` (`mxGraphModel`) XML verified by self-healing validation. | `bpmn-drawio-rules.md`, `validate_drawio_xml.py` | [EN](skills/en/ba-bpmn-architect/SKILL.md) | [VI](skills/vi/ba-bpmn-architect/SKILL.md) |
+| **`ba-uml-state-activity`** | Generates PlantUML State Diagrams and Swimlane Activity Diagrams (10 standard symbols), auditing state graphs deterministically for dead-ends and unreachable states. | `plantuml-state-activity.md`, `validate_state_puml.py` | [EN](skills/en/ba-uml-state-activity/SKILL.md) | [VI](skills/vi/ba-uml-state-activity/SKILL.md) |
+| **`ba-usecase-spec`** | Produces PlantUML Use Case Diagrams (`<<include>>`, `<<extend>>`, Generalization) and full `UC-xx` specifications strictly separating `Trigger` vs. `Pre-Condition` and `Alternative` vs. `Exception` flows. | `usecase-rules-template.md` | [EN](skills/en/ba-usecase-spec/SKILL.md) | [VI](skills/vi/ba-usecase-spec/SKILL.md) |
 
 ---
 

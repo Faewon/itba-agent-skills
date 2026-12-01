@@ -41,9 +41,9 @@
 
 > [!WARNING]
 > **Phạm vi & Trạng thái hiện tại**
-> - **Đã hoàn thiện & kiểm chứng (Milestone 1):** 3 skill nền tảng có đủ cả 2 bản `skills/vi/` và `skills/en/` (`ba-stakeholder-scope`, `ba-meeting-minutes`, `ba-brd-writer` — tổng 6 thư mục skill), kèm bộ kiểm tra schema/đồng bộ (`scripts/validate_skills.py`), script cài đặt (`scripts/install.sh`), unit tests (`tests/`) và CI GitHub Actions.
-> - **Đang lên kế hoạch (Milestone 2–3):** Nhóm skill mô hình hóa (`ba-gap-ooa`, `ba-bpmn-architect`, `ba-uml-state-activity`, `ba-usecase-spec`), viết backlog (`ba-user-story`) và kiểm chứng chéo (`ba-spec-reviewer`).
-> - Các skill giúp chuẩn hóa bản nháp và rà soát lỗ hổng nhanh; BA vẫn cần trực tiếp review và xin khách hàng phê duyệt trước khi bàn giao.
+> - **Đã hoàn thiện & kiểm chứng (Milestone 1–2):** 7 skill độc lập có đủ cả 2 bản `skills/vi/` và `skills/en/` (`ba-stakeholder-scope`, `ba-meeting-minutes`, `ba-gap-ooa`, `ba-brd-writer`, `ba-bpmn-architect`, `ba-uml-state-activity`, `ba-usecase-spec` — tổng 14 thư mục skill), kèm kiểm tra schema/đồng bộ (`scripts/validate_skills.py`), kiểm tra đồ thị trạng thái PlantUML (`scripts/validate_state_puml.py`), kiểm tra XML Draw.io (`scripts/validate_drawio_xml.py`), script cài đặt (`scripts/install.sh`), unit tests (`tests/`) và CI GitHub Actions.
+> - **Đang lên kế hoạch (Milestone 3):** Viết backlog (`ba-user-story`) và kiểm chứng chéo toàn bộ tài liệu (`ba-spec-reviewer` + `audit_spec_traceability.py`).
+> - Các skill giúp chuẩn hóa bản nháp và bắt lỗi cấu trúc tự động; BA vẫn cần trực tiếp review và xin khách hàng phê duyệt trước khi bàn giao.
 
 ---
 
@@ -51,11 +51,15 @@
 
 Hai phiên bản `skills/vi/` và `skills/en/` được duy trì đồng bộ 100% và kiểm tra tự động qua CI:
 
-| Skill | Chuẩn nghiệp vụ được áp dụng | File tham chiếu & template đi kèm | VI | EN |
+| Skill | Chuẩn nghiệp vụ được áp dụng | Tài liệu tham chiếu & script kiểm chứng | VI | EN |
 | :--- | :--- | :--- | :---: | :---: |
 | **`ba-stakeholder-scope`** | Phân loại 4 nhóm Power–Interest, lập bảng `Stakeholder Register` 10 cột, chặn lỗi ghi khách hàng vào *Người thực thi chiến lược*, đặt lịch IT *"Khi nào có nhu cầu"*, và tách phạm vi **App vs. Ops Portal**. | `stakeholder-10-cols.md`, `worked-example-ekyc.md` | [VI](skills/vi/ba-stakeholder-scope/SKILL.md) | [EN](skills/en/ba-stakeholder-scope/SKILL.md) |
 | **`ba-meeting-minutes`** | Tách ghi chú họp thô thành Hiện trạng (As-Is), Mong muốn (To-Be), Quyết định đã chốt (`DEC-xx`), Action Items có người/hạn và Câu hỏi mở `[CẦN XÁC NHẬN]` (`OQ-xx`), kèm Email xác nhận khách hàng. | `elicitation-template.md`, `worked-example-mom.md` | [VI](skills/vi/ba-meeting-minutes/SKILL.md) | [EN](skills/en/ba-meeting-minutes/SKILL.md) |
+| **`ba-gap-ooa`** | Thực hiện GAP Analysis 5 khía cạnh (Quy trình, Hệ thống, Dữ liệu, Tích hợp, Vận hành/Đào tạo) không nhảy cóc sang Solution, kèm OOA 5 bước tách cứng `Actor` vs. `Object`. | `gap-5-dimensions-ooa.md` | [VI](skills/vi/ba-gap-ooa/SKILL.md) | [EN](skills/en/ba-gap-ooa/SKILL.md) |
 | **`ba-brd-writer`** | Viết BRD truy vết được theo mã `OBJ-xx`, `BR-xx`, `FR-xx` (MoSCoW + phân kênh App/Ops) và `NFR-xx` lượng hóa (`1000 CCU`, `< 1s`, `Idempotency Key`, `TLS 1.3`/`AES-256`), kèm cổng chặn rủi ro Bảo mật & Toàn vẹn dữ liệu. | `brd-template.md`, `brd-nfr-moscow.md`, `domain-guardrails.md` | [VI](skills/vi/ba-brd-writer/SKILL.md) | [EN](skills/en/ba-brd-writer/SKILL.md) |
+| **`ba-bpmn-architect`** | Thiết kế BPMN 2.0 (White-box vs. Black-box Pool, Sequence vs. Message Flow, Transaction, cân bằng Gateway) và xuất file `.drawio` (`mxGraphModel` XML) chỉnh sửa được. | `bpmn-drawio-rules.md`, `validate_drawio_xml.py` | [VI](skills/vi/ba-bpmn-architect/SKILL.md) | [EN](skills/en/ba-bpmn-architect/SKILL.md) |
+| **`ba-uml-state-activity`** | Sinh State Diagram và Activity Diagram Swimlane (10 ký hiệu chuẩn) bằng PlantUML, tự động kiểm tra đồ thị bắt lỗi trạng thái cụt (*dead-end*) và không tới được (*unreachable*). | `plantuml-state-activity.md`, `validate_state_puml.py` | [VI](skills/vi/ba-uml-state-activity/SKILL.md) | [EN](skills/en/ba-uml-state-activity/SKILL.md) |
+| **`ba-usecase-spec`** | Vẽ Use Case Diagram (`<<include>>`, `<<extend>>`, Generalization) và bảng Đặc tả `UC-xx` phân biệt cứng `Trigger` vs. `Pre-Condition` và `Alternative` vs. `Exception` Flow. | `usecase-rules-template.md` | [VI](skills/vi/ba-usecase-spec/SKILL.md) | [EN](skills/en/ba-usecase-spec/SKILL.md) |
 
 ---
 
