@@ -2,43 +2,70 @@
 name: ba-usecase-spec
 description: >-
   Generate UML Use Case Diagrams in PlantUML (with strict <<include>>, <<extend>>, and
-  Generalization rules) and complete Use Case Specification tables separating Trigger vs.
-  Pre-Condition and Alternative Flow vs. Exception Flow. Use when asked for "use case diagram",
-  "use case spec", "UC specification", "include vs extend", or "main/alternative/exception flow".
+  Generalization semantics) and 13-field Use Case Specifications (UC-xx) cleanly separating Trigger
+  vs. Pre-Condition and Alternative Flow (4a) vs. Exception Flow (E1), backed by deterministic spec
+  validation. Trigger when asked for "use case diagram", "use case spec", "UC specification",
+  "include vs extend", "main/alternative/exception flow", "đặc tả use case", or "vẽ use case".
+license: MIT
+compatibility: Python 3.9+ (stdlib only, zero external dependencies)
+metadata:
+  author: Faewon
+  version: "1.5.0"
+  category: functional-spec
+  sdlc_phase: phase-3-functional-spec
 ---
 
-# BA Use Case Diagram & Specification Author
+# BA Use Case Diagram & 13-Field Specification Author
 
 ## Purpose & Context
-Produces clean, interview- and production-grade **Use Case Diagrams (PlantUML)** and **Use Case Specification tables (`UC-xx`)** directly traceable to `FR-xx` and `BR-xx`, ensuring developers and QA engineers have unambiguous step-by-step system behavior.
+Produces production- and interview-grade **UML Use Case Diagrams (PlantUML)** and **13-field Use Case Specifications (`UC-xx`)** directly traceable to `FR-xx`, `BR-xx`, and `NFR-xx`—backed by [scripts/validate_usecase_spec.py](./scripts/validate_usecase_spec.py) so developers and QA engineers receive unambiguous actor-system step flows with zero UML anti-patterns.
 
-Refer to [references/usecase-rules-template.md](./references/usecase-rules-template.md) for the `<<include>>` / `<<extend>>` / Generalization matrix, full specification table template, and worked example.
+## Bundled Resources (4-Pillar Standard)
+- **Rules & Semantics Reference:** [references/usecase-rules-template.md](./references/usecase-rules-template.md) — Core distinction matrix (`Trigger` vs `Pre-Condition`, `Alternative` vs `Exception`, `<<include>>` vs `<<extend>>` vs `Generalization`) and 13-field guide.
+- **13-Field Spec Template:** [assets/usecase-spec-template.md](./assets/usecase-spec-template.md) — Ready-to-customize `UC-xx` Markdown template separating `Trigger` vs `Pre-Condition` and `4a` Alternative Flows vs `E1` Exception Flows.
+- **PlantUML Diagram Template:** [assets/usecase-diagram-template.puml](./assets/usecase-diagram-template.puml) — System Boundary `rectangle`, Primary/Secondary actors, `<<include>>`, `<<extend>>`, and Generalization (`--|>`).
+- **Spec & Diagram Validator CLI:** [scripts/validate_usecase_spec.py](./scripts/validate_usecase_spec.py) — Verifies `UC-\d+` IDs, mandatory fields, and flags the `<<include>> Login` anti-pattern.
+
+## When NOT to Use (Negative Routing)
+- **Agile Sprint backlog User Stories (`US-xx`) with `As a / I want / So that`, INVEST splitting, and `Given/When/Then` Acceptance Criteria** → use `ba-user-story`.
+- **Single-object lifecycle State Machines (`Pending -> Approved -> Expired`) or visual Swimlane Activity Diagrams** → use `ba-uml-state-activity`.
+- **Cross-department As-Is / To-Be BPMN 2.0 process choreography with Pools and Message Flows** → use `ba-bpmn-architect`.
+- **REST/Webhook API request-response JSON schemas, HTTP status codes, and microservice Sequence Diagrams** → use `ba-api-integration-spec`.
+- **Pre-development quality audit and cross-artifact traceability verification across BRD/SRS/UC/UAT** → use `ba-spec-reviewer`.
 
 ## Workflow
 
-1. **Identify Scope, Primary Actors & Secondary Actors:**
-   - Place **Primary Actors** (who initiate value) on the left and **Secondary Actors** (external systems like Payment Gateway, OCR, Firebase/SMS) on the right of the System Boundary.
-   - Assign every Use Case a globally unique ID (`UC-01`, `UC-02`...) linked back to `FR-xx`.
+1. **Scope System Boundary, Primary Actors & Secondary Actors:**
+   - Place **Primary Actors** (who initiate the goal to obtain value) on the left and **Secondary Actors** (external systems such as Payment Switch, OCR/eKYC API, SMS/SmartOTP) on the right of the System Boundary (`<<Secondary>>`).
+   - Assign every Use Case a globally unique `UC-xx` ID (`UC-01`, `UC-02`...) mapped explicitly to `FR-xx` and `BR-xx`.
 
 2. **Generate PlantUML Use Case Diagram:**
-   - Wrap cleanly in `@startuml` / `@enduml` with `left to right direction` and an explicit `rectangle "<System Name>" { ... }` boundary.
-   - Apply exact UML relationship semantics:
+   - Start from [assets/usecase-diagram-template.puml](./assets/usecase-diagram-template.puml): wrap in `@startuml` / `@enduml` with `left to right direction` and `rectangle "<System Name>" { ... }`.
+   - Enforce strict UML relationship semantics from [references/usecase-rules-template.md](./references/usecase-rules-template.md):
      - `<<include>>`: Mandatory sub-behavior always executed (`Base ..> Included : <<include>>`).
-     - `<<extend>>`: Optional/conditional behavior (`Extension ..> Base : <<extend>>` — note arrow points **from Extension to Base**).
-     - **Generalization (`--|>`)**: Choose 1 of N specialized variants (e.g., *Pay by QR* `--|>` *Pay Order*).
+     - `<<extend>>`: Optional/conditional behavior (`Extension ..> Base : <<extend>>` — arrow points **from Extension to Base**).
+     - **Generalization (`--|>`)**: Specialized 1-of-N variant (`Child --|> Parent`, e.g., *Transfer by QR* `--|>` *Execute Transfer*).
 
-3. **Author Complete Use Case Specification Table (`UC-xx`):**
-   - Include all mandatory fields from [references/usecase-rules-template.md](./references/usecase-rules-template.md): `UC ID`, `UC Name`, `Linked FR/BR`, `Actors`, `Trigger`, `Pre-Condition`, `Post-Condition`, `Main Flow`, `Alternative Flow`, and `Exception Flow`.
-   - Number `Alternative Flow` and `Exception Flow` branches directly to the Main Flow step where they diverge (e.g., `4a`, `6a`).
+3. **Author the 13-Field Use Case Specification (`UC-xx`):**
+   - Populate all 13 fields in [assets/usecase-spec-template.md](./assets/usecase-spec-template.md): `UC ID`, `UC Name`, `Priority & Frequency`, `Linked Requirements`, `Brief Description`, `Primary Actor`, `Secondary Actor(s)`, `Trigger`, `Pre-Condition`, `Post-Condition` (Success + Minimal Failure Guarantee), `Main Flow`, `Alternative Flows` (`1a`, `4a`...), and `Exception Flows` (`E1`, `E2`...).
+   - Key every `Alternative Flow` (`4a`) and `Exception Flow` (`E1`) directly to the exact `Main Flow` step where it diverges, and state where it rejoins or terminates.
+
+4. **Run Deterministic Validation Loop:**
+   - Validate generated `.md` and `.puml` files before handoff:
+     ```bash
+     python3 ./scripts/validate_usecase_spec.py <usecase-spec.md> [usecase-diagram.puml]
+     ```
+   - Fix any missing mandatory fields or `<<include>> Login` violations until exit code `0`.
 
 ## Anti-Patterns & Guardrails
-- **NEVER confuse `Trigger` with `Pre-Condition`:** `Trigger` is the initiating action/event (e.g., *User clicks Submit* or *Daily 00:00 Cron Job*); `Pre-Condition` is the required state before starting (e.g., *Logged in, account status = Active*).
-- **NEVER confuse `Alternative Flow` with `Exception Flow`:** `Alternative Flow` takes a different path and **still succeeds** (e.g., *Scan QR instead of typing account number*); `Exception Flow` is an **error/failure** that does not reach the happy-path post-condition (e.g., *Insufficient balance, OTP expired*).
-- **NEVER spam `<<include>>` arrows to `Login` from every Use Case:** Move authentication into `Pre-Condition` to keep diagrams legible.
-- **NEVER reverse the `<<extend>>` arrow direction:** In UML, `<<extend>>` always points from the optional extension **to** the base Use Case.
-- **NEVER use `<<include>>` to model sequential time-ordered handoffs** across different actors (use an Activity Diagram or BPMN for sequential process handoffs).
+- **NEVER confuse `Trigger` with `Pre-Condition`:** `Trigger` is the initiating action/event (e.g., *User taps Submit* or *00:00 Cron Job*); `Pre-Condition` is the prior state that must already hold (e.g., *Authenticated session, account status = `Active`*).
+- **NEVER confuse `Alternative Flow` with `Exception Flow`:** `Alternative Flow` (`4a`) follows a different valid path and **still succeeds**; `Exception Flow` (`E1`) handles an **error/failure** that does not satisfy the success post-condition.
+- **NEVER draw `<<include>>` arrows to `Login` / `Authenticate` from business Use Cases:** Put authentication in `Pre-Condition` so diagrams stay clean and UML-compliant.
+- **NEVER reverse the `<<extend>>` arrow direction:** `<<extend>>` always points from the optional extension Use Case **to** the base Use Case.
+- **NEVER use `<<include>>` to chain sequential multi-actor workflow steps** over time (use an Activity Diagram or BPMN for chronological handoffs).
+- **NEVER fabricate unconfirmed business limits, timeouts, or exact error copy:** Tag missing policy rules with `[TO BE CONFIRMED]`.
 
 ## Expected Deliverables
-1. **PlantUML Use Case Diagram** (`@startuml ... @enduml`).
-2. **Complete Use Case Specification Table (`UC-xx`)** with traceable `FR-xx` / `BR-xx` links.
-3. **Open Questions (`[TO BE CONFIRMED]`)** for any unspecified business rules or error messages.
+1. **PlantUML Use Case Diagram** (`.puml` or fenced `plantuml` block) with clean System Boundary and UML relationships.
+2. **13-Field Use Case Specification (`UC-xx`)** linked to `FR-xx` / `BR-xx` and passing [scripts/validate_usecase_spec.py](./scripts/validate_usecase_spec.py).
+3. **Open Questions (`[TO BE CONFIRMED]`)** capturing any unconfirmed business rules, limits, or error handling policies.

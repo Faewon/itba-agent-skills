@@ -1,0 +1,28 @@
+@startuml
+' Single-Object Lifecycle Template: Application / Order / Approval Record
+' Validated cleanly via: python3 ./scripts/validate_state_puml.py ./assets/state-template.puml
+hide empty description
+
+state "Pending" as Pending
+state "UnderReview" as UnderReview
+state "Approved" as Approved
+state "Rejected" as Rejected
+state "Expired" as Expired
+state "Cancelled" as Cancelled
+
+[*] --> Pending : submit_request [payload_valid] / create_record
+Pending --> UnderReview : auto_checks_passed / assign_reviewer
+Pending --> Cancelled : cancel_request [actor == applicant] / write_audit_log
+Pending --> Expired : submission_timeout [elapsed > 24h] / notify_applicant
+
+UnderReview --> Pending : request_additional_info [retries < 3] / send_clarification_notice
+UnderReview --> Approved : approve_request [maker_checker_passed] / activate_entitlement
+UnderReview --> Rejected : reject_request [rejection_reason_provided] / send_rejection_notice
+UnderReview --> Cancelled : cancel_request [before_final_decision] / write_audit_log
+UnderReview --> Expired : review_sla_breached [elapsed > 48h] / escalate_and_expire
+
+Approved --> [*] : archive_fulfilled_record
+Rejected --> [*] : close_rejected_record
+Expired --> [*] : close_expired_record
+Cancelled --> [*] : close_cancelled_record
+@enduml

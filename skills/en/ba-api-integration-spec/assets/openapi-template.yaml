@@ -1,0 +1,52 @@
+openapi: 3.1.0
+info:
+  title: Enterprise Transaction & Integration API
+  version: 1.0.0
+  description: Standardized REST API contract with Idempotency-Key and RFC-7807 domain errors.
+servers:
+  - url: https://api.example.com/api/v1
+paths:
+  /transactions:
+    post:
+      operationId: createTransaction
+      summary: Create an idempotent financial transaction
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [accountId, amount, currency]
+              properties:
+                accountId:
+                  type: string
+                  format: uuid
+                amount:
+                  type: string
+                  pattern: '^\d+(\.\d{1,4})?$'
+                  examples: ["250000.00"]
+                currency:
+                  type: string
+                  minLength: 3
+                  maxLength: 3
+                  examples: ["VND"]
+      responses:
+        "201":
+          description: Transaction completed
+        "202":
+          description: Accepted for asynchronous settlement / review
+        "400":
+          description: Validation error
+        "409":
+          description: Idempotency-Key payload conflict
+        "422":
+          description: Business rule violation (BR-xx)
+        "504":
+          description: Upstream integration timeout

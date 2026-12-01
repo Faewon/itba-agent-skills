@@ -1,0 +1,78 @@
+@startuml
+title Logical ERD — Digital Bank eKYC Onboarding (Crow's Foot 3NF)
+hide circle
+skinparam linetype ortho
+
+entity "customer" as customer {
+  * customer_id : UUID <<PK>>
+  --
+  * phone_number_enc : VARCHAR(256) <<UK, PII-AES256>>
+  * full_name : VARCHAR(150)
+  * date_of_birth : DATE
+  cif_number : VARCHAR(32) <<UK>>
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+  deleted_at : TIMESTAMPTZ
+}
+
+entity "onboarding_application" as onboarding_application {
+  * application_id : UUID <<PK>>
+  --
+  * customer_id : UUID <<FK>>
+  * idempotency_key : VARCHAR(64) <<UK>>
+  * status : VARCHAR(32)
+  ocr_confidence : DECIMAL(5,4)
+  liveness_score : DECIMAL(5,4)
+  verifier_staff_id : UUID
+  approver_staff_id : UUID
+  rejection_reason_code : VARCHAR(32)
+  * submitted_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+
+entity "identity_document" as identity_document {
+  * document_id : UUID <<PK>>
+  --
+  * application_id : UUID <<FK>>
+  * national_id_enc : VARCHAR(256) <<PII-AES256>>
+  * doc_type : VARCHAR(20)
+  * issue_date : DATE
+  * expiry_date : DATE
+  * front_image_s3_key : VARCHAR(512)
+  * liveness_video_s3_key : VARCHAR(512)
+  * created_at : TIMESTAMPTZ
+}
+
+entity "payment_account" as payment_account {
+  * account_id : UUID <<PK>>
+  --
+  * customer_id : UUID <<FK>>
+  * application_id : UUID <<FK, UK>>
+  * account_number : VARCHAR(20) <<UK>>
+  * currency_code : CHAR(3)
+  * available_balance : DECIMAL(19,4)
+  * daily_limit_amount : DECIMAL(19,4)
+  * status : VARCHAR(20)
+  * opened_at : TIMESTAMPTZ
+}
+
+entity "audit_log" as audit_log {
+  * audit_id : UUID <<PK>>
+  --
+  * application_id : UUID <<FK>>
+  * actor_id : VARCHAR(64)
+  * actor_role : VARCHAR(32)
+  * action_code : VARCHAR(64)
+  * state_before : VARCHAR(32)
+  * state_after : VARCHAR(32)
+  * masked_payload_json : JSONB
+  * source_ip : VARCHAR(45)
+  * occurred_at : TIMESTAMPTZ
+}
+
+customer ||--o{ onboarding_application : submits
+onboarding_application ||--|{ identity_document : attaches
+customer ||--o{ payment_account : owns
+onboarding_application ||--o| payment_account : provisions
+onboarding_application ||--o{ audit_log : records
+@enduml

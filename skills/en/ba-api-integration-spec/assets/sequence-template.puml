@@ -1,0 +1,49 @@
+@startuml
+title API Integration Sequence Template (Idempotency, Validation & Timeout Fallback)
+autonumber
+
+actor "Client User" as User
+boundary "Client App" as App
+control "API Gateway" as GW
+control "Core Service" as Svc
+participant "External Partner API" as Partner
+database "Primary DB" as DB
+
+User -> App : Submit action
+activate App
+App -> GW : POST /api/v1/transactions (Idempotency-Key, JWT)
+activate GW
+GW -> Svc : Forward authenticated request
+activate Svc
+
+Svc -> DB : Lookup Idempotency-Key (24h TTL)
+DB --> Svc : Lookup result
+
+opt Cached Idempotency-Key exists
+  Svc --> GW : 200 OK (Return cached response)
+  GW --> App : Render original status
+end
+
+alt Business rule validation fails (BR-xx)
+  Svc --> GW : 422 Unprocessable Entity (error_code)
+  GW --> App : Show inline domain error
+else Validation passes
+  Svc -> Partner : POST /partner/v1/execute (timeout=8s)
+  activate Partner
+  alt Partner responds 200 OK
+    Partner --> Svc : 200 OK (partner_ref)
+    deactivate Partner
+    Svc -> DB : Commit COMPLETED + AuditLog
+    Svc --> GW : 201 Created (status=COMPLETED)
+    GW --> App : Show confirmation receipt
+  else Partner timeout or 5xx error
+    Svc -> DB : Save PENDING_RECONCILIATION + AuditLog
+    Svc --> GW : 202 Accepted (status=PENDING_RECONCILIATION)
+    GW --> App : Show pending processing notice
+  end
+end
+
+deactivate Svc
+deactivate GW
+deactivate App
+@enduml

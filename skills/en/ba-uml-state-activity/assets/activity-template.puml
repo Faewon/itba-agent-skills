@@ -1,0 +1,44 @@
+@startuml
+' Swimlane Activity Diagram Template covering all 10 UML Activity constructs:
+' (1) Swimlanes, (2) Initial start, (3) Actions, (4) Control Flow, (5) Loop,
+' (6) Decision, (7) Merge, (8) Fork, (9) Join, (10) Final stop.
+
+|Customer|
+start
+:Complete application form & request OTP;
+
+|System|
+:Validate mandatory fields & generate 6-digit OTP;
+
+|Customer|
+repeat
+  :Enter OTP verification code;
+|System|
+  :Verify OTP signature & TTL;
+repeat while (OTP valid?) is (No [attempts < 3 & not expired])
+
+if (OTP verified?) then (Yes)
+  :Transition record to UnderReview;
+else (No [max attempts or expired])
+  :Mark session Expired & lock retry window;
+  stop
+endif
+
+|Operations Reviewer|
+:Inspect supporting documents & risk score;
+if (Decision?) then (Approve)
+  |System|
+  fork
+    :Transition record to Approved & provision account;
+  fork again
+    :Write immutable audit log & dispatch push/email receipt;
+  end fork
+else (Reject)
+  |System|
+  :Transition record to Rejected & send reason notice;
+endif
+
+|Customer|
+:View final application outcome;
+stop
+@enduml

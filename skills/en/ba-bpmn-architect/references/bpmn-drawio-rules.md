@@ -37,5 +37,5 @@
 
 ## 3. Validation Command
 ```bash
-python3 scripts/validate_drawio_xml.py path/to/process.drawio
+python3 ./scripts/validate_drawio_xml.py path/to/process.drawio
 ```

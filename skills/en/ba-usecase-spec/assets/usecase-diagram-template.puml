@@ -1,0 +1,42 @@
+@startuml
+' PlantUML Use Case Diagram Template
+' Primary Actors on left, System Boundary rectangle in center, Secondary Actors on right.
+' Authentication belongs in Pre-Condition — NEVER <<include>> Login!
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Retail Customer" as Cust
+actor "Operations Officer" as Ops
+
+rectangle "Digital Banking Transfer Platform" {
+  usecase "UC-01: Execute Instant\nFund Transfer" as UC01
+  usecase "UC-01A: Transfer by\nAccount Number" as UC01A
+  usecase "UC-01B: Transfer by\nVietQR Scan" as UC01B
+  usecase "UC-02: Review Flagged\nHigh-Value Transfer" as UC02
+
+  usecase "Verify Step-Up OTP" as UC_OTP
+  usecase "Save Trusted Beneficiary" as UC_SAVE
+}
+
+actor "Interbank Switch\n(NAPAS)" as Switch <<Secondary>>
+actor "SmartOTP Service" as OTP <<Secondary>>
+
+' Primary Actor associations
+Cust --> UC01
+Ops --> UC02
+
+' Generalization: specialized variants of UC-01 (child --|> parent)
+UC01A --|> UC01
+UC01B --|> UC01
+
+' <<include>>: mandatory sub-behavior always executed (Base ..> Included)
+UC01 ..> UC_OTP : <<include>>
+
+' <<extend>>: optional/conditional behavior (Extension ..> Base)
+UC_SAVE ..> UC01 : <<extend>>
+
+' Secondary Actor associations
+UC01 --> Switch
+UC_OTP --> OTP
+UC02 --> Switch
+@enduml

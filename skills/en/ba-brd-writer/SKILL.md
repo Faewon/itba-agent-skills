@@ -1,44 +1,69 @@
 ---
 name: ba-brd-writer
 description: >-
-  Author a structured Business Requirements Document (BRD) with traceable IDs (BR-xx, FR-xx, NFR-xx),
-  MoSCoW prioritization, channel separation (Customer App vs. Ops Portal), quantified NFRs, and
-  Security/Data Integrity gates. Use when the user provides business context or meeting minutes and
-  asks to "write BRD", "create BRD", "business requirements", "function list", or "non-function list".
+  Author a traceable ITBA Business Requirements Document (BRD) linking OBJ-xx objectives to BR-xx
+  Business Rules, channel-split FR-xx Functional Requirements (MoSCoW <=70% Must ceiling, Customer
+  App vs. Ops Portal), quantified NFR-xx metrics, and Security/Data Integrity gates. Trigger on
+  "write BRD", "business requirements", "function list", "MoSCoW", "viết BRD", "đặc tả yêu cầu nghiệp vụ".
+license: MIT
+compatibility: Python 3.9+ (stdlib only, zero external dependencies)
+metadata:
+  author: Faewon
+  version: "1.5.0"
+  category: business-analysis
+  sdlc_phase: phase-2-analysis
 ---
 
 # BA BRD Writer (ITBA Standard)
 
 ## Purpose & Context
-Transforms elicitation notes, stakeholder/scope artifacts, or raw problem statements into a traceable **Business Requirements Document (BRD)** linking business objectives (`OBJ-xx`) to Business Rules (`BR-xx`), Functional Requirements (`FR-xx`), and quantified Non-Functional Requirements (`NFR-xx`).
+Transforms elicitation notes, stakeholder/scope artifacts, or raw problem statements into a traceable **Business Requirements Document (BRD)** linking Business Objectives (`OBJ-xx`) to Business Rules (`BR-xx`), Functional Requirements (`FR-xx`), and quantified Non-Functional Requirements (`NFR-xx`).
 
-Refer to the document template in [assets/brd-template.md](./assets/brd-template.md), the NFR & MoSCoW guide in [references/brd-nfr-moscow.md](./references/brd-nfr-moscow.md), and industry compliance checks in [references/domain-guardrails.md](./references/domain-guardrails.md).
+### Bundled Resources (4-Pillar Kit)
+- **BRD Document Template:** [assets/brd-template.md](./assets/brd-template.md)
+- **NFR Quantification & MoSCoW Playbook:** [references/brd-nfr-moscow.md](./references/brd-nfr-moscow.md)
+- **Industry Compliance & Security Guardrails:** [references/domain-guardrails.md](./references/domain-guardrails.md)
+- **Deterministic Validator:** [scripts/validate_brd.py](./scripts/validate_brd.py)
+
+## When NOT to Use (Negative Routing)
+- **Do NOT use** for screen-level UI field validation tables, API payload schemas, or technical system specs → use `ba-srs-writer` or `ba-usecase-spec`.
+- **Do NOT use** to write sprint-ready Agile User Stories with Given/When/Then Acceptance Criteria → use `ba-user-story`.
+- **Do NOT use** to summarize raw, unconfirmed workshop transcripts → run `ba-meeting-minutes` first to establish confirmed `DEC-xx` baselines.
+- **Do NOT use** to draw BPMN 2.0 swimlane `.drawio` XML workflows → use `ba-bpmn-architect`.
 
 ## Workflow
 
 1. **Discovery Gate (Input Completeness Check):**
-   - Verify whether **Business Objectives**, **Key Stakeholders**, and **In-Scope / Out-of-Scope** are present.
-   - If any input is missing, still generate the BRD skeleton but flag missing facts as `[TO BE CONFIRMED]` — never invent KPIs or policies.
+   - Verify whether **Business Objectives (`OBJ-xx`)**, **Key Stakeholders**, and **In-Scope / Out-of-Scope** are present.
+   - If any input is missing, still generate the full BRD structure from [assets/brd-template.md](./assets/brd-template.md) and mark missing facts as `[TO BE CONFIRMED]` — **never invent KPIs, SLAs, or policies**.
 
-2. **Author Using [assets/brd-template.md](./assets/brd-template.md):**
-   - Cover all 7 core sections: Executive Context & Objectives → Scope (In/Out, split **Customer App vs. Ops Portal**) → Key Stakeholders → **Business Rules (`BR-01..`)** → **Functional Requirements (`FR-01..`, MoSCoW)** → **Non-Functional Requirements (`NFR-01..`, quantified)** → Assumptions, Security Risks & Open Questions.
+2. **Author All 7 Core BRD Sections:**
+   - Follow [assets/brd-template.md](./assets/brd-template.md): Executive Summary & `OBJ-01..` → Scope (In/Out, split **Customer App vs. Ops Portal**) → Key Stakeholders → **Business Rules (`BR-01..`)** → **Functional Requirements (`FR-01..`, MoSCoW)** → **Non-Functional Requirements (`NFR-01..`, quantified)** → Assumptions, Security Pushback Notes & Open Questions.
 
 3. **Strictly Separate `BR`, `FR`, and `NFR`:**
    - **`BR-xx` (Business Rule):** Mandatory business/regulatory constraints (e.g., *"Applicants under 18 cannot open an eKYC account"*).
-   - **`FR-xx` (Functional Requirement):** System capabilities explicitly tagged by channel (`App` vs. `Ops Portal`) and **MoSCoW** priority (`Must / Should / Could / Won't`).
-   - **`NFR-xx` (Non-Functional Requirement):** Performance, concurrency, security, data integrity, and availability — **must include measurable metrics** per [references/brd-nfr-moscow.md](./references/brd-nfr-moscow.md).
+   - **`FR-xx` (Functional Requirement):** System capabilities explicitly tagged by channel (`App` vs. `Ops Portal`) and **MoSCoW** priority (`Must / Should / Could / Won't`), keeping `Must <= 70%` of FR rows.
+   - **`NFR-xx` (Non-Functional Requirement):** Performance, concurrency, availability, security, and data integrity — **must include measurable metrics** per [references/brd-nfr-moscow.md](./references/brd-nfr-moscow.md).
 
-4. **Security & Data Integrity Gate:**
-   - Audit incoming stakeholder requests for **security or data-integrity violations** (e.g., allowing staff to receive KYC ID photos over external chat apps and upload them on behalf of customers in Ops Portal, storing unencrypted PII, or omitting `Idempotency Key` on financial APIs).
-   - Never blindly accept unsafe requests into `FR-xx` — document them in **Security Risks & Pushback Recommendations** with a compliant alternative.
+4. **Security & Data Integrity Gate (Domain Guardrails):**
+   - Cross-check incoming requests against [references/domain-guardrails.md](./references/domain-guardrails.md) (e.g., rejecting requests allowing staff to collect KYC ID photos via external chat apps to upload on Ops Portal, unencrypted PII, or financial APIs lacking `Idempotency Key`).
+   - Document unsafe stakeholder requests under **Security Risks & Pushback Notes** alongside a compliant alternative rather than blindly adding them to `FR-xx`.
+
+5. **Deterministic Validation Loop:**
+   - When writing the BRD to a Markdown file, run the validator before delivery:
+     ```bash
+     python3 ./scripts/validate_brd.py <path/to/brd.md>
+     ```
+   - Resolve missing `OBJ-/BR-/FR-/NFR-` IDs, MoSCoW `Must` inflation (`>70%`), or unquantified NFRs until exit code is `0`.
 
 ## Anti-Patterns & Guardrails
-- **NEVER write vague NFRs** like *"fast, secure, user-friendly"* — quantify them (`< 1.0s` p95, `1,000 CCU`, `99.9%` uptime, `TLS 1.3` / `AES-256`, `Idempotency Key`).
-- **NEVER tag every FR as `Must Have`:** If >70% are `Must`, flag MVP scope inflation for PO review.
-- **NEVER mix Ops Portal back-office workflows into the Customer App list.**
-- **NEVER omit traceable IDs (`BR-xx`, `FR-xx`, `NFR-xx`)** required by downstream modeling and review skills.
+- **NEVER write vague NFRs** like *"fast, secure, user-friendly"* — quantify every `NFR-xx` (`p95 < 1.0s`, `1,000 CCU`, `>= 99.9%` uptime, `RPO <= 15 min`, `RTO <= 2h`, `TLS 1.3` / `AES-256`, `Idempotency Key`).
+- **NEVER tag >70% of FR rows as `Must`:** Rebalance secondary features into `Should`, `Could`, or `Won't` to prevent MVP scope inflation.
+- **NEVER mix Ops Portal back-office workflows** (*Verify → Approve*, RBAC, Audit Logs) into the Customer App list.
+- **NEVER omit traceable IDs (`OBJ-xx`, `BR-xx`, `FR-xx`, `NFR-xx`)** required for downstream RTM cross-checks.
+- **NEVER fabricate regulatory thresholds or SLA commitments:** Tag unconfirmed targets with `[TO BE CONFIRMED]`.
 
 ## Expected Deliverables
-1. **Complete BRD** adhering to [assets/brd-template.md](./assets/brd-template.md).
-2. **Security / NFR Audit Notes & Open Questions (`[TO BE CONFIRMED]`)**.
-3. **Next Step Handoff:** Proceed to `ba-gap-ooa`, `ba-bpmn-architect`, or `ba-usecase-spec`.
+1. **Complete BRD** adhering to [assets/brd-template.md](./assets/brd-template.md) and verified by [scripts/validate_brd.py](./scripts/validate_brd.py).
+2. **Security / Data Integrity Audit Notes & Open Questions (`[TO BE CONFIRMED]`)**.
+3. **Next Step Handoff:** Proceed to `ba-gap-ooa`, `ba-bpmn-architect`, `ba-srs-writer`, or `ba-usecase-spec`.

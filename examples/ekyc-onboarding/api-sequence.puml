@@ -1,0 +1,61 @@
+@startuml
+title API Sequence — Submit eKYC Application (STP, Escalation & Timeout Resilience)
+autonumber
+
+actor "Retail Applicant" as User
+boundary "Mobile Banking App" as App
+control "API Gateway" as GW
+control "Onboarding Service" as Svc
+participant "OCR & Liveness Vendor" as Vendor
+participant "Core Banking API" as Core
+database "Onboarding DB" as DB
+
+User -> App : Tap "Submit eKYC"
+activate App
+App -> GW : POST /api/v1/ekyc/applications\n(Idempotency-Key, JWT, Encrypted Payload)
+activate GW
+GW -> Svc : Forward validated request
+activate Svc
+
+Svc -> DB : Check Idempotency-Key (24h TTL)
+DB --> Svc : Key status
+
+opt Duplicate Idempotency-Key found
+  Svc --> GW : 200 OK (Cached response, zero re-execution)
+  GW --> App : Display existing application status
+end
+
+Svc -> Vendor : POST /v2/verify-chip-id-liveness (timeout=10s)
+activate Vendor
+
+alt Vendor responds within 10s
+  Vendor --> Svc : 200 OK (dob, ocr_score, liveness_score)
+  deactivate Vendor
+
+  alt Age < 18 (BR-01 violation)
+    Svc -> DB : Save status = Rejected (ERR_UNDERAGE_BR01)
+    Svc --> GW : 422 Unprocessable Entity (ERR_UNDERAGE_BR01)
+    GW --> App : Show inline eligibility notice
+  else Scores >= 0.92 (STP Auto-Approval)
+    Svc -> Core : POST /internal/v1/accounts (Idempotency-Key)
+    activate Core
+    Core --> Svc : 201 Created (cif_number, account_number)
+    deactivate Core
+    Svc -> DB : Commit AutoApproved -> Active + WORM AuditLog
+    Svc --> GW : 201 Created (status=Active, account_number)
+    GW --> App : Show active account screen
+  else Scores 0.75..0.91 (Grey-zone)
+    Svc -> DB : Save status = PendingOpsReview + AuditLog
+    Svc --> GW : 202 Accepted (status=PendingOpsReview)
+    GW --> App : Show 4-eyes manual review ETA
+  end
+else Vendor timeout (>10s) or 5xx error
+  Svc -> DB : Save status = PendingOpsReview (fallback queue) + AuditLog
+  Svc --> GW : 202 Accepted (status=PendingOpsReview)
+  GW --> App : Show review pending message
+end
+
+deactivate Svc
+deactivate GW
+deactivate App
+@enduml

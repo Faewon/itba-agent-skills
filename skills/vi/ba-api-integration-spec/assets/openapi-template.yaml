@@ -1,0 +1,52 @@
+openapi: 3.1.0
+info:
+  title: Hợp đồng API Giao dịch & Tích hợp Doanh nghiệp
+  version: 1.0.0
+  description: Chuẩn hợp đồng REST API tích hợp khóa chống trùng Idempotency-Key và bảng mã lỗi nghiệp vụ.
+servers:
+  - url: https://api.example.com/api/v1
+paths:
+  /transactions:
+    post:
+      operationId: createTransaction
+      summary: Khởi tạo giao dịch tài chính có chống ghi trùng (Idempotent)
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [accountId, amount, currency]
+              properties:
+                accountId:
+                  type: string
+                  format: uuid
+                amount:
+                  type: string
+                  pattern: '^\d+(\.\d{1,4})?$'
+                  examples: ["250000.00"]
+                currency:
+                  type: string
+                  minLength: 3
+                  maxLength: 3
+                  examples: ["VND"]
+      responses:
+        "201":
+          description: Giao dịch hoàn tất thành công
+        "202":
+          description: Đã tiếp nhận xử lý bất đồng bộ / chờ đối soát
+        "400":
+          description: Lỗi định dạng dữ liệu đầu vào
+        "409":
+          description: Xung đột dữ liệu với khóa Idempotency-Key đã tồn tại
+        "422":
+          description: Vi phạm luật nghiệp vụ (BR-xx)
+        "504":
+          description: Quá thời gian chờ phản hồi từ hệ thống đối tác

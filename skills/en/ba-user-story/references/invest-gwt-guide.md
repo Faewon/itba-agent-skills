@@ -1,20 +1,28 @@
-# Reference: INVEST Criteria & Given/When/Then Guide
+# Reference: INVEST Criteria, Story Splitting & Given/When/Then Guide
 
 ## 1. INVEST Quality Gate
 
 | Letter | Criterion | Split / Fix Signal |
 | :---: | :--- | :--- |
-| **I** | Independent | Story cannot be tested without another unfinished story → decouple or clarify dependency |
-| **N** | Negotiable | Story dictates low-level DB columns instead of user outcome → refocus on behavior |
-| **V** | Valuable | No clear `so that` benefit for Customer or Ops → merge into a value-delivering slice |
-| **E** | Estimable | Ambiguous rules or `[TO BE CONFIRMED]` blockers → resolve before sprint planning |
-| **S** | Small | Spans App + Ops Portal or has >5 ACs → split by workflow step or channel |
-| **T** | Testable | Vague words (*fast, clean, easy*) → replace with observable `Given/When/Then` outcomes |
+| **I** | Independent | Story cannot be demoed or tested without another unfinished story → decouple or re-slice vertically |
+| **N** | Negotiable | Story hardcodes SQL column names or internal class names instead of observable user/business behavior → rewrite around outcome |
+| **V** | Valuable | Missing clear `so that <measurable benefit>` for Customer, Business, or Operations → merge technical plumbing into a user-visible slice |
+| **E** | Estimable | Unresolved business rules, unquantified limits, or `[TO BE CONFIRMED]` blockers → surface and resolve before Sprint Planning |
+| **S** | Small | Spans multiple channels (Customer App + Admin/Ops Portal) or exceeds 5 ACs → split using the Vertical Slicing Heuristics below |
+| **T** | Testable | Subjective adjectives (*fast, intuitive, seamless*) → replace with concrete `Given/When/Then` outcomes or explicit `NFR-xx` thresholds |
 
-## 2. Worked Example (`US-01`)
+## 2. 5 Vertical Story-Splitting Heuristics (Never Split Horizontally by Frontend/Backend!)
+
+1. **By Channel / Persona:** Split *Customer submits eKYC on Mobile App* (`US-01`) from *Operations Verifier reviews flagged eKYC on Ops Portal* (`US-02`).
+2. **By Workflow Step:** Split *Initiate domestic transfer* from *Schedule recurring standing order*.
+3. **By Business Rule / Variation:** Split *Auto-approve high-confidence OCR (`>= 0.90`)* from *Manual Maker–Checker escalation for VIP limits*.
+4. **By Input Method / Happy vs. Convenience Path:** Deliver *Manual bank account entry* in Slice 1, then *Scan EMVCo VietQR* in Slice 2.
+5. **By CRUD / Lifecycle Phase:** Separate *Create & Activate Virtual Card* from *Freeze / Set Spending Limits / Terminate Card*.
+
+## 3. Worked BDD Example (`US-01`)
 
 ```markdown
-### US-01: Verify Phone Number via OTP during eKYC Onboarding
+## US-01: Verify Phone Number via OTP during eKYC Onboarding
 - **Linked Requirements:** `FR-01`, `BR-01`, `NFR-07`
 - **Story:** As a **Retail Applicant**, I want to verify my mobile number via a 6-digit OTP, so that I can securely start my online account application.
 
@@ -31,4 +39,10 @@
    - **Given** an OTP older than 120 seconds
    - **When** the applicant submits it
    - **Then** the system rejects the code and prompts the user to request a new OTP.
+```
+
+## 4. Automated Backlog Validation Command
+
+```bash
+python3 ./scripts/validate_user_stories.py ./assets/user-story-backlog-template.md
 ```

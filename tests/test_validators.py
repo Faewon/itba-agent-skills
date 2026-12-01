@@ -7,6 +7,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from audit_spec_traceability import audit_traceability, collect_md_files  # noqa: E402
 from validate_drawio_xml import validate_drawio_xml_text  # noqa: E402
+from validate_erd_puml import validate_erd_text  # noqa: E402
+from validate_sequence_puml import validate_sequence_text  # noqa: E402
 from validate_state_puml import audit_state_puml_text  # noqa: E402
 
 
@@ -43,6 +45,89 @@ class TestStatePumlAuditor(unittest.TestCase):
         self.assertIn("OrphanState", joined)
         self.assertIn("Dead-end", joined)
         self.assertIn("DeadEndState", joined)
+
+
+class TestErdPumlValidator(unittest.TestCase):
+    def test_valid_crows_foot_erd_passes(self) -> None:
+        puml = """
+        @startuml
+        entity "customer" as customer {
+          * customer_id : UUID <<PK>>
+          --
+          * full_name : VARCHAR(120)
+        }
+        entity "wallet_account" as wallet_account {
+          * account_id : UUID <<PK>>
+          --
+          * customer_id : UUID <<FK>>
+          * available_balance : DECIMAL(19,4)
+        }
+        customer ||--o{ wallet_account : owns
+        @enduml
+        """
+        summary, errs = validate_erd_text(puml)
+        self.assertEqual(errs, [])
+        self.assertEqual(summary["entity_count"], 2)
+        self.assertEqual(summary["relationship_count"], 1)
+
+    def test_catches_missing_pk_many_to_many_and_float_money(self) -> None:
+        puml = """
+        @startuml
+        entity "order_item" as order_item {
+          --
+          total_amount : FLOAT
+        }
+        entity "voucher" as voucher {
+          * voucher_id : UUID <<PK>>
+        }
+        order_item }o--o{ voucher : applies
+        @enduml
+        """
+        _, errs = validate_erd_text(puml)
+        joined = "\n".join(errs)
+        self.assertIn("missing a Primary Key", joined)
+        self.assertIn("Many-to-Many", joined)
+        self.assertIn("FLOAT/DOUBLE", joined)
+
+
+class TestSequencePumlValidator(unittest.TestCase):
+    def test_valid_sequence_diagram_passes(self) -> None:
+        puml = """
+        @startuml
+        actor User
+        control API
+        database DB
+        User -> API : POST /orders (Idempotency-Key)
+        activate API
+        alt Valid payload
+          API -> DB : Insert order
+          DB --> API : 201 Created
+        else Invalid payload
+          API --> User : 422 Unprocessable
+        end
+        deactivate API
+        @enduml
+        """
+        summary, errs = validate_sequence_text(puml)
+        self.assertEqual(errs, [])
+        self.assertGreaterEqual(summary["participant_count"], 3)
+
+    def test_catches_unclosed_alt_and_unmatched_deactivate(self) -> None:
+        puml = """
+        @startuml
+        actor User
+        control API
+        User -> API : GET /status
+        API --> User : 200 OK
+        alt MissingEndBlock
+          User -> API : Retry
+        deactivate API
+        @enduml
+        """
+        _, errs = validate_sequence_text(puml)
+        joined = "\n".join(errs)
+        self.assertIn("Unclosed 'alt'", joined)
+        self.assertIn("deactivate API", joined)
 
 
 class TestDrawioXmlValidator(unittest.TestCase):
@@ -92,18 +177,27 @@ class TestDrawioXmlValidator(unittest.TestCase):
 
 
 class TestEndToEndShowcaseAndTraceability(unittest.TestCase):
-    def test_ekyc_showcase_passes_all_three_auditors(self) -> None:
+    def test_ekyc_showcase_passes_all_five_auditors(self) -> None:
         showcase = ROOT / "examples" / "ekyc-onboarding"
+
         puml_errs = audit_state_puml_text((showcase / "lifecycle.puml").read_text(encoding="utf-8"))
         self.assertEqual(puml_errs, [])
+
+        _, erd_errs = validate_erd_text((showcase / "erd.puml").read_text(encoding="utf-8"))
+        self.assertEqual(erd_errs, [])
+
+        _, seq_errs = validate_sequence_text((showcase / "api-sequence.puml").read_text(encoding="utf-8"))
+        self.assertEqual(seq_errs, [])
 
         xml_errs = validate_drawio_xml_text((showcase / "process.drawio").read_text(encoding="utf-8"))
         self.assertEqual(xml_errs, [])
 
         md_files = collect_md_files([str(showcase)])
-        summary, trace_errs = audit_traceability(md_files, allow_tbc=False)
+        summary, trace_errs = audit_traceability(md_files, allow_tbc=False, require_tc=True)
         self.assertEqual(trace_errs, [])
         self.assertEqual(summary["orphan_fr"], [])
+        self.assertEqual(summary["untested_fr"], [])
+        self.assertGreaterEqual(len(summary["found_tc"]), 6)
         self.assertEqual(summary["tbc_count"], 0)
 
 

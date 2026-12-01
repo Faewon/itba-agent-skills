@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """
-Validate all Agent Skills in skills/en/ and skills/vi/ against the agentskills.io
-specification, Progressive Disclosure rules, internal relative links, Anti-Patterns
-guardrails, and EN <-> VI skill parity.
+Validate all Agent Skills in skills/en/ and skills/vi/ against the 4-Pillar
+Self-Contained agentskills.io Standard:
+  1. SKILL.md (valid frontmatter: name, description, license, compatibility, metadata;
+     <= 500 lines; Anti-Patterns guardrails; valid relative ./ links)
+  2. references/ (>= 1 .md file, 1-level deep only)
+  3. assets/     (>= 1 template/resource file)
+  4. scripts/    (>= 1 standalone Python validator compiling cleanly & supporting --help)
+  5. Strict EN <-> VI parity across skill names, assets/, and scripts/.
 """
 
 from __future__ import annotations
 
+import py_compile
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -16,10 +23,10 @@ SKILLS_ROOT = ROOT / "skills"
 LANGS = ("en", "vi")
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-LINK_RE = re.compile(r"\[[^\]]+\]\((\./[^)]+)\)")
+LINK_RE = re.compile(r"\[[^\]]+\]\((\./[^)#]+)\)")
 
 
-def parse_frontmatter(text: str) -> tuple[dict[str, str], str] | tuple[None, str]:
+def parse_frontmatter(text: str) -> tuple[dict[str, object], str] | tuple[None, str]:
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         return None, "Missing opening '---' YAML frontmatter delimiter."
@@ -35,16 +42,23 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], str] | tuple[None, str
     fm_lines = lines[1:end_idx]
     body = "\n".join(lines[end_idx + 1 :])
 
-    data: dict[str, str] = {}
+    data: dict[str, object] = {}
     current_key: str | None = None
-    multiline_buf: list[str] = []
+    mode: str | None = None  # "scalar" | "map"
+    scalar_buf: list[str] = []
+    map_buf: dict[str, str] = {}
 
     def flush():
-        nonlocal current_key, multiline_buf
+        nonlocal current_key, mode, scalar_buf, map_buf
         if current_key is not None:
-            data[current_key] = " ".join(s.strip() for s in multiline_buf).strip()
+            if mode == "scalar":
+                data[current_key] = " ".join(s.strip() for s in scalar_buf).strip()
+            elif mode == "map":
+                data[current_key] = dict(map_buf)
         current_key = None
-        multiline_buf = []
+        mode = None
+        scalar_buf = []
+        map_buf = {}
 
     for raw in fm_lines:
         if not raw.strip() or raw.lstrip().startswith("#"):
@@ -56,11 +70,20 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], str] | tuple[None, str
             val = val.strip()
             if val in (">-", ">", "|", "|-"):
                 current_key = key
-                multiline_buf = []
+                mode = "scalar"
+                scalar_buf = []
+            elif val == "":
+                current_key = key
+                mode = "map"
+                map_buf = {}
             else:
                 data[key] = val.strip('"').strip("'")
         elif current_key is not None:
-            multiline_buf.append(raw)
+            if mode == "scalar":
+                scalar_buf.append(raw)
+            elif mode == "map" and ":" in raw:
+                sub_k, sub_v = raw.strip().split(":", 1)
+                map_buf[sub_k.strip()] = sub_v.strip().strip('"').strip("'")
 
     flush()
     return data, body
@@ -81,10 +104,13 @@ def validate_skill(skill_dir: Path) -> list[str]:
 
     fm, body = parse_frontmatter(content)
     if fm is None:
-        return [body]
+        return [str(body)]
 
-    name = fm.get("name", "")
-    desc = fm.get("description", "")
+    name = str(fm.get("name", ""))
+    desc = str(fm.get("description", ""))
+    lic = str(fm.get("license", ""))
+    compat = str(fm.get("compatibility", ""))
+    meta = fm.get("metadata")
 
     if not name:
         errors.append("Missing required frontmatter field: 'name'.")
@@ -104,6 +130,13 @@ def validate_skill(skill_dir: Path) -> list[str]:
         if len(desc) < 40:
             errors.append("Description is too short (<40 chars); include both what and when to trigger.")
 
+    if not lic:
+        errors.append("Missing frontmatter field: 'license'.")
+    if not compat:
+        errors.append("Missing frontmatter field: 'compatibility'.")
+    if not isinstance(meta, dict) or not meta.get("version") or not meta.get("category"):
+        errors.append("Missing or incomplete frontmatter 'metadata' block (requires version & category).")
+
     if "anti-patterns" not in body.lower():
         errors.append("Missing 'Anti-Patterns' guardrails section in SKILL.md.")
 
@@ -111,6 +144,52 @@ def validate_skill(skill_dir: Path) -> list[str]:
         target = (skill_dir / rel_link).resolve()
         if not target.exists():
             errors.append(f"Broken relative link in SKILL.md: '{rel_link}'.")
+
+    # Pillar 2: references/ (1-level deep, >=1 .md file)
+    refs_dir = skill_dir / "references"
+    if not refs_dir.is_dir():
+        errors.append("Missing required 'references/' directory (Pillar 2).")
+    else:
+        ref_files = [p for p in refs_dir.iterdir() if p.is_file() and p.suffix == ".md"]
+        nested_dirs = [p for p in refs_dir.iterdir() if p.is_dir() and not p.name.startswith("__")]
+        if not ref_files:
+            errors.append("'references/' must contain at least one .md reference file.")
+        if nested_dirs:
+            errors.append("'references/' must remain 1-level deep (no nested subdirectories).")
+
+    # Pillar 3: assets/ (>=1 template/asset file)
+    assets_dir = skill_dir / "assets"
+    if not assets_dir.is_dir():
+        errors.append("Missing required 'assets/' directory (Pillar 3).")
+    else:
+        asset_files = [p for p in assets_dir.iterdir() if p.is_file()]
+        if not asset_files:
+            errors.append("'assets/' must contain at least one output template file.")
+
+    # Pillar 4: scripts/ (>=1 standalone Python script compiling cleanly & supporting --help)
+    scripts_dir = skill_dir / "scripts"
+    if not scripts_dir.is_dir():
+        errors.append("Missing required 'scripts/' directory (Pillar 4).")
+    else:
+        py_files = sorted(p for p in scripts_dir.iterdir() if p.is_file() and p.suffix == ".py")
+        if not py_files:
+            errors.append("'scripts/' must contain at least one Python validator/helper script.")
+        for py_file in py_files:
+            try:
+                py_compile.compile(str(py_file), doraise=True)
+            except py_compile.PyCompileError as exc:
+                errors.append(f"Syntax error in {py_file.name}: {exc.msg}")
+                continue
+            proc = subprocess.run(
+                [sys.executable, str(py_file), "--help"],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            if proc.returncode != 0:
+                errors.append(
+                    f"Script '{py_file.name} --help' failed with exit code {proc.returncode}: {proc.stderr.strip()}"
+                )
 
     return errors
 
@@ -142,7 +221,7 @@ def main() -> int:
             else:
                 print(f"[PASS] {lang}/{sdir.name}")
 
-    # Parity check between en and vi
+    # Parity check between en and vi (skill names + assets/ + scripts/)
     only_en = sorted(lang_skill_sets["en"] - lang_skill_sets["vi"])
     only_vi = sorted(lang_skill_sets["vi"] - lang_skill_sets["en"])
     if only_en:
@@ -151,8 +230,24 @@ def main() -> int:
     if only_vi:
         total_errors += len(only_vi)
         print(f"[FAIL] Parity mismatch — missing in skills/en/: {', '.join(only_vi)}")
-    if not only_en and not only_vi:
-        print(f"[PASS] EN <-> VI parity ({len(lang_skill_sets['en'])} skills matched)")
+
+    shared_skills = sorted(lang_skill_sets["en"] & lang_skill_sets["vi"])
+    structural_mismatches = 0
+    for sname in shared_skills:
+        for sub in ("assets", "scripts"):
+            en_sub = SKILLS_ROOT / "en" / sname / sub
+            vi_sub = SKILLS_ROOT / "vi" / sname / sub
+            en_files = {p.name for p in en_sub.iterdir() if p.is_file()} if en_sub.is_dir() else set()
+            vi_files = {p.name for p in vi_sub.iterdir() if p.is_file()} if vi_sub.is_dir() else set()
+            if en_files != vi_files:
+                structural_mismatches += 1
+                total_errors += 1
+                print(
+                    f"[FAIL] Structural parity mismatch in '{sname}/{sub}': en={sorted(en_files)} vs vi={sorted(vi_files)}"
+                )
+
+    if not only_en and not only_vi and structural_mismatches == 0:
+        print(f"[PASS] EN <-> VI 4-pillar parity ({len(shared_skills)} skills matched)")
 
     print(f"\nChecked {total_checked} skills across {', '.join(LANGS)} | Errors: {total_errors}")
     return 1 if total_errors else 0

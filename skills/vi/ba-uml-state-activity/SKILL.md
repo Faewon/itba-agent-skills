@@ -1,46 +1,68 @@
 ---
 name: ba-uml-state-activity
 description: >-
-  Sinh State Diagram và Activity Diagram bằng PlantUML (Swimlane, 10 ký hiệu chuẩn Activity,
-  đầy đủ vòng đời trạng thái gồm hủy/hết hạn/từ chối) và tự động kiểm chứng đồ thị trạng thái
-  bằng scripts/validate_state_puml.py để bắt lỗi trạng thái cụt (dead-end) và không tới được
-  (unreachable). Dùng khi người dùng nói "state diagram", "biểu đồ trạng thái", "activity diagram",
-  "biểu đồ hoạt động", "plantuml".
+  Sinh biểu đồ trạng thái (UML State Diagram) và biểu đồ hoạt động phân làn (Swimlane Activity
+  Diagram) bằng PlantUML bao phủ trọn vẹn vòng đời một đối tượng (Pending, UnderReview, Approved,
+  Rejected, Expired, Cancelled) cùng 10 ký hiệu Activity chuẩn, tích hợp script kiểm chứng đồ thị
+  tự động bắt lỗi trạng thái cụt và cô lập. Kích hoạt khi người dùng yêu cầu "state diagram",
+  "biểu đồ trạng thái", "vòng đời đối tượng", "activity diagram", "biểu đồ hoạt động", "state machine",
+  hoặc "plantuml".
+license: MIT
+compatibility: Python 3.9+ (stdlib only, zero external dependencies)
+metadata:
+  author: Faewon
+  version: "1.5.0"
+  category: behavioral-modeling
+  sdlc_phase: phase-3-functional-spec
 ---
 
 # BA UML State & Activity Diagrammer (PlantUML + Kiểm chứng Đồ thị)
 
 ## Mục tiêu & Ngữ cảnh
-Mô hình hóa vòng đời đối tượng (**State Diagram**) và luồng xử lý chi tiết từ Use Case (**Activity Diagram**) dưới dạng mã **PlantUML** quản lý được bằng Git — đi kèm **script kiểm chứng đồ thị `scripts/validate_state_puml.py`** tự động phát hiện trạng thái cụt (*dead-end*) và trạng thái không thể tới (*unreachable*).
+Mô hình hóa vòng đời của một đối tượng nghiệp vụ (**UML State Machine Diagram**) và luồng xử lý từng bước từ Use Case (**UML Swimlane Activity Diagram**) dưới dạng mã **PlantUML** quản lý được bằng Git — đi kèm bộ kiểm chứng đồ thị có hướng ([scripts/validate_state_puml.py](./scripts/validate_state_puml.py)) tự động bắt lỗi trạng thái cụt (*dead-end*), vòng lặp kẹt (*trapped cycle*) và trạng thái cô lập (*unreachable*) trước khi bàn giao cho đội phát triển.
 
-Tham khảo mẫu PlantUML chuẩn, 10 ký hiệu Activity và ví dụ vòng đời mở tài khoản tại [references/plantuml-state-activity.md](./references/plantuml-state-activity.md).
+## Tài nguyên Đi kèm (Chuẩn 4 Trụ cột Độc lập)
+- **Tài liệu tham chiếu:** [references/plantuml-state-activity.md](./references/plantuml-state-activity.md) — Chuẩn Bảng chuyển đổi trạng thái, mẫu vòng đời eKYC và 10 ký hiệu Activity cốt lõi.
+- **Mẫu State Diagram:** [assets/state-template.puml](./assets/state-template.puml) — Khung PlantUML vòng đời chuẩn (`[*]`, `Pending`, `UnderReview`, `Approved`, `Rejected`, `Expired`, `Cancelled` → `[*]`) đã pass kiểm chứng.
+- **Mẫu Activity Diagram:** [assets/activity-template.puml](./assets/activity-template.puml) — Khung Activity phân làn Swimlane tích hợp vòng lặp, rẽ nhánh và xử lý song song `fork` / `end fork`.
+- **Script kiểm chứng đồ thị:** [scripts/validate_state_puml.py](./scripts/validate_state_puml.py) — Công cụ duyệt BFS hai chiều kiểm tra tính liên thông từ `[*]` đến `[*]`.
+
+## Khi nào KHÔNG dùng (Negative Routing)
+- **Đặc tả hợp đồng tích hợp API, mã lỗi HTTP hoặc vẽ Sequence Diagram giữa các microservice** → dùng `ba-api-integration-spec`.
+- **Thiết kế mô hình thực thể liên kết (ERD), khóa chính/khóa ngoại và Từ điển dữ liệu** → dùng `ba-erd-data-model`.
+- **Mô hình hóa quy trình nghiệp vụ tổng thể liên phòng ban / liên đối tác theo chuẩn BPMN 2.0 (Pool, Message Flow, Timer Boundary Event)** → dùng `ba-bpmn-architect`.
+- **Viết bảng Đặc tả Use Case 13 trường (`UC-xx`: `Trigger`, `Pre-Condition`, `Main/Alternative/Exception Flow`)** → dùng `ba-usecase-spec`.
+- **Viết User Story (`US-xx`) và tiêu chí chấp nhận `Giả sử/Khi/Thì` cho Sprint Backlog** → dùng `ba-user-story`.
 
 ## Quy trình thực hiện
 
-1. **Với State Diagram (Vòng đời 1 đối tượng):**
-   - Chốt đúng **1 Object mục tiêu** (VD: `HoSoMoTaiKhoan`, `DonHang`, `TaiKhoanThanhToan`).
-   - Liệt kê đầy đủ trạng thái, không bỏ sót nhóm trạng thái ngoại lệ: **Nháp / Chờ xử lý**, **Chờ hậu kiểm**, **Đã duyệt / Hoạt động**, **Từ chối**, **Hết hạn (Timeout)** và **Đã hủy / Đóng**.
-   - Ghi rõ điều kiện chuyển trạng thái (`StateA --> StateB : trigger [điều kiện] / hành động`).
-   - Bắt buộc có điểm bắt đầu `[*]` và ít nhất một điểm kết thúc `[*]`.
+1. **Với State Diagram (Mô hình hóa Vòng đời 1 Đối tượng):**
+   - Chốt đúng **1 Object mục tiêu** (VD: `HoSoMoTaiKhoan`, `DonHang`, `TaiKhoanThanhToan`) gắn với mã `FR-xx` / `BR-xx`.
+   - Khởi tạo từ mẫu [assets/state-template.puml](./assets/state-template.puml) và liệt kê đầy đủ trạng thái, bắt buộc bao phủ nhóm ngoại lệ: **Nháp / Chờ xử lý (`Pending`)**, **Đang thẩm định (`UnderReview`)**, **Đã duyệt (`Approved`)**, **Từ chối (`Rejected`)**, **Hết hạn (`Expired`)** và **Đã hủy (`Cancelled`)**.
+   - Ghi rõ cú pháp chuyển tiếp: `StateA --> StateB : su_kien [dieu_kien_guard] / hanh_dong_he_thong`.
+   - Bắt buộc có điểm khởi đầu `[*]`, ít nhất một điểm kết thúc `[*]`, và xuất kèm **Bảng Chuyển đổi Trạng thái**.
 
-2. **Vòng lặp tự kiểm chứng đồ thị trạng thái (Self-Healing Loop):**
-   - Lưu mã PlantUML ra file `.puml` và chạy:
-     `python3 scripts/validate_state_puml.py <file.puml>`
-   - Nếu script báo lỗi **unreachable state** (không đi tới được từ `[*]`), **dead-end state** (không có đường tới `[*]`), hoặc thiếu `@startuml`/`@enduml` → tự bổ sung nhánh chuyển trạng thái bị thiếu và chạy lại đến khi exit code `0`.
+2. **Vòng lặp Tự Kiểm chứng Đồ thị Trạng thái (Self-Healing Loop):**
+   - Lưu mã State Diagram ra file `.puml` và chạy script đi kèm:
+     ```bash
+     python3 ./scripts/validate_state_puml.py <duong_dan/state-diagram.puml>
+     ```
+   - Nếu phát hiện **unreachable state** (không đi tới được từ `[*]`), **dead-end / trapped state** (không có đường thoát về `[*]`), hoặc thiếu `@startuml` / `@enduml` → bổ sung cạnh chuyển trạng thái còn thiếu và chạy lại đến khi đạt exit code `0`.
 
-3. **Với Activity Diagram (Chuyển từ Đặc tả Use Case sang Luồng hoạt động):**
-   - Ánh xạ từng bước của `UC-xx` vào đúng Swimlane (`|Khách hàng|`, `|Hệ thống|`, `|Ops Portal|`).
-   - Dùng đầy đủ ký hiệu chuẩn: `start`, `stop`, `if (...) then (Có) ... else (Không) ... endif`, `fork / fork again / end fork`, và `repeat / repeat while`.
-   - Mọi nhánh rẽ điều kiện phải gắn nhãn rõ ràng và kết thúc hợp lệ.
+3. **Với Activity Diagram (Ánh xạ Đặc tả Use Case sang Luồng Hoạt động):**
+   - Ánh xạ từng bước của `UC-xx` vào đúng làn Swimlane (`|Khách hàng|`, `|Hệ thống|`, `|Chuyên viên Thẩm định|`) dựa trên [assets/activity-template.puml](./assets/activity-template.puml).
+   - Áp dụng chuẩn 10 ký hiệu Activity trong [references/plantuml-state-activity.md](./references/plantuml-state-activity.md): `start`, `stop`, `:Hành động;`, mũi tên tuần tự, `if (...) then (Có) ... else (Không) ... endif`, điểm gộp luồng, `fork / fork again / end fork`, Swimlane và vòng lặp có giới hạn `repeat / repeat while`.
+   - Mọi nhánh rẽ điều kiện phải loại trừ lẫn nhau, gắn nhãn rõ ràng và kết thúc hợp lệ.
 
-## Anti-Patterns & Guardrails (Bắt buộc tránh)
-- **KHÔNG để trạng thái cụt (dead-end):** Mọi trạng thái không kết thúc phải có đường đi tiếp, retry, timeout hoặc kết thúc về `[*]`.
-- **KHÔNG để trạng thái cô lập (unreachable):** Mọi trạng thái phải đi tới được bắt đầu từ `[*]`.
-- **KHÔNG gộp vòng đời của 2 Object khác nhau vào chung 1 State Diagram.**
-- **KHÔNG bỏ quên luồng hết hạn (timeout), hủy (cancel) và thử lại (retry)** ở các quy trình bất đồng bộ hoặc chờ phê duyệt.
+## Anti-Patterns & Rào chắn Nghiệp vụ
+- **KHÔNG để trạng thái cụt (dead-end) hoặc vòng lặp kẹt:** Mọi trạng thái chưa kết thúc phải có đường đi tiếp, retry, timeout, hủy hoặc đóng về `[*]`.
+- **KHÔNG để trạng thái cô lập (unreachable):** Mọi trạng thái khai báo phải đi tới được bắt đầu từ `[*]`.
+- **KHÔNG gộp vòng đời của 2 Object khác nhau vào chung 1 State Diagram** (VD: `DonHang` và `VanDon` phải tách thành 2 sơ đồ riêng).
+- **KHÔNG đặt tên trạng thái bằng động từ hành động tức thời** (VD: `Đang gửi Email`, `Đang kiểm tra form`); trạng thái phản ánh tình trạng lưu trữ bền vững, còn hành động đặt sau dấu `/` trên mũi tên.
+- **KHÔNG bỏ quên luồng hết hạn (`timeout`), hủy (`cancel`) và giới hạn thử lại (`retry`)**; nếu nghiệp vụ chưa chốt con số thời gian SLA hoặc số lượt thử tối đa, bắt buộc gắn nhãn `[CẦN XÁC NHẬN]` thay vì tự suy diễn.
 - **KHÔNG thiếu cặp thẻ `@startuml` / `@enduml`.**
 
 ## Đầu ra chuẩn
-1. **Bảng chuyển đổi trạng thái** (`Trạng thái nguồn | Sự kiện | Điều kiện | Trạng thái đích`).
-2. **Mã PlantUML hoàn chỉnh** (`.puml`) đã pass `scripts/validate_state_puml.py`.
-3. **Danh sách `[CẦN XÁC NHẬN]`** cho thời gian timeout hoặc giới hạn retry chưa chốt.
+1. **Bảng Chuyển đổi Trạng thái** (`Trạng thái nguồn | Sự kiện | Điều kiện Guard | Hành động | Trạng thái đích`).
+2. **Mã PlantUML hoàn chỉnh** (`.puml`) đã pass [scripts/validate_state_puml.py](./scripts/validate_state_puml.py) với exit code `0` (đối với State Diagram) và/hoặc mã Activity Diagram phân làn chuẩn.
+3. **Danh sách câu hỏi mở (`[CẦN XÁC NHẬN]`)** cho các mốc SLA timeout hoặc giới hạn retry chưa chốt.

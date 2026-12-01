@@ -13,9 +13,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate Agent Skills & EN/VI Parity
+      - name: Validate 4-Pillar Agent Skills & EN/VI Parity
         run: python3 scripts/validate_skills.py
       - name: Validate CSV Knowledge Base
         run: python3 scripts/validate_data.py
+      - name: Audit End-to-End Showcase Artifacts
+        run: |
+          python3 scripts/validate_state_puml.py examples/ekyc-onboarding/lifecycle.puml
+          python3 scripts/validate_erd_puml.py examples/ekyc-onboarding/erd.puml
+          python3 scripts/validate_sequence_puml.py examples/ekyc-onboarding/api-sequence.puml
+          python3 scripts/validate_drawio_xml.py examples/ekyc-onboarding/process.drawio
+          python3 scripts/audit_spec_traceability.py examples/ekyc-onboarding/ --require-tc
       - name: Run Repository & Engine Unit Tests
         run: python3 -m unittest discover -s tests -v

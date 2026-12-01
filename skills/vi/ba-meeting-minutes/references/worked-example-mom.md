@@ -51,3 +51,18 @@ Có: chị Lan (QL phòng khám), anh Tú (IT), Hùng (BA)
 | `OQ-01` | `[CẦN XÁC NHẬN]` Giai đoạn 1 có yêu cầu bệnh nhân **thanh toán trước** khi đặt lịch hay không? | Chị Lan |
 | `OQ-02` | `[CẦN XÁC NHẬN]` Sau khi có báo giá SMS từ anh Tú, phòng khám có chốt đưa tính năng nhắc lịch SMS vào Phase 1 không? | Chị Lan, Anh Tú |
 | `OQ-03` | `[CẦN XÁC NHẬN]` Chính sách hủy/đổi lịch khám và giới hạn số lượt đặt mỗi khung giờ là bao nhiêu? | Chị Lan |
+
+#### 6. Email xác nhận gửi khách hàng (Confirmation Email)
+- **Tiêu đề:** `[Phòng khám Medi] Xác nhận biên bản họp khảo sát ngày 15/11 – Đặt lịch khám Phase 1`
+- **Nội dung:**
+  > Kính gửi Chị Lan và Anh Tú,
+  >
+  > Cảm ơn Anh/Chị đã dành thời gian tham gia buổi họp khảo sát hôm nay. Hùng (BA) xin gửi tóm tắt các nội dung đã thống nhất và đầu việc tiếp theo:
+  > - **Quyết định đã chốt (`DEC-01`):** Phase 1 triển khai trên nền tảng Web; ứng dụng di động (App) dời sang giai đoạn sau.
+  > - **Action Items:** Anh Tú kiểm tra báo giá SMS Gateway trước **20/11**; Hùng (BA) gửi bản dự thảo BRD trước **25/11**.
+  > - **Điểm cần xác nhận (`OQ-01`..`OQ-03`):** Chính sách thanh toán trước khi đặt lịch, quyết định đưa SMS vào Phase 1 và quy định hủy/đổi lịch.
+  >
+  > Anh/Chị vui lòng phản hồi điều chỉnh (nếu có) trong vòng **24–48 giờ làm việc**; nếu không có ý kiến khác, team dự án xin phép ghi nhận biên bản trên làm căn cứ đặc tả BRD.
+  >
+  > Trân trọng,
+  > Hùng (Business Analyst)

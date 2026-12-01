@@ -1,0 +1,45 @@
+@startuml
+' Mẫu Activity Diagram phân làn (Swimlane) bao phủ đủ 10 ký hiệu chuẩn UML:
+' (1) Swimlane, (2) Điểm đầu start, (3) Hành động Action, (4) Luồng điều khiển,
+' (5) Vòng lặp repeat, (6) Rẽ nhánh if/else, (7) Điểm gộp endif, (8) Tách luồng fork,
+' (9) Hợp luồng end fork, (10) Điểm kết thúc stop.
+
+|Khách hàng|
+start
+:Điền biểu mẫu đăng ký & yêu cầu mã OTP;
+
+|Hệ thống|
+:Kiểm tra trường bắt buộc & phát hành OTP 6 chữ số;
+
+|Khách hàng|
+repeat
+  :Nhập mã xác thực OTP;
+|Hệ thống|
+  :Đối chiếu mã OTP & thời hạn hiệu lực;
+repeat while (OTP hợp lệ?) is (Không [lượt < 3 & còn hạn])
+
+if (Xác thực OTP thành công?) then (Có)
+  :Chuyển trạng thái hồ sơ sang UnderReview;
+else (Không [quá lượt hoặc hết hạn])
+  :Đánh dấu phiên Expired & khóa tạm thời;
+  stop
+endif
+
+|Chuyên viên Thẩm định|
+:Đối chiếu chứng từ & điểm rủi ro;
+if (Kết quả thẩm định?) then (Phê duyệt)
+  |Hệ thống|
+  fork
+    :Chuyển trạng thái sang Approved & kích hoạt tài khoản;
+  fork again
+    :Ghi nhận Audit Log & gửi thông báo Push/Email;
+  end fork
+else (Từ chối)
+  |Hệ thống|
+  :Chuyển trạng thái sang Rejected & gửi thông báo nêu rõ lý do;
+endif
+
+|Khách hàng|
+:Xem kết quả xử lý hồ sơ;
+stop
+@enduml

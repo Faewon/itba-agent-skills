@@ -1,0 +1,42 @@
+@startuml
+' Mẫu Biểu đồ Use Case bằng PlantUML
+' Primary Actor bên trái, khung System Boundary ở giữa, Secondary Actor bên phải.
+' Đăng nhập đưa vào Tiền điều kiện (Pre-Condition) — TUYỆT ĐỐI KHÔNG <<include>> Đăng nhập!
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Khách hàng Cá nhân" as Cust
+actor "Chuyên viên Vận hành" as Ops
+
+rectangle "Hệ thống Chuyển tiền Ngân hàng Số" {
+  usecase "UC-01: Chuyển tiền Nhanh\nLiên ngân hàng 24/7" as UC01
+  usecase "UC-01A: Chuyển tiền qua\nSố tài khoản" as UC01A
+  usecase "UC-01B: Chuyển tiền qua\nQuét mã VietQR" as UC01B
+  usecase "UC-02: Thẩm định Giao dịch\nGiá trị Cao" as UC02
+
+  usecase "Xác thực SmartOTP" as UC_OTP
+  usecase "Lưu Danh bạ Thụ hưởng" as UC_SAVE
+}
+
+actor "Chuyển mạch NAPAS" as Switch <<Secondary>>
+actor "Dịch vụ SmartOTP" as OTP <<Secondary>>
+
+' Liên kết Tác nhân chính
+Cust --> UC01
+Ops --> UC02
+
+' Generalization: chọn 1 trong N phương thức con (Con --|> Cha)
+UC01A --|> UC01
+UC01B --|> UC01
+
+' <<include>>: hành vi con bắt buộc thực thi (Base ..> Included)
+UC01 ..> UC_OTP : <<include>>
+
+' <<extend>>: hành vi mở rộng có điều kiện (Extension ..> Base)
+UC_SAVE ..> UC01 : <<extend>>
+
+' Liên kết Tác nhân phụ (Hệ thống ngoài)
+UC01 --> Switch
+UC_OTP --> OTP
+UC02 --> Switch
+@enduml

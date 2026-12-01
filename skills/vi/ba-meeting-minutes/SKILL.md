@@ -1,46 +1,70 @@
 ---
 name: ba-meeting-minutes
 description: >-
-  Chuyển ghi chú thô hoặc transcript buổi họp khảo sát nghiệp vụ thành Biên bản họp chuẩn ITBA
-  gồm thành phần tham dự, nội dung chính, quyết định đã chốt, action items (người phụ trách + hạn),
-  câu hỏi mở [CẦN XÁC NHẬN] và email xác nhận gửi khách hàng.
-  Dùng khi người dùng gửi ghi chú họp, transcript và nói "biên bản họp", "meeting minutes", "MoM",
-  "tổng hợp khảo sát", "email xác nhận họp".
+  Chuyển ghi chú thô hoặc transcript buổi họp khảo sát thành Biên bản họp chuẩn ITBA (MoM) gồm
+  thành phần tham dự, tóm tắt As-Is/To-Be, quyết định đã chốt DEC-xx, Action Items (người phụ trách
+  + thời hạn cụ thể), câu hỏi mở OQ-xx và email xác nhận gửi khách hàng. Kích hoạt khi có ghi chú họp
+  ("biên bản họp", "meeting minutes", "MoM", "tổng hợp khảo sát", "email xác nhận họp").
+license: MIT
+compatibility: Python 3.9+ (stdlib only, zero external dependencies)
+metadata:
+  author: Faewon
+  version: "1.5.0"
+  category: discovery-elicitation
+  sdlc_phase: phase-1-initiation
 ---
 
 # BA Elicitation Meeting Minutes & Confirmation Email
 
 ## Mục tiêu & Ngữ cảnh
-Chuẩn hóa kết quả sau mỗi buổi họp khảo sát (*Elicitation*) thành tài liệu có giá trị pháp lý/nghiệp vụ để làm căn cứ viết BRD, đảm bảo **không bỏ sót quyết định, đầu việc và điểm chưa chốt**.
+Chuẩn hóa ghi chú thô hoặc transcript sau mỗi buổi họp khảo sát (*Elicitation*) thành **Biên bản họp (MoM)** và **Email xác nhận** có giá trị đối chiếu nghiệp vụ để làm căn cứ viết BRD—đảm bảo **không bỏ sót quyết định, người phụ trách, deadline hay câu hỏi chưa chốt**.
 
-Tham khảo mẫu chuẩn tại [references/elicitation-template.md](./references/elicitation-template.md) và ví dụ chuyển đổi từ ghi chú thô sang biên bản hoàn chỉnh tại [references/worked-example-mom.md](./references/worked-example-mom.md).
+### Bộ tài nguyên đi kèm (4-Pillar Kit)
+- **Biểu mẫu đầu ra chuẩn:** [assets/mom-template.md](./assets/mom-template.md)
+- **Khung chuẩn & Mẫu Email xác nhận:** [references/elicitation-template.md](./references/elicitation-template.md)
+- **Ví dụ chuyển đổi Ghi chú thô → MoM:** [references/worked-example-mom.md](./references/worked-example-mom.md)
+- **Script kiểm chứng tự động:** [scripts/validate_mom.py](./scripts/validate_mom.py)
+
+## Khi nào KHÔNG sử dụng (Negative Routing)
+- **KHÔNG dùng** *trước* buổi họp để lên kịch bản câu hỏi phỏng vấn / kế hoạch khảo sát → dùng `ba-elicitation-plan`.
+- **KHÔNG dùng** để lập Ma trận Power–Interest hoặc bảng Stakeholder Register 10 cột → dùng `ba-stakeholder-scope`.
+- **KHÔNG dùng** để viết tài liệu đặc tả yêu cầu nghiệp vụ hoàn chỉnh (`BR-xx`, `FR-xx`, `NFR-xx`) → dùng `ba-brd-writer`.
+- **KHÔNG dùng** để lập ma trận phân tích khoảng cách 5 khía cạnh hoặc bảng đối tượng OOA → dùng `ba-gap-ooa`.
 
 ## Quy trình thực hiện
 
 1. **Trích xuất thông tin hành chính:**
-   - Tên buổi họp, ngày/giờ, hình thức (online/offline), thành phần tham dự (Tên + Vai trò).
-   - Bất kỳ thông tin nào không có trong ghi chú → ghi `[CẦN XÁC NHẬN]`, **không tự điền bừa**.
+   - Ghi nhận Tên dự án, chủ đề buổi họp, ngày/giờ, hình thức/địa điểm (online/offline), thành phần tham dự (`Họ tên + Vai trò`).
+   - Bất kỳ thông tin nào không có trong ghi chú thô → gắn `[CẦN XÁC NHẬN]`, **tuyệt đối không tự điền bừa**.
 
-2. **Phân loại rạch ròi 4 khối nội dung từ ghi chú thô:**
-   - **Hiện trạng & Pain-points (As-Is):** Khó khăn hiện tại khách hàng đang gặp.
-   - **Yêu cầu & Mong muốn (To-Be):** Tính năng, quy trình mong muốn (đánh dấu rõ cái nào mới đề xuất, chưa chốt).
-   - **Quyết định đã chốt (Decisions):** Chỉ đưa những điểm các bên đã thống nhất rõ ràng.
-   - **Câu hỏi mở / Điểm chưa chốt (Open Questions):** Mọi điểm còn lưỡng lự, chưa có câu trả lời hoặc thiếu thông tin.
+2. **Phân loại rạch ròi 4 khối nội dung theo [assets/mom-template.md](./assets/mom-template.md):**
+   - **Hiện trạng & Khó khăn (As-Is):** Quy trình thủ công và các điểm nghẽn hiện tại khách hàng đang gặp.
+   - **Yêu cầu & Kỳ vọng (To-Be):** Mong muốn nghiệp vụ — đánh dấu rõ *(Đề xuất — chờ chốt)* với các ý tưởng chưa được phê duyệt.
+   - **Các quyết định đã chốt (`DEC-01..`):** Chỉ đưa vào các điểm đã được thống nhất dứt khoát tại buổi họp.
+   - **Câu hỏi mở / Điểm chưa chốt (`OQ-01..`):** Mọi điểm còn lưỡng lự, thiếu chính sách hoặc chưa có câu trả lời (kèm nhãn `[CẦN XÁC NHẬN]`).
 
-3. **Tách bảng `Action Items` có thể theo dõi được:**
-   - Đủ 4 cột: `STT | Nội dung công việc | Người phụ trách | Thời hạn (Deadline)`.
-   - Nếu ghi chú thiếu người phụ trách hoặc thiếu deadline → ghi rõ `[CẦN XÁC NHẬN]`.
+3. **Lập bảng `Action Items` theo dõi được:**
+   - Đủ 4 cột: `STT | Nội dung công việc | Người phụ trách | Thời hạn`.
+   - Mọi dòng phải có tên cá nhân phụ trách và ngày hạn cụ thể (`YYYY-MM-DD` hoặc `DD/MM`); nếu ghi chú thiếu → ghi rõ `[CẦN XÁC NHẬN]`.
 
-4. **Soạn mẫu Email xác nhận gửi khách hàng (Confirmation Email):**
-   - Ngắn gọn, chuyên nghiệp, nêu rõ thời hạn phản hồi (mặc định: *"Nếu không có phản hồi điều chỉnh sau 24–48 giờ làm việc, team dự án xin phép ghi nhận nội dung trên làm căn cứ triển khai"*).
-   - Tham khảo mẫu đầy đủ tại [references/elicitation-template.md](./references/elicitation-template.md).
+4. **Soạn Email xác nhận gửi khách hàng (Confirmation Email):**
+   - Ngắn gọn, chuyên nghiệp theo [references/elicitation-template.md](./references/elicitation-template.md), tóm tắt rõ `DEC-xx`, Action Items và `OQ-xx`.
+   - Nêu rõ mốc phản hồi mặc định: *"Nếu không có phản hồi điều chỉnh sau 24–48 giờ làm việc, team dự án xin phép ghi nhận biên bản trên làm căn cứ triển khai bước tiếp theo"*.
 
-## Anti-Patterns & Guardrails (Bắt buộc tránh)
-- **KHÔNG tự bịa thông tin chưa có trong ghi chú:** Nếu ghi chú chỉ nói *"Thanh toán trước: chị Lan chưa quyết"*, phải đưa vào **Câu hỏi mở**, tuyệt đối không tự viết thành *"Hệ thống hỗ trợ thanh toán trước"*.
-- **KHÔNG gộp lẫn Quyết định đã chốt với Đề xuất còn mở:** Đây là lỗi gây tranh chấp scope (*scope creep*) phổ biến nhất của BA.
-- **KHÔNG để Action Item chung chung** kiểu *"Team IT kiểm tra thêm"* mà không gắn tên người cụ thể hoặc `[CẦN XÁC NHẬN]`.
+5. **Kiểm chứng tự động bằng Script:**
+   - Khi lưu biên bản ra file Markdown, chạy kiểm tra trước khi bàn giao:
+     ```bash
+     python3 ./scripts/validate_mom.py <duong-dan/meeting-minutes.md>
+     ```
+   - Khắc phục mọi lỗi thiếu `DEC-xx` / `OQ-xx`, thiếu Owner, deadline mơ hồ hoặc thiếu mục Email xác nhận cho đến khi exit code bằng `0`.
+
+## Anti-Patterns & Rào chắn Nghiệp vụ
+- **KHÔNG tự bịa quyết định chưa có trong ghi chú:** Nếu ghi chú nói *"Thanh toán trước: chị Lan chưa quyết"*, bắt buộc đưa vào **Câu hỏi mở (`OQ-xx`)** gắn `[CẦN XÁC NHẬN]`, tuyệt đối không tự viết thành *"Hệ thống hỗ trợ thanh toán trước"*.
+- **KHÔNG trộn lẫn Đề xuất đang bàn với Quyết định đã chốt (`DEC-xx`):** Đây là nguyên nhân số 1 gây tranh chấp phình phạm vi (*scope creep*).
+- **KHÔNG để Action Item chung chung** kiểu *"Team IT kiểm tra thêm"* mà không gắn tên cá nhân cụ thể hoặc `[CẦN XÁC NHẬN]`.
+- **KHÔNG ghi deadline mơ hồ** kiểu `sớm`, `gấp`, `ASAP`, `tuần sau` mà không có ngày cụ thể hoặc `[CẦN XÁC NHẬN]`.
 
 ## Đầu ra chuẩn
-1. **Biên bản họp khảo sát (MoM)** đầy đủ theo mẫu trong [references/elicitation-template.md](./references/elicitation-template.md).
-2. **Email xác nhận sau buổi họp** sẵn sàng copy gửi khách hàng.
-3. **Gợi ý bước tiếp theo:** Chuyển các quyết định đã chốt sang `ba-gap-ooa` hoặc `ba-brd-writer`.
+1. **Biên bản họp khảo sát (MoM)** theo [assets/mom-template.md](./assets/mom-template.md), pass [scripts/validate_mom.py](./scripts/validate_mom.py).
+2. **Dự thảo Email xác nhận sau buổi họp** sẵn sàng gửi khách hàng.
+3. **Bước tiếp theo:** Chuyển các quyết định đã chốt (`DEC-xx`) sang `ba-gap-ooa` hoặc `ba-brd-writer`.

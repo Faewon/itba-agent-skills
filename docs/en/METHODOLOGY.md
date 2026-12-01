@@ -1,41 +1,56 @@
-# ITBA Methodology, ID Conventions & Quality Gates
+# ITBA Methodology, 4-Pillar Skill Standard & Quality Gates
 
-Internal specification governing all 9 skills in `itba-agent-skills` so every artifact produced across discovery, analysis, modeling, and review supports **bi-directional traceability** and deterministic auditing.
+Internal specification governing all **19 bilingual skills (38 self-contained skill packages)** in `itba-agent-skills` so every artifact across discovery, analysis, modeling, technical system design, data/migration, UAT, and change governance supports **bi-directional traceability** and deterministic auditing.
 
 ---
 
-## 1. Standard ID Conventions
+## 1. The 4-Pillar Self-Contained Skill Standard
 
-| Prefix | Meaning | Example | Produced By |
-| :---: | :--- | :--- | :--- |
-| `OBJ-xx` | Business Objective | `OBJ-01` | `ba-brd-writer` |
+Every skill directory in `skills/en/<skill-name>/` and `skills/vi/<skill-name>/` ships all four pillars so it operates identically inside this repository or installed standalone in `~/.claude/skills/`, `~/.cursor/skills/`, or `~/.gemini/config/skills/`:
+
+1. **`SKILL.md` (`<= 500` lines):** `agentskills.io` YAML frontmatter (`name`, `description`, `license`, `compatibility`, `metadata`) + Negative Routing + Input Discovery Gate + Imperative Workflow + Anti-Patterns.
+2. **`references/` (1-level deep):** Domain rules, checklists, notation standards, and worked examples loaded on-demand.
+3. **`assets/`:** Clean starter templates (`.md`, `.drawio`, `.puml`, `.yaml`, `.sql`) populated directly during execution.
+4. **`scripts/`:** Zero-dependency Python 3 validators supporting `--help` and returning deterministic `0`/`1` exit codes.
+
+---
+
+## 2. Standard ID Conventions (End-to-End RTM)
+
+| Prefix | Artifact / Element | Example | Primary Skill |
+| :---: | :--- | :---: | :--- |
+| `Q-xx` | Role-Tailored Elicitation Question | `Q-01` | `ba-elicitation-plan` |
 | `DEC-xx` | Confirmed Meeting Decision | `DEC-01` | `ba-meeting-minutes` |
 | `OQ-xx` | Open Question / Pending Confirmation | `OQ-01` | All skills |
-| `BR-xx` | Business Rule | `BR-01` | `ba-brd-writer` |
-| `FR-xx` | Functional Requirement | `FR-01` | `ba-brd-writer` |
-| `NFR-xx` | Non-Functional Requirement | `NFR-01` | `ba-brd-writer` |
 | `GAP-xx` | Current-to-Future State Gap | `GAP-01` | `ba-gap-ooa` |
-| `UC-xx` | Use Case | `UC-01` | `ba-usecase-spec` |
-| `US-xx` | User Story | `US-01` | `ba-user-story` |
+| `OBJ-xx` | Business Objective | `OBJ-01` | `ba-brd-writer` |
+| `BR-xx` | Business / Compliance Rule | `BR-01` | `ba-brd-writer` |
+| `FR-xx` | Functional Requirement | `FR-01` | `ba-brd-writer` |
+| `NFR-xx` | Quantified Non-Functional Requirement | `NFR-01` | `ba-brd-writer` |
+| `SYS-xx` | System Functional Module Spec | `SYS-01` | `ba-srs-writer` |
+| `CRON-xx` | Scheduled Batch / Cron Job | `CRON-01` | `ba-srs-writer` |
+| `UC-xx` | Use Case Specification | `UC-01` | `ba-usecase-spec` |
+| `US-xx` | Agile User Story | `US-01` | `ba-user-story` |
+| `SCR-xx` | UI Screen Specification | `SCR-01` | `ba-screen-ui-spec` |
+| `EVT-xx` | Multi-Channel Notification Event | `EVT-01` | `ba-rbac-audit-spec` |
+| `API-xx` | Integration / REST Endpoint Contract | `API-01` | `ba-api-integration-spec` |
+| `RPT-xx` / `KPI-xx` | Operational / BI Report & Metric Formula | `RPT-01` | `ba-sql-analytics-report` |
+| `TC-xx` | UAT Test Case | `TC-01` | `ba-uat-test-suite` |
+| `CR-xx` | Post-Baseline Change Request | `CR-01` | `ba-change-request-impact` |
+| `REV-xx` | Specification Audit Rule | `REV-01` | `ba-spec-reviewer` |
 
 ---
 
-## 2. Stage Quality Gates
+## 3. Lifecycle Quality Gates
 
-1. **Gate 1 (Discovery → Analysis):**
-   - Stakeholders are classified on the Power–Interest Matrix and project boundaries (**In-Scope / Out-of-Scope**) are explicitly separated.
-   - Unresolved meeting items are isolated as `OQ-xx`, never mixed into confirmed decisions (`DEC-xx`).
-2. **Gate 2 (Analysis → Modeling):**
-   - Every `FR-xx` is assigned to a specific channel (`Customer App` vs. `Ops Portal`) and a **MoSCoW** priority.
-   - Every `NFR-xx` is quantified with measurable, testable targets (`CCU`, `< Xs`, `SLA %`, `Idempotency Key`, encryption standards).
-   - OOA tables strictly distinguish external `Actors` from system `Objects`.
-3. **Gate 3 (Modeling → Review & Handover):**
-   - State Diagrams contain zero dead-end states and zero unreachable states.
-   - Use Case Specifications clearly separate `Pre-conditions` vs. `Triggers`, and `Alternate Flows` vs. `Exception Flows`.
-   - 100% of `Must Have` functional requirements (`FR-xx`) map to at least one `UC-xx` or `US-xx`.
+1. **Gate 1 (Discovery & Elicitation):** Stakeholders mapped on the 10-column Register (`Strategy Owner` = delivery team only); open questions isolated as `OQ-xx`, never mixed into `DEC-xx`.
+2. **Gate 2 (Business Analysis & BPMN):** `FR-xx` split by channel (`App` vs. `Ops Portal`) with MoSCoW (`Must <= 70%`); `NFR-xx` quantified; OOA separates external `Actors` from persistent `Objects`; `.drawio` BPMN passes `validate_drawio_xml.py`.
+3. **Gate 3 (Functional & Behavioral Spec):** SRS links `FR-xx -> SYS-xx` and defines `CRON-xx` locks/retries; State Diagrams pass `validate_state_puml.py` with zero dead-end/unreachable states; `UC-xx` separates `Trigger` vs. `Pre-Condition` and `Alternative` vs. `Exception`.
+4. **Gate 4 (Technical System Design):** Screens (`SCR-xx`) specify 5 UI states + Field Validation Matrix; RBAC enforces Maker–Checker SoD (`Maker != Checker`); ERD passes `validate_erd_puml.py` (3NF junction tables, `DECIMAL(19,4)` money); API Sequence passes `validate_sequence_puml.py` with `Idempotency-Key`.
+5. **Gate 5 (Data, Migration & BI):** Diagnostic/Report SQL avoids unbounded `SELECT *` and defines `T+0`/`T+1` cut-off; Migration enforces `0.00` financial reconciliation variance and a timed Rollback runbook.
+6. **Gate 6 (Audit, UAT & Change Control):** `audit_spec_traceability.py --require-tc` verifies `100% FR-xx -> UC/US -> TC-xx` coverage with `0` unresolved `[TO BE CONFIRMED]` markers; post-sign-off changes require formal `CR-xx` 6-layer impact analysis.
 
 ---
 
-## 3. Anti-Hallucination Rule
-- Whenever factual inputs are missing (names, deadlines, limits, SLAs, fee policies), **explicitly mark `[TO BE CONFIRMED]`** rather than inventing numbers or policies.
-- Any temporary assumption required to proceed must be listed explicitly in the **Assumptions** section for stakeholder sign-off.
+## 4. Anti-Hallucination Rule
+- Whenever factual inputs are missing (names, deadlines, thresholds, SLAs, fee formulas), **explicitly mark `[TO BE CONFIRMED]`** rather than inventing numbers or policies.

@@ -4,16 +4,16 @@
 
 # ITBA Agent Skills
 
-**Bộ Agent Skills Song Ngữ (VI / EN) Chuẩn Mở & Knowledge Engine Offline cho IT Business Analyst**
+**Trọn Bộ 19 Agent Skills Song Ngữ (VI / EN) Chuẩn 4 Trụ Cột & Knowledge Engine Offline cho IT Business Analyst & System Analyst**
 
-*Biến yêu cầu thô từ khách hàng thành BRD truy vết được, BPMN 2.0 Draw.io XML, State Diagram PlantUML đã kiểm chứng đồ thị, User Story chuẩn INVEST và báo cáo review trên 6 nền tảng AI.*
+*Biến yêu cầu thô thành BRD, SRS (IEEE 29148), BPMN 2.0 Draw.io XML, ERD chân chim 3NF, API Mapping & Sequence Diagram, Ma trận Phân quyền RBAC/4-Mắt, SQL Đối soát, UAT & Change Request trên 6 nền tảng AI.*
 
 <br/>
 
 <p align="center">
-  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
-  <a href="#danh-mục-9-skills-vi--en"><img src="https://img.shields.io/badge/Skills-9%20x%20VI%2FEN%20(18%20Dirs)-059669.svg?style=for-the-badge" alt="9 Bilingual Skills"/></a>
-  <a href="#knowledge-engine-offline--xem-trước-blueprint"><img src="https://img.shields.io/badge/Knowledge_Base-62%20Structured%20Rules-111827.svg?style=for-the-badge" alt="62 Structured Rules"/></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(4--Pillar)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
+  <a href="#danh-mục-19-skills-vi--en--38-gói-tự-thân"><img src="https://img.shields.io/badge/Skills-19%20x%20VI%2FEN%20(38%20Packages)-059669.svg?style=for-the-badge" alt="19 Bilingual Skills"/></a>
+  <a href="#knowledge-engine-offline--xem-trước-blueprint"><img src="https://img.shields.io/badge/Knowledge_Base-96%20Structured%20Rules-111827.svg?style=for-the-badge" alt="96 Structured Rules"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
@@ -21,8 +21,9 @@
 **Ngôn ngữ:** [English](README.md) | **Tiếng Việt**
 
 [Blueprint Preview](#knowledge-engine-offline--xem-trước-blueprint) •
-[Danh mục 9 Skills](#danh-mục-9-skills-vi--en) •
-[Phạm vi ngành](#phạm-vi-ngành-hỗ-trợ) •
+[Chuẩn 4 Trụ cột](#cấu-trúc-chuẩn-4-trụ-cột-tự-thân-của-mỗi-skill) •
+[Danh mục 19 Skills](#danh-mục-19-skills-vi--en--38-gói-tự-thân) •
+[Phạm vi ngành (10)](#phạm-vi-ngành-hỗ-trợ-10-miền-nghiệp-vụ) •
 [Kiến trúc](#kiến-trúc-hệ-thống) •
 [Cài đặt đa nền tảng](#cài-đặt-đa-nền-tảng) •
 [Kiểm thử & CI](#kiểm-thử--ci) •
@@ -35,9 +36,23 @@
 > [!IMPORTANT]
 > **VÌ SAO CẦN ITBA AGENT SKILLS?**
 >
-> Dùng prompt rời rạc cho công việc ITBA thường gặp lỗi lặp đi lặp lại: mỗi phiên chat mới AI quên bảng `Stakeholder Register` 10 cột, trộn đề xuất chưa chốt vào quyết định họp, viết NFR chung chung (*"nhanh, bảo mật"*), hoặc tự bịa luật nghiệp vụ thay vì gắn nhãn `[CẦN XÁC NHẬN]`.
+> Dùng prompt rời rạc cho công việc ITBA & System Analyst rất dễ thủng chuẩn kỹ thuật: mỗi phiên chat mới AI quên bảng `Stakeholder Register` 10 cột, trộn đề xuất chưa chốt vào quyết định họp, viết NFR cảm tính (*"nhanh, bảo mật"*), dùng `FLOAT` lưu tiền tệ gây sai số làm tròn, cấp trùng quyền khởi tạo & tự duyệt (vi phạm nguyên tắc 4 mắt), hoặc tự bịa quy định thay vì gắn nhãn `[CẦN XÁC NHẬN]`.
 >
-> **ITBA Agent Skills** kết hợp **9 module `SKILL.md` độc lập** (đồng bộ 2 bản Tiếng Việt & English), **5 bảng tri thức CSV (62 quy tắc chuẩn hóa)** kèm **bộ máy tìm kiếm BM25 & sinh Blueprint offline**, và **5 script kiểm chứng Python** giúp đầu ra BA nhất quán và kiểm chứng được.
+> **ITBA Agent Skills v1.5** đóng gói **19 bộ skill tự thân đủ 4 trụ cột** (đồng bộ 2 bản Tiếng Việt & English — **38 gói độc lập**), **5 bảng tri thức CSV (96 quy tắc trên 10 miền nghiệp vụ)** kèm **bộ máy tìm kiếm BM25 & sinh Blueprint offline**, và **hệ thống script kiểm định tự động** phủ kín 7 giai đoạn SDLC.
+
+---
+
+## Cấu trúc Chuẩn 4 Trụ cột Tự thân của Mỗi Skill
+
+Mọi thư mục skill trong `skills/vi/<skill-name>/` và `skills/en/<skill-name>/` đều đóng gói đủ 4 thành phần chuẩn `agentskills.io` để hoạt động độc lập hoàn toàn ngay cả khi cài rời sang dự án khác:
+
+```text
+<skill-name>/
+├── SKILL.md            # [1] Bắt buộc (<= 500 dòng): Frontmatter chuẩn, chống kích hoạt nhầm, quy trình & Anti-Patterns
+├── references/         # [2] Tài liệu chuyên sâu (1 cấp thư mục): Quy chuẩn kỹ thuật, rubric & ví dụ thực tế
+├── assets/             # [3] Template đầu ra sạch (.md, .drawio, .puml, .yaml, .sql) để AI điền trực tiếp
+└── scripts/            # [4] Script kiểm định Python 3 chuẩn (0 dependency, hỗ trợ --help & trả mã thoát 0/1)
+```
 
 ---
 
@@ -70,22 +85,6 @@ python3 scripts/ba_blueprint.py "online eKYC banking onboarding" --project "Digi
 |      Liveness anti-spoofing; TLS 1.3 + AES-256 PII encryption; Maker-Checker 4-eyes  |
 |      approval; immutable Audit Log; Idempotency Key on submission                    |
 |                                                                                      |
-|   QUANTIFIED NFR TARGETS:                                                            |
-|      - [NFR-06 Security PII] TLS 1.3 in transit; AES-256 at rest for PII (National   |
-|        ID, phone, DOB); zero plaintext PII in application logs                       |
-|      - [NFR-08 Auditability] Immutable Audit Log recording actor_id, role, action,   |
-|        entity_id, before/after state, timestamp (UTC), and IP/Device ID              |
-|      - [NFR-04 Data Integrity] All create/payment/submission APIs enforce an         |
-|        Idempotency Key (24h TTL) preventing duplicate execution on retry             |
-|      - [NFR-01 Performance] API p95 response time < 1.0s for standard reads/lookups; |
-|        < 3.0s for external OCR/eKYC verification                                     |
-|                                                                                      |
-|   ANTI-PATTERNS TO AVOID:                                                            |
-|      x [DOMAIN] Never allow staff to receive KYC photos via Zalo/chat to upload on   |
-|        Ops Portal; never require CIF before account creation                         |
-|      x [AP-10] Accepting requests for staff to collect KYC photos via chat apps and  |
-|        upload on Ops Portal                                                          |
-|                                                                                      |
 |   PRE-DELIVERY QUALITY GATES:                                                        |
 |      [ ] (Critical) Zero dead-end states, zero unreachable states, and explicit      |
 |          timeout/cancel/reject transitions                                           |
@@ -99,40 +98,50 @@ Tra cứu trực tiếp kho tri thức bằng tìm kiếm BM25 (hỗ trợ tiế
 
 ```bash
 python3 scripts/search.py "đặt lịch phòng khám" --domain domains --top 2
-python3 scripts/search.py "idempotency pii" --domain nfr --top 4
-python3 scripts/search.py "actor object" --domain glossary --top 3
+python3 scripts/search.py "decimal erd float money" --domain anti-patterns --top 3
+python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 ```
 
 ---
 
-## Danh mục 9 Skills (VI / EN)
+## Danh mục 19 Skills (VI / EN = 38 Gói Tự thân)
 
-Hai thư mục `skills/vi/` và `skills/en/` đóng gói trọn bộ **9 skill độc lập (18 thư mục)** được CI khóa đồng bộ 100%:
+Hai thư mục `skills/vi/` và `skills/en/` đóng gói trọn bộ **19 skill chuẩn 4 trụ cột (38 gói)** được CI khóa đồng bộ cấu trúc 100%:
 
-| Giai đoạn | Skill | Chuẩn nghiệp vụ được áp dụng | Tài liệu & Validator đi kèm | VI | EN |
+| Giai đoạn SDLC | Skill | Chuẩn nghiệp vụ & Kỹ thuật áp dụng | Script kiểm định nhúng sẵn (`scripts/`) | VI | EN |
 | :---: | :--- | :--- | :--- | :---: | :---: |
-| **1. Discovery** | **`ba-stakeholder-scope`** | Ma trận Power–Interest 4 nhóm, bảng `Stakeholder Register` 10 cột, `Người thực thi = team dự án`, lịch IT *"Khi nào có nhu cầu"*, tách App vs. Ops Portal | `stakeholder-10-cols.md`, `worked-example-ekyc.md` | [VI](skills/vi/ba-stakeholder-scope/SKILL.md) | [EN](skills/en/ba-stakeholder-scope/SKILL.md) |
-| **1. Discovery** | **`ba-meeting-minutes`** | Tách ghi chú thô thành As-Is, To-Be, Quyết định (`DEC-xx`), Action Items, Câu hỏi mở `[CẦN XÁC NHẬN]` (`OQ-xx`) và Email xác nhận khách hàng | `elicitation-template.md`, `worked-example-mom.md` | [VI](skills/vi/ba-meeting-minutes/SKILL.md) | [EN](skills/en/ba-meeting-minutes/SKILL.md) |
-| **2. Analysis** | **`ba-gap-ooa`** | GAP Analysis 5 khía cạnh (không nhảy cóc sang Solution) + OOA 5 bước phân biệt cứng `Actor` vs. `Object` | `gap-5-dimensions-ooa.md` | [VI](skills/vi/ba-gap-ooa/SKILL.md) | [EN](skills/en/ba-gap-ooa/SKILL.md) |
-| **2. Analysis** | **`ba-brd-writer`** | BRD chuẩn mã `OBJ/BR/FR/NFR`, ưu tiên MoSCoW, lượng hóa NFR và cổng chặn rủi ro Bảo mật / Toàn vẹn dữ liệu | `brd-template.md`, `brd-nfr-moscow.md`, `domain-guardrails.md` | [VI](skills/vi/ba-brd-writer/SKILL.md) | [EN](skills/en/ba-brd-writer/SKILL.md) |
-| **3. Modeling** | **`ba-bpmn-architect`** | BPMN 2.0 (White-box vs. Black-box Pool, Sequence vs. Message Flow, Transaction, cân bằng Gateway) → file `.drawio` XML sửa được | `bpmn-drawio-rules.md`, `validate_drawio_xml.py` | [VI](skills/vi/ba-bpmn-architect/SKILL.md) | [EN](skills/en/ba-bpmn-architect/SKILL.md) |
-| **3. Modeling** | **`ba-uml-state-activity`** | PlantUML State Diagram & Activity Diagram Swimlane (10 ký hiệu chuẩn) + kiểm tra đồ thị bắt lỗi trạng thái cụt / unreachable | `plantuml-state-activity.md`, `validate_state_puml.py` | [VI](skills/vi/ba-uml-state-activity/SKILL.md) | [EN](skills/en/ba-uml-state-activity/SKILL.md) |
-| **3. Modeling** | **`ba-usecase-spec`** | PlantUML Use Case Diagram (`<<include>>`, `<<extend>>`, Generalization) + Đặc tả `UC-xx` phân biệt `Trigger` vs. `Pre-Condition` và `Alternative` vs. `Exception` | `usecase-rules-template.md` | [VI](skills/vi/ba-usecase-spec/SKILL.md) | [EN](skills/en/ba-usecase-spec/SKILL.md) |
-| **4. Backlog** | **`ba-user-story`** | User Story (`US-xx`) kèm 2–4 AC `Given/When/Then` kiểm thử được và tự tách nhỏ story theo tiêu chí **INVEST** | `invest-gwt-guide.md` | [VI](skills/vi/ba-user-story/SKILL.md) | [EN](skills/en/ba-user-story/SKILL.md) |
-| **4. Quality Gate** | **`ba-spec-reviewer`** | Rà soát theo 12 tiêu chí (`Critical / Major / Minor`), kiểm tra chéo mã `FR <-> UC/US` và kết luận `ĐẠT / CHƯA ĐẠT` | `review-rubric.md`, `audit_spec_traceability.py` | [VI](skills/vi/ba-spec-reviewer/SKILL.md) | [EN](skills/en/ba-spec-reviewer/SKILL.md) |
+| **1. Khảo sát** | **`ba-stakeholder-scope`** | Ma trận Power–Interest 4 nhóm, bảng `Stakeholder Register` 10 cột (`Người thực thi = đội dự án`), tách App vs. Ops | `validate_stakeholder_register.py` | [VI](skills/vi/ba-stakeholder-scope/SKILL.md) | [EN](skills/en/ba-stakeholder-scope/SKILL.md) |
+| **1. Khảo sát** | **`ba-elicitation-plan`** | Kế hoạch khảo sát BABOK trước buổi họp, phân tích tài liệu nền, bộ câu hỏi mở phân tầng theo vai trò (`Q-xx`) | `validate_elicitation_plan.py` | [VI](skills/vi/ba-elicitation-plan/SKILL.md) | [EN](skills/en/ba-elicitation-plan/SKILL.md) |
+| **1. Khảo sát** | **`ba-meeting-minutes`** | Biên bản họp tách rõ `DEC-xx`, Action Items có Owner + Deadline, câu hỏi mở `[CẦN XÁC NHẬN]` `OQ-xx` & email xác nhận | `validate_mom.py` | [VI](skills/vi/ba-meeting-minutes/SKILL.md) | [EN](skills/en/ba-meeting-minutes/SKILL.md) |
+| **2. Phân tích** | **`ba-gap-ooa`** | GAP Analysis 5 khía cạnh + OOA 5 bước phân biệt cứng `Actor` bên ngoài và `Object` dữ liệu lưu trữ | `validate_gap_ooa.py` | [VI](skills/vi/ba-gap-ooa/SKILL.md) | [EN](skills/en/ba-gap-ooa/SKILL.md) |
+| **2. Phân tích** | **`ba-bpmn-architect`** | BPMN 2.0 (White-box vs. Black-box Pool, Sequence vs. Message Flow, Transaction) → file `.drawio` XML sửa được | `validate_drawio_xml.py` | [VI](skills/vi/ba-bpmn-architect/SKILL.md) | [EN](skills/en/ba-bpmn-architect/SKILL.md) |
+| **2. Phân tích** | **`ba-brd-writer`** | BRD chuẩn mã `OBJ/BR/FR/NFR`, ưu tiên MoSCoW (`Must <= 70%`), lượng hóa NFR và chặn rủi ro Bảo mật / PII | `validate_brd.py` | [VI](skills/vi/ba-brd-writer/SKILL.md) | [EN](skills/en/ba-brd-writer/SKILL.md) |
+| **3. Chức năng** | **`ba-srs-writer`** | Đặc tả hệ thống SRS / FSD chuẩn IEEE 29148 (`SYS-xx`), Decision Tables, tiến trình ngầm `CRON-xx`, RTO/RPO | `validate_srs_doc.py` | [VI](skills/vi/ba-srs-writer/SKILL.md) | [EN](skills/en/ba-srs-writer/SKILL.md) |
+| **3. Chức năng** | **`ba-usecase-spec`** | Sơ đồ PlantUML Use Case (`<<include>>`, `<<extend>>`) + Đặc tả 13 mục `UC-xx` (`Trigger` vs `Pre-Condition`, `Alt` vs `Exc`) | `validate_usecase_spec.py` | [VI](skills/vi/ba-usecase-spec/SKILL.md) | [EN](skills/en/ba-usecase-spec/SKILL.md) |
+| **3. Chức năng** | **`ba-uml-state-activity`** | PlantUML State Machine & Swimlane Activity Diagram + kiểm định đồ thị bắt lỗi trạng thái cụt / unreachable | `validate_state_puml.py` | [VI](skills/vi/ba-uml-state-activity/SKILL.md) | [EN](skills/en/ba-uml-state-activity/SKILL.md) |
+| **3. Chức năng** | **`ba-user-story`** | Backlog `US-xx` kèm Acceptance Criteria `Given/When/Then` và tách nhỏ story theo tiêu chí **INVEST** | `validate_user_stories.py` | [VI](skills/vi/ba-user-story/SKILL.md) | [EN](skills/en/ba-user-story/SKILL.md) |
+| **4. Kỹ thuật** | **`ba-screen-ui-spec`** | Đặc tả màn hình (`SCR-xx`), Wireframe ASCII, 5 trạng thái UI (`Empty/Loading/Success/Error/Read-Only`), Ma trận Validation | `validate_screen_spec.py` | [VI](skills/vi/ba-screen-ui-spec/SKILL.md) | [EN](skills/en/ba-screen-ui-spec/SKILL.md) |
+| **4. Kỹ thuật** | **`ba-rbac-audit-spec`** | Ma trận phân quyền RBAC/ABAC, kiểm tra nguyên tắc 4 mắt Maker–Checker SoD, Notification Matrix (`EVT-xx`) & Audit Log | `validate_rbac_matrix.py` | [VI](skills/vi/ba-rbac-audit-spec/SKILL.md) | [EN](skills/en/ba-rbac-audit-spec/SKILL.md) |
+| **4. Kỹ thuật** | **`ba-erd-data-model`** | PlantUML Crow's Foot ERD chuẩn 3NF + Data Dictionary (`PK/FK`, tách bảng trung gian `N-N`, `DECIMAL(19,4)` tiền tệ, Soft Delete) | `validate_erd_puml.py` | [VI](skills/vi/ba-erd-data-model/SKILL.md) | [EN](skills/en/ba-erd-data-model/SKILL.md) |
+| **4. Kỹ thuật** | **`ba-api-integration-spec`** | Hợp đồng REST/Webhook (`API-xx`), OpenAPI 3.1, Source-to-Target Field Mapping, bảng mã lỗi, `Idempotency-Key` & Sequence Diagram | `validate_sequence_puml.py` | [VI](skills/vi/ba-api-integration-spec/SKILL.md) | [EN](skills/en/ba-api-integration-spec/SKILL.md) |
+| **5. Dữ liệu & Go-Live** | **`ba-sql-analytics-report`** | Truy vấn SQL Profiling/Đối soát cho BA + Đặc tả Báo cáo BI & Từ điển Công thức KPI (`RPT-xx`, `Cut-off T+0/T+1`) | `validate_sql_and_report.py` | [VI](skills/vi/ba-sql-analytics-report/SKILL.md) | [EN](skills/en/ba-sql-analytics-report/SKILL.md) |
+| **5. Dữ liệu & Go-Live** | **`ba-data-migration-cutover`** | Bảng ánh xạ chuyển đổi dữ liệu (DMS), quy tắc làm sạch, đối soát lệch số dư = `0.00`, kịch bản Cutover & Rollback | `validate_migration_plan.py` | [VI](skills/vi/ba-data-migration-cutover/SKILL.md) | [EN](skills/en/ba-data-migration-cutover/SKILL.md) |
+| **6. QA & Kiểm toán** | **`ba-spec-reviewer`** | Cổng rà soát đặc tả trước khi code (`Critical/Major/Minor`), kiểm tra chéo mã truy vết, kết luận `ĐẠT / CHƯA ĐẠT` | `audit_spec_traceability.py` | [VI](skills/vi/ba-spec-reviewer/SKILL.md) | [EN](skills/en/ba-spec-reviewer/SKILL.md) |
+| **6. QA & Kiểm toán** | **`ba-uat-test-suite`** | Kế hoạch UAT, bộ Test Cases (`TC-xx`) phủ đủ 6 nhóm (Happy/Alt/Negative/Boundary/RBAC/Concurrency), RTM toàn trình & Sign-off | `validate_uat_coverage.py` | [VI](skills/vi/ba-uat-test-suite/SKILL.md) | [EN](skills/en/ba-uat-test-suite/SKILL.md) |
+| **7. Quản trị CR** | **`ba-change-request-impact`** | Tài liệu Yêu cầu Thay đổi (`CR-xx`) đối chiếu Trước/Sau + Phân tích Tác động 6 Tầng (BR, Scope, UI, DB, API, UAT/Timeline) | `validate_cr_impact.py` | [VI](skills/vi/ba-change-request-impact/SKILL.md) | [EN](skills/en/ba-change-request-impact/SKILL.md) |
 
 ---
 
-## Phạm vi Ngành Hỗ trợ
+## Phạm vi Ngành Hỗ trợ (10 Miền Nghiệp vụ)
 
-Kho dữ liệu [`data/domains.csv`](data/domains.csv) phủ sẵn 8 nhóm nghiệp vụ cốt lõi:
+Kho dữ liệu [`data/domains.csv`](data/domains.csv) phủ sẵn 10 nhóm nghiệp vụ trọng yếu:
 
 | Nhóm ngành | Các miền nghiệp vụ | Kiểm soát tích hợp sẵn |
 | :--- | :--- | :--- |
-| **Tài chính & Ngân hàng** | Ngân hàng số eKYC, Ví điện tử & Thanh toán, Vay số & BNPL | Liveness, Maker–Checker 4 mắt, sổ cái kép nguyên tử, Idempotency Key, chống TOCTOU, log tuân thủ IFRS9/Basel |
-| **Enterprise SaaS** | HRM / CRM / ERP đa khách hàng | Cô lập dữ liệu multi-tenant, phân quyền RBAC, Soft Delete giữ lịch sử, báo lỗi import theo dòng |
+| **Tài chính, Ngân hàng & Bảo hiểm** | Ngân hàng số eKYC, Ví điện tử & Thanh toán, Vay số & BNPL, InsurTech Bảo hiểm & Bồi thường | Liveness, Maker–Checker 4 mắt SoD, sổ cái kép nguyên tử, `DECIMAL(19,4)`, Idempotency Key, log IFRS9/Basel |
+| **Doanh nghiệp & Chuyển đổi Core** | SaaS HRM / CRM / ERP đa khách hàng, Hiện đại hóa Core & Chuyển đổi Dữ liệu | Cô lập multi-tenant, ma trận RBAC/ABAC, Soft Delete, đối soát ETL sai số `0.00`, Cutover Rollback định giờ |
 | **Y tế (Healthcare)** | Đặt lịch khám & Hồ sơ bệnh án (EHR) | Tách quyền Lễ tân vs. Bác sĩ, khóa tạm khung giờ 5–10 phút chống đặt trùng |
-| **Thương mại & Vận hành** | E-Commerce, Logistics & Giao nhận, EdTech LMS | Khóa tồn kho có TTL, nhận voucher nguyên tử, đồng bộ POD offline, tự nộp bài khi hết giờ |
+| **Thương mại, Logistics & Giáo dục** | E-Commerce, Logistics & Đội xe, EdTech LMS | Khóa tồn kho có TTL, nhận voucher nguyên tử, đồng bộ POD offline, tự nộp bài khi hết giờ |
 
 ---
 
@@ -140,9 +149,9 @@ Kho dữ liệu [`data/domains.csv`](data/domains.csv) phủ sẵn 8 nhóm nghi�
 
 ```mermaid
 flowchart TD
-    subgraph KB["1. KHO TRI THỨC CẤU TRÚC (data/*.csv — 62 Quy tắc)"]
-        D1["domains.csv (8) · nfr-benchmarks.csv (12)"]
-        D2["ba-anti-patterns.csv (14) · glossary-itba.csv (16) · review-checklist.csv (12)"]
+    subgraph KB["1. KHO TRI THỨC CẤU TRÚC (data/*.csv — 96 Quy tắc)"]
+        D1["domains.csv (10) · nfr-benchmarks.csv (16)"]
+        D2["ba-anti-patterns.csv (24) · glossary-itba.csv (26) · review-checklist.csv (20)"]
     end
 
     subgraph Engine["2. BỘ MÁY TÌM KIẾM & BLUEPRINT OFFLINE (scripts/)"]
@@ -150,23 +159,23 @@ flowchart TD
         Blue["ba_blueprint.py (Xuất ASCII + MASTER.md)"]
     end
 
-    subgraph Pipeline["3. PIPELINE 9 SKILLS SONG NGỮ (skills/vi & skills/en)"]
-        P1["Discovery: ba-stakeholder-scope · ba-meeting-minutes"]
-        P2["Analysis: ba-gap-ooa · ba-brd-writer"]
-        P3["Modeling: ba-bpmn-architect · ba-uml-state-activity · ba-usecase-spec"]
-        P4["Backlog & QA: ba-user-story · ba-spec-reviewer"]
+    subgraph Pipeline["3. TỔ HỢP 19 SKILLS CHUẨN 4 TRỤ CỘT (skills/vi & skills/en — 38 Gói)"]
+        P1["1-2. Khảo sát & Phân tích: stakeholder · elicitation · mom · gap-ooa · bpmn · brd"]
+        P2["3. Đặc tả Chức năng: srs · usecase · uml-state-activity · user-story"]
+        P3["4. Thiết kế Kỹ thuật: screen-ui · rbac-audit · erd-data-model · api-integration"]
+        P4["5-7. Dữ liệu, UAT & CR: sql-report · migration-cutover · spec-reviewer · uat · cr-impact"]
     end
 
-    subgraph Auditors["4. BỘ KIỂM CHỨNG TỰ ĐỘNG & CI"]
-        V1["validate_skills.py (Schema & Đồng bộ EN<->VI)"]
-        V2["validate_data.py (Toàn vẹn CSV)"]
-        V3["validate_state_puml.py · validate_drawio_xml.py · audit_spec_traceability.py"]
+    subgraph Auditors["4. BỘ KIỂM ĐỊNH TỰ ĐỘNG & CI"]
+        V1["validate_skills.py (Chuẩn 4 Trụ cột & Đồng bộ EN<->VI)"]
+        V2["validate_data.py (Toàn vẹn CSV RFC-4180)"]
+        V3["Kiểm định State · ERD · Sequence · Draw.io XML · Truy vết RTM"]
     end
 
     D1 & D2 --> Search --> Blue
     Search -.-> P1 & P2 & P3 & P4
     P1 --> P2 --> P3 --> P4
-    P3 & P4 --> V3
+    P2 & P3 & P4 --> V3
     P1 & P2 & P3 & P4 --> V1
     D1 & D2 --> V2
 ```
@@ -177,7 +186,7 @@ flowchart TD
 
 ### Yêu cầu hệ thống
 - `bash` (cho `scripts/install.sh`)
-- Python 3.10+ (chỉ dùng thư viện chuẩn — không cần cài gói ngoài)
+- Python 3.9+ (chỉ dùng thư viện chuẩn — không cần cài gói ngoài)
 
 ### Cài đặt 1 lệnh
 
@@ -203,14 +212,11 @@ cd itba-agent-skills
 | `windsurf` | `~/.codeium/windsurf/skills/` | `<dir>/.windsurf/skills/` |
 | `all` | Cài đồng thời cả 6 vị trí global | Cài đồng thời cả 6 vị trí workspace |
 
-> [!NOTE]
-> `scripts/install.sh` sẽ ghi đè thư mục skill trùng tên đã tồn tại tại thư mục đích.
-
 ---
 
 ## Hồ sơ Mẫu Đã Kiểm chứng End-to-End
 
-Xem thư mục [`examples/ekyc-onboarding/`](examples/ekyc-onboarding/) chứa trọn bộ tài liệu mẫu (`brd.md`, `use-cases.md`, `lifecycle.puml`, `process.drawio`) đã vượt qua cả 3 bộ kiểm chứng tự động trong CI.
+Xem thư mục [`examples/ekyc-onboarding/`](examples/ekyc-onboarding/) chứa trọn bộ 8 tài liệu mẫu (`brd.md`, `srs.md`, `use-cases.md`, `uat-cases.md`, `lifecycle.puml`, `erd.puml`, `api-sequence.puml`, `process.drawio`) được kiểm định truy vết khép kín `OBJ -> BR -> FR -> SYS -> UC/US -> TC` trong CI.
 
 ---
 
@@ -222,12 +228,14 @@ Chạy trọn bộ kiểm chứng tại thư mục gốc repository:
 python3 scripts/validate_skills.py
 python3 scripts/validate_data.py
 python3 scripts/validate_state_puml.py examples/ekyc-onboarding/lifecycle.puml
+python3 scripts/validate_erd_puml.py examples/ekyc-onboarding/erd.puml
+python3 scripts/validate_sequence_puml.py examples/ekyc-onboarding/api-sequence.puml
 python3 scripts/validate_drawio_xml.py examples/ekyc-onboarding/process.drawio
-python3 scripts/audit_spec_traceability.py examples/ekyc-onboarding/
+python3 scripts/audit_spec_traceability.py examples/ekyc-onboarding/ --require-tc
 python3 -m unittest discover -s tests -v
 ```
 
-GitHub Actions tự động chạy toàn bộ kiểm tra trên mỗi `push` và `pull_request` qua [`.github/workflows/skills-checks.yml`](.github/workflows/skills-checks.yml).
+GitHub Actions tự động chạy toàn bộ kiểm tra chuẩn 4 trụ cột, dữ liệu CSV, hồ sơ mẫu và unit tests trên mỗi `push` và `pull_request` qua [`.github/workflows/skills-checks.yml`](.github/workflows/skills-checks.yml).
 
 ---
 

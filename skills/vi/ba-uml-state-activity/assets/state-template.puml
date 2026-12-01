@@ -1,0 +1,28 @@
+@startuml
+' Mẫu Vòng đời 1 Đối tượng: Hồ sơ Đăng ký / Đơn hàng / Yêu cầu Phê duyệt
+' Kiểm chứng tự động bằng: python3 ./scripts/validate_state_puml.py ./assets/state-template.puml
+hide empty description
+
+state "Pending (Chờ xử lý)" as Pending
+state "UnderReview (Đang thẩm định)" as UnderReview
+state "Approved (Đã phê duyệt)" as Approved
+state "Rejected (Từ chối)" as Rejected
+state "Expired (Hết hạn)" as Expired
+state "Cancelled (Đã hủy)" as Cancelled
+
+[*] --> Pending : nop_yeu_cau [du_lieu_hop_le] / khoi_tao_ho_so
+Pending --> UnderReview : kiem_tra_tu_dong_dat / phan_cong_tham_dinh
+Pending --> Cancelled : khach_hang_huy [truoc_khi_duyet] / ghi_audit_log
+Pending --> Expired : qua_han_bo_sung [qua_24h] / thong_bao_het_han
+
+UnderReview --> Pending : yeu_cau_bo_sung_ho_so [so_lan < 3] / gui_thong_bao
+UnderReview --> Approved : phe_duyet [maker_checker_hop_le] / kich_hoat_dich_vu
+UnderReview --> Rejected : tu_choi [co_ma_ly_do] / gui_thong_bao_tu_choi
+UnderReview --> Cancelled : khach_hang_huy [chua_chot_ket_qua] / ghi_audit_log
+UnderReview --> Expired : qua_sla_tham_dinh [qua_48h] / canh_bao_va_dong_ho_so
+
+Approved --> [*] : luu_tru_ho_so_thanh_cong
+Rejected --> [*] : dong_ho_so_tu_choi
+Expired --> [*] : dong_ho_so_het_han
+Cancelled --> [*] : dong_ho_so_da_huy
+@enduml

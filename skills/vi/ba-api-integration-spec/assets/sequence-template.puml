@@ -1,0 +1,49 @@
+@startuml
+title Mẫu Sơ đồ Tuần tự Tích hợp API (Idempotency, Kiểm tra BR & Dự phòng Timeout)
+autonumber
+
+actor "Khách hàng" as User
+boundary "Ứng dụng Mobile" as App
+control "API Gateway" as GW
+control "Dịch vụ Lõi" as Svc
+participant "API Đối tác Ngoài" as Partner
+database "CSDL Chính" as DB
+
+User -> App : Bấm xác nhận giao dịch
+activate App
+App -> GW : POST /api/v1/transactions (Idempotency-Key, JWT)
+activate GW
+GW -> Svc : Chuyển tiếp yêu cầu đã xác thực
+activate Svc
+
+Svc -> DB : Kiểm tra khóa Idempotency-Key (TTL 24h)
+DB --> Svc : Kết quả tra cứu
+
+opt Đã tồn tại Idempotency-Key hợp lệ
+  Svc --> GW : 200 OK (Trả lại kết quả đã lưu cache)
+  GW --> App : Hiển thị trạng thái giao dịch gốc
+end
+
+alt Vi phạm luật nghiệp vụ (BR-xx)
+  Svc --> GW : 422 Unprocessable Entity (error_code)
+  GW --> App : Hiển thị thông báo lỗi nghiệp vụ
+else Hợp lệ toàn bộ luật nghiệp vụ
+  Svc -> Partner : POST /partner/v1/execute (timeout=8s)
+  activate Partner
+  alt Đối tác phản hồi 200 OK trong hạn
+    Partner --> Svc : 200 OK (partner_ref)
+    deactivate Partner
+    Svc -> DB : Ghi nhận COMPLETED + AuditLog
+    Svc --> GW : 201 Created (status=COMPLETED)
+    GW --> App : Hiển thị biên lai thành công
+  else Đối tác timeout hoặc lỗi 5xx
+    Svc -> DB : Lưu trạng thái PENDING_RECONCILIATION + AuditLog
+    Svc --> GW : 202 Accepted (status=PENDING_RECONCILIATION)
+    GW --> App : Thông báo giao dịch đang chờ đối soát
+  end
+end
+
+deactivate Svc
+deactivate GW
+deactivate App
+@enduml
