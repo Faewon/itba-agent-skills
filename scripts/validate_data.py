@@ -95,6 +95,12 @@ def validate_all_data() -> tuple[int, list[str]]:
             for idx, row in enumerate(reader, start=2):
                 row_count += 1
                 total_rows += 1
+                if None in row:
+                    errors.append(
+                        f"data/{filename}:{idx} has extra unquoted columns ({len(row[None])} extra); quote fields containing commas."
+                    )
+                if any(v is None for k, v in row.items() if k is not None):
+                    errors.append(f"data/{filename}:{idx} has fewer columns than header.")
                 rid = (row.get("id") or "").strip()
                 if not rid:
                     errors.append(f"data/{filename}:{idx} missing 'id'.")
