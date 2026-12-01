@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""Generate assets/banner.png for the itba-agent-skills GitHub README.
+"""Generate assets/banner.png for itba-agent-skills.
 
-Matches the institutional deep-slate visual language:
-- Deep Slate canvas (#0F172A -> #162235) with subtle hairline grid
-- Cyan (#0EA5E9), Emerald (#10B981), and Amber (#F59E0B) restrained accents
+Minimalist editorial split-banner style:
+- Soft cool off-white canvas (#EEF2F6 -> #F8FAFC -> #EEF2F6)
+- Left column: tracked uppercase mono eyebrow + bold 2-line deep-ink title (#0F172A)
+- Center: single 1px hairline vertical divider (#CBD5E1)
+- Right column: airy minimalist Emerald (#059669) line-art BPMN / Spec flow motif
+- Rendered at 2x supersampling and downsampled with LANCZOS.
 """
 
 from __future__ import annotations
 
+import math
 import os
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_PATH = os.path.join(ROOT, "assets", "banner.png")
 
-ORBITRON = "/usr/share/fonts/sddm-astronaut-theme/Orbitron Black.ttf"
-MONO_BOLD = "/usr/share/fonts/TTF/JetBrainsMonoNLNerdFont-Bold.ttf"
+SANS_BOLD = "/usr/share/fonts/noto/NotoSans-Bold.ttf"
 MONO_REG = "/usr/share/fonts/TTF/JetBrainsMonoNLNerdFont-Regular.ttf"
+MONO_BOLD = "/usr/share/fonts/TTF/JetBrainsMonoNLNerdFont-Bold.ttf"
 
 
 def load_font(path: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -25,141 +29,131 @@ def load_font(path: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageF
     return ImageFont.load_default()
 
 
+def draw_dashed_arc(
+    draw: ImageDraw.ImageDraw,
+    x0: float,
+    y0: float,
+    x1: float,
+    y1: float,
+    peak_y: float,
+    color: tuple[int, int, int, int],
+    width: int,
+    steps: int = 36,
+) -> None:
+    """Draw a smooth dashed quadratic Bezier arc from (x0, y0) to (x1, y1)."""
+    cx = (x0 + x1) * 0.5
+    cy = 2 * peak_y - 0.5 * (y0 + y1)
+    pts = []
+    for i in range(steps + 1):
+        t = i / steps
+        px = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t**2 * x1
+        py = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t**2 * y1
+        pts.append((px, py))
+    for i in range(0, len(pts) - 1, 2):
+        draw.line([pts[i], pts[i + 1]], fill=color, width=width)
+
+
 def main() -> None:
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    W, H = 1200, 340
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    S = 2
+    W, H = 1200 * S, 360 * S
 
-    # Deep slate vertical gradient
-    bg = Image.new("RGBA", (W, H), (15, 23, 42, 255))
-    bdraw = ImageDraw.Draw(bg)
-    for y in range(H):
-        t = y / (H - 1)
-        r = int(15 + 7 * t)
-        g = int(23 + 11 * t)
-        b = int(42 + 13 * t)
-        bdraw.line([(0, y), (W, y)], fill=(r, g, b, 255))
-
-    # Subtle hairline grid
-    grid = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    gdraw = ImageDraw.Draw(grid)
-    for gx in range(0, W, 32):
-        gdraw.line([(gx, 0), (gx, H)], fill=(148, 163, 184, 18), width=1)
-    for gy in range(0, H, 32):
-        gdraw.line([(0, gy), (W, gy)], fill=(148, 163, 184, 18), width=1)
-    bg = Image.alpha_composite(bg, grid)
-
-    # Restrained ambient accents (Cyan, Emerald, Amber)
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    glow_draw = ImageDraw.Draw(glow)
-    for step in range(4):
-        pad = step * 28
-        a = 10 - step * 2
-        glow_draw.ellipse((24 - pad, 16 - pad, 460 + pad, 300 + pad), fill=(14, 165, 233, a))
-        glow_draw.ellipse((740 - pad, 30 - pad, 1020 + pad, 300 + pad), fill=(16, 185, 129, max(a - 2, 2)))
-        glow_draw.ellipse((940 - pad, 40 - pad, 1185 + pad, 310 + pad), fill=(245, 158, 11, max(a - 3, 2)))
-    bg = Image.alpha_composite(bg, glow)
-
-    # Rounded card mask & border
-    mask = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((2, 2, W - 3, H - 3), radius=20, fill=255)
-    im.paste(bg, (0, 0), mask)
+    # Soft cool off-white studio gradient (#EEF2F5 -> #F8FAFC -> #EDF1F5)
+    im = Image.new("RGBA", (W, H), (242, 245, 248, 255))
     draw = ImageDraw.Draw(im)
-    draw.rounded_rectangle((2, 2, W - 3, H - 3), radius=20, outline=(51, 65, 85, 255), width=2)
+    for x in range(W):
+        t = x / (W - 1)
+        # Subtle brighter center
+        bell = math.sin(math.pi * t)
+        r = int(236 + 13 * bell)
+        g = int(240 + 11 * bell)
+        b = int(243 + 10 * bell)
+        draw.line([(x, 0), (x, H)], fill=(r, g, b, 255))
 
-    f_title = load_font(ORBITRON, 50)
-    f_sub = load_font(MONO_BOLD, 16)
-    f_pill = load_font(MONO_BOLD, 13)
-    f_small = load_font(MONO_REG, 12)
-    f_card_hdr = load_font(MONO_BOLD, 13)
-    f_badge = load_font(MONO_BOLD, 11)
+    # --- LEFT COLUMN (Left-aligned editorial typography) ---
+    f_eyebrow = load_font(MONO_REG, 17 * S)
+    f_title = load_font(SANS_BOLD, 68 * S)
 
-    # Top pill tag
-    pill_txt = "AGENTSKILLS.IO STANDARD // EN + VI BILINGUAL SUITE"
-    pill_w = int(draw.textlength(pill_txt, font=f_pill))
+    lx = 92 * S
+    eyebrow = "AGENTSKILLS.IO  ·  EN / VI  /  ITBA SUITE"
+    draw.text((lx, 76 * S), eyebrow, font=f_eyebrow, fill=(71, 85, 105, 255))
+
+    # Bold 2-line title with tight leading (#0F172A)
+    draw.text((lx - 2 * S, 112 * S), "ITBA", font=f_title, fill=(15, 23, 42, 255))
+    draw.text((lx - 2 * S, 188 * S), "Agent Skills", font=f_title, fill=(15, 23, 42, 255))
+
+    # --- CENTER HAIRLINE VERTICAL DIVIDER ---
+    div_x = 648 * S
+    draw.line([(div_x, 76 * S), (div_x, 284 * S)], fill=(203, 213, 225, 255), width=1 * S)
+
+    # --- RIGHT COLUMN (Minimalist Emerald Line-Art Spec / BPMN Motif) ---
+    emerald = (5, 150, 105, 255)      # #059669
+    emerald_soft = (236, 253, 245, 230)  # #ECFDF5
+    ink = (15, 23, 42, 255)
+    slate_muted = (100, 116, 139, 255)
+
+    # Bottom sleek window/bar (direct visual echo of the reference bar)
+    bar_x0, bar_y0, bar_x1, bar_y1 = 720 * S, 228 * S, 1112 * S, 254 * S
     draw.rounded_rectangle(
-        (56, 38, 56 + pill_w + 26, 66),
-        radius=8,
-        fill=(14, 34, 54, 240),
-        outline=(14, 165, 233, 220),
-        width=1,
+        (bar_x0, bar_y0, bar_x1, bar_y1),
+        radius=7 * S,
+        fill=emerald_soft,
+        outline=emerald,
+        width=int(1.5 * S),
     )
-    draw.text((69, 44), pill_txt, font=f_pill, fill=(56, 189, 248, 255))
+    # 3 tiny emerald dots on the left of the bar
+    for idx in range(3):
+        dx = bar_x0 + (16 + idx * 11) * S
+        dy = (bar_y0 + bar_y1) // 2
+        draw.ellipse((dx - 2.5 * S, dy - 2.5 * S, dx + 2.5 * S, dy + 2.5 * S), fill=emerald)
 
-    # Hero Title
-    title = "ITBA AGENT SKILLS"
-    draw.text((59, 91), title, font=f_title, fill=(14, 165, 233, 110))
-    draw.text((56, 88), title, font=f_title, fill=(248, 250, 252, 255))
-
-    # Subtitle
-    draw.text(
-        (56, 158),
-        "Modular Business Analysis Workflows, Guardrails & Traceable Specs",
-        font=f_sub,
-        fill=(203, 213, 225, 255),
-    )
-    draw.text(
-        (56, 186),
-        "Discovery  ->  Elicitation  ->  BRD & NFRs  ->  Modeling  ->  Cross-Artifact QA",
-        font=f_small,
-        fill=(148, 163, 184, 255),
-    )
-
-    # Bottom capability chips
-    chips = [
-        ("ANTI-HALLUCINATION GATE", (14, 165, 233)),
-        ("BR / FR / NFR TRACEABILITY", (16, 185, 129)),
-        ("EN <-> VI PARITY CI", (245, 158, 11)),
-    ]
-    cx = 56
-    for label, (cr, cg, cb) in chips:
-        cw = int(draw.textlength(label, font=f_badge)) + 24
-        draw.rounded_rectangle(
-            (cx, 256, cx + cw, 286),
-            radius=8,
-            fill=(15, 23, 42, 220),
-            outline=(cr, cg, cb, 200),
-            width=1,
-        )
-        draw.text((cx + 12, 264), label, font=f_badge, fill=(cr, cg, cb, 255))
-        cx += cw + 12
-
-    # Right-side status architecture card
-    card_x0, card_y0, card_x1, card_y1 = 790, 42, 1148, 298
+    # Minimalist spec document card sitting cleanly on top of the bar
+    doc_x0, doc_y0, doc_x1, doc_y1 = 804 * S, 100 * S, 944 * S, 228 * S
+    # Crisp white card with ink outline
     draw.rounded_rectangle(
-        (card_x0, card_y0, card_x1, card_y1),
-        radius=14,
-        fill=(15, 23, 42, 235),
-        outline=(51, 65, 85, 255),
-        width=1,
+        (doc_x0, doc_y0, doc_x1, doc_y1),
+        radius=10 * S,
+        fill=(255, 255, 255, 255),
+        outline=ink,
+        width=2 * S,
     )
-    draw.text((card_x0 + 20, card_y0 + 18), "PIPELINE MODULES", font=f_card_hdr, fill=(56, 189, 248, 255))
-    draw.line([(card_x0 + 20, card_y0 + 42), (card_x1 - 20, card_y0 + 42)], fill=(51, 65, 85, 255), width=1)
-
-    rows = [
-        ("01", "ba-stakeholder-scope", "READY", (16, 185, 129)),
-        ("02", "ba-meeting-minutes", "READY", (16, 185, 129)),
-        ("03", "ba-brd-writer", "READY", (16, 185, 129)),
-        ("04", "ba-gap-ooa / bpmn / uml", "NEXT", (245, 158, 11)),
-        ("05", "ba-user-story / reviewer", "NEXT", (245, 158, 11)),
+    # Top header accent inside document
+    f_doc = load_font(MONO_BOLD, 12 * S)
+    draw.text((doc_x0 + 18 * S, doc_y0 + 18 * S), "SKILL.md", font=f_doc, fill=emerald)
+    draw.line(
+        [(doc_x0 + 18 * S, doc_y0 + 42 * S), (doc_x1 - 18 * S, doc_y0 + 42 * S)],
+        fill=(226, 232, 240, 255),
+        width=1 * S,
+    )
+    # Minimalist spec lines inside the document
+    line_specs = [
+        (56, 86, ink),
+        (74, 102, slate_muted),
+        (92, 72, slate_muted),
+        (110, 94, emerald),
     ]
-    ry = card_y0 + 58
-    for num, label, status, (sr, sg, sb) in rows:
-        draw.text((card_x0 + 20, ry), num, font=f_small, fill=(100, 116, 139, 255))
-        draw.text((card_x0 + 48, ry), label, font=f_small, fill=(226, 232, 240, 255))
-        sw = int(draw.textlength(status, font=f_badge)) + 16
+    for ly_off, lw, col in line_specs:
         draw.rounded_rectangle(
-            (card_x1 - 20 - sw, ry - 3, card_x1 - 20, ry + 18),
-            radius=6,
-            fill=(15, 23, 42, 255),
-            outline=(sr, sg, sb, 210),
-            width=1,
+            (doc_x0 + 18 * S, doc_y0 + ly_off * S, doc_x0 + (18 + lw) * S, doc_y0 + (ly_off + 4) * S),
+            radius=2 * S,
+            fill=col,
         )
-        draw.text((card_x1 - 20 - sw + 8, ry), status, font=f_badge, fill=(sr, sg, sb, 255))
-        ry += 38
 
-    im.save(OUT_PATH, "PNG")
-    print(f"Generated banner: {OUT_PATH}")
+    # Dashed emerald trajectory arc leaping from the bar to a crisp verification node
+    arc_x0, arc_y0 = 986 * S, bar_y0
+    arc_x1, arc_y1 = 1094 * S, 162 * S
+    draw_dashed_arc(draw, arc_x0, arc_y0, arc_x1, arc_y1, peak_y=124 * S, color=emerald, width=int(1.5 * S))
+
+    # Crisp emerald terminal dot at the end of the arc
+    r_dot = 6 * S
+    draw.ellipse(
+        (arc_x1 - r_dot, arc_y1 - r_dot, arc_x1 + r_dot, arc_y1 + r_dot),
+        fill=emerald,
+    )
+
+    final = im.resize((1200, 360), Image.Resampling.LANCZOS)
+    final.save(OUT_PATH, "PNG")
+    print(f"Generated editorial split banner: {OUT_PATH}")
 
 
 if __name__ == "__main__":
