@@ -248,7 +248,7 @@ python3 scripts/export_office.py --xlsx examples/ekyc-onboarding/ -o ./out/ekyc-
 
 ## Verified End-to-End Showcases (EN & VI)
 
-- **English FinTech Showcase — [`examples/ekyc-onboarding/`](examples/ekyc-onboarding/):** 8 verified artifacts (`brd.md`, `srs.md`, `use-cases.md`, `uat-cases.md`, `lifecycle.puml`, `erd.puml`, `api-sequence.puml`, `process.drawio`).
+- **English FinTech Showcase — [`examples/ekyc-onboarding/`](examples/ekyc-onboarding/):** 11 verified artifacts (`brd.md`, `srs.md`, `use-cases.md`, `uat-cases.md`, `lifecycle.puml`, `erd.puml`, `api-sequence.puml`, `process.drawio`, `strategy-analysis.md`, `business-case.md`, `solution-evaluation.md`).
 - **Vietnamese Healthcare Showcase — [`examples/dat-lich-phong-kham/`](examples/dat-lich-phong-kham/):** 5 verified artifacts (`brd.md`, `use-cases.md`, `erd.puml`, `lifecycle.puml`, `uat-cases.md`).
 
 ---

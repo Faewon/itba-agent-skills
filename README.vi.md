@@ -241,7 +241,7 @@ python3 scripts/export_office.py --xlsx examples/dat-lich-phong-kham/ -o ./out/p
 ## Hồ sơ Mẫu Đã Kiểm chứng End-to-End (VI & EN)
 
 - **Showcase Tiếng Việt (Y tế) — [`examples/dat-lich-phong-kham/`](examples/dat-lich-phong-kham/):** Trọn bộ 5 tài liệu đã kiểm định (`brd.md`, `use-cases.md`, `erd.puml`, `lifecycle.puml`, `uat-cases.md`).
-- **Showcase Tiếng Anh (Ngân hàng số eKYC) — [`examples/ekyc-onboarding/`](examples/ekyc-onboarding/):** Trọn bộ 8 tài liệu đã kiểm định (`brd.md`, `srs.md`, `use-cases.md`, `uat-cases.md`, `lifecycle.puml`, `erd.puml`, `api-sequence.puml`, `process.drawio`).
+- **Showcase Tiếng Anh (Ngân hàng số eKYC) — [`examples/ekyc-onboarding/`](examples/ekyc-onboarding/):** Trọn bộ 11 tài liệu đã kiểm định (`brd.md`, `srs.md`, `use-cases.md`, `uat-cases.md`, `lifecycle.puml`, `erd.puml`, `api-sequence.puml`, `process.drawio`, `strategy-analysis.md`, `business-case.md`, `solution-evaluation.md`).
 
 ---
 

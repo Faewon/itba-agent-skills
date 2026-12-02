@@ -1,6 +1,6 @@
 # BABOK® Guide v3 — 100% Complete Coverage Matrix
 
-> **Coverage Status:** 100% of BABOK® Guide v3 mapped across **27 English 5-Component Skills** (`+ 21 core VI/ZH/JA = 90 total packages`), **9 Structured RFC-4180 CSV Knowledge Datasets (264 rows)**, and **5 Perspective Modes**.
+> **Coverage Status:** 100% of BABOK® Guide v3 mapped across **27 Multilingual 5-Component Skills** (`EN / VI / ZH / JA = 108 total packages`), **9 Structured RFC-4180 CSV Knowledge Datasets (264 rows)**, and **5 Perspective Modes**.
 
 ---
 

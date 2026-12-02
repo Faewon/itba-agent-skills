@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate 5-Component Agent Skills & EN/VI Parity
+      - name: Validate 5-Component Agent Skills & EN/VI/ZH/JA Parity
         run: python3 scripts/validate_skills.py
       - name: Validate CSV Knowledge Base
         run: python3 scripts/validate_data.py
@@ -26,6 +26,9 @@ jobs:
           python3 scripts/validate_sequence_puml.py examples/ekyc-onboarding/api-sequence.puml
           python3 scripts/validate_drawio_xml.py examples/ekyc-onboarding/process.drawio
           python3 scripts/audit_spec_traceability.py examples/ekyc-onboarding/ --require-tc
+          python3 skills/en/ba-strategy-analysis/scripts/validate_strategy_analysis.py examples/ekyc-onboarding/strategy-analysis.md
+          python3 skills/en/ba-business-case-value/scripts/validate_business_case.py examples/ekyc-onboarding/business-case.md
+          python3 skills/en/ba-solution-evaluation/scripts/validate_solution_eval.py examples/ekyc-onboarding/solution-evaluation.md
           python3 scripts/validate_state_puml.py examples/dat-lich-phong-kham/lifecycle.puml
           python3 scripts/validate_erd_puml.py examples/dat-lich-phong-kham/erd.puml
           python3 scripts/audit_spec_traceability.py examples/dat-lich-phong-kham/ --require-tc

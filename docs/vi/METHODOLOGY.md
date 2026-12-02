@@ -1,12 +1,12 @@
 # Phương pháp luận ITBA, Chuẩn 5 Thành phần & Quality Gates
 
-Tài liệu quy chuẩn nội bộ áp dụng đồng nhất cho toàn bộ **21 bộ skill song ngữ (42 gói tự thân)** trong `itba-agent-skills`, đảm bảo đầu ra xuyên suốt 7 giai đoạn SDLC có thể **truy vết 2 chiều (Bi-directional RTM)** và kiểm chứng tự động.
+Tài liệu quy chuẩn nội bộ áp dụng đồng nhất cho toàn bộ **27 bộ skill chuẩn BABOK® v3 đa ngữ (EN / VI / ZH / JA — 108 gói tự thân)** trong `itba-agent-skills`, đảm bảo đầu ra xuyên suốt toàn bộ vòng đời SDLC & hậu Go-Live có thể **truy vết 2 chiều (Bi-directional RTM)** và kiểm chứng tự động.
 
 ---
 
 ## 1. Chuẩn Cấu trúc 5 Thành phần cho Mọi Skill (5-Component Self-Contained Standard)
 
-Mỗi thư mục skill trong `skills/vi/<skill-name>/` và `skills/en/<skill-name>/` đóng gói đầy đủ 5 thành phần để chạy độc lập ngay cả khi cài rời sang `~/.claude/skills/`, `~/.cursor/skills/` hoặc `~/.gemini/config/skills/`:
+Mỗi thư mục skill trong `skills/vi/`, `skills/en/`, `skills/zh/` và `skills/ja/` đóng gói đầy đủ 5 thành phần để chạy độc lập ngay cả khi cài rời sang `~/.claude/skills/`, `~/.cursor/skills/` hoặc `~/.gemini/config/skills/`:
 
 1. **`SKILL.md` (`<= 500` dòng):** Frontmatter chuẩn `agentskills.io` (`name`, `description`, `license`, `compatibility`, `metadata`) + Ranh giới chống kích hoạt nhầm + Cổng kiểm tra đầu vào + Quy trình từng bước + `Anti-Patterns`.
 2. **`scripts/`:** Script kiểm định cố định viết bằng Python 3 chuẩn (0 thư viện ngoài), hỗ trợ `--help` và trả mã thoát `0`/`1`.
@@ -55,3 +55,11 @@ Mỗi thư mục skill trong `skills/vi/<skill-name>/` và `skills/en/<skill-nam
 
 ## 4. Quy tắc Chống AI Tự bịa Thông tin
 - Khi thiếu dữ liệu thực tế (tên người, hạn hoàn thành, hạn mức, SLA, biểu phí), **bắt buộc đánh dấu `[CẦN XÁC NHẬN]`** thay vì tự bịa con số hoặc quy định.
+
+---
+
+## 5. Chuẩn hóa 100% BABOK® Guide v3
+- **BACCM™ (6 Khái niệm Cốt lõi):** Change, Need, Solution, Stakeholder, Value, Context.
+- **Lược đồ Phân loại Yêu cầu 4 tầng:** Business (`OBJ-xx`), Stakeholder (`STK-xx`), Solution (`FR-xx` / `NFR-xx`), và Transition (`TRN-xx`).
+- **7.2 Verification vs. 7.3 Validation:** Verification kiểm tra 9 đặc tính chất lượng yêu cầu; Validation xác nhận giá trị kinh doanh.
+- **Ma trận phủ 30 Tác vụ / 29 Năng lực / 50 Kỹ thuật / 5 Góc nhìn:** Xem [BABOK-V3-COVERAGE-MATRIX.md](../en/BABOK-V3-COVERAGE-MATRIX.md).
