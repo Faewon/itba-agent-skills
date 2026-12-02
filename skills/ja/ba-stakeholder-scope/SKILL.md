@@ -39,7 +39,7 @@ metadata:
 
 2. **標準 10 列ステークホルダー登録簿の作成：**
    - [references/stakeholder-10-cols.md](./references/stakeholder-10-cols.md) に従い、番号・ステークホルダー／役割・区分・主な関心事・影響度・関心度・管理象限・コミュニケーション戦略・**戦略担当（開発・デリバリー側ロール `PM / BA / Tech Lead / SA` 限定）**・リスク／備考の 10 列を構成します。
-   - [references/worked-example-ekyc.md](./references/worked-example-ekyc.md) を参照し、コンプライアンス、運用審査チーム、基幹 IT、外部ベンダーの抜け漏れを防ぎます。
+   - [references/worked-example-ekyc.md](./references/worked-example-ekyc.md) および [references/babok-11-roles-raci-personas.md](./references/babok-11-roles-raci-personas.md) を参照し、BABOK v3 の 11 種の標準役割（スポンサー、規制当局、運用審査チーム、基幹 IT、サプライヤー等）の抜け漏れを防ぎます。
 
 3. **チャネル分離型のスコープ内／スコープ外定義：**
    - **スコープ内（In-Scope — Phase 1 MVP）：** 顧客アプリ（Customer App）と運用管理画面（Ops Portal）を別セクションに分離。

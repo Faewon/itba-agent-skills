@@ -1,6 +1,6 @@
 # Phương pháp luận ITBA, Chuẩn 5 Thành phần & Quality Gates
 
-Tài liệu quy chuẩn nội bộ áp dụng đồng nhất cho toàn bộ **27 bộ skill chuẩn BABOK® v3 đa ngữ (EN / VI / ZH / JA — 108 gói tự thân)** trong `itba-agent-skills`, đảm bảo đầu ra xuyên suốt toàn bộ vòng đời SDLC & hậu Go-Live có thể **truy vết 2 chiều (Bi-directional RTM)** và kiểm chứng tự động.
+Tài liệu quy chuẩn nội bộ áp dụng đồng nhất cho toàn bộ **31 bộ skill chuẩn BABOK® v3 + Doanh nghiệp Hiện đại đa ngữ (EN / VI / ZH / JA — 124 gói tự thân)** trong `itba-agent-skills`, đảm bảo đầu ra xuyên suốt toàn bộ vòng đời SDLC & hậu Go-Live có thể **truy vết 2 chiều (Bi-directional RTM)** và kiểm chứng tự động.
 
 ---
 

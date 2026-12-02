@@ -62,6 +62,7 @@ Giúp ITBA xác định đầy đủ các bên liên quan, xây dựng chiến l
    - Sửa triệt để nếu thiếu cột, gán sai `Người thực thi chiến lược` hoặc thiếu In/Out Scope cho tới khi exit code bằng `0`.
 
 - **Cấu hình / Schema tĩnh (`assets/`):** [stakeholder-register-config.json](./assets/stakeholder-register-config.json) — Cấu hình tĩnh bảng 10 cột & ma trận Power–Interest.
+- **Chuẩn BABOK v3 (`references/`):** [babok-11-roles-raci-personas.md](./references/babok-11-roles-raci-personas.md) — 11 vai trò Stakeholder chuẩn BABOK v3, RACI, Sơ đồ Hành tây & Personas.
 
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **KHÔNG điền stakeholder phía khách hàng vào cột `Người thực thi chiến lược`:** Cột này **chỉ** được ghi thành viên đội dự án phát triển (`PM`, `BA`, `Tech Lead`) — tuyệt đối không ghi Sponsor, Khách hàng hay PO phía nghiệp vụ.

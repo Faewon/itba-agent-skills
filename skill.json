@@ -2,7 +2,7 @@
   "name": "itba-agent-skills",
   "version": "1.0.0",
   "standard": "agentskills.io",
-  "description": "Complete 27-skill BABOK v3 aligned multilingual (EN/VI/ZH/JA — 108 packages) 5-component Agent Skills suite, 9-table offline BM25 knowledge engine & Word/Excel exporter for IT Business Analysts (ITBA) and System Analysts (SA).",
+  "description": "Complete 31-skill BABOK v3 + Modern Enterprise multilingual (EN/VI/ZH/JA — 124 packages) 5-component Agent Skills suite, 9-table offline BM25 knowledge engine, local MCP server, Jira/ADO/RTM/HTML Portal & Word/Excel exporters for ITBA & SA.",
   "license": "MIT",
   "repository": "https://github.com/Faewon/itba-agent-skills",
   "editions": {
@@ -12,9 +12,9 @@
     "ja": "skills/ja"
   },
   "skill_count": {
-    "unique_skills": 27,
+    "unique_skills": 31,
     "languages": 4,
-    "total_packages": 108
+    "total_packages": 124
   },
   "supported_targets": [
     "antigravity",
@@ -24,6 +24,7 @@
     "codex",
     "windsurf"
   ],
+  "mcp_server": "mcp/itba_mcp_server.py",
   "knowledge_base": {
     "domains": "data/domains.csv",
     "nfr_benchmarks": "data/nfr-benchmarks.csv",
@@ -39,6 +40,10 @@
     "search": "scripts/search.py",
     "blueprint": "scripts/ba_blueprint.py",
     "export_office": "scripts/export_office.py",
+    "export_backlog": "scripts/export_backlog.py",
+    "generate_rtm": "scripts/generate_rtm.py",
+    "export_html_portal": "scripts/export_html_portal.py",
+    "build_docs_site": "scripts/build_docs_site.py",
     "validate_skills": "scripts/validate_skills.py",
     "validate_data": "scripts/validate_data.py",
     "validate_triggers": "scripts/validate_triggers.py",
@@ -48,6 +53,7 @@
     "validate_drawio_xml": "scripts/validate_drawio_xml.py",
     "audit_spec_traceability": "scripts/audit_spec_traceability.py",
     "install_unix": "scripts/install.sh",
+    "bootstrap_unix": "scripts/bootstrap.sh",
     "install_windows": "scripts/install.ps1"
   }
 }

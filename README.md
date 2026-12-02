@@ -4,27 +4,28 @@
 
 # ITBA Agent Skills
 
-**Complete 27-Skill BABOK® v3 Multilingual (EN / VI / 简体中文 / 日本語 — 108 Packages) 5-Component Agent Skills Suite, Offline Knowledge Engine & Office Exporter for IT Business Analysts & System Analysts**
+**Complete 31-Skill BABOK® v3 + Modern Enterprise Multilingual (EN / VI / 简体中文 / 日本語 — 124 Packages) 5-Component Agent Skills Suite, Local MCP Server, Offline Knowledge Engine & Jira/ADO/RTM/HTML/Word/Excel Exporters**
 
-*Turn raw stakeholder briefs into traceable BRDs, IEEE 29148 SRS, BPMN 2.0 Draw.io XML, Crow's Foot ERDs, OpenAPI & Sequence contracts, interactive HTML wireframes, RBAC/SoD matrices, SQL reconciliation specs, UAT suites, and Word/Excel handover packs across 6 AI coding platforms.*
+*Turn raw stakeholder briefs into Strategy & Business Cases, traceable BRDs, IEEE 29148 SRS, BPMN 2.0 Draw.io XML, Crow's Foot ERDs, OpenAPI & AsyncAPI Event contracts, AI/LLM Agent specs, DPIA Privacy specs, interactive HTML wireframes, RBAC/SoD matrices, SQL reconciliation specs, UAT suites, Go-Live ORR plans, and Jira/Word/Excel/HTML handover packs across 6 AI coding platforms.*
 
 <br/>
 
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
-  <a href="#skill-catalog-27-skills--4-languages--108-packages"><img src="https://img.shields.io/badge/Skills-27%20x%204%20Langs%20(108%20Packages)-059669.svg?style=for-the-badge" alt="27 Multilingual Skills"/></a>
+  <a href="#skill-catalog-31-skills--4-languages--124-packages"><img src="https://img.shields.io/badge/Skills-31%20x%204%20Langs%20(124%20Packages)-059669.svg?style=for-the-badge" alt="31 Multilingual Skills"/></a>
   <a href="#offline-knowledge-engine--blueprint-preview"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="264 Structured Rules"/></a>
+  <a href="mcp/README.md"><img src="https://img.shields.io/badge/MCP_Server-Zero--Dep%20Stdio-7C3AED.svg?style=for-the-badge" alt="Local MCP Server"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
 
-**Language:** **English** | [Tiếng Việt](README.vi.md) | [简体中文](README.zh.md) | [日本語](README.ja.md)
+**Language:** **English** | [Tiếng Việt](README.vi.md) | [简体中文](README.zh.md) | [日本語](README.ja.md) | [Interactive Catalog](docs/index.html)
 
 [Blueprint Preview](#offline-knowledge-engine--blueprint-preview) •
-[Skill Anatomy](#complete-5-component-skill-anatomy) •
-[Skill Catalog (27)](#skill-catalog-27-skills--4-languages--108-packages) •
+[Skill Catalog (31)](#skill-catalog-31-skills--4-languages--124-packages) •
 [BABOK v3 Matrix](docs/en/BABOK-V3-COVERAGE-MATRIX.md) •
-[Word / Excel Export](#offline-word-docx--excel-xlsx-export) •
+[Local MCP Server](mcp/README.md) •
+[Exporters (Jira / RTM / Portal / Office)](#offline-word-docx--excel-xlsx-export) •
 [Installation](#multi-platform-installation) •
 [Testing & CI](#validation--ci) •
 [Changelog](CHANGELOG.md) •
@@ -39,7 +40,7 @@
 >
 > Ad-hoc AI prompts fail on real enterprise IT Business Analysis & System Analysis: every new chat forgets your 10-column `Stakeholder Register`, blurs undecided proposals into confirmed decisions, writes unmeasurable NFRs (*"fast, secure"*), uses `FLOAT` on monetary columns, allows Maker = Checker self-approval in RBAC, or hallucinates policies instead of flagging `[TO BE CONFIRMED]`.
 >
-> **ITBA Agent Skills v1.0** packages **27 self-contained BABOK® v3 5-component skills** (100% parity across English, Vietnamese, Simplified Chinese & Japanese — **108 portable packages**), a **9-table CSV Knowledge Base (264 verified rules across 10 domains & full BABOK® v3)** with an **offline BM25 search & perspective-aware blueprint engine**, a **zero-dependency Word (`.docx`) / Excel (`.xlsx`) exporter**, and **deterministic Python validators** across the entire SDLC.
+> **ITBA Agent Skills v1.0** packages **31 self-contained BABOK® v3 + Modern Enterprise 5-component skills** (100% parity across English, Vietnamese, Simplified Chinese & Japanese — **124 portable packages**), a **9-table CSV Knowledge Base (264 verified rules)** with an **offline BM25 search & perspective-aware blueprint engine**, a **zero-dependency Local MCP Server**, **Word/Excel/Jira/ADO/RTM/HTML Portal exporters**, and **deterministic Python validators** across the entire SDLC.
 
 ---
 
@@ -112,9 +113,9 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 
 ---
 
-## Skill Catalog (27 Skills × 4 Languages = 108 Packages)
+## Skill Catalog (31 Skills × 4 Languages = 124 Packages)
 
-Ships **27 BABOK® v3 5-component skills** (`100%` coverage of all 30 tasks, 50 techniques, 29 competencies & 5 perspectives — see [BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md)) localized at **100% parity across EN, VI, ZH & JA** (**108 total packages**):
+Ships **31 BABOK® v3 + Modern Enterprise 5-component skills** (`100%` coverage of all 30 tasks, 50 techniques, 29 competencies & 5 perspectives — see [BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md) + 4 modern enterprise ITBA skills) localized at **100% parity across EN, VI, ZH & JA** (**124 total packages**):
 
 | SDLC Phase | Skill | Core Deliverable & Guardrails | Embedded Validator (`scripts/`) | EN | VI | ZH | JA |
 | :---: | :--- | :--- | :--- | :-: | :-: | :-: | :-: |
@@ -145,6 +146,10 @@ Ships **27 BABOK® v3 5-component skills** (`100%` coverage of all 30 tasks, 50 
 | **2. Value & ROI** | **`ba-business-case-value`** | BABOK 7.5–7.6 & 10.20/10.49: Build vs. Buy Design Options, ROI/NPV/IRR/Payback/TCO & Weighted Vendor RFP Scorecard | `validate_business_case.py` | [EN](skills/en/ba-business-case-value/SKILL.md) | [VI](skills/vi/ba-business-case-value/SKILL.md) | [ZH](skills/zh/ba-business-case-value/SKILL.md) | [JA](skills/ja/ba-business-case-value/SKILL.md) |
 | **3. Rules & DMN** | **`ba-decision-rules-model`** | BABOK 10.9/10.17/10.11/10.13: Definitional vs. Behavioural Rules, DMN Decision Tables (Hit Policies), Concept Model & DFD | `validate_decision_rules.py` | [EN](skills/en/ba-decision-rules-model/SKILL.md) | [VI](skills/vi/ba-decision-rules-model/SKILL.md) | [ZH](skills/zh/ba-decision-rules-model/SKILL.md) | [JA](skills/ja/ba-decision-rules-model/SKILL.md) |
 | **8. Post-Launch** | **`ba-solution-evaluation`** | BABOK Ch 8 (All 5 Tasks): 4-Dim Balanced Scorecard, `SLIM-xx` vs. `ELIM-xx`, Sunk Cost Discipline & Value Recommendations | `validate_solution_eval.py` | [EN](skills/en/ba-solution-evaluation/SKILL.md) | [VI](skills/vi/ba-solution-evaluation/SKILL.md) | [ZH](skills/zh/ba-solution-evaluation/SKILL.md) | [JA](skills/ja/ba-solution-evaluation/SKILL.md) |
+| **4. AI / LLM** | **`ba-ai-agent-requirements`** | AI/LLM/RAG & Agentic Spec (`AI-xx`), Golden Eval Dataset, Faithfulness/Hallucination/Latency/Cost SLOs, Guardrails & HITL | `validate_ai_agent_spec.py` | [EN](skills/en/ba-ai-agent-requirements/SKILL.md) | [VI](skills/vi/ba-ai-agent-requirements/SKILL.md) | [ZH](skills/zh/ba-ai-agent-requirements/SKILL.md) | [JA](skills/ja/ba-ai-agent-requirements/SKILL.md) |
+| **4. Privacy & DPIA** | **`ba-compliance-privacy-spec`** | PII Inventory (`PII-xx`), GDPR/PDPA/Decree 13/APPI/PIPL Lawful Basis & Consent, Retention/DSAR Erasure SLA & DPIA | `validate_privacy_compliance.py` | [EN](skills/en/ba-compliance-privacy-spec/SKILL.md) | [VI](skills/vi/ba-compliance-privacy-spec/SKILL.md) | [ZH](skills/zh/ba-compliance-privacy-spec/SKILL.md) | [JA](skills/ja/ba-compliance-privacy-spec/SKILL.md) |
+| **4. Async Events** | **`ba-event-architecture-spec`** | Event-Driven Architecture (`DE-xx`), Kafka/PubSub Topic & Partition Key, AsyncAPI Schema, Transactional Outbox, DLQ & UX | `validate_event_spec.py` | [EN](skills/en/ba-event-architecture-spec/SKILL.md) | [VI](skills/vi/ba-event-architecture-spec/SKILL.md) | [ZH](skills/zh/ba-event-architecture-spec/SKILL.md) | [JA](skills/ja/ba-event-architecture-spec/SKILL.md) |
+| **7. Go-Live ORR** | **`ba-release-readiness-training`** | Operational Readiness (`ORR-xx`), Canary/Feature Flag Kill-Switch, Role-Based SOP & Training, Hypercare L1/L2/L3 SLA | `validate_release_readiness.py` | [EN](skills/en/ba-release-readiness-training/SKILL.md) | [VI](skills/vi/ba-release-readiness-training/SKILL.md) | [ZH](skills/zh/ba-release-readiness-training/SKILL.md) | [JA](skills/ja/ba-release-readiness-training/SKILL.md) |
 
 ---
 
@@ -207,10 +212,13 @@ flowchart TD
 ### Install in One Command (Linux / macOS & Windows)
 
 ```bash
+# Zero-clone one-line install (macOS / Linux)
+curl -fsSL https://raw.githubusercontent.com/Faewon/itba-agent-skills/main/scripts/bootstrap.sh | bash -s -- --lang en --target antigravity --global
+
+# Or clone and install all 31 5-component skills globally (--lang en|vi|zh|ja)
 git clone https://github.com/Faewon/itba-agent-skills.git
 cd itba-agent-skills
 
-# macOS / Linux: install all 27 5-component skills globally (--lang en|vi|zh|ja)
 ./scripts/install.sh --lang en --target antigravity --global
 ./scripts/install.sh --lang zh --target antigravity --global
 ./scripts/install.sh --lang ja --target antigravity --global
@@ -237,19 +245,31 @@ cd itba-agent-skills
 
 ## Offline Word (`.docx`) & Excel (`.xlsx`) Export
 
-Export any Markdown BRD, SRS, Stakeholder Register, Field Mapping, or UAT RTM directory into stakeholder-ready OpenXML Word & multi-sheet Excel files offline (zero external packages):
+Export any specification directory into Word, Excel, Jira/ADO Backlog CSV, Bi-Directional RTM, or a single-file offline HTML Spec Portal (zero external packages):
 
 ```bash
 python3 scripts/export_office.py --docx examples/ekyc-onboarding/ -o ./out/ekyc-spec.docx
 python3 scripts/export_office.py --xlsx examples/ekyc-onboarding/ -o ./out/ekyc-tables.xlsx
+python3 scripts/export_backlog.py examples/ekyc-onboarding/ --format jira -o ./out/jira-backlog.csv
+python3 scripts/generate_rtm.py examples/ekyc-onboarding/ --md ./out/rtm.md --csv ./out/rtm.csv --html ./out/rtm.html
+python3 scripts/export_html_portal.py examples/ekyc-onboarding/ -o ./out/ekyc-portal.html --title "eKYC Spec Portal"
+```
+
+### Local MCP Server (Claude Desktop / Cursor / Windsurf / Antigravity)
+Expose all 9 CSV datasets, Blueprint Generator, 31 validators, and RTM auditor natively over JSON-RPC stdio — see [mcp/README.md](mcp/README.md):
+
+```bash
+python3 mcp/itba_mcp_server.py --self-test
 ```
 
 ---
 
-## Verified End-to-End Showcases (EN & VI)
+## Verified End-to-End Showcases (EN / VI / ZH / JA)
 
 - **English FinTech Showcase — [`examples/ekyc-onboarding/`](examples/ekyc-onboarding/):** 11 verified artifacts (`brd.md`, `srs.md`, `use-cases.md`, `uat-cases.md`, `lifecycle.puml`, `erd.puml`, `api-sequence.puml`, `process.drawio`, `strategy-analysis.md`, `business-case.md`, `solution-evaluation.md`).
-- **Vietnamese Healthcare Showcase — [`examples/dat-lich-phong-kham/`](examples/dat-lich-phong-kham/):** 5 verified artifacts (`brd.md`, `use-cases.md`, `erd.puml`, `lifecycle.puml`, `uat-cases.md`).
+- **Vietnamese Healthcare Showcase — [`examples/dat-lich-phong-kham/`](examples/dat-lich-phong-kham/):** 8 verified artifacts (`brd.md`, `use-cases.md`, `erd.puml`, `lifecycle.puml`, `uat-cases.md`, `strategy-analysis.md`, `business-case.md`, `solution-evaluation.md`).
+- **Chinese E-Commerce Showcase — [`examples/zh-ecommerce-order/`](examples/zh-ecommerce-order/):** 5 verified artifacts (`brd.md`, `use-cases.md`, `uat-cases.md`, `erd.puml`, `lifecycle.puml`).
+- **Japanese B2B SaaS Showcase — [`examples/ja-expense-approval/`](examples/ja-expense-approval/):** 5 verified artifacts (`brd.md`, `use-cases.md`, `uat-cases.md`, `erd.puml`, `lifecycle.puml`).
 
 ---
 

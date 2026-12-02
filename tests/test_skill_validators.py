@@ -27,7 +27,7 @@ class TestAllEmbeddedSkillValidators(unittest.TestCase):
                     msg=f"Script drift detected between scripts/{script_name} and {emb.relative_to(ROOT)}",
                 )
 
-    def test_all_108_skill_validators_pass_on_own_templates(self) -> None:
+    def test_all_124_skill_validators_pass_on_own_templates(self) -> None:
         checked = 0
         for lang in ("en", "vi", "zh", "ja"):
             for sdir in sorted((SKILLS / lang).iterdir()):
@@ -71,7 +71,7 @@ class TestAllEmbeddedSkillValidators(unittest.TestCase):
                             ),
                         )
                         checked += 1
-        self.assertGreaterEqual(checked, 108)
+        self.assertGreaterEqual(checked, 124)
 
     def _run_negative(self, skill: str, script: str, filename: str, content: str) -> subprocess.CompletedProcess:
         with tempfile.TemporaryDirectory() as tmp:
@@ -215,6 +215,22 @@ Risk Tolerance: Risk-Averse
     def test_negative_babok_solution_eval_catches_missing_enterprise_limitations(self) -> None:
         bad_se = "# Eval\nKPI-01 Financial Target 10 Actual 8 Variance -2\nSLIM-01 bug.\n"
         res = self._run_negative("ba-solution-evaluation", "validate_solution_eval.py", "bad-se.md", bad_se)
+        self.assertEqual(res.returncode, 1)
+
+    def test_negative_ai_agent_spec_catches_unquantified_spec(self) -> None:
+        res = self._run_negative("ba-ai-agent-requirements", "validate_ai_agent_spec.py", "bad-ai.md", "# AI Bot\nMake it smart.\n")
+        self.assertEqual(res.returncode, 1)
+
+    def test_negative_privacy_compliance_catches_missing_dpia_and_pii(self) -> None:
+        res = self._run_negative("ba-compliance-privacy-spec", "validate_privacy_compliance.py", "bad-priv.md", "# Privacy\nKeep data safe.\n")
+        self.assertEqual(res.returncode, 1)
+
+    def test_negative_event_spec_catches_missing_outbox_and_dlq(self) -> None:
+        res = self._run_negative("ba-event-architecture-spec", "validate_event_spec.py", "bad-ev.md", "# Events\nSend JSON to Kafka.\n")
+        self.assertEqual(res.returncode, 1)
+
+    def test_negative_release_readiness_catches_missing_canary_and_sla(self) -> None:
+        res = self._run_negative("ba-release-readiness-training", "validate_release_readiness.py", "bad-rel.md", "# Launch\nDeploy Friday.\n")
         self.assertEqual(res.returncode, 1)
 
 

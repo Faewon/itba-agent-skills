@@ -4,7 +4,7 @@
 
 # ITBA Agent Skills
 
-**Trọn Bộ 27 Agent Skills Chuẩn BABOK® v3 Đa Ngữ (VI / EN / 简体中文 / 日本語 — 108 Gói) Chuẩn 5 Thành Phần, Knowledge Engine Offline & Trình Xuất Word/Excel cho IT Business Analyst & System Analyst**
+**Trọn Bộ 31 Agent Skills Chuẩn BABOK® v3 + Doanh nghiệp Hiện đại Đa Ngữ (VI / EN / 简体中文 / 日本語 — 124 Gói), Local MCP Server, Knowledge Engine Offline & Trình Xuất Jira/RTM/HTML/Word/Excel**
 
 *Biến yêu cầu thô thành Chiến lược & Business Case, BRD, SRS (IEEE 29148), BPMN 2.0 Draw.io XML, ERD chân chim 3NF, API Mapping & Sequence Diagram, Wireframe HTML tương tác, Ma trận Phân quyền RBAC/4-Mắt, SQL Đối soát, UAT, Đánh giá Giải pháp sau Go-Live & Hồ sơ Word/Excel trên 6 nền tảng AI.*
 
@@ -12,8 +12,9 @@
 
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
-  <a href="#danh-mục-27-skills-4-ngôn-ngữ--108-gói-tự-thân"><img src="https://img.shields.io/badge/Skills-27%20x%204%20Langs%20(108%20Packages)-059669.svg?style=for-the-badge" alt="27 Multilingual Skills"/></a>
+  <a href="#danh-mục-31-skills-4-ngôn-ngữ--124-gói-tự-thân"><img src="https://img.shields.io/badge/Skills-31%20x%204%20Langs%20(124%20Packages)-059669.svg?style=for-the-badge" alt="31 Multilingual Skills"/></a>
   <a href="#knowledge-engine-offline--xem-trước-blueprint"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="264 Structured Rules"/></a>
+  <a href="mcp/README.md"><img src="https://img.shields.io/badge/MCP_Server-Zero--Dep%20Stdio-7C3AED.svg?style=for-the-badge" alt="Local MCP Server"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
@@ -22,8 +23,10 @@
 
 [Blueprint Preview](#knowledge-engine-offline--xem-trước-blueprint) •
 [Cấu trúc 5 Thành phần](#cấu-trúc-chuẩn-5-thành-phần-tự-thân-của-mỗi-skill) •
-[Danh mục 27 Skills](#danh-mục-27-skills-4-ngôn-ngữ--108-gói-tự-thân) •
+[Danh mục 31 Skills](#danh-mục-31-skills-4-ngôn-ngữ--124-gói-tự-thân) •
 [Ma trận BABOK v3](docs/en/BABOK-V3-COVERAGE-MATRIX.md) •
+[Local MCP Server](mcp/README.md) •
+[Catalog Offline](docs/index.html) •
 [Xuất Word / Excel](#xuất-file-word-docx--excel-xlsx-offline) •
 [Cài đặt đa nền tảng](#cài-đặt-đa-nền-tảng) •
 [Kiểm thử & CI](#kiểm-thử--ci) •
@@ -106,9 +109,9 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 
 ---
 
-## Danh mục 27 Skills (4 Ngôn ngữ = 108 Gói Tự thân)
+## Danh mục 31 Skills (4 Ngôn ngữ = 124 Gói Tự thân)
 
-Bốn phiên bản (`skills/vi/`, `skills/en/`, `skills/zh/`, `skills/ja/`) đóng gói trọn bộ **27 skill chuẩn BABOK® v3 5 thành phần (108 gói)** (`100%` 30 tác vụ, 50 kỹ thuật, 29 năng lực & 5 góc nhìn BABOK — xem [BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md)) được CI khóa đồng bộ cấu trúc 100%:
+Bốn phiên bản (`skills/vi/`, `skills/en/`, `skills/zh/`, `skills/ja/`) đóng gói trọn bộ **31 skill chuẩn BABOK® v3 + Doanh nghiệp Hiện đại 5 thành phần (124 gói)** (`100%` 30 tác vụ, 50 kỹ thuật, 29 năng lực & 5 góc nhìn BABOK — xem [BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md)) được CI khóa đồng bộ cấu trúc 100%:
 
 | Giai đoạn SDLC | Skill | Chuẩn nghiệp vụ & Kỹ thuật áp dụng | Script kiểm định nhúng sẵn (`scripts/`) | VI | EN | ZH | JA |
 | :---: | :--- | :--- | :--- | :-: | :-: | :-: | :-: |
@@ -139,6 +142,10 @@ Bốn phiên bản (`skills/vi/`, `skills/en/`, `skills/zh/`, `skills/ja/`) đó
 | **2. Giá trị & ROI** | **`ba-business-case-value`** | BABOK 7.5–7.6 & 10.20/10.49: Phương án Build vs. Buy, Tài chính ROI/NPV/IRR/Payback/TCO & Chấm điểm Vendor RFP | `validate_business_case.py` | [VI](skills/vi/ba-business-case-value/SKILL.md) | [EN](skills/en/ba-business-case-value/SKILL.md) | [ZH](skills/zh/ba-business-case-value/SKILL.md) | [JA](skills/ja/ba-business-case-value/SKILL.md) |
 | **3. Quy tắc & DMN** | **`ba-decision-rules-model`** | BABOK 10.9/10.17/10.11/10.13: Tách Quy tắc Định nghĩa/Hành vi, Bảng quyết định DMN (Hit Policy), Concept Model & DFD | `validate_decision_rules.py` | [VI](skills/vi/ba-decision-rules-model/SKILL.md) | [EN](skills/en/ba-decision-rules-model/SKILL.md) | [ZH](skills/zh/ba-decision-rules-model/SKILL.md) | [JA](skills/ja/ba-decision-rules-model/SKILL.md) |
 | **8. Hậu Go-Live** | **`ba-solution-evaluation`** | BABOK Ch 8 (Đủ 5 Tác vụ): Balanced Scorecard 4 chiều, `SLIM-xx` vs. `ELIM-xx`, Kỷ luật Chi phí chìm & Đề xuất tăng giá trị | `validate_solution_eval.py` | [VI](skills/vi/ba-solution-evaluation/SKILL.md) | [EN](skills/en/ba-solution-evaluation/SKILL.md) | [ZH](skills/zh/ba-solution-evaluation/SKILL.md) | [JA](skills/ja/ba-solution-evaluation/SKILL.md) |
+| **4. AI / LLM** | **`ba-ai-agent-requirements`** | Đặc tả AI/LLM/RAG & Agent (`AI-xx`), Bộ kiểm thử vàng Golden Eval, SLO ảo giác/độ trễ/chi phí token, Guardrails & HITL | `validate_ai_agent_spec.py` | [VI](skills/vi/ba-ai-agent-requirements/SKILL.md) | [EN](skills/en/ba-ai-agent-requirements/SKILL.md) | [ZH](skills/zh/ba-ai-agent-requirements/SKILL.md) | [JA](skills/ja/ba-ai-agent-requirements/SKILL.md) |
+| **4. Bảo mật & DPIA** | **`ba-compliance-privacy-spec`** | Danh mục PII (`PII-xx`), Cơ sở pháp lý & Consent (Nghị định 13/GDPR/PDPA/APPI/PIPL), Lưu trữ/Xóa DSAR & DPIA | `validate_privacy_compliance.py` | [VI](skills/vi/ba-compliance-privacy-spec/SKILL.md) | [EN](skills/en/ba-compliance-privacy-spec/SKILL.md) | [ZH](skills/zh/ba-compliance-privacy-spec/SKILL.md) | [JA](skills/ja/ba-compliance-privacy-spec/SKILL.md) |
+| **4. Sự kiện EDA** | **`ba-event-architecture-spec`** | Kiến trúc hướng sự kiện (`DE-xx`), Kafka/PubSub Topic & Partition Key, AsyncAPI, Outbox/Lũy đẳng, DLQ & Eventual UX | `validate_event_spec.py` | [VI](skills/vi/ba-event-architecture-spec/SKILL.md) | [EN](skills/en/ba-event-architecture-spec/SKILL.md) | [ZH](skills/zh/ba-event-architecture-spec/SKILL.md) | [JA](skills/ja/ba-event-architecture-spec/SKILL.md) |
+| **7. Sẵn sàng Go-Live** | **`ba-release-readiness-training`** | Checklist sẵn sàng vận hành (`ORR-xx`), Canary/Feature Flag Kill-Switch, SOP & Đào tạo, Hypercare L1/L2/L3 SLA | `validate_release_readiness.py` | [VI](skills/vi/ba-release-readiness-training/SKILL.md) | [EN](skills/en/ba-release-readiness-training/SKILL.md) | [ZH](skills/zh/ba-release-readiness-training/SKILL.md) | [JA](skills/ja/ba-release-readiness-training/SKILL.md) |
 
 ---
 
@@ -240,8 +247,10 @@ python3 scripts/export_office.py --xlsx examples/dat-lich-phong-kham/ -o ./out/p
 
 ## Hồ sơ Mẫu Đã Kiểm chứng End-to-End (VI & EN)
 
-- **Showcase Tiếng Việt (Y tế) — [`examples/dat-lich-phong-kham/`](examples/dat-lich-phong-kham/):** Trọn bộ 5 tài liệu đã kiểm định (`brd.md`, `use-cases.md`, `erd.puml`, `lifecycle.puml`, `uat-cases.md`).
+- **Showcase Tiếng Việt (Y tế) — [`examples/dat-lich-phong-kham/`](examples/dat-lich-phong-kham/):** Trọn bộ 8 tài liệu đã kiểm định (`brd.md`, `use-cases.md`, `erd.puml`, `lifecycle.puml`, `uat-cases.md`, `strategy-analysis.md`, `business-case.md`, `solution-evaluation.md`).
 - **Showcase Tiếng Anh (Ngân hàng số eKYC) — [`examples/ekyc-onboarding/`](examples/ekyc-onboarding/):** Trọn bộ 11 tài liệu đã kiểm định (`brd.md`, `srs.md`, `use-cases.md`, `uat-cases.md`, `lifecycle.puml`, `erd.puml`, `api-sequence.puml`, `process.drawio`, `strategy-analysis.md`, `business-case.md`, `solution-evaluation.md`).
+- **Showcase Tiếng Trung (E-Commerce) — [`examples/zh-ecommerce-order/`](examples/zh-ecommerce-order/):** 5 tài liệu đã kiểm định.
+- **Showcase Tiếng Nhật (B2B SaaS) — [`examples/ja-expense-approval/`](examples/ja-expense-approval/):** 5 tài liệu đã kiểm định.
 
 ---
 

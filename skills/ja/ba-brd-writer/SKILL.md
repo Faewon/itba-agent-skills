@@ -48,5 +48,5 @@ metadata:
 - **トレーサビリティ ID（`OBJ/BR/FR/NFR`）を省略しない。**
 
 ## 期待される成果物
-1. [scripts/validate_brd.py](./scripts/validate_brd.py) 検証済みの完全な BRD 文書。
+1. [scripts/validate_brd.py](./scripts/validate_brd.py) 検証済みの完全な BRD 文書（BABOK 4 層要求分類・8 優先基準は [references/babok-req-schema-prioritization.md](./references/babok-req-schema-prioritization.md) 参照）。
 2. **次工程ハンドオフ：** `ba-gap-ooa`、`ba-bpmn-architect`、`ba-srs-writer`、または `ba-usecase-spec` へ連携。

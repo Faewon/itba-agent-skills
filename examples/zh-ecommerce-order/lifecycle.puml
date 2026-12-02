@@ -1,0 +1,11 @@
+@startuml
+[*] --> PENDING_PAYMENT : create_order
+PENDING_PAYMENT --> PAID : payment_confirmed
+PENDING_PAYMENT --> CANCELLED : timeout_15m_or_user_cancel
+PAID --> FULFILLED : warehouse_shipped
+PAID --> REFUNDED : checker_approved_refund
+FULFILLED --> REFUNDED : after_sales_refund_approved
+CANCELLED --> [*]
+FULFILLED --> [*]
+REFUNDED --> [*]
+@enduml

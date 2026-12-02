@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "eval_dimensions": [
+    { "id": "faithfulness", "default_target": ">= 95%", "description": "Claims strictly grounded in retrieved citations" },
+    { "id": "hallucination_rate", "default_target": "<= 2%", "description": "Unsupported facts or fabricated citations" },
+    { "id": "latency_p95", "default_target": "<= 3.5s", "description": "End-to-end streaming first-token / full-response SLA" },
+    { "id": "cost_per_request", "default_target": "<= $0.015", "description": "Blended input + output token ceiling" },
+    { "id": "injection_block_rate", "default_target": ">= 99%", "description": "Adversarial prompt-injection refusal rate" }
+  ],
+  "mandatory_sections": [
+    "AI Capability & Scope (AI-xx)",
+    "Golden Evaluation Dataset & SLOs",
+    "RAG Freshness & Citation Contract",
+    "Guardrails, Refusal & Prompt-Injection Defense",
+    "Human-in-the-Loop (HITL) Escalation & Fallback",
+    "PII Redaction & Model Privacy Boundary"
+  ]
+}

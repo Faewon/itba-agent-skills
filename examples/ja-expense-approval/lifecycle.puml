@@ -1,0 +1,12 @@
+@startuml
+[*] --> DRAFT : create_claim
+DRAFT --> SUBMITTED : submit_claim
+DRAFT --> CANCELLED : withdraw_draft
+SUBMITTED --> APPROVED : checker_approve
+SUBMITTED --> REJECTED : checker_reject
+REJECTED --> SUBMITTED : resubmit_after_fix
+REJECTED --> CANCELLED : close_rejected
+APPROVED --> PAID : export_and_settle
+CANCELLED --> [*]
+PAID --> [*]
+@enduml

@@ -45,7 +45,7 @@ class TestKnowledgeEngine(unittest.TestCase):
         passed, total, errors = evaluate_triggers()
         self.assertEqual(errors, [])
         self.assertEqual(passed, total)
-        self.assertGreaterEqual(total, 108)
+        self.assertGreaterEqual(total, 124)
 
 
     def test_cjk_tokenization_supports_chinese_and_japanese(self) -> None:

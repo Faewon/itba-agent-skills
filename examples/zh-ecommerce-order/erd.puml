@@ -1,0 +1,44 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "customers" as customers {
+  * customer_id : UUID <<PK>>
+  --
+  * phone_enc : VARCHAR(255)
+  * created_at : TIMESTAMP
+  deleted_at : TIMESTAMP
+}
+
+entity "orders" as orders {
+  * order_id : UUID <<PK>>
+  --
+  * customer_id : UUID <<FK>>
+  * total_amount : DECIMAL(19,4)
+  * status : VARCHAR(32)
+  * idempotency_key : VARCHAR(64)
+  * created_at : TIMESTAMP
+  deleted_at : TIMESTAMP
+}
+
+entity "order_items" as order_items {
+  * order_item_id : UUID <<PK>>
+  --
+  * order_id : UUID <<FK>>
+  * sku_id : UUID <<FK>>
+  * quantity : INT
+  * unit_price : DECIMAL(19,4)
+}
+
+entity "skus" as skus {
+  * sku_id : UUID <<PK>>
+  --
+  * sku_code : VARCHAR(64)
+  * available_qty : INT
+  * reserved_qty : INT
+}
+
+customers ||--o{ orders : places
+orders ||--|{ order_items : contains
+skus ||--o{ order_items : referenced_in
+@enduml

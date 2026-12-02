@@ -40,7 +40,7 @@ metadata:
 
 2. **编制标准 10 列干系人登记册：**
    - 严格遵循 [references/stakeholder-10-cols.md](./references/stakeholder-10-cols.md) 的 10 列定义：编号、干系人/角色、分类（内部/外部）、核心诉求、影响力（Power）、关注度（Interest）、管理象限、沟通策略、策略负责人（**仅限交付团队：PM / BA / Tech Lead / SA**）、风险与备注。
-   - 参考 [references/worked-example-ekyc.md](./references/worked-example-ekyc.md) 确保同时覆盖业务发起人、合规法务、风控、运营后台审核员、IT 核心团队与外部供应商。
+   - 参考 [references/worked-example-ekyc.md](./references/worked-example-ekyc.md) 与 [references/babok-11-roles-raci-personas.md](./references/babok-11-roles-raci-personas.md) 确保覆盖 BABOK v3 全部 11 类标准角色（发起人、合规法务、风控、运营审核、IT 团队与供应商）。
 
 3. **定义渠道拆分的范围内 / 范围外边界：**
    - **范围内（In-Scope — Phase 1 MVP）：** 拆分为 **客户端（App/Web）** 与 **运营后台（Ops Portal）** 两张独立列表，避免将后台审核与权限管理混入客户端功能。

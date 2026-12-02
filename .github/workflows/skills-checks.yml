@@ -19,7 +19,11 @@ jobs:
         run: python3 scripts/validate_data.py
       - name: Run Skill Trigger Disambiguation Evals
         run: python3 scripts/validate_triggers.py
-      - name: Audit End-to-End Showcase Artifacts
+      - name: Verify Local MCP Server & Bootstrapper
+        run: |
+          python3 mcp/itba_mcp_server.py --self-test
+          bash -n scripts/bootstrap.sh
+      - name: Audit 4-Language End-to-End Showcase Artifacts
         run: |
           python3 scripts/validate_state_puml.py examples/ekyc-onboarding/lifecycle.puml
           python3 scripts/validate_erd_puml.py examples/ekyc-onboarding/erd.puml
@@ -32,5 +36,14 @@ jobs:
           python3 scripts/validate_state_puml.py examples/dat-lich-phong-kham/lifecycle.puml
           python3 scripts/validate_erd_puml.py examples/dat-lich-phong-kham/erd.puml
           python3 scripts/audit_spec_traceability.py examples/dat-lich-phong-kham/ --require-tc
-      - name: Run Repository & Engine Unit Tests
+          python3 skills/vi/ba-strategy-analysis/scripts/validate_strategy_analysis.py examples/dat-lich-phong-kham/strategy-analysis.md
+          python3 skills/vi/ba-business-case-value/scripts/validate_business_case.py examples/dat-lich-phong-kham/business-case.md
+          python3 skills/vi/ba-solution-evaluation/scripts/validate_solution_eval.py examples/dat-lich-phong-kham/solution-evaluation.md
+          python3 scripts/validate_state_puml.py examples/zh-ecommerce-order/lifecycle.puml
+          python3 scripts/validate_erd_puml.py examples/zh-ecommerce-order/erd.puml
+          python3 scripts/audit_spec_traceability.py examples/zh-ecommerce-order/ --require-tc
+          python3 scripts/validate_state_puml.py examples/ja-expense-approval/lifecycle.puml
+          python3 scripts/validate_erd_puml.py examples/ja-expense-approval/erd.puml
+          python3 scripts/audit_spec_traceability.py examples/ja-expense-approval/ --require-tc
+      - name: Run Repository, Tooling & MCP Unit Tests
         run: python3 -m unittest discover -s tests -v

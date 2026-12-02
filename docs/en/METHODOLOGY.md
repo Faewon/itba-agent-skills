@@ -1,6 +1,6 @@
 # ITBA Methodology, 5-Component Skill Standard & Quality Gates
 
-Internal specification governing all **27 BABOK v3 skills across 4 languages (EN / VI / ZH / JA — 108 self-contained skill packages)** in `itba-agent-skills` so every artifact across discovery, analysis, modeling, technical system design, data/migration, UAT, and change governance supports **bi-directional traceability** and deterministic auditing.
+Internal specification governing all **31 BABOK v3 + Modern Enterprise skills across 4 languages (EN / VI / ZH / JA — 124 self-contained skill packages)** in `itba-agent-skills` so every artifact across discovery, analysis, modeling, technical system design, data/migration, UAT, and change governance supports **bi-directional traceability** and deterministic auditing.
 
 ---
 

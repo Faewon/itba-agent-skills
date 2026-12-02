@@ -1,0 +1,47 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "tenants" as tenants {
+  * tenant_id : UUID <<PK>>
+  --
+  * tenant_name : VARCHAR(128)
+  * created_at : TIMESTAMP
+  deleted_at : TIMESTAMP
+}
+
+entity "employees" as employees {
+  * employee_id : UUID <<PK>>
+  --
+  * tenant_id : UUID <<FK>>
+  * email_enc : VARCHAR(255)
+  * role_code : VARCHAR(32)
+}
+
+entity "expense_claims" as expense_claims {
+  * claim_id : UUID <<PK>>
+  --
+  * tenant_id : UUID <<FK>>
+  * applicant_id : UUID <<FK>>
+  approver_id : UUID <<FK>>
+  * amount : DECIMAL(19,4)
+  * status : VARCHAR(32)
+  * created_at : TIMESTAMP
+  deleted_at : TIMESTAMP
+}
+
+entity "audit_logs" as audit_logs {
+  * audit_id : UUID <<PK>>
+  --
+  * tenant_id : UUID <<FK>>
+  * claim_id : UUID <<FK>>
+  * actor_id : UUID
+  * action : VARCHAR(64)
+  * logged_at : TIMESTAMP
+}
+
+tenants ||--o{ employees : employs
+tenants ||--o{ expense_claims : owns
+employees ||--o{ expense_claims : submits
+expense_claims ||--o{ audit_logs : audited_by
+@enduml

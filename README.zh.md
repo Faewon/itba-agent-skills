@@ -4,7 +4,7 @@
 
 # ITBA Agent Skills
 
-**面向 IT 业务分析师（ITBA）与系统分析师（SA）的 27 项 BABOK® v3 四语（EN / VI / 简体中文 / 日本語 — 108 个包）5 组件 Agent Skills 全栈套件、离线知识检索引擎与 Word/Excel 导出器**
+**面向 IT 业务分析师（ITBA）与系统分析师（SA）的 31 项 BABOK® v3 + 现代企业四语（EN / VI / 简体中文 / 日本語 — 124 个包）5 组件 Agent Skills 套件、本地 MCP Server、离线知识引擎与 Jira/RTM/HTML/Word/Excel 导出器**
 
 *将原始业务简报高效转化为战略与商业论证、双向可追溯 BRD、ISO/IEC/IEEE 29148 SRS、BPMN 2.0 Draw.io XML、3NF 鸦爪 ERD、OpenAPI 与时序图契约、离线可交互 HTML 线框原型、RBAC/四眼职责分离矩阵、生产安全对账 SQL、UAT 套件、上线后解决方案评估及 Word/Excel 交付包，无缝支持 6 大 AI 编码平台。*
 
@@ -12,8 +12,9 @@
 
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
-  <a href="#技能目录27-项技能--4-语种--108-个独立包"><img src="https://img.shields.io/badge/Skills-27%20x%204%20Langs%20(108%20Packages)-059669.svg?style=for-the-badge" alt="27 Multilingual Skills"/></a>
+  <a href="#技能目录31-项技能--4-语种--124-个独立包"><img src="https://img.shields.io/badge/Skills-31%20x%204%20Langs%20(124%20Packages)-059669.svg?style=for-the-badge" alt="31 Multilingual Skills"/></a>
   <a href="#离线知识引擎与蓝图预览"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="264 Structured Rules"/></a>
+  <a href="mcp/README.md"><img src="https://img.shields.io/badge/MCP_Server-Zero--Dep%20Stdio-7C3AED.svg?style=for-the-badge" alt="Local MCP Server"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
@@ -76,9 +77,9 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 
 ---
 
-## 技能目录（27 项技能 × 4 语种 = 108 个独立包）
+## 技能目录（31 项技能 × 4 语种 = 124 个独立包）
 
-四套语言目录（`skills/zh/`、`skills/en/`、`skills/vi/`、`skills/ja/`）完整覆盖 BABOK® v3（30 任务、50 技术、29 能力、5 视角 — 详见 [BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md)），并由 CI 强制锁定 **100% 5 组件结构对等**：
+四套语言目录（`skills/zh/`、`skills/en/`、`skills/vi/`、`skills/ja/`）完整覆盖 BABOK® v3（30 任务、50 技术、29 能力、5 视角 — 详见 [BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md)）及 4 项现代企业 ITBA 技能，并由 CI 强制锁定 **100% 5 组件结构对等**：
 
 | SDLC 阶段 | 技能名称 | 核心交付物与内控红线 | 内置校验脚本（`scripts/`） | 中文 | EN | VI | 日本語 |
 | :---: | :--- | :--- | :--- | :-: | :-: | :-: | :-: |
@@ -109,6 +110,10 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 | **2. 价值与 ROI** | **`ba-business-case-value`** | BABOK 7.5–7.6 & 10.20/10.49：自研/外购方案、ROI/NPV/IRR/回收期/TCO 与加权供应商 RFP 评分卡 | `validate_business_case.py` | [ZH](skills/zh/ba-business-case-value/SKILL.md) | [EN](skills/en/ba-business-case-value/SKILL.md) | [VI](skills/vi/ba-business-case-value/SKILL.md) | [JA](skills/ja/ba-business-case-value/SKILL.md) |
 | **3. 规则与 DMN** | **`ba-decision-rules-model`** | BABOK 10.9/10.17/10.11/10.13：定义/行为型业务规则、DMN 决策表（命中策略）、概念模型与 DFD | `validate_decision_rules.py` | [ZH](skills/zh/ba-decision-rules-model/SKILL.md) | [EN](skills/en/ba-decision-rules-model/SKILL.md) | [VI](skills/vi/ba-decision-rules-model/SKILL.md) | [JA](skills/ja/ba-decision-rules-model/SKILL.md) |
 | **8. 上线后评估** | **`ba-solution-evaluation`** | BABOK 第 8 章（全 5 任务）：四维平衡计分卡、`SLIM-xx` 与 `ELIM-xx`、沉没成本纪律与价值提升建议 | `validate_solution_eval.py` | [ZH](skills/zh/ba-solution-evaluation/SKILL.md) | [EN](skills/en/ba-solution-evaluation/SKILL.md) | [VI](skills/vi/ba-solution-evaluation/SKILL.md) | [JA](skills/ja/ba-solution-evaluation/SKILL.md) |
+| **4. AI / LLM** | **`ba-ai-agent-requirements`** | AI/LLM/RAG 与智能体需求（`AI-xx`）、黄金评测集、幻觉/延迟/Token 成本 SLO、防注入护栏与 HITL | `validate_ai_agent_spec.py` | [ZH](skills/zh/ba-ai-agent-requirements/SKILL.md) | [EN](skills/en/ba-ai-agent-requirements/SKILL.md) | [VI](skills/vi/ba-ai-agent-requirements/SKILL.md) | [JA](skills/ja/ba-ai-agent-requirements/SKILL.md) |
+| **4. 隐私与 DPIA** | **`ba-compliance-privacy-spec`** | 个人数据清单（`PII-xx`）、PIPL/GDPR/PDPA/第 13 号法令合法性基础与同意、保留/DSAR 删除与 DPIA | `validate_privacy_compliance.py` | [ZH](skills/zh/ba-compliance-privacy-spec/SKILL.md) | [EN](skills/en/ba-compliance-privacy-spec/SKILL.md) | [VI](skills/vi/ba-compliance-privacy-spec/SKILL.md) | [JA](skills/ja/ba-compliance-privacy-spec/SKILL.md) |
+| **4. 异步事件** | **`ba-event-architecture-spec`** | 事件驱动架构（`DE-xx`）、Kafka/PubSub 分区键、AsyncAPI 信封、Outbox 幂等、DLQ 回放与最终一致性 UX | `validate_event_spec.py` | [ZH](skills/zh/ba-event-architecture-spec/SKILL.md) | [EN](skills/en/ba-event-architecture-spec/SKILL.md) | [VI](skills/vi/ba-event-architecture-spec/SKILL.md) | [JA](skills/ja/ba-event-architecture-spec/SKILL.md) |
+| **7. 上线就绪** | **`ba-release-readiness-training`** | 运维就绪评审（`ORR-xx`）、灰度/特性开关 Kill-Switch、分角色 SOP 与培训、护航 L1/L2/L3 SLA | `validate_release_readiness.py` | [ZH](skills/zh/ba-release-readiness-training/SKILL.md) | [EN](skills/en/ba-release-readiness-training/SKILL.md) | [VI](skills/vi/ba-release-readiness-training/SKILL.md) | [JA](skills/ja/ba-release-readiness-training/SKILL.md) |
 
 ---
 

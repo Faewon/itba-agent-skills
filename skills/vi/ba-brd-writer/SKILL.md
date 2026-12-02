@@ -57,6 +57,7 @@ Chuyển đổi biên bản khảo sát, tài liệu Stakeholder/Scope hoặc đ
    - Sửa triệt để nếu thiếu mã `OBJ-/BR-/FR-/NFR-`, lạm phát `Must > 70%` hoặc còn dòng NFR mơ hồ cho tới khi exit code bằng `0`.
 
 - **Cấu hình / Schema tĩnh (`assets/`):** [brd-moscow-nfr-config.json](./assets/brd-moscow-nfr-config.json) — Cấu hình trần MoSCoW (<=70%) & danh mục lượng hóa NFR.
+- **Chuẩn BABOK v3 (`references/`):** [babok-req-schema-prioritization.md](./references/babok-req-schema-prioritization.md) — Lược đồ phân loại yêu cầu 4 tầng, 8 cơ sở ưu tiên & 13 nhóm NFR BABOK `10.30`.
 
 ## Anti-Patterns & Rào chắn Nghiệp vụ
 - **KHÔNG viết NFR mơ hồ** kiểu *"Hệ thống chạy nhanh, bảo mật cao, dễ dùng"* — phải lượng hóa (`p95 < 1.0s`, `1,000 CCU`, uptime `>= 99.9%`, `RPO <= 15 phút`, `RTO <= 2h`, `AES-256` / `TLS 1.3`, `Idempotency Key`).

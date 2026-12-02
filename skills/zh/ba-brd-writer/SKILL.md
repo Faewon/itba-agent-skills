@@ -44,7 +44,7 @@ metadata:
 3. **严格区分 `BR`、`FR` 与 `NFR`：**
    - **`BR-xx`（业务规则）：** 不可违背的业务/合规约束（例如“未满 18 周岁不得开立 eKYC 账户”）。
    - **`FR-xx`（功能需求）：** 明确标注所属渠道（`App` vs. `Ops Portal`）与 **MoSCoW** 优先级（`Must / Should / Could / Won't`），严格控制 `Must <= 70%`。
-   - **`NFR-xx`（非功能需求）：** 性能、并发、可用性、安全与数据完整性——必须带可测试指标，参照 [references/brd-nfr-moscow.md](./references/brd-nfr-moscow.md)。
+   - **`NFR-xx`（非功能需求）：** 性能、并发、可用性、安全与数据完整性——必须带可测试指标，参照 [references/brd-nfr-moscow.md](./references/brd-nfr-moscow.md) 与 [references/babok-req-schema-prioritization.md](./references/babok-req-schema-prioritization.md)。
 
 4. **行业安全与合规门禁：**
    - 对照 [references/domain-guardrails.md](./references/domain-guardrails.md) 主动排查违规诉求（例如“允许员工通过微信代收客户证件照再代传后台”、明文存储 PII、资金接口缺少幂等键），将其写入 **安全风险与驳回说明** 并给出合规替代方案，绝不盲目写入 `FR-xx`。

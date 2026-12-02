@@ -649,6 +649,102 @@
       "lang": "ja",
       "expected_skill": "ba-solution-evaluation",
       "prompt": "リリース後のソリューション評価を4視点バランストスコアカードで実施し、ソリューション制約SLIM-xxとエンタープライズ制約ELIM-xxを分析し埋没費用サンクコストを除外した価値向上施策を提案して"
+    },
+    {
+      "id": "TR-109",
+      "lang": "en",
+      "expected_skill": "ba-ai-agent-requirements",
+      "prompt": "Specify AI LLM RAG agentic requirements AI-xx with golden evaluation dataset, hallucination and faithfulness SLOs, token cost budget, prompt-injection guardrails, and HITL escalation"
+    },
+    {
+      "id": "TR-110",
+      "lang": "en",
+      "expected_skill": "ba-compliance-privacy-spec",
+      "prompt": "Author a privacy compliance and DPIA specification with PII-xx inventory, GDPR PDPA Decree 13 lawful basis consent matrix, retention and DSAR right-to-erasure SLAs, and cross-border controls"
+    },
+    {
+      "id": "TR-111",
+      "lang": "en",
+      "expected_skill": "ba-event-architecture-spec",
+      "prompt": "Design an event-driven architecture Kafka async messaging spec with domain events DE-xx, partition key, AsyncAPI schema_version envelope, transactional outbox idempotency, DLQ replay, and eventual consistency UX"
+    },
+    {
+      "id": "TR-112",
+      "lang": "en",
+      "expected_skill": "ba-release-readiness-training",
+      "prompt": "Build a go-live release readiness plan with ORR-xx operational readiness checklist, canary feature flag kill-switch rollout, role-based SOP training, hypercare L1/L2/L3 escalation SLA, and Go/No-Go sign-off"
+    },
+    {
+      "id": "TR-113",
+      "lang": "vi",
+      "expected_skill": "ba-ai-agent-requirements",
+      "prompt": "Đặc tả yêu cầu hệ thống AI LLM RAG và Agentic AI-xx gồm bộ kiểm thử vàng Golden Eval Dataset, SLO tỷ lệ ảo giác độ trễ p95 chi phí token, rào chắn chống Prompt-Injection và chuyển người HITL"
+    },
+    {
+      "id": "TR-114",
+      "lang": "vi",
+      "expected_skill": "ba-compliance-privacy-spec",
+      "prompt": "Soạn đặc tả bảo vệ dữ liệu cá nhân DPIA và tuân thủ Nghị định 13/2023/NĐ-CP GDPR PDPA với danh mục PII-xx, ma trận cơ sở pháp lý đồng ý, lịch lưu trữ SLA xóa DSAR và kiểm soát xuyên biên giới"
+    },
+    {
+      "id": "TR-115",
+      "lang": "vi",
+      "expected_skill": "ba-event-architecture-spec",
+      "prompt": "Đặc tả kiến trúc hướng sự kiện EDA Kafka nhắn tin bất đồng bộ với danh mục sự kiện miền DE-xx, partition key, AsyncAPI schema_version, Transactional Outbox lũy đẳng, hàng đợi thư chết DLQ và nhất quán cuối cùng UX"
+    },
+    {
+      "id": "TR-116",
+      "lang": "vi",
+      "expected_skill": "ba-release-readiness-training",
+      "prompt": "Lập kế hoạch sẵn sàng Go-Live với checklist ORR-xx, triển khai Canary Feature Flag kèm Kill-Switch, hướng dẫn vận hành SOP đào tạo theo vai trò, trực chiến Hypercare L1/L2/L3 và phê duyệt Go/No-Go"
+    },
+    {
+      "id": "TR-117",
+      "lang": "zh",
+      "expected_skill": "ba-ai-agent-requirements",
+      "prompt": "编写AI LLM RAG与智能体系统需求规格AI-xx，包含黄金评测集Golden Eval、幻觉率与p95延迟Token成本SLO、提示词注入护栏与人工介入HITL兜底"
+    },
+    {
+      "id": "TR-118",
+      "lang": "zh",
+      "expected_skill": "ba-compliance-privacy-spec",
+      "prompt": "编写个人数据隐私保护DPIA与合规规格书，包含PII-xx数据清单、PIPL GDPR合法性基础与单独同意矩阵、保留期限DSAR删除权SLA及跨境传输安全控制"
+    },
+    {
+      "id": "TR-119",
+      "lang": "zh",
+      "expected_skill": "ba-event-architecture-spec",
+      "prompt": "设计事件驱动架构EDA Kafka异步消息契约，包含领域事件DE-xx、分区键Partition Key、AsyncAPI版本信封、事务性发件箱Outbox幂等、死信队列DLQ回放与最终一致性UX"
+    },
+    {
+      "id": "TR-120",
+      "lang": "zh",
+      "expected_skill": "ba-release-readiness-training",
+      "prompt": "编写上线运维就绪评审ORR-xx检查表、灰度Canary特性开关Kill-Switch回滚方案、分角色SOP用户培训计划、护航Hypercare L1/L2/L3升级SLA与Go/No-Go签字"
+    },
+    {
+      "id": "TR-121",
+      "lang": "ja",
+      "expected_skill": "ba-ai-agent-requirements",
+      "prompt": "AI LLM RAGエージェント要件仕様AI-xxを作成し、ゴールデン評価データセット、ハルシネーション率p95レイテンシトークンコストSLO、プロンプトインジェクション対策、HITLエスカレーションを定義して"
+    },
+    {
+      "id": "TR-122",
+      "lang": "ja",
+      "expected_skill": "ba-compliance-privacy-spec",
+      "prompt": "個人情報保護法APPI GDPR準拠のプライバシーDPIA仕様を作成し、PII-xx台帳、法的根拠と個別同意マトリクス、保存期間DSAR削除権SLA、越境移転管理をまとめて"
+    },
+    {
+      "id": "TR-123",
+      "lang": "ja",
+      "expected_skill": "ba-event-architecture-spec",
+      "prompt": "イベント駆動アーキテクチャEDA Kafka非同期メッセージ仕様を作成し、ドメインイベントDE-xx、パーティションキー、AsyncAPIスキーマ、トランザクショナルOutbox冪等性、DLQリプレイ、結果整合性UXを定義して"
+    },
+    {
+      "id": "TR-124",
+      "lang": "ja",
+      "expected_skill": "ba-release-readiness-training",
+      "prompt": "本番リリース運用準備レビューORR-xx、カナリアフィーチャーフラグキルスイッチ展開、役割別SOP研修、ハイパーケアL1/L2/L3エスカレーションSLA、Go/No-Go承認計画を作成して"
     }
   ]
 }

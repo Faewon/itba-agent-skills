@@ -4,7 +4,7 @@
 
 # ITBA Agent Skills
 
-**IT ビジネスアナリスト（ITBA）・システムアナリスト（SA）向け BABOK® v3 完全対応 27 スキル × 4 言語（EN / VI / 简体中文 / 日本語 — 108 パッケージ）自己完結型 5 コンポーネント Agent Skills スイート・オフライン知識エンジン＆Word/Excel エクスポーター**
+**IT ビジネスアナリスト（ITBA）・システムアナリスト（SA）向け BABOK® v3 ＋ モダンエンタープライズ 31 スキル × 4 言語（EN / VI / 简体中文 / 日本語 — 124 パッケージ）5 コンポーネント Agent Skills スイート・ローカル MCP サーバー・Jira/RTM/HTML/Word/Excel エクスポーター**
 
 *初期の企画概要から、戦略分析・ビジネスケース、双方向トレーサブルな要件定義書（BRD）、ISO/IEC/IEEE 29148 SRS、BPMN 2.0 Draw.io XML、3NF クロウズフット ERD、OpenAPI・シーケンス契約、オフライン対話型 HTML ワイヤーフレーム、RBAC/四眼チェック権限マトリクス、本番安全突合 SQL、UAT テストスイート、リリース後ソリューション評価、Word/Excel 納品資料までを 6 つの AI 開発プラットフォーム上で一貫生成します。*
 
@@ -12,8 +12,9 @@
 
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
-  <a href="#スキルカタログ27-スキル--4-言語--108-パッケージ"><img src="https://img.shields.io/badge/Skills-27%20x%204%20Langs%20(108%20Packages)-059669.svg?style=for-the-badge" alt="27 Multilingual Skills"/></a>
+  <a href="#スキルカタログ31-スキル--4-言語--124-パッケージ"><img src="https://img.shields.io/badge/Skills-31%20x%204%20Langs%20(124%20Packages)-059669.svg?style=for-the-badge" alt="31 Multilingual Skills"/></a>
   <a href="#オフライン知識エンジンブループリント生成"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="264 Structured Rules"/></a>
+  <a href="mcp/README.md"><img src="https://img.shields.io/badge/MCP_Server-Zero--Dep%20Stdio-7C3AED.svg?style=for-the-badge" alt="Local MCP Server"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
@@ -76,9 +77,9 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 
 ---
 
-## スキルカタログ（27 スキル × 4 言語 = 108 パッケージ）
+## スキルカタログ（31 スキル × 4 言語 = 124 パッケージ）
 
-4 言語版（`skills/ja/`、`skills/en/`、`skills/vi/`、`skills/zh/`）は BABOK® v3 全 30 タスク・50 テクニック・29 コンピテンシー・5 パースペクティブを 100% カバー（[BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md)）し、CI により **100% 5 コンポーネント同一構成** が保証されています：
+4 言語版（`skills/ja/`、`skills/en/`、`skills/vi/`、`skills/zh/`）は BABOK® v3 全 30 タスク・50 テクニック・29 コンピテンシー・5 パースペクティブ（[BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md)）およびモダンエンタープライズ 4 スキルを網羅し、CI により **100% 5 コンポーネント同一構成** が保証されています：
 
 | SDLC フェーズ | スキル名 | 主な成果物とガードレール | 同梱検証スクリプト（`scripts/`） | 日本語 | EN | VI | 中文 |
 | :---: | :--- | :--- | :--- | :-: | :-: | :-: | :-: |
@@ -109,6 +110,10 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 | **2. 価値・ROI** | **`ba-business-case-value`** | BABOK 7.5–7.6 & 10.20/10.49：内製対購入オプション、ROI/NPV/IRR/回収期間/TCO、加重ベンダー RFP 評価 | `validate_business_case.py` | [JA](skills/ja/ba-business-case-value/SKILL.md) | [EN](skills/en/ba-business-case-value/SKILL.md) | [VI](skills/vi/ba-business-case-value/SKILL.md) | [ZH](skills/zh/ba-business-case-value/SKILL.md) |
 | **3. ルール・DMN** | **`ba-decision-rules-model`** | BABOK 10.9/10.17/10.11/10.13：定義/行動ルール分離、DMN デシジョンテーブル（ヒットポリシー）、概念モデル、DFD | `validate_decision_rules.py` | [JA](skills/ja/ba-decision-rules-model/SKILL.md) | [EN](skills/en/ba-decision-rules-model/SKILL.md) | [VI](skills/vi/ba-decision-rules-model/SKILL.md) | [ZH](skills/zh/ba-decision-rules-model/SKILL.md) |
 | **8. リリース後評価** | **`ba-solution-evaluation`** | BABOK 第 8 章（全 5 タスク）：4 視点 BSC、`SLIM-xx` 対 `ELIM-xx`、サンクコスト規律、価値向上施策 | `validate_solution_eval.py` | [JA](skills/ja/ba-solution-evaluation/SKILL.md) | [EN](skills/en/ba-solution-evaluation/SKILL.md) | [VI](skills/vi/ba-solution-evaluation/SKILL.md) | [ZH](skills/zh/ba-solution-evaluation/SKILL.md) |
+| **4. AI / LLM** | **`ba-ai-agent-requirements`** | AI/LLM/RAG・エージェント要件（`AI-xx`）、ゴールデン評価、ハルシネーション・レイテンシ・コスト SLO、HITL | `validate_ai_agent_spec.py` | [JA](skills/ja/ba-ai-agent-requirements/SKILL.md) | [EN](skills/en/ba-ai-agent-requirements/SKILL.md) | [VI](skills/vi/ba-ai-agent-requirements/SKILL.md) | [ZH](skills/zh/ba-ai-agent-requirements/SKILL.md) |
+| **4. 個人情報・DPIA** | **`ba-compliance-privacy-spec`** | 個人情報台帳（`PII-xx`）、APPI/GDPR/PDPA/政令 13 号/PIPL 法的根拠・同意、保存・DSAR 削除 SLA、DPIA | `validate_privacy_compliance.py` | [JA](skills/ja/ba-compliance-privacy-spec/SKILL.md) | [EN](skills/en/ba-compliance-privacy-spec/SKILL.md) | [VI](skills/vi/ba-compliance-privacy-spec/SKILL.md) | [ZH](skills/zh/ba-compliance-privacy-spec/SKILL.md) |
+| **4. 非同期イベント** | **`ba-event-architecture-spec`** | イベント駆動（`DE-xx`）、Kafka/PubSub パーティションキー、AsyncAPI、Outbox 冪等性、DLQ、結果整合性 UX | `validate_event_spec.py` | [JA](skills/ja/ba-event-architecture-spec/SKILL.md) | [EN](skills/en/ba-event-architecture-spec/SKILL.md) | [VI](skills/vi/ba-event-architecture-spec/SKILL.md) | [ZH](skills/zh/ba-event-architecture-spec/SKILL.md) |
+| **7. 本番稼働準備** | **`ba-release-readiness-training`** | 運用準備レビュー（`ORR-xx`）、カナリア・キルスイッチ、役割別 SOP・研修、ハイパーケア L1/L2/L3 SLA | `validate_release_readiness.py` | [JA](skills/ja/ba-release-readiness-training/SKILL.md) | [EN](skills/en/ba-release-readiness-training/SKILL.md) | [VI](skills/vi/ba-release-readiness-training/SKILL.md) | [ZH](skills/zh/ba-release-readiness-training/SKILL.md) |
 
 ---
 

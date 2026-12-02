@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "orr_domains": [
+    "Observability & Alerting",
+    "Security & Access Provisioning",
+    "Canary & Kill-Switch Rollback",
+    "SOP & Role-Based Training",
+    "Hypercare L1/L2/L3 Support"
+  ],
+  "default_hypercare_sla": {
+    "P1_critical_response": "15 min",
+    "P1_resolution_target": "2 hours",
+    "P2_high_response": "30 min",
+    "P3_medium_response": "4 hours"
+  }
+}

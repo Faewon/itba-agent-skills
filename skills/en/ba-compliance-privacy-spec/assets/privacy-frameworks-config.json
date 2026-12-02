@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "frameworks": [
+    { "code": "GDPR", "region": "EU/EEA", "dsar_sla": "30 days", "breach_notify_sla": "72 hours" },
+    { "code": "Decree-13", "region": "Vietnam", "dsar_sla": "72 hours", "breach_notify_sla": "72 hours" },
+    { "code": "PDPA", "region": "Singapore/SEA", "dsar_sla": "30 days", "breach_notify_sla": "72 hours" },
+    { "code": "APPI", "region": "Japan", "dsar_sla": "Without delay", "breach_notify_sla": "Promptly (3-5 days initial)" },
+    { "code": "PIPL", "region": "China", "dsar_sla": "15 working days", "breach_notify_sla": "Immediate" }
+  ],
+  "data_classes": ["Basic PII", "Sensitive PII (Biometric/Health/Financial)", "Children Data", "Pseudonymized Telemetry"]
+}
