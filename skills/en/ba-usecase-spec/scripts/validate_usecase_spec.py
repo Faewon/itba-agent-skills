@@ -30,29 +30,29 @@ HEADING_RE = re.compile(r"^(#{1,4})\s+(.*)$")
 PUML_FENCE_RE = re.compile(r"```(?:plantuml|puml)\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
 
 REQUIRED_FIELDS: list[tuple[str, re.Pattern[str]]] = [
-    ("Actor / Tác nhân", re.compile(r"(?:\bactor\b|\bactors\b|tác\s+nhân)", re.IGNORECASE)),
-    ("Trigger / Kích hoạt", re.compile(r"(?:\btrigger\b|kích\s+hoạt)", re.IGNORECASE)),
+    ("Actor / Tác nhân", re.compile(r"(?:\bactor\b|\bactors\b|tác\s+nhân|参与者|アクター)", re.IGNORECASE)),
+    ("Trigger / Kích hoạt", re.compile(r"(?:\btrigger\b|kích\s+hoạt|触发条件|触发器|トリガー)", re.IGNORECASE)),
     (
         "Pre-Condition / Tiền điều kiện",
         re.compile(
-            r"(?:pre[- ]?condition|tiền\s+điều\s+kiện|điều\s+kiện\s+tiên\s+quyết)",
+            r"(?:pre[- ]?condition|tiền\s+điều\s+kiện|điều\s+kiện\s+tiên\s+quyết|前置条件|事前条件)",
             re.IGNORECASE,
         ),
     ),
     (
         "Post-Condition / Hậu điều kiện",
         re.compile(
-            r"(?:post[- ]?condition|hậu\s+điều\s+kiện|điều\s+kiện\s+sau)",
+            r"(?:post[- ]?condition|hậu\s+điều\s+kiện|điều\s+kiện\s+sau|后置条件|事後条件)",
             re.IGNORECASE,
         ),
     ),
     (
         "Main Flow / Luồng chính",
-        re.compile(r"(?:main\s+flow|basic\s+flow|luồng\s+chính)", re.IGNORECASE),
+        re.compile(r"(?:main\s+flow|basic\s+flow|luồng\s+chính|主流程|基本流程|基本フロー|メインフロー)", re.IGNORECASE),
     ),
     (
         "Exception / Ngoại lệ",
-        re.compile(r"(?:\bexception\b|ngoại\s+lệ)", re.IGNORECASE),
+        re.compile(r"(?:\bexception\b|ngoại\s+lệ|异常流程|异常|例外フロー|例外)", re.IGNORECASE),
     ),
 ]
 
@@ -69,7 +69,7 @@ INCLUDE_REV_RE = re.compile(
     r"^\s*(.+?)\s*<[.-]+\s*(.+?)\s*:\s*<<\s*include\s*>>", re.IGNORECASE
 )
 LOGIN_TOKEN_RE = re.compile(
-    r"(?:\blog\s*[-_]?\s*in\b|\bsign\s*[-_]?\s*in\b|đăng\s*nhập|\bdang\s*[-_]?\s*nhap\b)",
+    r"(?:\blog\s*[-_]?\s*in\b|\bsign\s*[-_]?\s*in\b|đăng\s*nhập|\bdang\s*[-_]?\s*nhap\b|登录|登入|ログイン)",
     re.IGNORECASE,
 )
 

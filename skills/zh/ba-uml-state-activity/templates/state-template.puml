@@ -1,0 +1,34 @@
+@startuml
+title eKYC 开户申请单状态机（生命周期）
+
+[*] --> Draft : 发起开户申请
+
+state "草稿 (Draft)" as Draft
+state "待核验 (PendingVerification)" as PendingVerification
+state "待人工复核 (UnderReview)" as UnderReview
+state "待补件 (ResubmissionRequired)" as ResubmissionRequired
+state "已通过 (Approved)" as Approved
+state "已驳回 (Rejected)" as Rejected
+state "已过期 (Expired)" as Expired
+state "已取消 (Cancelled)" as Cancelled
+
+Draft --> PendingVerification : 提交证件与活体
+Draft --> Cancelled : 客户主动取消
+Draft --> Expired : 超过 24 小时未提交
+
+PendingVerification --> Approved : 自动核验通过 [活体>=0.85 & 年龄>=18]
+PendingVerification --> UnderReview : 进入灰区间 [0.70<=活体<0.85]
+PendingVerification --> Rejected : 自动拦截 [未满18岁或命中黑名单]
+
+UnderReview --> Approved : 复核主管批准 [Checker != Maker]
+UnderReview --> ResubmissionRequired : 要求补传清晰证件照
+UnderReview --> Rejected : 复核驳回 [附标准原因码]
+
+ResubmissionRequired --> PendingVerification : 客户重新提交材料
+ResubmissionRequired --> Expired : 超过 7 天未补件 [CRON-01]
+
+Approved --> [*]
+Rejected --> [*]
+Expired --> [*]
+Cancelled --> [*]
+@enduml

@@ -68,15 +68,15 @@ MUTATING_SQL_RE = re.compile(
 RPT_ID_RE = re.compile(r"\bRPT-\d+\b")
 KPI_ID_RE = re.compile(r"\bKPI-\d+\b")
 FORMULA_RE = re.compile(
-    r"(?:\bformula\b|\bnumerator\b|\bdenominator\b|\bNULLIF\b|công thức|tử số|mẫu số)",
+    r"(?:\bformula\b|\bnumerator\b|\bdenominator\b|\bNULLIF\b|công thức|tử số|mẫu số|公式|分子|分母|計算式)",
     re.IGNORECASE,
 )
 CUTOFF_RE = re.compile(
-    r"(?:\bT\+[012]\b|\bEOD\b|cut-?off|khóa sổ|chốt sổ|23:59:59|snapshot)",
+    r"(?:\bT\+[012]\b|\bEOD\b|cut-?off|khóa sổ|chốt sổ|23:59:59|snapshot|日终|截止时间|关账|締め処理|カットオフ)",
     re.IGNORECASE,
 )
 TIMEZONE_RE = re.compile(
-    r"(?:\bUTC[+-]?\d*|\bGMT[+-]?\d*|Asia/[A-Za-z_]+|\btimezone\b|múi giờ)",
+    r"(?:\bUTC[+-]?\d*|\bGMT[+-]?\d*|\bJST\b|\bCST\b|Asia/[A-Za-z_]+|\btimezone\b|múi giờ|时区|タイムゾーン)",
     re.IGNORECASE,
 )
 

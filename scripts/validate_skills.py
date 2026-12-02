@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_ROOT = ROOT / "skills"
-LANGS = ("en", "vi")
+LANGS = ("en", "vi", "zh", "ja")
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\[[^\]]+\]\((\./[^)#]+)\)")
@@ -238,33 +238,61 @@ def main() -> int:
             else:
                 print(f"[PASS] {lang}/{sdir.name}")
 
-    # Parity check between en and vi (skill names + scripts/ + assets/ + templates/)
-    only_en = sorted(lang_skill_sets["en"] - lang_skill_sets["vi"])
-    only_vi = sorted(lang_skill_sets["vi"] - lang_skill_sets["en"])
-    if only_en:
-        total_errors += len(only_en)
-        print(f"[FAIL] Parity mismatch — missing in skills/vi/: {', '.join(only_en)}")
-    if only_vi:
-        total_errors += len(only_vi)
-        print(f"[FAIL] Parity mismatch — missing in skills/en/: {', '.join(only_vi)}")
+    # Parity check across all 4 languages:
+    # - 'en' is the canonical superset (may contain EN-first skills pending localization)
+    # - No localized edition (vi, zh, ja) may contain orphan skills missing in 'en'
+    # - All localized editions (vi, zh, ja) must match each other on core shared skills
+    # - All shared skills must maintain 100% filename parity in scripts/, assets/, templates/
+    base_lang = LANGS[0]
+    base_set = lang_skill_sets.get(base_lang, set())
+    localized_langs = LANGS[1:]
+    parity_errors = 0
 
-    shared_skills = sorted(lang_skill_sets["en"] & lang_skill_sets["vi"])
+    for other in localized_langs:
+        other_set = lang_skill_sets.get(other, set())
+        extra_in_other = sorted(other_set - base_set)
+        if extra_in_other:
+            parity_errors += len(extra_in_other)
+            total_errors += len(extra_in_other)
+            print(f"[FAIL] Parity mismatch — extra in skills/{other}/ vs {base_lang}: {', '.join(extra_in_other)}")
+
+    ref_loc = localized_langs[0]
+    ref_loc_set = lang_skill_sets.get(ref_loc, set())
+    for other in localized_langs[1:]:
+        other_set = lang_skill_sets.get(other, set())
+        if other_set != ref_loc_set:
+            diff = sorted(ref_loc_set ^ other_set)
+            parity_errors += len(diff)
+            total_errors += len(diff)
+            print(f"[FAIL] Localized parity mismatch between {ref_loc} and {other}: {', '.join(diff)}")
+
+    shared_skills = sorted(set.intersection(*(lang_skill_sets[l] for l in LANGS if l in lang_skill_sets)))
+    en_only = sorted(base_set - set(shared_skills))
+    if en_only:
+        print(f"[INFO] EN-first skills (pending VI/ZH/JA localization): {', '.join(en_only)}")
+
     structural_mismatches = 0
     for sname in shared_skills:
         for sub in ("scripts", "assets", "templates"):
-            en_sub = SKILLS_ROOT / "en" / sname / sub
-            vi_sub = SKILLS_ROOT / "vi" / sname / sub
-            en_files = {p.name for p in en_sub.iterdir() if p.is_file()} if en_sub.is_dir() else set()
-            vi_files = {p.name for p in vi_sub.iterdir() if p.is_file()} if vi_sub.is_dir() else set()
-            if en_files != vi_files:
-                structural_mismatches += 1
-                total_errors += 1
-                print(
-                    f"[FAIL] Structural parity mismatch in '{sname}/{sub}': en={sorted(en_files)} vs vi={sorted(vi_files)}"
-                )
+            base_sub = SKILLS_ROOT / base_lang / sname / sub
+            base_files = {p.name for p in base_sub.iterdir() if p.is_file()} if base_sub.is_dir() else set()
+            for other in localized_langs:
+                other_sub = SKILLS_ROOT / other / sname / sub
+                other_files = {p.name for p in other_sub.iterdir() if p.is_file()} if other_sub.is_dir() else set()
+                if base_files != other_files:
+                    structural_mismatches += 1
+                    total_errors += 1
+                    print(
+                        f"[FAIL] Structural parity mismatch in '{sname}/{sub}': {base_lang}={sorted(base_files)} vs {other}={sorted(other_files)}"
+                    )
 
-    if not only_en and not only_vi and structural_mismatches == 0:
-        print(f"[PASS] EN <-> VI 5-component parity ({len(shared_skills)} skills matched)")
+    if parity_errors == 0 and structural_mismatches == 0:
+        if en_only:
+            print(
+                f"[PASS] EN/VI/ZH/JA 5-component parity ({len(shared_skills)} shared skills x {len(LANGS)} languages + {len(en_only)} EN-first = {total_checked} packages)"
+            )
+        else:
+            print(f"[PASS] EN/VI/ZH/JA 5-component parity ({len(shared_skills)} skills x {len(LANGS)} languages matched)")
 
     print(f"\nChecked {total_checked} skills across {', '.join(LANGS)} | Errors: {total_errors}")
     return 1 if total_errors else 0

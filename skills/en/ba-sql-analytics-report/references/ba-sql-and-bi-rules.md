@@ -45,3 +45,9 @@ Every BI dashboard widget or operational export specification must lock 7 non-ne
 2. **Fan-Out Joins (`orders JOIN order_items JOIN payments`):** Summing `orders.total_amount` after joining multi-row child tables multiplies order totals by item count $\times$ payment attempt count.
 3. **Timezone Drift at Midnight:** Storing `TIMESTAMPTZ` in `UTC` while filtering `WHERE DATE(created_at) = '2026-05-01'` without converting to `Asia/Ho_Chi_Minh` misclassifies all `00:00–06:59` local transactions into `2026-04-30`.
 4. **Mutable History in `T+1` Regulatory Reports:** Querying live mutable `status` columns for historical monthly reports causes last month's signed-off numbers to change silently when chargebacks occur this month; require immutable ledger postings or daily snapshot tables.
+
+---
+
+## BABOK v3 Extensions: Data Mining (BABOK 10.14) & Metrics/KPIs (10.28)
+- **Data Mining (`10.14`):** Structure analytical datasets clearly across descriptive (profiling/anomalies), diagnostic (root-cause drill-down), and predictive use cases; validate data hygiene before modelling.
+- **Metrics & KPIs (`10.28`):** Every KPI must satisfy the 5 BABOK Indicator criteria: **Clear**, **Relevant**, **Economical**, **Adequate**, and **Quantifiable** (exact numerator/denominator, `NULLIF`, cut-off, timezone, rounding).

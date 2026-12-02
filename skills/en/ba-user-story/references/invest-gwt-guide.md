@@ -46,3 +46,9 @@
 ```bash
 python3 ./scripts/validate_user_stories.py ./templates/user-story-backlog-template.md
 ```
+
+---
+
+## BABOK v3 Extensions: Backlog Management (BABOK 10.2) & Estimation (10.19)
+- **Backlog Management (`10.2`):** Keep the product backlog deeply ordered (DEEP: Detailed appropriately, Estimated, Emergent, Prioritized); continuously refine top-of-backlog stories to Sprint-Ready status with BDD AC.
+- **Estimation (`10.19`):** Use **Planning Poker (Fibonacci Story Points)** for relative agile sizing, **Three-Point PERT** (`(O + 4M + P) / 6`) for uncertainty ranges, or **Wideband Delphi / Parametric** estimation for release forecasting.

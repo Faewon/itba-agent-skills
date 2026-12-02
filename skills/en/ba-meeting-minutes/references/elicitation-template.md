@@ -60,3 +60,9 @@ Please reply with any adjustments before <Review Deadline>. If we do not hear ba
 Best regards,
 <BA Name>
 ```
+
+---
+
+## BABOK v3 Extensions: Item Tracking (BABOK 10.26) & Lessons Learned (10.27)
+- **Item Tracking (`10.26`):** Track every unresolved issue, assumption, constraint, or risk (`OQ-xx`, `RSK-xx`, `ASM-xx`) with ID, Summary, Category, Priority, Named Owner, Due Date, and Closure Status until resolved.
+- **Lessons Learned (`10.27`):** At phase-gate wrap-up meetings, record what worked well, friction points, and concrete BA process improvements.

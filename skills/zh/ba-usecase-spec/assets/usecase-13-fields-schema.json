@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "mandatory_13_fields": [
+    "Use Case ID & Name",
+    "Linked Requirements (FR/BR)",
+    "Primary Actor",
+    "Secondary Actors",
+    "Description / Goal",
+    "Trigger",
+    "Pre-Conditions",
+    "Post-Conditions (Success)",
+    "Post-Conditions (Failure)",
+    "Main Success Flow",
+    "Alternative Flows (4a, 4b)",
+    "Exception Flows (E1, E2)",
+    "Special Requirements / Business Rules"
+  ],
+  "uml_relationship_rules": {
+    "include": "Base --> Included (mandatory reuse only; NEVER spam Login)",
+    "extend": "Extension --> Base (optional/conditional; arrow points TO Base)",
+    "generalization": "Child --|> Parent"
+  }
+}

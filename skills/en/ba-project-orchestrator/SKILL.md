@@ -69,3 +69,8 @@ If project dates or stakeholder owners are unknown, scaffold `ba-spec/MASTER.md`
 1. **Living Project Tracker (`ba-spec/MASTER.md`)** structured from [templates/master-tracker-template.md](./templates/master-tracker-template.md).
 2. **Deterministic Tracker Pass (`0` errors)** from [scripts/validate_master_tracker.py](./scripts/validate_master_tracker.py).
 3. **Clear Next-Gate Action Prompt** naming the exact next specialist skill to invoke.
+
+### BABOK v3 Perspectives & Extended Tracks (Gate 0 & Gate 7)
+- Supports all **5 BABOK v3 Perspectives** (`Agile`, `BI`, `IT`, `Business Architecture`, `BPM`) via `python3 scripts/ba_blueprint.py "<query>" --perspective <slug>`.
+- **Track D (Strategy & Business Case — Gate 0):** `ba-planning-governance` → `ba-strategy-analysis` → `ba-risk-analysis` → `ba-business-case-value`.
+- **Track E (Post-Launch Solution Evaluation — Gate 7):** `ba-solution-evaluation` (Balanced Scorecard, `SLIM-xx` vs. `ELIM-xx`, Sunk Cost neutrality).

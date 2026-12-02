@@ -69,3 +69,6 @@ Transforms elicitation notes, stakeholder/scope artifacts, or raw problem statem
 1. **Complete BRD** adhering to [templates/brd-template.md](./templates/brd-template.md) and verified by [scripts/validate_brd.py](./scripts/validate_brd.py).
 2. **Security / Data Integrity Audit Notes & Open Questions (`[TO BE CONFIRMED]`)**.
 3. **Next Step Handoff:** Proceed to `ba-gap-ooa`, `ba-bpmn-architect`, `ba-srs-writer`, or `ba-usecase-spec`.
+
+### BABOK v3 Classification & Prioritization Reference
+- Apply the **4-Tier BABOK Requirements Classification Schema (`OBJ / STK / FR / NFR / TRN`)**, **8 Prioritization Bases (`10.33`)**, and **13 NFR Categories (`10.30`)** documented in [references/babok-req-schema-prioritization.md](./references/babok-req-schema-prioritization.md).

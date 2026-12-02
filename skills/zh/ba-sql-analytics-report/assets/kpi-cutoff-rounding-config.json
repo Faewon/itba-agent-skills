@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "default_timezone": "Asia/Ho_Chi_Minh (UTC+07:00)",
+  "cutoff_modes": {
+    "realtime": "T+0 (read-replica lag <= 30s)",
+    "eod_settlement": "T+1 (cut-off 23:59:59 UTC+07:00)"
+  },
+  "currency_rounding": {
+    "VND": {
+      "scale": 0,
+      "mode": "HALF_UP"
+    },
+    "USD": {
+      "scale": 2,
+      "mode": "HALF_UP"
+    }
+  },
+  "export_guardrails": {
+    "sync_query_timeout_sec": 5,
+    "async_export_threshold_rows": 10000,
+    "hard_row_cap": 100000
+  },
+  "forbidden_sql_patterns": [
+    "Unbounded SELECT * on OLTP",
+    "JOIN without ON/USING",
+    "FLOAT cast on financial SUM"
+  ]
+}

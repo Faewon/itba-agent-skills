@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "palette": {
+    "canvas": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "border": "#CBD5E1",
+    "ink_primary": "#0F172A",
+    "ink_muted": "#64748B",
+    "error_ink": "#991B1B",
+    "error_bg": "#FEF2F2"
+  },
+  "required_data_states": ["success", "empty", "loading", "error", "readonly"],
+  "offline_only": true,
+  "forbidden_external_hosts": ["cdn.jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com", "fonts.googleapis.com"]
+}

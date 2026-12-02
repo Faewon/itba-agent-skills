@@ -23,29 +23,29 @@ import sys
 from pathlib import Path
 
 AFFIRMATIVE_RE = re.compile(
-    r"^(?:yes|y|true|allow|allowed|✓|✔|✅|x|có|cho phép)\b", re.IGNORECASE
+    r"^(?:(?:yes|y|true|allow|allowed|x|có|cho phép)\b|✓|✔|✅|是|允许|可|○|〇|はい)", re.IGNORECASE
 )
-SYSTEM_ROLE_RE = re.compile(r"\b(?:system|cron|batch|worker|daemon|hệ thống)\b", re.IGNORECASE)
-SOD_OVERRIDE_RE = re.compile(r"(?:SOD_OVERRIDE|NGOẠI_LỆ_SOD|NGOAI_LE_SOD)\s*:", re.IGNORECASE)
+SYSTEM_ROLE_RE = re.compile(r"(?:\b(?:system|cron|batch|worker|daemon|hệ thống)\b|系统|定时任务|システム|バッチ)", re.IGNORECASE)
+SOD_OVERRIDE_RE = re.compile(r"(?:SOD_OVERRIDE|NGOẠI_LỆ_SOD|NGOAI_LE_SOD|SOD例外|SOD_例外)\s*[:：]", re.IGNORECASE)
 
 CREATE_COL_RE = re.compile(
-    r"(?:Create|Initiate|Maker|Tạo|Khởi tạo)", re.IGNORECASE
+    r"(?:Create|Initiate|Maker|Tạo|Khởi tạo|创建|发起|经办|作成|起票)", re.IGNORECASE
 )
 APPROVE_COL_RE = re.compile(
-    r"(?:Approve|Authorize|Checker|Phê duyệt|Duyệt)", re.IGNORECASE
+    r"(?:Approve|Authorize|Checker|Phê duyệt|Duyệt|审批|复核|授权|承認|決裁)", re.IGNORECASE
 )
-ROLE_COL_RE = re.compile(r"(?:^Role$|\bRole\b|Vai trò)", re.IGNORECASE)
+ROLE_COL_RE = re.compile(r"(?:^Role$|\bRole\b|Vai trò|角色|ロール|役割)", re.IGNORECASE)
 
 EVT_ID_RE = re.compile(r"\bEVT-\d+\b")
-FALLBACK_RE = re.compile(r"\b(?:Fallback|Dự phòng|Kênh phụ)\b", re.IGNORECASE)
+FALLBACK_RE = re.compile(r"(?:\b(?:Fallback|Dự phòng|Kênh phụ)\b|备用渠道|降级渠道|代替チャネル|フォールバック)", re.IGNORECASE)
 AUDIT_PII_RE = re.compile(
-    r"(?:mask|masked|redact|PII|che giấu|ẩn thông tin)", re.IGNORECASE
+    r"(?:mask|masked|redact|PII|che giấu|ẩn thông tin|脱敏|掩码|マスキング|秘匿)", re.IGNORECASE
 )
 RETENTION_RE = re.compile(
-    r"(?:WORM|append[- ]only|immutable|\b\d+\s*(?:years?|năm)\b|bất biến|lưu trữ)",
+    r"(?:WORM|append[- ]only|immutable|\b\d+\s*(?:years?|năm)\b|\d+\s*年|bất biến|lưu trữ|不可篡改|保留|改ざん不可|保存期間)",
     re.IGNORECASE,
 )
-TBC_RE = re.compile(r"\[(?:TO BE CONFIRMED|CẦN XÁC NHẬN)\]", re.IGNORECASE)
+TBC_RE = re.compile(r"\[(?:TO BE CONFIRMED|CẦN XÁC NHẬN|待确认|要確認)\]", re.IGNORECASE)
 
 
 def _split_md_row(line: str) -> list[str]:

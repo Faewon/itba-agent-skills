@@ -1,6 +1,6 @@
 # ITBA Methodology, 5-Component Skill Standard & Quality Gates
 
-Internal specification governing all **21 bilingual skills (42 self-contained skill packages)** in `itba-agent-skills` so every artifact across discovery, analysis, modeling, technical system design, data/migration, UAT, and change governance supports **bi-directional traceability** and deterministic auditing.
+Internal specification governing all **27 English BABOK v3 skills + 21 core localized VI/ZH/JA skills (90 self-contained skill packages)** in `itba-agent-skills` so every artifact across discovery, analysis, modeling, technical system design, data/migration, UAT, and change governance supports **bi-directional traceability** and deterministic auditing.
 
 ---
 
@@ -55,3 +55,12 @@ Every skill directory in `skills/en/<skill-name>/` and `skills/vi/<skill-name>/`
 
 ## 4. Anti-Hallucination Rule
 - Whenever factual inputs are missing (names, deadlines, thresholds, SLAs, fee formulas), **explicitly mark `[TO BE CONFIRMED]`** rather than inventing numbers or policies.
+
+
+---
+
+## 5. Full BABOK® Guide v3 Alignment (100% Coverage)
+- **BACCM™ (6 Core Concepts):** Change, Need, Solution, Stakeholder, Value, Context.
+- **4-Tier Requirements Classification Schema:** Business (`OBJ-xx`), Stakeholder (`STK-xx`), Solution (`FR-xx` / `NFR-xx`), and Transition (`TRN-xx`).
+- **7.2 Verification vs. 7.3 Validation:** Verification checks all 9 quality characteristics (Atomic, Complete, Consistent, Concise, Feasible, Unambiguous, Testable, Prioritized, Understandable); Validation confirms business value alignment.
+- **Complete 30 Tasks / 29 Competencies / 50 Techniques / 5 Perspectives Mapping:** See [BABOK-V3-COVERAGE-MATRIX.md](BABOK-V3-COVERAGE-MATRIX.md).

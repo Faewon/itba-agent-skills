@@ -2,16 +2,21 @@
   "name": "itba-agent-skills",
   "version": "1.0.0",
   "standard": "agentskills.io",
-  "description": "Complete 21-skill bilingual (EN/VI) 5-component Agent Skills suite, offline BM25 knowledge engine & Word/Excel exporter for IT Business Analysts (ITBA) and System Analysts (SA).",
+  "description": "Complete 27-skill BABOK v3 aligned multilingual (27 EN + 21 VI/ZH/JA = 90 packages) 5-component Agent Skills suite, 9-table offline BM25 knowledge engine & Word/Excel exporter for IT Business Analysts (ITBA) and System Analysts (SA).",
   "license": "MIT",
   "repository": "https://github.com/Faewon/itba-agent-skills",
   "editions": {
     "en": "skills/en",
-    "vi": "skills/vi"
+    "vi": "skills/vi",
+    "zh": "skills/zh",
+    "ja": "skills/ja"
   },
   "skill_count": {
-    "unique_skills": 21,
-    "bilingual_packages": 42
+    "unique_skills": 27,
+    "en_skills": 27,
+    "localized_core_skills": 21,
+    "languages": 4,
+    "total_packages": 90
   },
   "supported_targets": [
     "antigravity",
@@ -26,7 +31,11 @@
     "nfr_benchmarks": "data/nfr-benchmarks.csv",
     "anti_patterns": "data/ba-anti-patterns.csv",
     "glossary": "data/glossary-itba.csv",
-    "review_checklist": "data/review-checklist.csv"
+    "review_checklist": "data/review-checklist.csv",
+    "babok_tasks": "data/babok-tasks.csv",
+    "babok_techniques": "data/babok-techniques.csv",
+    "babok_competencies": "data/babok-competencies.csv",
+    "babok_perspectives": "data/babok-perspectives.csv"
   },
   "scripts": {
     "search": "scripts/search.py",

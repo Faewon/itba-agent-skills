@@ -4,7 +4,7 @@
 
 # ITBA Agent Skills
 
-**Trọn Bộ 21 Agent Skills Song Ngữ (VI / EN) Chuẩn 5 Thành Phần, Knowledge Engine Offline & Trình Xuất Word/Excel cho IT Business Analyst & System Analyst**
+**Trọn Bộ 21 Agent Skills Đa Ngữ (VI / EN / 简体中文 / 日本語) Chuẩn 5 Thành Phần, Knowledge Engine Offline & Trình Xuất Word/Excel cho IT Business Analyst & System Analyst**
 
 *Biến yêu cầu thô thành BRD, SRS (IEEE 29148), BPMN 2.0 Draw.io XML, ERD chân chim 3NF, API Mapping & Sequence Diagram, Wireframe HTML tương tác, Ma trận Phân quyền RBAC/4-Mắt, SQL Đối soát, UAT & Hồ sơ Word/Excel trên 6 nền tảng AI.*
 
@@ -12,17 +12,17 @@
 
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
-  <a href="#danh-mục-21-skills-vi--en--42-gói-tự-thân"><img src="https://img.shields.io/badge/Skills-21%20x%20VI%2FEN%20(42%20Packages)-059669.svg?style=for-the-badge" alt="21 Bilingual Skills"/></a>
+  <a href="#danh-mục-21-skills-4-ngôn-ngữ--84-gói-tự-thân"><img src="https://img.shields.io/badge/Skills-21%20x%204%20Langs%20(84%20Packages)-059669.svg?style=for-the-badge" alt="21 Multilingual Skills"/></a>
   <a href="#knowledge-engine-offline--xem-trước-blueprint"><img src="https://img.shields.io/badge/Knowledge_Base-96%20Structured%20Rules-111827.svg?style=for-the-badge" alt="96 Structured Rules"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
 
-**Ngôn ngữ:** [English](README.md) | **Tiếng Việt**
+**Ngôn ngữ:** [English](README.md) | **Tiếng Việt** | [简体中文](README.zh.md) | [日本語](README.ja.md)
 
 [Blueprint Preview](#knowledge-engine-offline--xem-trước-blueprint) •
 [Cấu trúc 5 Thành phần](#cấu-trúc-chuẩn-5-thành-phần-tự-thân-của-mỗi-skill) •
-[Danh mục 21 Skills](#danh-mục-21-skills-vi--en--42-gói-tự-thân) •
+[Danh mục 21 Skills](#danh-mục-21-skills-4-ngôn-ngữ--84-gói-tự-thân) •
 [Xuất Word / Excel](#xuất-file-word-docx--excel-xlsx-offline) •
 [Cài đặt đa nền tảng](#cài-đặt-đa-nền-tảng) •
 [Kiểm thử & CI](#kiểm-thử--ci) •
@@ -38,13 +38,13 @@
 >
 > Dùng prompt rời rạc cho công việc ITBA & System Analyst rất dễ thủng chuẩn kỹ thuật: mỗi phiên chat mới AI quên bảng `Stakeholder Register` 10 cột, trộn đề xuất chưa chốt vào quyết định họp, viết NFR cảm tính (*"nhanh, bảo mật"*), dùng `FLOAT` lưu tiền tệ gây sai số làm tròn, cấp trùng quyền khởi tạo & tự duyệt (vi phạm nguyên tắc 4 mắt), hoặc tự bịa quy định thay vì gắn nhãn `[CẦN XÁC NHẬN]`.
 >
-> **ITBA Agent Skills v1.0** đóng gói **21 bộ skill tự thân đủ 5 thành phần** (đồng bộ 2 bản Tiếng Việt & English — **42 gói độc lập**), **5 bảng tri thức CSV (96 quy tắc trên 10 miền nghiệp vụ)** kèm **bộ máy tìm kiếm BM25 & sinh Blueprint offline**, **trình xuất Word `.docx` / Excel `.xlsx` thuần Python**, và **hệ thống script kiểm định tự động** phủ kín 7 giai đoạn SDLC.
+> **ITBA Agent Skills v1.0** đóng gói **21 bộ skill tự thân đủ 5 thành phần** (đồng bộ 4 bản Tiếng Việt, English, 简体中文 & 日本語 — **84 gói độc lập**), **5 bảng tri thức CSV (96 quy tắc trên 10 miền nghiệp vụ)** kèm **bộ máy tìm kiếm BM25 & sinh Blueprint offline**, **trình xuất Word `.docx` / Excel `.xlsx` thuần Python**, và **hệ thống script kiểm định tự động** phủ kín 7 giai đoạn SDLC.
 
 ---
 
 ## Cấu trúc Chuẩn 5 Thành phần Tự thân của Mỗi Skill
 
-Mọi thư mục skill trong `skills/vi/<skill-name>/` và `skills/en/<skill-name>/` đều đóng gói đủ 5 thành phần chuẩn để hoạt động độc lập hoàn toàn ngay cả khi cài rời sang dự án khác:
+Mọi thư mục skill trong `skills/vi/`, `skills/en/`, `skills/zh/` và `skills/ja/` đều đóng gói đủ 5 thành phần chuẩn để hoạt động độc lập hoàn toàn ngay cả khi cài rời sang dự án khác:
 
 ```text
 <skill-name>/
@@ -105,33 +105,33 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 
 ---
 
-## Danh mục 21 Skills (VI / EN = 42 Gói Tự thân)
+## Danh mục 21 Skills (4 Ngôn ngữ = 84 Gói Tự thân)
 
-Hai thư mục `skills/vi/` và `skills/en/` đóng gói trọn bộ **21 skill chuẩn 5 thành phần (42 gói)** được CI khóa đồng bộ cấu trúc 100%:
+Bốn phiên bản (`skills/vi/`, `skills/en/`, `skills/zh/`, `skills/ja/`) đóng gói trọn bộ **21 skill chuẩn 5 thành phần (84 gói)** được CI khóa đồng bộ cấu trúc 100%:
 
-| Giai đoạn SDLC | Skill | Chuẩn nghiệp vụ & Kỹ thuật áp dụng | Script kiểm định nhúng sẵn (`scripts/`) | VI | EN |
-| :---: | :--- | :--- | :--- | :---: | :---: |
-| **0. Điều phối** | **`ba-project-orchestrator`** | Điều phối đầu-cuối qua 6 Cổng Chất lượng (Greenfield / Migration / CR) & theo dõi `ba-spec/MASTER.md` | `validate_master_tracker.py` | [VI](skills/vi/ba-project-orchestrator/SKILL.md) | [EN](skills/en/ba-project-orchestrator/SKILL.md) |
-| **1. Khảo sát** | **`ba-stakeholder-scope`** | Ma trận Power–Interest 4 nhóm, bảng `Stakeholder Register` 10 cột (`Người thực thi = đội dự án`), tách App vs. Ops | `validate_stakeholder_register.py` | [VI](skills/vi/ba-stakeholder-scope/SKILL.md) | [EN](skills/en/ba-stakeholder-scope/SKILL.md) |
-| **1. Khảo sát** | **`ba-elicitation-plan`** | Kế hoạch khảo sát BABOK trước buổi họp, phân tích tài liệu nền, bộ câu hỏi mở phân tầng theo vai trò (`Q-xx`) | `validate_elicitation_plan.py` | [VI](skills/vi/ba-elicitation-plan/SKILL.md) | [EN](skills/en/ba-elicitation-plan/SKILL.md) |
-| **1. Khảo sát** | **`ba-meeting-minutes`** | Biên bản họp tách rõ `DEC-xx`, Action Items có Owner + Deadline, câu hỏi mở `[CẦN XÁC NHẬN]` `OQ-xx` & email xác nhận | `validate_mom.py` | [VI](skills/vi/ba-meeting-minutes/SKILL.md) | [EN](skills/en/ba-meeting-minutes/SKILL.md) |
-| **2. Phân tích** | **`ba-gap-ooa`** | GAP Analysis 5 khía cạnh + OOA 5 bước phân biệt cứng `Actor` bên ngoài và `Object` dữ liệu lưu trữ | `validate_gap_ooa.py` | [VI](skills/vi/ba-gap-ooa/SKILL.md) | [EN](skills/en/ba-gap-ooa/SKILL.md) |
-| **2. Phân tích** | **`ba-bpmn-architect`** | BPMN 2.0 (White-box vs. Black-box Pool, Sequence vs. Message Flow, Transaction) → file `.drawio` XML sửa được | `validate_drawio_xml.py` | [VI](skills/vi/ba-bpmn-architect/SKILL.md) | [EN](skills/en/ba-bpmn-architect/SKILL.md) |
-| **2. Phân tích** | **`ba-brd-writer`** | BRD chuẩn mã `OBJ/BR/FR/NFR`, ưu tiên MoSCoW (`Must <= 70%`), lượng hóa NFR và chặn rủi ro Bảo mật / PII | `validate_brd.py` | [VI](skills/vi/ba-brd-writer/SKILL.md) | [EN](skills/en/ba-brd-writer/SKILL.md) |
-| **3. Chức năng** | **`ba-srs-writer`** | Đặc tả hệ thống SRS / FSD chuẩn IEEE 29148 (`SYS-xx`), Decision Tables, tiến trình ngầm `CRON-xx`, RTO/RPO | `validate_srs_doc.py` | [VI](skills/vi/ba-srs-writer/SKILL.md) | [EN](skills/en/ba-srs-writer/SKILL.md) |
-| **3. Chức năng** | **`ba-usecase-spec`** | Sơ đồ PlantUML Use Case (`<<include>>`, `<<extend>>`) + Đặc tả 13 mục `UC-xx` (`Trigger` vs `Pre-Condition`, `Alt` vs `Exc`) | `validate_usecase_spec.py` | [VI](skills/vi/ba-usecase-spec/SKILL.md) | [EN](skills/en/ba-usecase-spec/SKILL.md) |
-| **3. Chức năng** | **`ba-uml-state-activity`** | PlantUML State Machine & Swimlane Activity Diagram + kiểm định đồ thị bắt lỗi trạng thái cụt / unreachable | `validate_state_puml.py` | [VI](skills/vi/ba-uml-state-activity/SKILL.md) | [EN](skills/en/ba-uml-state-activity/SKILL.md) |
-| **3. Chức năng** | **`ba-user-story`** | Backlog `US-xx` kèm Acceptance Criteria `Given/When/Then` và tách nhỏ story theo tiêu chí **INVEST** | `validate_user_stories.py` | [VI](skills/vi/ba-user-story/SKILL.md) | [EN](skills/en/ba-user-story/SKILL.md) |
-| **4. Kỹ thuật** | **`ba-screen-ui-spec`** | Đặc tả màn hình (`SCR-xx`), Wireframe ASCII, 5 trạng thái UI (`Empty/Loading/Success/Error/Read-Only`), Ma trận Validation | `validate_screen_spec.py` | [VI](skills/vi/ba-screen-ui-spec/SKILL.md) | [EN](skills/en/ba-screen-ui-spec/SKILL.md) |
-| **4. Kỹ thuật** | **`ba-wireframe-prototype`** | Sinh 1 file Wireframe HTML đen-trắng tương tác offline tích hợp thanh chuyển nhanh 5 trạng thái UI từ `SCR-xx` | `validate_wireframe_html.py` | [VI](skills/vi/ba-wireframe-prototype/SKILL.md) | [EN](skills/en/ba-wireframe-prototype/SKILL.md) |
-| **4. Kỹ thuật** | **`ba-rbac-audit-spec`** | Ma trận phân quyền RBAC/ABAC, kiểm tra nguyên tắc 4 mắt Maker–Checker SoD, Notification Matrix (`EVT-xx`) & Audit Log | `validate_rbac_matrix.py` | [VI](skills/vi/ba-rbac-audit-spec/SKILL.md) | [EN](skills/en/ba-rbac-audit-spec/SKILL.md) |
-| **4. Kỹ thuật** | **`ba-erd-data-model`** | PlantUML Crow's Foot ERD chuẩn 3NF + Data Dictionary (`PK/FK`, tách bảng trung gian `N-N`, `DECIMAL(19,4)` tiền tệ, Soft Delete) | `validate_erd_puml.py` | [VI](skills/vi/ba-erd-data-model/SKILL.md) | [EN](skills/en/ba-erd-data-model/SKILL.md) |
-| **4. Kỹ thuật** | **`ba-api-integration-spec`** | Hợp đồng REST/Webhook (`API-xx`), OpenAPI 3.1, Source-to-Target Field Mapping, bảng mã lỗi, `Idempotency-Key` & Sequence Diagram | `validate_sequence_puml.py` | [VI](skills/vi/ba-api-integration-spec/SKILL.md) | [EN](skills/en/ba-api-integration-spec/SKILL.md) |
-| **5. Dữ liệu & Go-Live** | **`ba-sql-analytics-report`** | Truy vấn SQL Profiling/Đối soát cho BA + Đặc tả Báo cáo BI & Từ điển Công thức KPI (`RPT-xx`, `Cut-off T+0/T+1`) | `validate_sql_and_report.py` | [VI](skills/vi/ba-sql-analytics-report/SKILL.md) | [EN](skills/en/ba-sql-analytics-report/SKILL.md) |
-| **5. Dữ liệu & Go-Live** | **`ba-data-migration-cutover`** | Bảng ánh xạ chuyển đổi dữ liệu (DMS), quy tắc làm sạch, đối soát lệch số dư = `0.00`, kịch bản Cutover & Rollback | `validate_migration_plan.py` | [VI](skills/vi/ba-data-migration-cutover/SKILL.md) | [EN](skills/en/ba-data-migration-cutover/SKILL.md) |
-| **6. QA & Kiểm toán** | **`ba-spec-reviewer`** | Cổng rà soát đặc tả trước khi code (`Critical/Major/Minor`), kiểm tra chéo mã truy vết, kết luận `ĐẠT / CHƯA ĐẠT` | `audit_spec_traceability.py` | [VI](skills/vi/ba-spec-reviewer/SKILL.md) | [EN](skills/en/ba-spec-reviewer/SKILL.md) |
-| **6. QA & Kiểm toán** | **`ba-uat-test-suite`** | Kế hoạch UAT, bộ Test Cases (`TC-xx`) phủ đủ 6 nhóm (Happy/Alt/Negative/Boundary/RBAC/Concurrency), RTM toàn trình & Sign-off | `validate_uat_coverage.py` | [VI](skills/vi/ba-uat-test-suite/SKILL.md) | [EN](skills/en/ba-uat-test-suite/SKILL.md) |
-| **7. Quản trị CR** | **`ba-change-request-impact`** | Tài liệu Yêu cầu Thay đổi (`CR-xx`) đối chiếu Trước/Sau + Phân tích Tác động 6 Tầng (BR, Scope, UI, DB, API, UAT/Timeline) | `validate_cr_impact.py` | [VI](skills/vi/ba-change-request-impact/SKILL.md) | [EN](skills/en/ba-change-request-impact/SKILL.md) |
+| Giai đoạn SDLC | Skill | Chuẩn nghiệp vụ & Kỹ thuật áp dụng | Script kiểm định nhúng sẵn (`scripts/`) | VI | EN | ZH | JA |
+| :---: | :--- | :--- | :--- | :-: | :-: | :-: | :-: |
+| **0. Điều phối** | **`ba-project-orchestrator`** | Điều phối đầu-cuối qua 6 Cổng Chất lượng (Greenfield / Migration / CR) & theo dõi `ba-spec/MASTER.md` | `validate_master_tracker.py` | [VI](skills/vi/ba-project-orchestrator/SKILL.md) | [EN](skills/en/ba-project-orchestrator/SKILL.md) | [ZH](skills/zh/ba-project-orchestrator/SKILL.md) | [JA](skills/ja/ba-project-orchestrator/SKILL.md) |
+| **1. Khảo sát** | **`ba-stakeholder-scope`** | Ma trận Power–Interest 4 nhóm, bảng `Stakeholder Register` 10 cột (`Người thực thi = đội dự án`), tách App vs. Ops | `validate_stakeholder_register.py` | [VI](skills/vi/ba-stakeholder-scope/SKILL.md) | [EN](skills/en/ba-stakeholder-scope/SKILL.md) | [ZH](skills/zh/ba-stakeholder-scope/SKILL.md) | [JA](skills/ja/ba-stakeholder-scope/SKILL.md) |
+| **1. Khảo sát** | **`ba-elicitation-plan`** | Kế hoạch khảo sát BABOK trước buổi họp, phân tích tài liệu nền, bộ câu hỏi mở phân tầng theo vai trò (`Q-xx`) | `validate_elicitation_plan.py` | [VI](skills/vi/ba-elicitation-plan/SKILL.md) | [EN](skills/en/ba-elicitation-plan/SKILL.md) | [ZH](skills/zh/ba-elicitation-plan/SKILL.md) | [JA](skills/ja/ba-elicitation-plan/SKILL.md) |
+| **1. Khảo sát** | **`ba-meeting-minutes`** | Biên bản họp tách rõ `DEC-xx`, Action Items có Owner + Deadline, câu hỏi mở `[CẦN XÁC NHẬN]` `OQ-xx` & email xác nhận | `validate_mom.py` | [VI](skills/vi/ba-meeting-minutes/SKILL.md) | [EN](skills/en/ba-meeting-minutes/SKILL.md) | [ZH](skills/zh/ba-meeting-minutes/SKILL.md) | [JA](skills/ja/ba-meeting-minutes/SKILL.md) |
+| **2. Phân tích** | **`ba-gap-ooa`** | GAP Analysis 5 khía cạnh + OOA 5 bước phân biệt cứng `Actor` bên ngoài và `Object` dữ liệu lưu trữ | `validate_gap_ooa.py` | [VI](skills/vi/ba-gap-ooa/SKILL.md) | [EN](skills/en/ba-gap-ooa/SKILL.md) | [ZH](skills/zh/ba-gap-ooa/SKILL.md) | [JA](skills/ja/ba-gap-ooa/SKILL.md) |
+| **2. Phân tích** | **`ba-bpmn-architect`** | BPMN 2.0 (White-box vs. Black-box Pool, Sequence vs. Message Flow, Transaction) → file `.drawio` XML sửa được | `validate_drawio_xml.py` | [VI](skills/vi/ba-bpmn-architect/SKILL.md) | [EN](skills/en/ba-bpmn-architect/SKILL.md) | [ZH](skills/zh/ba-bpmn-architect/SKILL.md) | [JA](skills/ja/ba-bpmn-architect/SKILL.md) |
+| **2. Phân tích** | **`ba-brd-writer`** | BRD chuẩn mã `OBJ/BR/FR/NFR`, ưu tiên MoSCoW (`Must <= 70%`), lượng hóa NFR và chặn rủi ro Bảo mật / PII | `validate_brd.py` | [VI](skills/vi/ba-brd-writer/SKILL.md) | [EN](skills/en/ba-brd-writer/SKILL.md) | [ZH](skills/zh/ba-brd-writer/SKILL.md) | [JA](skills/ja/ba-brd-writer/SKILL.md) |
+| **3. Chức năng** | **`ba-srs-writer`** | Đặc tả hệ thống SRS / FSD chuẩn IEEE 29148 (`SYS-xx`), Decision Tables, tiến trình ngầm `CRON-xx`, RTO/RPO | `validate_srs_doc.py` | [VI](skills/vi/ba-srs-writer/SKILL.md) | [EN](skills/en/ba-srs-writer/SKILL.md) | [ZH](skills/zh/ba-srs-writer/SKILL.md) | [JA](skills/ja/ba-srs-writer/SKILL.md) |
+| **3. Chức năng** | **`ba-usecase-spec`** | Sơ đồ PlantUML Use Case (`<<include>>`, `<<extend>>`) + Đặc tả 13 mục `UC-xx` (`Trigger` vs `Pre-Condition`, `Alt` vs `Exc`) | `validate_usecase_spec.py` | [VI](skills/vi/ba-usecase-spec/SKILL.md) | [EN](skills/en/ba-usecase-spec/SKILL.md) | [ZH](skills/zh/ba-usecase-spec/SKILL.md) | [JA](skills/ja/ba-usecase-spec/SKILL.md) |
+| **3. Chức năng** | **`ba-uml-state-activity`** | PlantUML State Machine & Swimlane Activity Diagram + kiểm định đồ thị bắt lỗi trạng thái cụt / unreachable | `validate_state_puml.py` | [VI](skills/vi/ba-uml-state-activity/SKILL.md) | [EN](skills/en/ba-uml-state-activity/SKILL.md) | [ZH](skills/zh/ba-uml-state-activity/SKILL.md) | [JA](skills/ja/ba-uml-state-activity/SKILL.md) |
+| **3. Chức năng** | **`ba-user-story`** | Backlog `US-xx` kèm Acceptance Criteria `Given/When/Then` và tách nhỏ story theo tiêu chí **INVEST** | `validate_user_stories.py` | [VI](skills/vi/ba-user-story/SKILL.md) | [EN](skills/en/ba-user-story/SKILL.md) | [ZH](skills/zh/ba-user-story/SKILL.md) | [JA](skills/ja/ba-user-story/SKILL.md) |
+| **4. Kỹ thuật** | **`ba-screen-ui-spec`** | Đặc tả màn hình (`SCR-xx`), Wireframe ASCII, 5 trạng thái UI (`Empty/Loading/Success/Error/Read-Only`), Ma trận Validation | `validate_screen_spec.py` | [VI](skills/vi/ba-screen-ui-spec/SKILL.md) | [EN](skills/en/ba-screen-ui-spec/SKILL.md) | [ZH](skills/zh/ba-screen-ui-spec/SKILL.md) | [JA](skills/ja/ba-screen-ui-spec/SKILL.md) |
+| **4. Kỹ thuật** | **`ba-wireframe-prototype`** | Sinh 1 file Wireframe HTML đen-trắng tương tác offline tích hợp thanh chuyển nhanh 5 trạng thái UI từ `SCR-xx` | `validate_wireframe_html.py` | [VI](skills/vi/ba-wireframe-prototype/SKILL.md) | [EN](skills/en/ba-wireframe-prototype/SKILL.md) | [ZH](skills/zh/ba-wireframe-prototype/SKILL.md) | [JA](skills/ja/ba-wireframe-prototype/SKILL.md) |
+| **4. Kỹ thuật** | **`ba-rbac-audit-spec`** | Ma trận phân quyền RBAC/ABAC, kiểm tra nguyên tắc 4 mắt Maker–Checker SoD, Notification Matrix (`EVT-xx`) & Audit Log | `validate_rbac_matrix.py` | [VI](skills/vi/ba-rbac-audit-spec/SKILL.md) | [EN](skills/en/ba-rbac-audit-spec/SKILL.md) | [ZH](skills/zh/ba-rbac-audit-spec/SKILL.md) | [JA](skills/ja/ba-rbac-audit-spec/SKILL.md) |
+| **4. Kỹ thuật** | **`ba-erd-data-model`** | PlantUML Crow's Foot ERD chuẩn 3NF + Data Dictionary (`PK/FK`, tách bảng trung gian `N-N`, `DECIMAL(19,4)` tiền tệ, Soft Delete) | `validate_erd_puml.py` | [VI](skills/vi/ba-erd-data-model/SKILL.md) | [EN](skills/en/ba-erd-data-model/SKILL.md) | [ZH](skills/zh/ba-erd-data-model/SKILL.md) | [JA](skills/ja/ba-erd-data-model/SKILL.md) |
+| **4. Kỹ thuật** | **`ba-api-integration-spec`** | Hợp đồng REST/Webhook (`API-xx`), OpenAPI 3.1, Source-to-Target Field Mapping, bảng mã lỗi, `Idempotency-Key` & Sequence Diagram | `validate_sequence_puml.py` | [VI](skills/vi/ba-api-integration-spec/SKILL.md) | [EN](skills/en/ba-api-integration-spec/SKILL.md) | [ZH](skills/zh/ba-api-integration-spec/SKILL.md) | [JA](skills/ja/ba-api-integration-spec/SKILL.md) |
+| **5. Dữ liệu & Go-Live** | **`ba-sql-analytics-report`** | Truy vấn SQL Profiling/Đối soát cho BA + Đặc tả Báo cáo BI & Từ điển Công thức KPI (`RPT-xx`, `Cut-off T+0/T+1`) | `validate_sql_and_report.py` | [VI](skills/vi/ba-sql-analytics-report/SKILL.md) | [EN](skills/en/ba-sql-analytics-report/SKILL.md) | [ZH](skills/zh/ba-sql-analytics-report/SKILL.md) | [JA](skills/ja/ba-sql-analytics-report/SKILL.md) |
+| **5. Dữ liệu & Go-Live** | **`ba-data-migration-cutover`** | Bảng ánh xạ chuyển đổi dữ liệu (DMS), quy tắc làm sạch, đối soát lệch số dư = `0.00`, kịch bản Cutover & Rollback | `validate_migration_plan.py` | [VI](skills/vi/ba-data-migration-cutover/SKILL.md) | [EN](skills/en/ba-data-migration-cutover/SKILL.md) | [ZH](skills/zh/ba-data-migration-cutover/SKILL.md) | [JA](skills/ja/ba-data-migration-cutover/SKILL.md) |
+| **6. QA & Kiểm toán** | **`ba-spec-reviewer`** | Cổng rà soát đặc tả trước khi code (`Critical/Major/Minor`), kiểm tra chéo mã truy vết, kết luận `ĐẠT / CHƯA ĐẠT` | `audit_spec_traceability.py` | [VI](skills/vi/ba-spec-reviewer/SKILL.md) | [EN](skills/en/ba-spec-reviewer/SKILL.md) | [ZH](skills/zh/ba-spec-reviewer/SKILL.md) | [JA](skills/ja/ba-spec-reviewer/SKILL.md) |
+| **6. QA & Kiểm toán** | **`ba-uat-test-suite`** | Kế hoạch UAT, bộ Test Cases (`TC-xx`) phủ đủ 6 nhóm (Happy/Alt/Negative/Boundary/RBAC/Concurrency), RTM toàn trình & Sign-off | `validate_uat_coverage.py` | [VI](skills/vi/ba-uat-test-suite/SKILL.md) | [EN](skills/en/ba-uat-test-suite/SKILL.md) | [ZH](skills/zh/ba-uat-test-suite/SKILL.md) | [JA](skills/ja/ba-uat-test-suite/SKILL.md) |
+| **7. Quản trị CR** | **`ba-change-request-impact`** | Tài liệu Yêu cầu Thay đổi (`CR-xx`) đối chiếu Trước/Sau + Phân tích Tác động 6 Tầng (BR, Scope, UI, DB, API, UAT/Timeline) | `validate_cr_impact.py` | [VI](skills/vi/ba-change-request-impact/SKILL.md) | [EN](skills/en/ba-change-request-impact/SKILL.md) | [ZH](skills/zh/ba-change-request-impact/SKILL.md) | [JA](skills/ja/ba-change-request-impact/SKILL.md) |
 
 ---
 

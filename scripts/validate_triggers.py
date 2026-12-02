@@ -71,7 +71,7 @@ def evaluate_triggers() -> tuple[int, int, list[str]]:
     payload = json.loads(eval_path.read_text(encoding="utf-8"))
     cases = payload.get("cases", [])
 
-    indices = {lang: build_frontmatter_index(lang) for lang in ("en", "vi")}
+    indices = {lang: build_frontmatter_index(lang) for lang in ("en", "vi", "zh", "ja") if (ROOT / "skills" / lang).is_dir()}
     errors: list[str] = []
     passed = 0
 
@@ -101,7 +101,7 @@ def main() -> int:
         print(f"\nTrigger eval accuracy: {passed}/{total} ({100.0 * passed / max(total, 1):.1f}%)")
         return 1
 
-    print(f"[PASS] Trigger disambiguation evals: {passed}/{total} (100.0% top-1 accuracy across EN & VI)")
+    print(f"[PASS] Trigger disambiguation evals: {passed}/{total} (100.0% top-1 accuracy across EN, VI, ZH & JA)")
     return 0
 
 

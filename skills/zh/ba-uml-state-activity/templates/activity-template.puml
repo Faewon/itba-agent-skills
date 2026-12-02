@@ -1,0 +1,31 @@
+@startuml
+title eKYC 开户申请泳道活动图
+
+|客户 App|
+start
+:上传身份证正反面并完成活体自拍;
+|eKYC 核心服务|
+:校验图片尺寸与 Idempotency-Key;
+fork
+  :调用外部 OCR 提取证件字段;
+fork again
+  :调用活体防伪引擎评分;
+end fork
+if (活体评分 >= 0.85 且年满 18 岁?) then (是)
+  :自动开立账户并写入审计日志;
+  |客户 App|
+  :展示开户成功通知;
+  stop
+else (否)
+  if (处于人工复核灰区间?) then (是)
+    |运营后台|
+    :进入四眼人工复核队列;
+    :经办核验 -> 复核审批;
+    stop
+  else (否)
+    |eKYC 核心服务|
+    :记录标准拒绝码并通知客户;
+    stop
+  endif
+endif
+@enduml

@@ -1,0 +1,40 @@
+openapi: 3.1.0
+info:
+  title: 企业核心交易与申请集成 API 契约
+  version: "1.0.0"
+paths:
+  /api/v1/transactions:
+    post:
+      operationId: createTransaction
+      summary: 提交幂等业务交易请求 (API-01)
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [account_id, amount, currency]
+              properties:
+                account_id:
+                  type: string
+                  format: uuid
+                amount:
+                  type: string
+                  pattern: '^[0-9]+(\.[0-9]{1,4})?$'
+                currency:
+                  type: string
+                  example: CNY
+      responses:
+        "201":
+          description: 创建并落账成功
+        "202":
+          description: 外部接口超时，已进入待对账状态 (PENDING_RECONCILIATION)
+        "422":
+          description: 业务规则校验失败 (BR-xx)

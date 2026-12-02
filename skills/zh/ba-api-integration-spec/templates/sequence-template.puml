@@ -1,0 +1,49 @@
+@startuml
+title API 集成交互时序图模板（幂等防重、规则校验与超时降级）
+autonumber
+
+actor "客户" as User
+boundary "客户端 App" as App
+control "API 网关" as GW
+control "核心业务服务" as Svc
+participant "外部合作伙伴 API" as Partner
+database "主数据库" as DB
+
+User -> App : 提交业务操作
+activate App
+App -> GW : POST /api/v1/transactions (Idempotency-Key, JWT)
+activate GW
+GW -> Svc : 转发已鉴权请求
+activate Svc
+
+Svc -> DB : 查询 Idempotency-Key 缓存 (24h TTL)
+DB --> Svc : 返回查询结果
+
+opt 命中已缓存的 Idempotency-Key
+  Svc --> GW : 200 OK (返回首次缓存响应)
+  GW --> App : 渲染原始处理状态
+end
+
+alt 业务规则校验不通过 (BR-xx)
+  Svc --> GW : 422 Unprocessable Entity (error_code)
+  GW --> App : 展示行内业务错误提示
+else 校验通过
+  Svc -> Partner : POST /partner/v1/execute (timeout=8s)
+  activate Partner
+  alt 合作方返回 200 OK
+    Partner --> Svc : 200 OK (partner_ref)
+    deactivate Partner
+    Svc -> DB : 提交 COMPLETED 并写审计日志
+    Svc --> GW : 201 Created (status=COMPLETED)
+    GW --> App : 展示受理成功回执
+  else 合作方超时或 5xx 异常
+    Svc -> DB : 落盘 PENDING_RECONCILIATION 并写审计日志
+    Svc --> GW : 202 Accepted (status=PENDING_RECONCILIATION)
+    GW --> App : 展示“系统处理中”提示
+  end
+end
+
+deactivate Svc
+deactivate GW
+deactivate App
+@enduml

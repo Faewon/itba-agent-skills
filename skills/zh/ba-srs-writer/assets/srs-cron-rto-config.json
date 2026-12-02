@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "standard": "ISO/IEC/IEEE 29148",
+  "id_prefixes": [
+    "SYS-",
+    "CRON-",
+    "EXT-",
+    "FR-",
+    "BR-",
+    "NFR-"
+  ],
+  "cron_mandatory_fields": [
+    "cron_expression",
+    "timezone",
+    "distributed_lock",
+    "idempotency_strategy",
+    "retry_policy",
+    "failure_alert_channel"
+  ],
+  "dr_tiers": {
+    "tier_1_financial_core": {
+      "rpo_max_minutes": 15,
+      "rto_max_hours": 2,
+      "uptime_sla": "99.95%"
+    },
+    "tier_2_enterprise_portal": {
+      "rpo_max_minutes": 60,
+      "rto_max_hours": 4,
+      "uptime_sla": "99.90%"
+    }
+  }
+}

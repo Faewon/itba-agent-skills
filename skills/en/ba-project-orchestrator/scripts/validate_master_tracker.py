@@ -20,9 +20,9 @@ import re
 import sys
 from pathlib import Path
 
-TRACK_RE = re.compile(r"(?:track\s+[abc]|luồng\s+[abc]|selected\s+track|lộ\s+trình\s+chọn)", re.IGNORECASE)
-STATUS_RE = re.compile(r"(?:overall\s+status|trạng\s+thái\s+tổng)[^`\n]*`?(IN_PROGRESS|READY_FOR_DEV|SIGN_OFF|BLOCKED)`?", re.IGNORECASE)
-TBC_RE = re.compile(r"\[(?:TO BE CONFIRMED|CẦN XÁC NHẬN)\]", re.IGNORECASE)
+TRACK_RE = re.compile(r"(?:track\s+[abc]|luồng\s+[abc]|selected\s+track|lộ\s+trình\s+chọn|轨道\s*[abc]|所选轨道|トラック\s*[abc]|選択トラック)", re.IGNORECASE)
+STATUS_RE = re.compile(r"(?:overall\s+status|trạng\s+thái\s+tổng|总体状态|全体ステータス)[^`\n]*`?(IN_PROGRESS|READY_FOR_DEV|SIGN_OFF|BLOCKED)`?", re.IGNORECASE)
+TBC_RE = re.compile(r"\[(?:TO BE CONFIRMED|CẦN XÁC NHẬN|待确认|要確認)\]", re.IGNORECASE)
 
 
 def validate_master_tracker(path: Path) -> tuple[dict, list[str]]:
@@ -43,7 +43,7 @@ def validate_master_tracker(path: Path) -> tuple[dict, list[str]]:
     gates_found = 0
     blocked_or_pending_early: list[str] = []
     for g in range(1, 7):
-        pat = re.compile(rf"\b(?:Gate|Cổng)\s*{g}\b", re.IGNORECASE)
+        pat = re.compile(rf"(?:\bGate|\bCổng|关卡|ゲート)\s*{g}\b", re.IGNORECASE)
         matches = [ln for ln in text.splitlines() if pat.search(ln)]
         if matches:
             gates_found += 1

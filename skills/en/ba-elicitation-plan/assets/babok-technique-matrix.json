@@ -49,5 +49,16 @@
       "Integration timeouts"
     ]
   },
-  "max_closed_yes_no_ratio": 0.4
+  "max_closed_yes_no_ratio": 0.4,
+  "babok_v3_all_9_elicitation_techniques": [
+    "10.5 Brainstorming",
+    "10.10 Collaborative Games",
+    "10.18 Document Analysis",
+    "10.21 Focus Groups",
+    "10.25 Interviews",
+    "10.29 Mind Mapping",
+    "10.31 Observation",
+    "10.45 Survey or Questionnaire",
+    "10.50 Workshops"
+  ]
 }

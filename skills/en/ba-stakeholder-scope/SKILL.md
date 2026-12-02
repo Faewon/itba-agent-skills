@@ -76,3 +76,6 @@ Helps IT Business Analysts identify all project stakeholders, define tailored en
 2. **10-Column `Stakeholder Register`** validated by [scripts/validate_stakeholder_register.py](./scripts/validate_stakeholder_register.py).
 3. **Channel-Split Scope Matrix** (In-Scope vs. Out-of-Scope across Customer App vs. Ops Portal).
 4. **Open Questions (`[TO BE CONFIRMED]`)** ready for handoff to `ba-meeting-minutes` or `ba-brd-writer`.
+
+### BABOK v3 Stakeholder & Scope Extensions
+- Cross-check all **11 BABOK Stakeholder Roles**, **RACI Matrix**, **Onion Diagram**, **Personas**, **Organizational Modelling (`10.32`)**, and **Scope Modelling (`10.41`)** in [references/babok-11-roles-raci-personas.md](./references/babok-11-roles-raci-personas.md).

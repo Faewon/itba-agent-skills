@@ -1,0 +1,40 @@
+openapi: 3.1.0
+info:
+  title: エンタープライズ基幹取引・申込連携 API 契約
+  version: "1.0.0"
+paths:
+  /api/v1/transactions:
+    post:
+      operationId: createTransaction
+      summary: 冪等取引・申込リクエスト送信 (API-01)
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [account_id, amount, currency]
+              properties:
+                account_id:
+                  type: string
+                  format: uuid
+                amount:
+                  type: string
+                  pattern: '^[0-9]+(\.[0-9]{1,4})?$'
+                currency:
+                  type: string
+                  example: JPY
+      responses:
+        "201":
+          description: 作成・記帳完了
+        "202":
+          description: 外部タイムアウトのため照合待ち保存 (PENDING_RECONCILIATION)
+        "422":
+          description: 業務ルール違反 (BR-xx)

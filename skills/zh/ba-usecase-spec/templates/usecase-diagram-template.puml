@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "个人客户" as Customer
+actor "运营复核员" as OpsChecker
+actor "外部 OCR 服务" as OcrService
+
+rectangle "数字开户系统" {
+  usecase "UC-01: 提交 eKYC 开户申请" as UC01
+  usecase "校验证件与年龄规则" as UC_Validate
+  usecase "UC-02: 运营人工四眼复核" as UC02
+  usecase "客户补传清晰证件照" as UC_Resubmit
+}
+
+Customer --> UC01
+UC01 ..> UC_Validate : <<include>>
+UC_Resubmit ..> UC01 : <<extend>>
+UC01 --> OcrService
+OpsChecker --> UC02
+@enduml

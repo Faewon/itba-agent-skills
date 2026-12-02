@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "個人顧客" as Customer
+actor "運用承認者" as OpsChecker
+actor "外部 OCR サービス" as OcrService
+
+rectangle "デジタル口座開設システム" {
+  usecase "UC-01: eKYC 開設申込を送信" as UC01
+  usecase "本人確認書類・年齢ルールを検証" as UC_Validate
+  usecase "UC-02: 運用四眼審査を実行" as UC02
+  usecase "鮮明な書類を再提出" as UC_Resubmit
+}
+
+Customer --> UC01
+UC01 ..> UC_Validate : <<include>>
+UC_Resubmit ..> UC01 : <<extend>>
+UC01 --> OcrService
+OpsChecker --> UC02
+@enduml

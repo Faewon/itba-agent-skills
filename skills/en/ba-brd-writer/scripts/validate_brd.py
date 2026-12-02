@@ -35,13 +35,16 @@ VAGUE_NFR_RE = re.compile(
     r"(\b(?:fast|quick|quickly|user-friendly|easy\s+to\s+use|high\s+security|highly\s+secure|"
     r"always\s+available|smooth|seamless|good\s+performance)\b|"
     r"chạy\s+nhanh|phản\s+hồi\s+nhanh|\bnhanh\b|dễ\s+dùng|thân\s+thiện|bảo\s+mật\s+cao|"
-    r"chịu\s+tải\s+tốt|luôn\s+hoạt\s+động|mượt\s+mà)",
+    r"chịu\s+tải\s+tốt|luôn\s+hoạt\s+động|mượt\s+mà|"
+    r"快速|响应快|易用|用户友好|高安全|始终可用|流畅|"
+    r"高速|使いやすい|高セキュリティ|常に稼働|スムーズ)",
     re.IGNORECASE,
 )
 
 QUANTIFIED_METRIC_RE = re.compile(
     r"(\d+(?:[.,]\d+)?\s*(?:%|ms|s|sec|seconds?|giây|min|minutes?|phút|h|hr|hrs|hours?|giờ|24h|"
     r"ccu|tps|rps|qps|mb|gb|tb|kbps|mbps|days?|ngày|years?|năm)\b|"
+    r"\d+(?:[.,]\d+)?\s*(?:毫秒|秒|分钟|小时|天|年|ミリ秒|分|時間|日)|"
     r"(?:<=|>=|<|>)\s*\d+(?:[.,]\d+)?|"
     r"\bp9[059]\b|"
     r"\b(?:AES-\d+|TLS\s*1\.\d|SHA-\d+|RSA-\d+|JWT|OAuth\s*2(?:\.0)?|mTLS|RBAC|"
@@ -117,7 +120,7 @@ def validate_brd_doc(text: str) -> list[str]:
         priority_idx = None
         for idx, h in enumerate(headers):
             hl = h.lower()
-            if any(k in hl for k in ("moscow", "priority", "ưu tiên", "mức ưu tiên")):
+            if any(k in hl for k in ("moscow", "priority", "ưu tiên", "mức ưu tiên", "优先级", "優先度")):
                 priority_idx = idx
                 break
         for row in rows:

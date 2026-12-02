@@ -26,43 +26,43 @@ import sys
 from pathlib import Path
 
 SCOPE_RE = re.compile(
-    r"^#{1,3}\s+.*(?:migration scope|scope|phạm vi chuyển đổi|phạm vi migration|chiến lược chuyển đổi)",
+    r"^#{1,3}\s+.*(?:migration scope|scope|phạm vi chuyển đổi|phạm vi migration|chiến lược chuyển đổi|迁移范围|数据迁移范围|移行範囲|データ移行範囲|移行方針)",
     re.IGNORECASE | re.MULTILINE,
 )
 MAPPING_HEADING_RE = re.compile(
-    r"^#{1,3}\s+.*(?:source-to-target|data mapping|\bDMS\b|ánh xạ dữ liệu|bảng mapping)",
+    r"^#{1,3}\s+.*(?:source-to-target|data mapping|\bDMS\b|ánh xạ dữ liệu|bảng mapping|数据映射|映射规范|データマッピング|マッピング仕様)",
     re.IGNORECASE | re.MULTILINE,
 )
 MAP_ID_OR_TABLE_RE = re.compile(
-    r"(?:\bMAP-\d+\b|\|\s*[^|]*source[^|]*\|\s*[^|]*target[^|]*\||\|\s*[^|]*nguồn[^|]*\|\s*[^|]*đích[^|]*\|)",
+    r"(?:\bMAP-\d+\b|\|\s*[^|]*source[^|]*\|\s*[^|]*target[^|]*\||\|\s*[^|]*nguồn[^|]*\|\s*[^|]*đích[^|]*\||\|\s*[^|]*源[^|]*\|\s*[^|]*目标[^|]*\||\|\s*[^|]*移行元[^|]*\|\s*[^|]*移行先[^|]*\|)",
     re.IGNORECASE,
 )
 CLEANSING_RE = re.compile(
-    r"(?:\bCLN-\d+\b|cleansing|quarantine|dirty[- ]data|làm sạch dữ liệu|cách ly dữ liệu|giá trị mặc định)",
+    r"(?:\bCLN-\d+\b|cleansing|quarantine|dirty[- ]data|làm sạch dữ liệu|cách ly dữ liệu|giá trị mặc định|数据清洗|隔离区|脏数据|データクレンジング|隔離|デフォルト値)",
     re.IGNORECASE,
 )
 RECON_COUNT_RE = re.compile(
-    r"(?:\bCOUNT\s*\(|row\s+count|record\s+count|số\s+dòng|số\s+lượng\s+bản\s+ghi)",
+    r"(?:\bCOUNT\s*\(|row\s+count|record\s+count|số\s+dòng|số\s+lượng\s+bản\s+ghi|行数|记录数|件数|レコード数)",
     re.IGNORECASE,
 )
 RECON_SUM_RE = re.compile(
-    r"(?:\bSUM\s*\(|control\s+total|financial\s+sum|ledger_balance|\b0\.00\b|tổng\s+số\s+dư|tổng\s+tiền)",
+    r"(?:\bSUM\s*\(|control\s+total|financial\s+sum|ledger_balance|\b0\.00\b|tổng\s+số\s+dư|tổng\s+tiền|总金额|余额汇总|合計金額|残高合計)",
     re.IGNORECASE,
 )
 DATA_FREEZE_RE = re.compile(
-    r"(?:data\s+freeze|freeze\s+window|đóng\s+băng\s+dữ\s+liệu|ngừng\s+ghi|khóa\s+ghi)",
+    r"(?:data\s+freeze|freeze\s+window|đóng\s+băng\s+dữ\s+liệu|ngừng\s+ghi|khóa\s+ghi|数据冻结|停止写入|データ凍結|更新停止)",
     re.IGNORECASE,
 )
 GONOGO_RE = re.compile(
-    r"(?:go\s*/\s*no-?go|point\s+of\s+no\s+return|\bPoNR\b|điểm\s+không\s+thể\s+quay\s+lui)",
+    r"(?:go\s*/\s*no-?go|point\s+of\s+no\s+return|\bPoNR\b|điểm\s+không\s+thể\s+quay\s+lui|不可回退点|放行决策|移行判定|引き返し不能点)",
     re.IGNORECASE,
 )
 ROLLBACK_HEADING_RE = re.compile(
-    r"^#{1,3}\s+.*(?:rollback|backout|quay lui|hoàn tác)",
+    r"^#{1,3}\s+.*(?:rollback|backout|quay lui|hoàn tác|回滚|回退|切り戻し|ロールバック)",
     re.IGNORECASE | re.MULTILINE,
 )
 ROLLBACK_STEPS_RE = re.compile(
-    r"(?:\bRBK-\d+\b|rollback\s+trigger|backout|kích\s+hoạt\s+rollback|kích\s+hoạt\s+quay\s+lui|bước\s+quay\s+lui)",
+    r"(?:\bRBK-\d+\b|rollback\s+trigger|backout|kích\s+hoạt\s+rollback|kích\s+hoạt\s+quay\s+lui|bước\s+quay\s+lui|触发回滚|回滚步骤|切り戻し条件|切り戻し手順)",
     re.IGNORECASE,
 )
 

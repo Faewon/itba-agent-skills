@@ -4,7 +4,7 @@
 
 # ITBA Agent Skills
 
-**Complete 21-Skill Bilingual (EN / VI) 5-Component Agent Skills Suite, Offline Knowledge Engine & Office Exporter for IT Business Analysts & System Analysts**
+**Complete 27-Skill BABOK® v3 Multilingual (27 EN + 21 VI/ZH/JA = 90 Packages) 5-Component Agent Skills Suite, Offline Knowledge Engine & Office Exporter for IT Business Analysts & System Analysts**
 
 *Turn raw stakeholder briefs into traceable BRDs, IEEE 29148 SRS, BPMN 2.0 Draw.io XML, Crow's Foot ERDs, OpenAPI & Sequence contracts, interactive HTML wireframes, RBAC/SoD matrices, SQL reconciliation specs, UAT suites, and Word/Excel handover packs across 6 AI coding platforms.*
 
@@ -12,17 +12,18 @@
 
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
-  <a href="#skill-catalog-21-skills-x-en--vi--42-packages"><img src="https://img.shields.io/badge/Skills-21%20x%20EN%2FVI%20(42%20Packages)-059669.svg?style=for-the-badge" alt="21 Bilingual Skills"/></a>
-  <a href="#offline-knowledge-engine--blueprint-preview"><img src="https://img.shields.io/badge/Knowledge_Base-96%20Structured%20Rules-111827.svg?style=for-the-badge" alt="96 Structured Rules"/></a>
+  <a href="#skill-catalog-21-skills-x-4-languages--84-packages"><img src="https://img.shields.io/badge/Skills-27%20EN%20%2F%2090%20Packages-059669.svg?style=for-the-badge" alt="21 Multilingual Skills"/></a>
+  <a href="#offline-knowledge-engine--blueprint-preview"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="96 Structured Rules"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
 
-**Language:** **English** | [Tiếng Việt](README.vi.md)
+**Language:** **English** | [Tiếng Việt](README.vi.md) | [简体中文](README.zh.md) | [日本語](README.ja.md)
 
 [Blueprint Preview](#offline-knowledge-engine--blueprint-preview) •
 [Skill Anatomy](#complete-5-component-skill-anatomy) •
-[Skill Catalog (21)](#skill-catalog-21-skills-x-en--vi--42-packages) •
+[Skill Catalog (27)](#skill-catalog-27-babok-v3-skills--90-packages) •
+[BABOK v3 Matrix](docs/en/BABOK-V3-COVERAGE-MATRIX.md) •
 [Word / Excel Export](#offline-word-docx--excel-xlsx-export) •
 [Installation](#multi-platform-installation) •
 [Testing & CI](#validation--ci) •
@@ -38,13 +39,13 @@
 >
 > Ad-hoc AI prompts fail on real enterprise IT Business Analysis & System Analysis: every new chat forgets your 10-column `Stakeholder Register`, blurs undecided proposals into confirmed decisions, writes unmeasurable NFRs (*"fast, secure"*), uses `FLOAT` on monetary columns, allows Maker = Checker self-approval in RBAC, or hallucinates policies instead of flagging `[TO BE CONFIRMED]`.
 >
-> **ITBA Agent Skills v1.0** packages **21 self-contained 5-component skills** (in both English and Vietnamese — **42 portable packages**), a **5-table CSV Knowledge Base (96 verified rules across 10 domains)** with an **offline BM25 search & blueprint engine**, a **zero-dependency Word (`.docx`) / Excel (`.xlsx`) exporter**, and **deterministic Python validators** across the entire 7-phase SDLC.
+> **ITBA Agent Skills v1.0** packages **21 self-contained 5-component skills** (across English, Vietnamese, Simplified Chinese & Japanese — **84 portable packages**), a **5-table CSV Knowledge Base (96 verified rules across 10 domains)** with an **offline BM25 search & blueprint engine**, a **zero-dependency Word (`.docx`) / Excel (`.xlsx`) exporter**, and **deterministic Python validators** across the entire 7-phase SDLC.
 
 ---
 
 ## Complete 5-Component Skill Anatomy
 
-Every single skill package in `skills/en/<skill-name>/` and `skills/vi/<skill-name>/` follows the complete 5-component layout so it runs standalone anywhere without broken relative links:
+Every single skill package across `skills/en/`, `skills/vi/`, `skills/zh/`, and `skills/ja/` follows the complete 5-component layout so it runs standalone anywhere without broken relative links:
 
 ```text
 <skill-name>/
@@ -62,7 +63,7 @@ Every single skill package in `skills/en/<skill-name>/` and `skills/vi/<skill-na
 Generate a domain-grounded **ITBA Master Blueprint** offline in one command (zero API keys, pure Python standard library):
 
 ```bash
-python3 scripts/ba_blueprint.py "online eKYC banking onboarding" --project "Digital Bank eKYC" --persist ./ba-spec
+python3 scripts/ba_blueprint.py "online eKYC banking onboarding" --project "Digital Bank eKYC" --perspective it --persist ./ba-spec
 ```
 
 ```text
@@ -111,33 +112,39 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 
 ---
 
-## Skill Catalog (21 Skills x EN / VI = 42 Packages)
+## Skill Catalog (27 BABOK v3 Skills = 90 Packages)
 
-Both `skills/en/` and `skills/vi/` ship **21 5-component skills (42 packages)** locked in 100% CI-enforced parity:
+Ships **27 English BABOK® v3 5-component skills** (`100%` coverage of all 30 tasks, 50 techniques, 29 competencies & 5 perspectives — see [BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md)) plus **21 core skills localized across VI, ZH & JA** (**90 total packages**):
 
-| SDLC Phase | Skill | Core Deliverable & Guardrails | Embedded Validator (`scripts/`) | EN | VI |
-| :---: | :--- | :--- | :--- | :---: | :---: |
-| **0. Autopilot** | **`ba-project-orchestrator`** | End-to-end 6-Gate BA coordinator selecting Greenfield / Migration / CR track & tracking `ba-spec/MASTER.md` | `validate_master_tracker.py` | [EN](skills/en/ba-project-orchestrator/SKILL.md) | [VI](skills/vi/ba-project-orchestrator/SKILL.md) |
-| **1. Discovery** | **`ba-stakeholder-scope`** | 4-quadrant Power–Interest Matrix, 10-col `Stakeholder Register` (`Strategy Owner = delivery team`), App vs. Ops scope | `validate_stakeholder_register.py` | [EN](skills/en/ba-stakeholder-scope/SKILL.md) | [VI](skills/vi/ba-stakeholder-scope/SKILL.md) |
-| **1. Discovery** | **`ba-elicitation-plan`** | Pre-interview BABOK technique plan, document analysis gaps, role-segmented open probing question bank (`Q-xx`) | `validate_elicitation_plan.py` | [EN](skills/en/ba-elicitation-plan/SKILL.md) | [VI](skills/vi/ba-elicitation-plan/SKILL.md) |
-| **1. Discovery** | **`ba-meeting-minutes`** | Elicitation MoM separating `DEC-xx`, owner+deadline Action Items, `[TO BE CONFIRMED]` `OQ-xx`, and client confirmation email | `validate_mom.py` | [EN](skills/en/ba-meeting-minutes/SKILL.md) | [VI](skills/vi/ba-meeting-minutes/SKILL.md) |
-| **2. Analysis** | **`ba-gap-ooa`** | 5-dimension As-Is/To-Be GAP Analysis + 5-step OOA separating external `Actors` from persistent `Objects` | `validate_gap_ooa.py` | [EN](skills/en/ba-gap-ooa/SKILL.md) | [VI](skills/vi/ba-gap-ooa/SKILL.md) |
-| **2. Analysis** | **`ba-bpmn-architect`** | BPMN 2.0 (White-box vs. Black-box Pools, Sequence vs. Message Flows, Transactions) → editable `.drawio` XML | `validate_drawio_xml.py` | [EN](skills/en/ba-bpmn-architect/SKILL.md) | [VI](skills/vi/ba-bpmn-architect/SKILL.md) |
-| **2. Analysis** | **`ba-brd-writer`** | Traceable BRDs (`OBJ/BR/FR/NFR`), MoSCoW (`Must <= 70%`), quantified NFRs, and Security/PII pushback gates | `validate_brd.py` | [EN](skills/en/ba-brd-writer/SKILL.md) | [VI](skills/vi/ba-brd-writer/SKILL.md) |
-| **3. Functional** | **`ba-srs-writer`** | ISO/IEC/IEEE 29148 SRS / FSD (`SYS-xx`), Decision Tables, scheduled Batch/Cron Jobs (`CRON-xx`), RTO/RPO | `validate_srs_doc.py` | [EN](skills/en/ba-srs-writer/SKILL.md) | [VI](skills/vi/ba-srs-writer/SKILL.md) |
-| **3. Functional** | **`ba-usecase-spec`** | PlantUML Use Case Diagram (`<<include>>`, `<<extend>>`) + 13-field `UC-xx` spec (`Trigger` vs `Pre-Condition`, `Alt` vs `Exc`) | `validate_usecase_spec.py` | [EN](skills/en/ba-usecase-spec/SKILL.md) | [VI](skills/vi/ba-usecase-spec/SKILL.md) |
-| **3. Functional** | **`ba-uml-state-activity`** | PlantUML State Machines & Swimlane Activity Diagrams + directed-graph dead-end/unreachable state audit | `validate_state_puml.py` | [EN](skills/en/ba-uml-state-activity/SKILL.md) | [VI](skills/vi/ba-uml-state-activity/SKILL.md) |
-| **3. Functional** | **`ba-user-story`** | Agile Backlog (`US-xx`) with testable `Given/When/Then` BDD Acceptance Criteria and **INVEST** story splitting | `validate_user_stories.py` | [EN](skills/en/ba-user-story/SKILL.md) | [VI](skills/vi/ba-user-story/SKILL.md) |
-| **4. Tech Design** | **`ba-screen-ui-spec`** | Screen Spec (`SCR-xx`), ASCII Wireframes, 5 UI States (`Empty/Loading/Success/Error/Read-Only`), Field Validation & Debounce Matrix | `validate_screen_spec.py` | [EN](skills/en/ba-screen-ui-spec/SKILL.md) | [VI](skills/vi/ba-screen-ui-spec/SKILL.md) |
-| **4. Tech Design** | **`ba-wireframe-prototype`** | Single-file offline interactive monochrome HTML Wireframe with live 5-State Switcher (`Empty/Loading/Success/Error/Read-Only`) | `validate_wireframe_html.py` | [EN](skills/en/ba-wireframe-prototype/SKILL.md) | [VI](skills/vi/ba-wireframe-prototype/SKILL.md) |
-| **4. Tech Design** | **`ba-rbac-audit-spec`** | RBAC/ABAC Permission Matrix, 4-Eyes Maker–Checker SoD guard, Multi-Channel Notification Matrix (`EVT-xx`), WORM Audit Log | `validate_rbac_matrix.py` | [EN](skills/en/ba-rbac-audit-spec/SKILL.md) | [VI](skills/vi/ba-rbac-audit-spec/SKILL.md) |
-| **4. Tech Design** | **`ba-erd-data-model`** | PlantUML Crow's Foot 3NF ERD + Data Dictionary (`PK/FK`, junction tables, `DECIMAL(19,4)` money, PII encryption, Soft Delete) | `validate_erd_puml.py` | [EN](skills/en/ba-erd-data-model/SKILL.md) | [VI](skills/vi/ba-erd-data-model/SKILL.md) |
-| **4. Tech Design** | **`ba-api-integration-spec`** | REST/Webhook Contract (`API-xx`), OpenAPI 3.1 stub, Source-to-Target Mapping, Error Catalog, `Idempotency-Key` & Sequence Diagram | `validate_sequence_puml.py` | [EN](skills/en/ba-api-integration-spec/SKILL.md) | [VI](skills/vi/ba-api-integration-spec/SKILL.md) |
-| **5. Data & Cutover** | **`ba-sql-analytics-report`** | BA Diagnostic/Reconciliation SQL + BI/Operational Report & KPI Formula Dictionary (`RPT-xx`, `T+0/T+1` cut-off, rounding) | `validate_sql_and_report.py` | [EN](skills/en/ba-sql-analytics-report/SKILL.md) | [VI](skills/vi/ba-sql-analytics-report/SKILL.md) |
-| **5. Data & Cutover** | **`ba-data-migration-cutover`** | Source-to-Target Data Migration Mapping (DMS), Cleansing Rules, `0.00` Variance Reconciliation, Cutover & Rollback Runbook | `validate_migration_plan.py` | [EN](skills/en/ba-data-migration-cutover/SKILL.md) | [VI](skills/vi/ba-data-migration-cutover/SKILL.md) |
-| **6. QA & Audit** | **`ba-spec-reviewer`** | Pre-dev Specification Quality Gate (`Critical/Major/Minor` rubric), cross-artifact traceability check, `PASS/FAIL` verdict | `audit_spec_traceability.py` | [EN](skills/en/ba-spec-reviewer/SKILL.md) | [VI](skills/vi/ba-spec-reviewer/SKILL.md) |
-| **6. QA & Audit** | **`ba-uat-test-suite`** | UAT Test Plan, 6-category Test Cases (`TC-xx`: Happy/Alt/Negative/Boundary/RBAC/Concurrency), full RTM & Sign-off Pack | `validate_uat_coverage.py` | [EN](skills/en/ba-uat-test-suite/SKILL.md) | [VI](skills/vi/ba-uat-test-suite/SKILL.md) |
-| **7. Governance** | **`ba-change-request-impact`** | Formal Change Request (`CR-xx`) Before/After diff + 6-Layer Impact Assessment (BR, Scope, UI, DB, API, UAT/Timeline) | `validate_cr_impact.py` | [EN](skills/en/ba-change-request-impact/SKILL.md) | [VI](skills/vi/ba-change-request-impact/SKILL.md) |
+| SDLC Phase | Skill | Core Deliverable & Guardrails | Embedded Validator (`scripts/`) | EN | VI | ZH | JA |
+| :---: | :--- | :--- | :--- | :-: | :-: | :-: | :-: |
+| **0. Autopilot** | **`ba-project-orchestrator`** | End-to-end 6-Gate BA coordinator selecting Greenfield / Migration / CR track & tracking `ba-spec/MASTER.md` | `validate_master_tracker.py` | [EN](skills/en/ba-project-orchestrator/SKILL.md) | [VI](skills/vi/ba-project-orchestrator/SKILL.md) | [ZH](skills/zh/ba-project-orchestrator/SKILL.md) | [JA](skills/ja/ba-project-orchestrator/SKILL.md) |
+| **1. Discovery** | **`ba-stakeholder-scope`** | 4-quadrant Power–Interest Matrix, 10-col `Stakeholder Register` (`Strategy Owner = delivery team`), App vs. Ops scope | `validate_stakeholder_register.py` | [EN](skills/en/ba-stakeholder-scope/SKILL.md) | [VI](skills/vi/ba-stakeholder-scope/SKILL.md) | [ZH](skills/zh/ba-stakeholder-scope/SKILL.md) | [JA](skills/ja/ba-stakeholder-scope/SKILL.md) |
+| **1. Discovery** | **`ba-elicitation-plan`** | Pre-interview BABOK technique plan, document analysis gaps, role-segmented open probing question bank (`Q-xx`) | `validate_elicitation_plan.py` | [EN](skills/en/ba-elicitation-plan/SKILL.md) | [VI](skills/vi/ba-elicitation-plan/SKILL.md) | [ZH](skills/zh/ba-elicitation-plan/SKILL.md) | [JA](skills/ja/ba-elicitation-plan/SKILL.md) |
+| **1. Discovery** | **`ba-meeting-minutes`** | Elicitation MoM separating `DEC-xx`, owner+deadline Action Items, `[TO BE CONFIRMED]` `OQ-xx`, and client confirmation email | `validate_mom.py` | [EN](skills/en/ba-meeting-minutes/SKILL.md) | [VI](skills/vi/ba-meeting-minutes/SKILL.md) | [ZH](skills/zh/ba-meeting-minutes/SKILL.md) | [JA](skills/ja/ba-meeting-minutes/SKILL.md) |
+| **2. Analysis** | **`ba-gap-ooa`** | 5-dimension As-Is/To-Be GAP Analysis + 5-step OOA separating external `Actors` from persistent `Objects` | `validate_gap_ooa.py` | [EN](skills/en/ba-gap-ooa/SKILL.md) | [VI](skills/vi/ba-gap-ooa/SKILL.md) | [ZH](skills/zh/ba-gap-ooa/SKILL.md) | [JA](skills/ja/ba-gap-ooa/SKILL.md) |
+| **2. Analysis** | **`ba-bpmn-architect`** | BPMN 2.0 (White-box vs. Black-box Pools, Sequence vs. Message Flows, Transactions) → editable `.drawio` XML | `validate_drawio_xml.py` | [EN](skills/en/ba-bpmn-architect/SKILL.md) | [VI](skills/vi/ba-bpmn-architect/SKILL.md) | [ZH](skills/zh/ba-bpmn-architect/SKILL.md) | [JA](skills/ja/ba-bpmn-architect/SKILL.md) |
+| **2. Analysis** | **`ba-brd-writer`** | Traceable BRDs (`OBJ/BR/FR/NFR`), MoSCoW (`Must <= 70%`), quantified NFRs, and Security/PII pushback gates | `validate_brd.py` | [EN](skills/en/ba-brd-writer/SKILL.md) | [VI](skills/vi/ba-brd-writer/SKILL.md) | [ZH](skills/zh/ba-brd-writer/SKILL.md) | [JA](skills/ja/ba-brd-writer/SKILL.md) |
+| **3. Functional** | **`ba-srs-writer`** | ISO/IEC/IEEE 29148 SRS / FSD (`SYS-xx`), Decision Tables, scheduled Batch/Cron Jobs (`CRON-xx`), RTO/RPO | `validate_srs_doc.py` | [EN](skills/en/ba-srs-writer/SKILL.md) | [VI](skills/vi/ba-srs-writer/SKILL.md) | [ZH](skills/zh/ba-srs-writer/SKILL.md) | [JA](skills/ja/ba-srs-writer/SKILL.md) |
+| **3. Functional** | **`ba-usecase-spec`** | PlantUML Use Case Diagram (`<<include>>`, `<<extend>>`) + 13-field `UC-xx` spec (`Trigger` vs `Pre-Condition`, `Alt` vs `Exc`) | `validate_usecase_spec.py` | [EN](skills/en/ba-usecase-spec/SKILL.md) | [VI](skills/vi/ba-usecase-spec/SKILL.md) | [ZH](skills/zh/ba-usecase-spec/SKILL.md) | [JA](skills/ja/ba-usecase-spec/SKILL.md) |
+| **3. Functional** | **`ba-uml-state-activity`** | PlantUML State Machines & Swimlane Activity Diagrams + directed-graph dead-end/unreachable state audit | `validate_state_puml.py` | [EN](skills/en/ba-uml-state-activity/SKILL.md) | [VI](skills/vi/ba-uml-state-activity/SKILL.md) | [ZH](skills/zh/ba-uml-state-activity/SKILL.md) | [JA](skills/ja/ba-uml-state-activity/SKILL.md) |
+| **3. Functional** | **`ba-user-story`** | Agile Backlog (`US-xx`) with testable `Given/When/Then` BDD Acceptance Criteria and **INVEST** story splitting | `validate_user_stories.py` | [EN](skills/en/ba-user-story/SKILL.md) | [VI](skills/vi/ba-user-story/SKILL.md) | [ZH](skills/zh/ba-user-story/SKILL.md) | [JA](skills/ja/ba-user-story/SKILL.md) |
+| **4. Tech Design** | **`ba-screen-ui-spec`** | Screen Spec (`SCR-xx`), ASCII Wireframes, 5 UI States (`Empty/Loading/Success/Error/Read-Only`), Field Validation & Debounce Matrix | `validate_screen_spec.py` | [EN](skills/en/ba-screen-ui-spec/SKILL.md) | [VI](skills/vi/ba-screen-ui-spec/SKILL.md) | [ZH](skills/zh/ba-screen-ui-spec/SKILL.md) | [JA](skills/ja/ba-screen-ui-spec/SKILL.md) |
+| **4. Tech Design** | **`ba-wireframe-prototype`** | Single-file offline interactive monochrome HTML Wireframe with live 5-State Switcher (`Empty/Loading/Success/Error/Read-Only`) | `validate_wireframe_html.py` | [EN](skills/en/ba-wireframe-prototype/SKILL.md) | [VI](skills/vi/ba-wireframe-prototype/SKILL.md) | [ZH](skills/zh/ba-wireframe-prototype/SKILL.md) | [JA](skills/ja/ba-wireframe-prototype/SKILL.md) |
+| **4. Tech Design** | **`ba-rbac-audit-spec`** | RBAC/ABAC Permission Matrix, 4-Eyes Maker–Checker SoD guard, Multi-Channel Notification Matrix (`EVT-xx`), WORM Audit Log | `validate_rbac_matrix.py` | [EN](skills/en/ba-rbac-audit-spec/SKILL.md) | [VI](skills/vi/ba-rbac-audit-spec/SKILL.md) | [ZH](skills/zh/ba-rbac-audit-spec/SKILL.md) | [JA](skills/ja/ba-rbac-audit-spec/SKILL.md) |
+| **4. Tech Design** | **`ba-erd-data-model`** | PlantUML Crow's Foot 3NF ERD + Data Dictionary (`PK/FK`, junction tables, `DECIMAL(19,4)` money, PII encryption, Soft Delete) | `validate_erd_puml.py` | [EN](skills/en/ba-erd-data-model/SKILL.md) | [VI](skills/vi/ba-erd-data-model/SKILL.md) | [ZH](skills/zh/ba-erd-data-model/SKILL.md) | [JA](skills/ja/ba-erd-data-model/SKILL.md) |
+| **4. Tech Design** | **`ba-api-integration-spec`** | REST/Webhook Contract (`API-xx`), OpenAPI 3.1 stub, Source-to-Target Mapping, Error Catalog, `Idempotency-Key` & Sequence Diagram | `validate_sequence_puml.py` | [EN](skills/en/ba-api-integration-spec/SKILL.md) | [VI](skills/vi/ba-api-integration-spec/SKILL.md) | [ZH](skills/zh/ba-api-integration-spec/SKILL.md) | [JA](skills/ja/ba-api-integration-spec/SKILL.md) |
+| **5. Data & Cutover** | **`ba-sql-analytics-report`** | BA Diagnostic/Reconciliation SQL + BI/Operational Report & KPI Formula Dictionary (`RPT-xx`, `T+0/T+1` cut-off, rounding) | `validate_sql_and_report.py` | [EN](skills/en/ba-sql-analytics-report/SKILL.md) | [VI](skills/vi/ba-sql-analytics-report/SKILL.md) | [ZH](skills/zh/ba-sql-analytics-report/SKILL.md) | [JA](skills/ja/ba-sql-analytics-report/SKILL.md) |
+| **5. Data & Cutover** | **`ba-data-migration-cutover`** | Source-to-Target Data Migration Mapping (DMS), Cleansing Rules, `0.00` Variance Reconciliation, Cutover & Rollback Runbook | `validate_migration_plan.py` | [EN](skills/en/ba-data-migration-cutover/SKILL.md) | [VI](skills/vi/ba-data-migration-cutover/SKILL.md) | [ZH](skills/zh/ba-data-migration-cutover/SKILL.md) | [JA](skills/ja/ba-data-migration-cutover/SKILL.md) |
+| **6. QA & Audit** | **`ba-spec-reviewer`** | Pre-dev Specification Quality Gate (`Critical/Major/Minor` rubric), cross-artifact traceability check, `PASS/FAIL` verdict | `audit_spec_traceability.py` | [EN](skills/en/ba-spec-reviewer/SKILL.md) | [VI](skills/vi/ba-spec-reviewer/SKILL.md) | [ZH](skills/zh/ba-spec-reviewer/SKILL.md) | [JA](skills/ja/ba-spec-reviewer/SKILL.md) |
+| **6. QA & Audit** | **`ba-uat-test-suite`** | UAT Test Plan, 6-category Test Cases (`TC-xx`: Happy/Alt/Negative/Boundary/RBAC/Concurrency), full RTM & Sign-off Pack | `validate_uat_coverage.py` | [EN](skills/en/ba-uat-test-suite/SKILL.md) | [VI](skills/vi/ba-uat-test-suite/SKILL.md) | [ZH](skills/zh/ba-uat-test-suite/SKILL.md) | [JA](skills/ja/ba-uat-test-suite/SKILL.md) |
+| **7. Governance** | **`ba-change-request-impact`** | Formal Change Request (`CR-xx`) Before/After diff + 6-Layer Impact Assessment (BR, Scope, UI, DB, API, UAT/Timeline) | `validate_cr_impact.py` | [EN](skills/en/ba-change-request-impact/SKILL.md) | [VI](skills/vi/ba-change-request-impact/SKILL.md) | [ZH](skills/zh/ba-change-request-impact/SKILL.md) | [JA](skills/ja/ba-change-request-impact/SKILL.md) |
+| **0. BABOK Plan** | **`ba-planning-governance`** | BABOK Ch 3 & 7.4: Predictive/Adaptive BA Approach, Governance/Approvals, Traceability/Reuse, BA KPIs & Viewpoints | `validate_ba_plan.py` | [EN](skills/en/ba-planning-governance/SKILL.md) | *EN-first* | *EN-first* | *EN-first* |
+| **0. Strategy** | **`ba-strategy-analysis`** | BABOK Ch 2 & 6: BACCM (6 concepts), Current/Future State, BMC, SWOT, 5 Whys/Fishbone, Enterprise Readiness & `TRN-xx` | `validate_strategy_analysis.py` | [EN](skills/en/ba-strategy-analysis/SKILL.md) | *EN-first* | *EN-first* | *EN-first* |
+| **0. Risk & RAID** | **`ba-risk-analysis`** | BABOK 6.3 & 10.38: Quantified Risk Register (`RSK-xx` L×I), Risk Tolerance, 5 BABOK Treatments & `ASM/CON/DEP` log | `validate_risk_register.py` | [EN](skills/en/ba-risk-analysis/SKILL.md) | *EN-first* | *EN-first* | *EN-first* |
+| **2. Value & ROI** | **`ba-business-case-value`** | BABOK 7.5–7.6 & 10.20/10.49: Build vs. Buy Design Options, ROI/NPV/IRR/Payback/TCO & Weighted Vendor RFP Scorecard | `validate_business_case.py` | [EN](skills/en/ba-business-case-value/SKILL.md) | *EN-first* | *EN-first* | *EN-first* |
+| **3. Rules & DMN** | **`ba-decision-rules-model`** | BABOK 10.9/10.17/10.11/10.13: Definitional vs. Behavioural Rules, DMN Decision Tables (Hit Policies), Concept Model & DFD | `validate_decision_rules.py` | [EN](skills/en/ba-decision-rules-model/SKILL.md) | *EN-first* | *EN-first* | *EN-first* |
+| **8. Post-Launch** | **`ba-solution-evaluation`** | BABOK Ch 8 (All 5 Tasks): 4-Dim Balanced Scorecard, `SLIM-xx` vs. `ELIM-xx`, Sunk Cost Discipline & Value Recommendations | `validate_solution_eval.py` | [EN](skills/en/ba-solution-evaluation/SKILL.md) | *EN-first* | *EN-first* | *EN-first* |
 
 ---
 
@@ -168,7 +175,7 @@ flowchart TD
         Blue["ba_blueprint.py (ASCII + MASTER.md Generator)"]
     end
 
-    subgraph Pipeline["3. 21-SKILL 5-COMPONENT BILINGUAL SUITE (skills/en & skills/vi — 42 Packages)"]
+    subgraph Pipeline["3. 21-SKILL 5-COMPONENT MULTILINGUAL SUITE (en / vi / zh / ja — 84 Packages)"]
         P1["1-2. Discovery & Analysis: stakeholder · elicitation · mom · gap-ooa · bpmn · brd"]
         P2["3. Functional Spec: srs · usecase · uml-state-activity · user-story"]
         P3["4. Tech Design: screen-ui · rbac-audit · erd-data-model · api-integration"]
@@ -176,7 +183,7 @@ flowchart TD
     end
 
     subgraph Auditors["4. DETERMINISTIC VALIDATORS & CI"]
-        V1["validate_skills.py (5-Component Anatomy & EN<->VI Parity)"]
+        V1["validate_skills.py (5-Component Anatomy & EN/VI/ZH/JA Parity)"]
         V2["validate_data.py (RFC-4180 CSV Integrity)"]
         V3["State · ERD · Sequence · Draw.io XML · End-to-End RTM Auditors"]
     end
@@ -203,8 +210,10 @@ flowchart TD
 git clone https://github.com/Faewon/itba-agent-skills.git
 cd itba-agent-skills
 
-# macOS / Linux: install all 21 English 5-component skills globally for Antigravity
+# macOS / Linux: install all 21 5-component skills globally (--lang en|vi|zh|ja)
 ./scripts/install.sh --lang en --target antigravity --global
+./scripts/install.sh --lang zh --target antigravity --global
+./scripts/install.sh --lang ja --target antigravity --global
 
 # Install only selected skills into a project workspace
 ./scripts/install.sh --lang vi --target claude --skill ba-brd-writer,ba-erd-data-model --workspace /path/to/project

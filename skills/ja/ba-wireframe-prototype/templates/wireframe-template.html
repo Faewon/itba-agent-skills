@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCR-01 — ローファイ対話型 BA ワイヤーフレーム</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+    body { margin: 0; background: #F8FAFC; color: #0F172A; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 20px; background: #0F172A; color: #FFF; }
+    .toolbar button { background: #1E293B; color: #E2E8F0; border: 1px solid #475569; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+    .toolbar button.active { background: #FFFFFF; color: #0F172A; font-weight: 700; }
+    .layout { max-width: 1120px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    .wire-card { background: #FFFFFF; border: 2px solid #0F172A; border-radius: 6px; padding: 20px; }
+    .badge { display: inline-block; font-family: monospace; font-size: 12px; border: 1px solid #0F172A; padding: 2px 8px; border-radius: 3px; background: #F1F5F9; }
+    .state-panel { display: none; margin-top: 16px; }
+    .state-panel.active { display: block; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+    input, select { width: 100%; padding: 8px 10px; border: 1.5px solid #94A3B8; border-radius: 4px; background: #FFF; }
+    input:disabled { background: #F1F5F9; color: #64748B; }
+    .btn { margin-top: 16px; padding: 9px 16px; border: 2px solid #0F172A; background: #0F172A; color: #FFF; border-radius: 4px; cursor: pointer; font-weight: 600; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .skeleton { height: 34px; background: #E2E8F0; border-radius: 4px; margin: 10px 0; }
+    .error-box { border: 1.5px solid #991B1B; background: #FEF2F2; color: #991B1B; padding: 10px 12px; border-radius: 4px; font-size: 13px; margin-bottom: 12px; }
+    .field-err { color: #991B1B; font-size: 12px; margin-top: 4px; }
+    .notes { background: #F1F5F9; border: 1.5px dashed #64748B; border-radius: 6px; padding: 16px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <strong>BA ワイヤーフレームモード：</strong>
+    <span class="badge" style="color:#0F172A;">SCR-01</span>
+    <button type="button" class="active" onclick="setState('success', this)">1. データあり / 成功</button>
+    <button type="button" onclick="setState('empty', this)">2. 空状態</button>
+    <button type="button" onclick="setState('loading', this)">3. ローディング</button>
+    <button type="button" onclick="setState('error', this)">4. エラー</button>
+    <button type="button" onclick="setState('readonly', this)">5. 読み取り専用</button>
+  </header>
+
+  <main class="layout">
+    <section class="wire-card">
+      <div class="badge">SCR-01 · FR-01 · BR-01</div>
+      <h2>申込・取引送信フォーム</h2>
+
+      <div class="state-panel active" data-state="success">
+        <label>本人確認番号（12桁）*</label>
+        <input type="text" value="********1234" />
+        <label>申込金額（JPY）*</label>
+        <input type="text" value="500,000" />
+        <button class="btn" type="button">送信する（500ms デバウンス）</button>
+      </div>
+
+      <div class="state-panel" data-state="empty">
+        <p>進行中の申込はまだありません。下のボタンから新規申込を開始してください。</p>
+        <button class="btn" type="button">新規申込を作成</button>
+      </div>
+
+      <div class="state-panel" data-state="loading">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <button class="btn" type="button" disabled>送信処理中...</button>
+      </div>
+
+      <div class="state-panel" data-state="error">
+        <div class="error-box">ERR_UNDERAGE_BR01：申込者は満 18 歳以上である必要があります（または外部照会タイムアウト）。</div>
+        <label>申込金額（JPY）*</label>
+        <input type="text" value="99,999,999" style="border-color:#991B1B;" />
+        <div class="field-err">1 日の上限金額（5,000,000 円）を超過しています。</div>
+        <button class="btn" type="button">再試行する</button>
+      </div>
+
+      <div class="state-panel" data-state="readonly">
+        <label>本人確認番号（マスキング済）</label>
+        <input type="text" value="********1234" disabled />
+        <label>ステータス</label>
+        <input type="text" value="APPROVED（監査ロック済）" disabled />
+      </div>
+    </section>
+
+    <aside class="notes">
+      <h3>BA トレーサビリティ注釈</h3>
+      <ul>
+        <li><strong>画面 ID：</strong> <code>SCR-01</code></li>
+        <li><strong>紐付け ID：</strong> <code>FR-01</code>、<code>BR-01</code>、<code>API-01</code></li>
+        <li><strong>二重送信対策：</strong> 500ms デバウンス ＋ <code>Idempotency-Key</code>。</li>
+        <li><strong>確認事項：</strong> コンプライアンス部門とエラー文言を最終確定 <code>[要確認]</code>。</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script>
+    function setState(state, btn) {
+      document.querySelectorAll('.state-panel').forEach(el => el.classList.toggle('active', el.dataset.state === state));
+      document.querySelectorAll('.toolbar button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

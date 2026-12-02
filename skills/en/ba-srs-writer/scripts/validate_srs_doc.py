@@ -25,18 +25,19 @@ from pathlib import Path
 SYS_ID_RE = re.compile(r"\bSYS-\d+\b")
 FR_ID_RE = re.compile(r"\bFR-\d+\b")
 CRON_ID_RE = re.compile(r"\bCRON-\d+\b")
-TBC_RE = re.compile(r"\[(?:TO BE CONFIRMED|CẦN XÁC NHẬN)\]", re.IGNORECASE)
+TBC_RE = re.compile(r"\[(?:TO BE CONFIRMED|CẦN XÁC NHẬN|待确认|要確認)\]", re.IGNORECASE)
 
 CONTEXT_SECTION_RE = re.compile(
     r"^#{1,3}\s+.*(?:"
     r"System Context|External Interface|System Boundary|"
-    r"Bối cảnh Hệ thống|Giao diện Ngoại vi|Tích hợp Ngoại vi|Ranh giới Hệ thống"
+    r"Bối cảnh Hệ thống|Giao diện Ngoại vi|Tích hợp Ngoại vi|Ranh giới Hệ thống|"
+    r"系统上下文|外部接口|系统边界|システムコンテキスト|外部インターフェース|システム境界"
     r")",
     re.IGNORECASE | re.MULTILINE,
 )
 
 NFR_METRIC_RE = re.compile(
-    r"\b\d+(?:[.,]\d+)?\s*(?:ms|s|sec|seconds?|giây|min|minutes?|phút|h|hours?|giờ|%|tps|rps|ccu)\b",
+    r"(?:\b\d+(?:[.,]\d+)?\s*(?:ms|s|sec|seconds?|giây|min|minutes?|phút|h|hours?|giờ|%|tps|rps|ccu)\b|\d+(?:[.,]\d+)?\s*(?:毫秒|秒|分钟|小时|ミリ秒|分|時間|%))",
     re.IGNORECASE,
 )
 RTO_RE = re.compile(r"\bRTO\b")
@@ -45,15 +46,16 @@ RPO_RE = re.compile(r"\bRPO\b")
 SCHEDULE_RE = re.compile(
     r"(?:"
     r"(?:[\d\*\/,\-]+\s+){4,5}[\d\*\/,\-\?]+|"
-    r"\b(?:UTC|GMT[+-]\d+|Asia/[A-Za-z_]+|daily|hourly|nightly|weekly|hàng ngày|mỗi\s+\d+\s*phút)\b"
+    r"\b(?:UTC|GMT[+-]\d+|JST|CST|Asia/[A-Za-z_]+|daily|hourly|nightly|weekly|hàng ngày|mỗi\s+\d+\s*phút)\b|"
+    r"每日|每天|每小时|每\s*\d+\s*分钟|毎日|毎時|\d+\s*分毎"
     r")",
     re.IGNORECASE,
 )
 CRON_RESILIENCE_RE = re.compile(
-    r"\b(?:"
+    r"(?:\b(?:"
     r"retry|retries|backoff|dead-letter|dlq|alert|pagerduty|slack|idempoten\w*|lock|"
     r"thử lại|cảnh báo|khóa|bất biến|hàng đợi lỗi"
-    r")\b",
+    r")\b|重试|告警|死信|幂等|锁定|リトライ|アラート|冪等|デッドレター|ロック)",
     re.IGNORECASE,
 )
 

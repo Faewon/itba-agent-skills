@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""
+Deterministic Validator for BABOK v3 Risk Analysis & RAID Registers.
+
+Checks:
+1. Presence of Risk Tolerance statement and traceable RSK-xx IDs.
+2. Risk Register Markdown table with Likelihood, Impact, Exposure, Treatment, and Owner columns.
+3. Validates every row uses one of the 5 official BABOK treatments (Avoid/Transfer/Mitigate/Accept/Increase),
+   has a non-empty Owner, and has consistent Likelihood x Impact == Exposure math when numeric.
+4. Presence of explicit Assumptions (ASM-xx) and Constraints (CON-xx) logs.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+RSK_RE = re.compile(r"\bRSK-\d+\b")
+ASM_RE = re.compile(r"\bASM-\d+\b")
+CON_RE = re.compile(r"\bCON-\d+\b")
+TOLERANCE_RE = re.compile(r"risk\s+tolerance", re.IGNORECASE)
+VALID_TREATMENTS = {"avoid", "transfer", "mitigate", "accept", "increase"}
+SEP_RE = re.compile(r"^:?-+:?$")
+
+
+def split_row(line: str) -> list[str]:
+    s = line.strip().strip("|")
+    return [c.strip() for c in s.split("|")]
+
+
+def parse_tables(text: str) -> list[tuple[list[str], list[list[str]]]]:
+    tables = []
+    lines = text.splitlines()
+    i = 0
+    while i < len(lines) - 1:
+        if "|" in lines[i] and "|" in lines[i + 1]:
+            h = split_row(lines[i])
+            sep = split_row(lines[i + 1])
+            if len(h) >= 4 and len(h) == len(sep) and all(SEP_RE.match(c.replace(" ", "")) for c in sep):
+                rows = []
+                j = i + 2
+                while j < len(lines) and lines[j].strip().startswith("|"):
+                    rows.append(split_row(lines[j]))
+                    j += 1
+                tables.append((h, rows))
+                i = j
+                continue
+        i += 1
+    return tables
+
+
+def validate_risk_doc(path: Path) -> list[str]:
+    if not path.is_file():
+        return [f"File not found: {path}"]
+    text = path.read_text(encoding="utf-8")
+    errors: list[str] = []
+
+    if not TOLERANCE_RE.search(text):
+        errors.append("Missing explicit 'Risk Tolerance' threshold statement.")
+    if not RSK_RE.search(text):
+        errors.append("Missing traceable risk identifiers ('RSK-xx').")
+
+    risk_tbl = None
+    for headers, rows in parse_tables(text):
+        hl = [h.lower() for h in headers]
+        if any("likelihood" in h or "probability" in h for h in hl) and any("treatment" in h for h in hl) and any("owner" in h for h in hl):
+            risk_tbl = (hl, rows)
+            break
+
+    if not risk_tbl:
+        errors.append("Missing Risk Register table with Likelihood, Impact, Exposure, Treatment, and Owner columns.")
+    else:
+        hl, rows = risk_tbl
+        l_idx = next((i for i, h in enumerate(hl) if "likelihood" in h or "probability" in h), None)
+        i_idx = next((i for i, h in enumerate(hl) if "impact" in h), None)
+        e_idx = next((i for i, h in enumerate(hl) if "exposure" in h or "score" in h), None)
+        t_idx = next((i for i, h in enumerate(hl) if "treatment" in h), None)
+        o_idx = next((i for i, h in enumerate(hl) if "owner" in h), None)
+        if not rows:
+            errors.append("Risk Register table contains 0 rows.")
+        for r_i, row in enumerate(rows, 1):
+            if t_idx is not None and t_idx < len(row):
+                t_val = row[t_idx].strip().strip("`*_ ").lower()
+                if not any(v in t_val for v in VALID_TREATMENTS):
+                    errors.append(f"Row {r_i} has invalid BABOK Risk Treatment '{row[t_idx]}' (expected Avoid/Transfer/Mitigate/Accept/Increase).")
+            if o_idx is not None:
+                owner = row[o_idx].strip().strip("`*_ -—") if o_idx < len(row) else ""
+                if not owner or owner.upper() in ("TBD", "N/A"):
+                    errors.append(f"Row {r_i} is missing a named Risk Owner.")
+            if l_idx is not None and i_idx is not None and e_idx is not None and max(l_idx, i_idx, e_idx) < len(row):
+                ml = re.search(r"\d+", row[l_idx])
+                mi = re.search(r"\d+", row[i_idx])
+                me = re.search(r"\d+", row[e_idx])
+                if ml and mi and me and int(ml.group()) * int(mi.group()) != int(me.group()):
+                    errors.append(f"Row {r_i} Exposure math mismatch: {ml.group()} x {mi.group()} != {me.group()}.")
+
+    if not ASM_RE.search(text):
+        errors.append("Missing Assumptions log ('ASM-xx').")
+    if not CON_RE.search(text):
+        errors.append("Missing Constraints log ('CON-xx').")
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate a BABOK v3 Risk Analysis & RAID Register Markdown file.")
+    parser.add_argument("path", help="Path to Risk Register Markdown file")
+    args = parser.parse_args()
+    errs = validate_risk_doc(Path(args.path))
+    if errs:
+        for e in errs:
+            print(f"[FAIL] {e}")
+        return 1
+    print(f"[PASS] {args.path} — Risk Register validation passed with 0 errors.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

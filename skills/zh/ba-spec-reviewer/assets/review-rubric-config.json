@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "pass_fail_gate": {
+    "max_critical_for_pass": 0,
+    "max_major_for_pass": 2
+  },
+  "severity_definitions": {
+    "Critical": "Blocks sign-off: orphan Must FR, security/PII/SoD breach, unresolved TBC, dead-end state, FLOAT money",
+    "Major": "Requires rework before dev: unquantified NFR, missing App/Ops split, missing UI states or error codes",
+    "Minor": "Polish item: formatting consistency, step numbering, INVEST phrasing"
+  },
+  "supported_traceability_ids": [
+    "OBJ-",
+    "BR-",
+    "FR-",
+    "NFR-",
+    "SYS-",
+    "CRON-",
+    "UC-",
+    "US-",
+    "SCR-",
+    "API-",
+    "TC-",
+    "CR-"
+  ]
+}

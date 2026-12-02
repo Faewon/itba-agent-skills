@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "gap_5_dimensions": [
+    "Process",
+    "System",
+    "Data",
+    "Integration",
+    "People & Ops"
+  ],
+  "ooa_5_steps": [
+    "1. Identify external Actors",
+    "2. Extract candidate nouns from workflows",
+    "3. Filter out Attributes, UI Screens, and System Boundary names",
+    "4. Validate persistent Objects (Attributes + Methods)",
+    "5. Map Object relationships & candidate CRUD/business functions"
+  ],
+  "non_object_reject_categories": [
+    "Primitive Attribute",
+    "UI Screen / Page",
+    "App / System Name",
+    "External-Only Actor"
+  ]
+}

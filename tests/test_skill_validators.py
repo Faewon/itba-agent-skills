@@ -19,7 +19,7 @@ class TestAllEmbeddedSkillValidators(unittest.TestCase):
         ]
         for script_name, skill_name in shared:
             root_txt = (ROOT / "scripts" / script_name).read_text(encoding="utf-8")
-            for lang in ("en", "vi"):
+            for lang in ("en", "vi", "zh", "ja"):
                 emb = SKILLS / lang / skill_name / "scripts" / script_name
                 self.assertEqual(
                     root_txt,
@@ -27,9 +27,9 @@ class TestAllEmbeddedSkillValidators(unittest.TestCase):
                     msg=f"Script drift detected between scripts/{script_name} and {emb.relative_to(ROOT)}",
                 )
 
-    def test_all_38_skill_validators_pass_on_own_templates(self) -> None:
+    def test_all_90_skill_validators_pass_on_own_templates(self) -> None:
         checked = 0
-        for lang in ("en", "vi"):
+        for lang in ("en", "vi", "zh", "ja"):
             for sdir in sorted((SKILLS / lang).iterdir()):
                 if not sdir.is_dir():
                     continue
@@ -71,7 +71,7 @@ class TestAllEmbeddedSkillValidators(unittest.TestCase):
                             ),
                         )
                         checked += 1
-        self.assertGreaterEqual(checked, 42)
+        self.assertGreaterEqual(checked, 90)
 
     def _run_negative(self, skill: str, script: str, filename: str, content: str) -> subprocess.CompletedProcess:
         with tempfile.TemporaryDirectory() as tmp:
@@ -177,6 +177,44 @@ Move active rows to new DB.
     def test_negative_wireframe_catches_cdn_and_missing_states(self) -> None:
         bad_html = '<!DOCTYPE html><html><head><script src="https://cdn.jsdelivr.net/npm/x"></script></head><body>SCR-01<div data-state="success"></div></body></html>'
         res = self._run_negative("ba-wireframe-prototype", "validate_wireframe_html.py", "bad.html", bad_html)
+        self.assertEqual(res.returncode, 1)
+
+    def test_negative_babok_ba_plan_catches_missing_approach(self) -> None:
+        res = self._run_negative("ba-planning-governance", "validate_ba_plan.py", "bad-plan.md", "# BA Plan\nWe will talk to users.\n")
+        self.assertEqual(res.returncode, 1)
+
+    def test_negative_babok_strategy_catches_missing_baccm_and_trn(self) -> None:
+        res = self._run_negative("ba-strategy-analysis", "validate_strategy_analysis.py", "bad-strat.md", "# Strategy\nBuild an app.\n")
+        self.assertEqual(res.returncode, 1)
+
+    def test_negative_babok_risk_catches_bad_exposure_math_and_treatment(self) -> None:
+        bad_risk = """# Risk Register
+Risk Tolerance: Risk-Averse
+| Risk ID | Description | Likelihood | Impact | Exposure | Treatment | Owner |
+| :-: | :--- | :-: | :-: | :-: | :-: | :--- |
+| RSK-01 | Outage | 4 | 5 | 99 | Ignore | |
+"""
+        res = self._run_negative("ba-risk-analysis", "validate_risk_register.py", "bad-risk.md", bad_risk)
+        self.assertEqual(res.returncode, 1)
+
+    def test_negative_babok_business_case_catches_bad_weights_and_missing_npv(self) -> None:
+        bad_bc = """# Business Case
+- OPT-01: Build custom app.
+| Criterion | Weight (%) | OPT-01 |
+| :--- | :-: | :-: |
+| Fit | 40% | 5 |
+"""
+        res = self._run_negative("ba-business-case-value", "validate_business_case.py", "bad-bc.md", bad_bc)
+        self.assertEqual(res.returncode, 1)
+
+    def test_negative_babok_dmn_catches_missing_hit_policy(self) -> None:
+        bad_dmn = "# Rules\n- BR-01: Reject underage.\n"
+        res = self._run_negative("ba-decision-rules-model", "validate_decision_rules.py", "bad-dmn.md", bad_dmn)
+        self.assertEqual(res.returncode, 1)
+
+    def test_negative_babok_solution_eval_catches_missing_enterprise_limitations(self) -> None:
+        bad_se = "# Eval\nKPI-01 Financial Target 10 Actual 8 Variance -2\nSLIM-01 bug.\n"
+        res = self._run_negative("ba-solution-evaluation", "validate_solution_eval.py", "bad-se.md", bad_se)
         self.assertEqual(res.returncode, 1)
 
 

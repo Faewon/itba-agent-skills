@@ -1,0 +1,42 @@
+@startuml
+title 論理 ERD テンプレート — クロウズフット記法 3NF
+hide circle
+skinparam linetype ortho
+
+entity "customer" as customer {
+  * customer_id : UUID <<PK>>
+  --
+  * phone_enc : VARCHAR(256) <<PII-AES256>>
+  * phone_hash : CHAR(64) <<UK>>
+  * full_name : VARCHAR(150)
+  * status : VARCHAR(20)
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+  deleted_at : TIMESTAMPTZ
+}
+
+entity "account" as account {
+  * account_id : UUID <<PK>>
+  --
+  * customer_id : UUID <<FK>>
+  * account_number : VARCHAR(20) <<UK>>
+  * currency_code : CHAR(3)
+  * available_balance : DECIMAL(19,4)
+  * status : VARCHAR(20)
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+
+entity "transaction_ledger" as transaction_ledger {
+  * entry_id : UUID <<PK>>
+  --
+  * account_id : UUID <<FK>>
+  * idempotency_key : VARCHAR(64) <<UK>>
+  * direction : VARCHAR(6)
+  * amount : DECIMAL(19,4)
+  * occurred_at : TIMESTAMPTZ
+}
+
+customer ||--o{ account : 保有
+account ||--o{ transaction_ledger : 記帳
+@enduml

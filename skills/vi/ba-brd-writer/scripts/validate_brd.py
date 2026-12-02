@@ -35,13 +35,16 @@ VAGUE_NFR_RE = re.compile(
     r"(\b(?:fast|quick|quickly|user-friendly|easy\s+to\s+use|high\s+security|highly\s+secure|"
     r"always\s+available|smooth|seamless|good\s+performance)\b|"
     r"chạy\s+nhanh|phản\s+hồi\s+nhanh|\bnhanh\b|dễ\s+dùng|thân\s+thiện|bảo\s+mật\s+cao|"
-    r"chịu\s+tải\s+tốt|luôn\s+hoạt\s+động|mượt\s+mà)",
+    r"chịu\s+tải\s+tốt|luôn\s+hoạt\s+động|mượt\s+mà|"
+    r"快速|响应快|易用|用户友好|高安全|始终可用|流畅|"
+    r"高速|使いやすい|高セキュリティ|常に稼働|スムーズ)",
     re.IGNORECASE,
 )
 
 QUANTIFIED_METRIC_RE = re.compile(
     r"(\d+(?:[.,]\d+)?\s*(?:%|ms|s|sec|seconds?|giây|min|minutes?|phút|h|hr|hrs|hours?|giờ|24h|"
     r"ccu|tps|rps|qps|mb|gb|tb|kbps|mbps|days?|ngày|years?|năm)\b|"
+    r"\d+(?:[.,]\d+)?\s*(?:毫秒|秒|分钟|小时|天|年|ミリ秒|分|時間|日)|"
     r"(?:<=|>=|<|>)\s*\d+(?:[.,]\d+)?|"
     r"\bp9[059]\b|"
     r"\b(?:AES-\d+|TLS\s*1\.\d|SHA-\d+|RSA-\d+|JWT|OAuth\s*2(?:\.0)?|mTLS|RBAC|"
@@ -111,12 +114,13 @@ def validate_brd_doc(text: str) -> list[str]:
 
     tables = parse_markdown_tables(text)
 
+    # Validate FR MoSCoW distribution across FR tables
     fr_rows_found: list[tuple[str, str | None]] = []
     for headers, rows in tables:
         priority_idx = None
         for idx, h in enumerate(headers):
             hl = h.lower()
-            if any(k in hl for k in ("moscow", "priority", "ưu tiên", "mức ưu tiên")):
+            if any(k in hl for k in ("moscow", "priority", "ưu tiên", "mức ưu tiên", "优先级", "優先度")):
                 priority_idx = idx
                 break
         for row in rows:
@@ -128,6 +132,7 @@ def validate_brd_doc(text: str) -> list[str]:
                 prio = classify_moscow_from_row(row, priority_idx)
                 fr_rows_found.append((fr_id, prio))
 
+    # Fallback to bullet FR lines if not formatted as a table
     if not fr_rows_found:
         for line in text.splitlines():
             if line.strip().startswith("|"):
@@ -159,6 +164,7 @@ def validate_brd_doc(text: str) -> list[str]:
                 f"(exceeds 70% MVP ceiling; rebalance non-critical items to Should/Could/Won't)."
             )
 
+    # Validate NFR quantification & reject vague NFR statements
     nfr_entries: list[tuple[str, str]] = []
     for _, rows in tables:
         for row in rows:

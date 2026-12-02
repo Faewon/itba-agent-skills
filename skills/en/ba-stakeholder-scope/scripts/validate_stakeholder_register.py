@@ -24,18 +24,19 @@ FORBIDDEN_OWNER_RE = re.compile(
     r"director|end-user|end-users|end\s+user|end\s+users|vendor|partner|"
     r"product\s+owner|po)\b|"
     r"khách\s+hàng|nhà\s+tài\s+trợ|ban\s+giám\s+đốc|giám\s+đốc|"
-    r"người\s+dùng\s+cuối|đối\s+tác|chủ\s+đầu\s+tư)",
+    r"người\s+dùng\s+cuối|đối\s+tác|chủ\s+đầu\s+tư|客户|发起人|赞助人|总监|最终用户|供应商|合作伙伴|顧客|スポンサー|エンドユーザー|ベンダー|取引先)",
     re.IGNORECASE,
 )
 
 DELIVERY_OWNER_RE = re.compile(
-    r"\b(pm|project\s+manager|ba|itba|business\s+analyst|tech\s+lead|"
-    r"technical\s+lead|solution\s+architect|sa|scrum\s+master|sm|qa\s+lead|delivery)\b",
+    r"(?:\b(pm|project\s+manager|ba|itba|business\s+analyst|tech\s+lead|"
+    r"technical\s+lead|solution\s+architect|sa|scrum\s+master|sm|qa\s+lead|delivery)\b|"
+    r"项目经理|业务分析师|技术负责人|架构师|プロジェクトマネージャー|ビジネスアナリスト|テックリード)",
     re.IGNORECASE,
 )
 
-IN_SCOPE_RE = re.compile(r"(in-scope|in\s+scope|trong\s+phạm\s+vi)", re.IGNORECASE)
-OUT_SCOPE_RE = re.compile(r"(out-of-scope|out\s+of\s+scope|ngoài\s+phạm\s+vi)", re.IGNORECASE)
+IN_SCOPE_RE = re.compile(r"(in-scope|in\s+scope|trong\s+phạm\s+vi|范围内|项目范围内|スコープ内|対象範囲内)", re.IGNORECASE)
+OUT_SCOPE_RE = re.compile(r"(out-of-scope|out\s+of\s+scope|ngoài\s+phạm\s+vi|范围外|项目范围外|スコープ外|対象外)", re.IGNORECASE)
 
 
 def split_md_row(line: str) -> list[str]:
@@ -76,7 +77,7 @@ def parse_markdown_tables(text: str) -> list[tuple[list[str], list[list[str]]]]:
 
 def is_stakeholder_header(headers: list[str]) -> bool:
     joined = " | ".join(h.lower() for h in headers)
-    has_role = any(k in joined for k in ("role", "vai trò", "stakeholder", "bên liên quan"))
+    has_role = any(k in joined for k in ("role", "vai trò", "stakeholder", "bên liên quan", "干系人", "角色", "ステークホルダー", "役割"))
     has_matrix_or_owner = any(
         k in joined
         for k in (
@@ -87,6 +88,13 @@ def is_stakeholder_header(headers: list[str]) -> bool:
             "mức độ quan tâm",
             "người thực thi",
             "chiến lược",
+            "影响力",
+            "关注度",
+            "策略负责人",
+            "影響度",
+            "関心度",
+            "戦略担当",
+            "対策担当",
         )
     )
     # Exclude reference column-definition meta-tables (# | Column | Authoring Rule)
@@ -97,11 +105,11 @@ def is_stakeholder_header(headers: list[str]) -> bool:
 def find_owner_col_index(headers: list[str]) -> int | None:
     for idx, h in enumerate(headers):
         hl = h.lower()
-        if "strategy owner" in hl or "người thực thi" in hl:
+        if any(k in hl for k in ("strategy owner", "người thực thi", "策略负责人", "执行负责人", "戦略担当", "対策担当")):
             return idx
     for idx, h in enumerate(headers):
         hl = h.lower()
-        if "owner" in hl or "phụ trách chiến lược" in hl:
+        if any(k in hl for k in ("owner", "phụ trách chiến lược", "负责人", "担当者", "責任者")):
             return idx
     return None
 

@@ -28,44 +28,44 @@ from pathlib import Path
 
 CR_ID_RE = re.compile(r"\bCR-\d+\b")
 BEFORE_RE = re.compile(
-    r"(?:as-specified|before|current\s+baseline|trước\s+thay\s+đổi|hiện\s+tại|đã\s+chốt)",
+    r"(?:as-specified|before|current\s+baseline|trước\s+thay\s+đổi|hiện\s+tại|đã\s+chốt|变更前|当前基线|変更前|現行仕様|現行ベースライン)",
     re.IGNORECASE,
 )
 AFTER_RE = re.compile(
-    r"(?:proposed|after|target\s+change|sau\s+thay\s+đổi|đề\s+xuất)",
+    r"(?:proposed|after|target\s+change|sau\s+thay\s+đổi|đề\s+xuất|变更后|拟定变更|変更後|変更案|提案)",
     re.IGNORECASE,
 )
 
 LAYER_CHECKS: list[tuple[str, re.Pattern[str]]] = [
     (
         "Layer 1 (Business & Compliance Rules)",
-        re.compile(r"(?:business\s*&\s*compliance|business\s+rule|\bBR-\d+\b|luật\s+nghiệp\s+vụ|tuân\s+thủ)", re.IGNORECASE),
+        re.compile(r"(?:business\s*&\s*compliance|business\s+rule|\bBR-\d+\b|luật\s+nghiệp\s+vụ|tuân\s+thủ|业务规则|合规|業務ルール|コンプライアンス)", re.IGNORECASE),
     ),
     (
         "Layer 2 (Scope & BRD/SRS)",
-        re.compile(r"(?:\bBRD\b|\bSRS\b|\bFR-\d+\b|scope|phạm\s+vi)", re.IGNORECASE),
+        re.compile(r"(?:\bBRD\b|\bSRS\b|\bFR-\d+\b|scope|phạm\s+vi|范围|範囲|要件定義)", re.IGNORECASE),
     ),
     (
         "Layer 3 (UI Screens & RBAC)",
-        re.compile(r"(?:\bUI\b|screen|\bSCR-\d+\b|\bRBAC\b|giao\s+diện|màn\s+hình|phân\s+quyền)", re.IGNORECASE),
+        re.compile(r"(?:\bUI\b|screen|\bSCR-\d+\b|\bRBAC\b|giao\s+diện|màn\s+hình|phân\s+quyền|界面|画面|权限|権限)", re.IGNORECASE),
     ),
     (
         "Layer 4 (Database ERD & Data Migration)",
-        re.compile(r"(?:database|\bERD\b|\bCSDL\b|cơ\s+sở\s+dữ\s+liệu|migration|backfill)", re.IGNORECASE),
+        re.compile(r"(?:database|\bERD\b|\bCSDL\b|cơ\s+sở\s+dữ\s+liệu|migration|backfill|数据库|迁移|データベース|移行)", re.IGNORECASE),
     ),
     (
         "Layer 5 (API & External Partners)",
-        re.compile(r"(?:\bAPI\b|partner|webhook|integration|tích\s+hợp|đối\s+tác)", re.IGNORECASE),
+        re.compile(r"(?:\bAPI\b|partner|webhook|integration|tích\s+hợp|đối\s+tác|接口|集成|合作伙伴|連携|外部連携)", re.IGNORECASE),
     ),
     (
         "Layer 6 (QA/UAT Regression, Effort & Timeline)",
-        re.compile(r"(?:\bUAT\b|regression|\bTC-\d+\b|effort|timeline|person-day|man-day|kiểm\s+thử|tiến\s+độ|nỗ\s+lực)", re.IGNORECASE),
+        re.compile(r"(?:\bUAT\b|regression|\bTC-\d+\b|effort|timeline|person-day|man-day|kiểm\s+thử|tiến\s+độ|nỗ\s+lực|验收测试|回归|工作量|进度|受入テスト|回帰|工数|スケジュール)", re.IGNORECASE),
     ),
 ]
 
-VERSION_BUMP_RE = re.compile(r"(?:v\d+\.\d+\s*->\s*v\d+\.\d+|version\s+bump|nâng\s+phiên\s+bản|cập\s+nhật\s+phiên\s+bản)", re.IGNORECASE)
+VERSION_BUMP_RE = re.compile(r"(?:v\d+\.\d+\s*(?:->|→)\s*v\d+\.\d+|version\s+bump|nâng\s+phiên\s+bản|cập\s+nhật\s+phiên\s+bản|版本升级|版本更新|バージョン更新|版数更新)", re.IGNORECASE)
 CCB_DECISION_RE = re.compile(
-    r"(?:\bapprove\b|\bdefer\b|\breject\b|phê\s+duyệt|hoãn|lùi\s+sang|từ\s+chối)",
+    r"(?:\bapprove\b|\bdefer\b|\breject\b|phê\s+duyệt|hoãn|lùi\s+sang|từ\s+chối|批准|审批通过|延期|延后|驳回|拒绝|承認|保留|却下)",
     re.IGNORECASE,
 )
 

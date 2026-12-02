@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "reconciliation_tiers": [
+    {
+      "id": "REC-01",
+      "tier": "Row Count Completeness",
+      "max_unexplained_variance": 0
+    },
+    {
+      "id": "REC-02",
+      "tier": "Financial Control Totals (SUM)",
+      "max_financial_variance": "0.00"
+    },
+    {
+      "id": "REC-03",
+      "tier": "Golden Account Smoke UAT",
+      "min_sample_size": 20,
+      "pass_rate": "100%"
+    }
+  ],
+  "cutover_guardrails": {
+    "min_dress_rehearsals": 2,
+    "max_etl_window_utilization_pct": 65,
+    "min_rollback_buffer_minutes": 45,
+    "legacy_db_mode_during_etl": "READ ONLY (never mutate source)"
+  }
+}

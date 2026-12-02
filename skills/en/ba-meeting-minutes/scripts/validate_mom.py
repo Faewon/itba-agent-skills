@@ -21,19 +21,20 @@ from pathlib import Path
 SEP_CELL_RE = re.compile(r"^:?-+:?$")
 DEC_ID_RE = re.compile(r"\bDEC-\d+\b")
 OQ_ID_RE = re.compile(r"\bOQ-\d+\b")
-TBC_RE = re.compile(r"(\[TO BE CONFIRMED\]|\[CẦN XÁC NHẬN\])", re.IGNORECASE)
+TBC_RE = re.compile(r"(\[TO BE CONFIRMED\]|\[CẦN XÁC NHẬN\]|\[待确认\]|\[要確認\])", re.IGNORECASE)
 
 DATE_RE = re.compile(
     r"(\b\d{4}-\d{2}-\d{2}\b|"
     r"\b\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?\b|"
     r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\s+\d{1,2}\b|"
-    r"\b\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b)",
+    r"\b\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b|"
+    r"\d{4}年\d{1,2}月\d{1,2}日|\d{1,2}月\d{1,2}日)",
     re.IGNORECASE,
 )
 
 VAGUE_DEADLINE_RE = re.compile(
     r"(\b(?:asap|soon|later|urgent|tbd|tba|next\s+week|whenever)\b|"
-    r"càng\s+sớm\s+càng\s+tốt|\bsớm\b|\bgấp\b|tuần\s+sau|khi\s+nào\s+xong)",
+    r"càng\s+sớm\s+càng\s+tốt|\bsớm\b|\bgấp\b|tuần\s+sau|khi\s+nào\s+xong|尽快|下周|待定|なるべく早く|来週|未定)",
     re.IGNORECASE,
 )
 
@@ -41,14 +42,14 @@ UNNAMED_TEAM_ONLY_RE = re.compile(
     r"^(?:the\s+)?(?:(?:it|ops|dev|qa|ba|tech|legal|security|business)\s+team|"
     r"team\s+(?:it|ops|dev|qa|ba|tech|vận\s+hành|kỹ\s+thuật)|"
     r"bộ\s+phận\s+(?:it|vận\s+hành|pháp\s+chế|kỹ\s+thuật)|"
-    r"phòng\s+(?:it|vận\s+hành|kỹ\s+thuật))(?:\s+to\s+\w+)?$",
+    r"phòng\s+(?:it|vận\s+hành|kỹ\s+thuật)|(?:研发|技术|运维|业务|法务|测试)团队|(?:開発|運用|業務|法務|QA)チーム)(?:\s+to\s+\w+)?$",
     re.IGNORECASE,
 )
 
-DEC_SECTION_RE = re.compile(r"(confirmed\s+decisions|\bdecisions\b|quyết\s+định\s+đã\s+chốt)", re.IGNORECASE)
-OQ_SECTION_RE = re.compile(r"(open\s+questions|câu\s+hỏi\s+mở|điểm\s+cần\s+xác\s+nhận)", re.IGNORECASE)
+DEC_SECTION_RE = re.compile(r"(confirmed\s+decisions|\bdecisions\b|quyết\s+định\s+đã\s+chốt|已确认决策|决策事项|決定事項|合意事項)", re.IGNORECASE)
+OQ_SECTION_RE = re.compile(r"(open\s+questions|câu\s+hỏi\s+mở|điểm\s+cần\s+xác\s+nhận|待确认问题|未决问题|オープン課題|未決事項|確認事項)", re.IGNORECASE)
 EMAIL_SECTION_RE = re.compile(
-    r"(confirmation\s+email|email\s+xác\s+nhận|\bsubject\s*:|\btiêu\s+đề\s*:)",
+    r"(confirmation\s+email|email\s+xác\s+nhận|\bsubject\s*:|\btiêu\s+đề\s*:|确认邮件|邮件草稿|主题\s*[:：]|確認メール|件名\s*[:：])",
     re.IGNORECASE,
 )
 
@@ -98,11 +99,11 @@ def find_action_items_table(
         has_task = False
         for idx, h in enumerate(headers):
             hl = h.lower()
-            if any(k in hl for k in ("action item", "nội dung công việc", "đầu việc", "công việc", "task")):
+            if any(k in hl for k in ("action item", "nội dung công việc", "đầu việc", "công việc", "task", "行动项", "待办", "任务", "アクション", "タスク")):
                 has_task = True
-            if owner_idx is None and any(k in hl for k in ("owner", "người phụ trách", "phụ trách", "pic")):
+            if owner_idx is None and any(k in hl for k in ("owner", "người phụ trách", "phụ trách", "pic", "负责人", "担当者")):
                 owner_idx = idx
-            if due_idx is None and any(k in hl for k in ("due date", "deadline", "thời hạn", "hạn hoàn thành", "hạn")):
+            if due_idx is None and any(k in hl for k in ("due date", "deadline", "thời hạn", "hạn hoàn thành", "hạn", "截止日期", "期限", "期日")):
                 due_idx = idx
         if has_task and owner_idx is not None and due_idx is not None:
             return headers, rows, owner_idx, due_idx

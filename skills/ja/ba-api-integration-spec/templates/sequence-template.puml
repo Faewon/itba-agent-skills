@@ -1,0 +1,49 @@
+@startuml
+title API 連携シーケンス図テンプレート（冪等性・ルール検証・タイムアウト待避）
+autonumber
+
+actor "顧客" as User
+boundary "顧客アプリ" as App
+control "API ゲートウェイ" as GW
+control "コアサービス" as Svc
+participant "外部パートナー API" as Partner
+database "プライマリ DB" as DB
+
+User -> App : 申込・取引を実行
+activate App
+App -> GW : POST /api/v1/transactions (Idempotency-Key, JWT)
+activate GW
+GW -> Svc : 認証済みリクエストを転送
+activate Svc
+
+Svc -> DB : Idempotency-Key キャッシュ照会 (24h TTL)
+DB --> Svc : 照会結果
+
+opt 同一 Idempotency-Key のキャッシュが存在
+  Svc --> GW : 200 OK (初回キャッシュ応答を返却)
+  GW --> App : 元の処理ステータスを表示
+end
+
+alt 業務ルール検証エラー (BR-xx)
+  Svc --> GW : 422 Unprocessable Entity (error_code)
+  GW --> App : 行内エラーメッセージを表示
+else 検証合格
+  Svc -> Partner : POST /partner/v1/execute (timeout=8s)
+  activate Partner
+  alt パートナーが 200 OK を返却
+    Partner --> Svc : 200 OK (partner_ref)
+    deactivate Partner
+    Svc -> DB : COMPLETED コミット＋監査ログ記録
+    Svc --> GW : 201 Created (status=COMPLETED)
+    GW --> App : 完了レシートを表示
+  else パートナータイムアウトまたは 5xx 障害
+    Svc -> DB : PENDING_RECONCILIATION 保存＋監査ログ記録
+    Svc --> GW : 202 Accepted (status=PENDING_RECONCILIATION)
+    GW --> App : 処理中案内を表示
+  end
+end
+
+deactivate Svc
+deactivate GW
+deactivate App
+@enduml

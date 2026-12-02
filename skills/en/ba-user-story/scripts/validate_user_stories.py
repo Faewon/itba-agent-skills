@@ -27,20 +27,28 @@ EN_STORY_RE = re.compile(
 VI_STORY_RE = re.compile(
     r"\blà\b.+?\btôi\s+muốn\b.+?\bđể\b", re.IGNORECASE | re.DOTALL
 )
+ZH_STORY_RE = re.compile(
+    r"作为.+?(?:我希望|我想要|我要).+?(?:以便|从而|以实现)", re.DOTALL
+)
+JA_STORY_RE = re.compile(
+    r"(?:として.+?(?:したい|できるようにしたい|を望む).+?(?:ため|ために|ことで)|(?:ため|ために).+?として.+?(?:したい|できるようにしたい|を望む))", re.DOTALL
+)
 
 INLINE_EN_GWT_RE = re.compile(r"\bgiven\b.+?\bwhen\b.+?\bthen\b", re.IGNORECASE)
 INLINE_VI_GWT_RE = re.compile(r"\bgiả\s+sử\b.+?\bkhi\b.+?\bthì\b", re.IGNORECASE)
+INLINE_ZH_GWT_RE = re.compile(r"(?:假设|假如|给定).+?当.+?(?:那么|则)")
+INLINE_JA_GWT_RE = re.compile(r"(?:前提|もし).+?(?:とき|操作|場合).+?(?:結果|ならば|こと)")
 
 GIVEN_LINE_RE = re.compile(
-    r"^\s*(?:>\s*)*(?:[-*+]|\d+[.)])?\s*(?:\*\*|__|\*|_)?(?:given|giả\s+sử)(?:\*\*|__|\*|_)?(?:\s|:)",
+    r"^\s*(?:>\s*)*(?:[-*+]|\d+[.)])?\s*(?:\*\*|__|\*|_)?(?:given|giả\s+sử|假设|假如|给定|前提|前提条件)(?:\*\*|__|\*|_)?(?:\s|[:：])",
     re.IGNORECASE,
 )
 WHEN_LINE_RE = re.compile(
-    r"^\s*(?:>\s*)*(?:[-*+]|\d+[.)])?\s*(?:\*\*|__|\*|_)?(?:when|khi)(?:\*\*|__|\*|_)?(?:\s|:)",
+    r"^\s*(?:>\s*)*(?:[-*+]|\d+[.)])?\s*(?:\*\*|__|\*|_)?(?:when|khi|当|操作|実行|もし)(?:\*\*|__|\*|_)?(?:\s|[:：])",
     re.IGNORECASE,
 )
 THEN_LINE_RE = re.compile(
-    r"^\s*(?:>\s*)*(?:[-*+]|\d+[.)])?\s*(?:\*\*|__|\*|_)?(?:then|thì)(?:\*\*|__|\*|_)?(?:\s|:)",
+    r"^\s*(?:>\s*)*(?:[-*+]|\d+[.)])?\s*(?:\*\*|__|\*|_)?(?:then|thì|那么|则|結果|期待結果|ならば)(?:\*\*|__|\*|_)?(?:\s|[:：])",
     re.IGNORECASE,
 )
 
@@ -85,7 +93,7 @@ def count_gwt_blocks(section_text: str) -> int:
     w_count = 0
     t_count = 0
     for raw in section_text.splitlines():
-        if INLINE_EN_GWT_RE.search(raw) or INLINE_VI_GWT_RE.search(raw):
+        if INLINE_EN_GWT_RE.search(raw) or INLINE_VI_GWT_RE.search(raw) or INLINE_ZH_GWT_RE.search(raw) or INLINE_JA_GWT_RE.search(raw):
             g_count += 1
             w_count += 1
             t_count += 1
@@ -110,7 +118,7 @@ def audit_user_stories_text(md_text: str, min_ac: int = 2) -> list[str]:
         normalized = re.sub(r"[*_`>]", " ", section_text)
         normalized = re.sub(r"\s+", " ", normalized)
 
-        has_story_stmt = bool(EN_STORY_RE.search(normalized) or VI_STORY_RE.search(normalized))
+        has_story_stmt = bool(EN_STORY_RE.search(normalized) or VI_STORY_RE.search(normalized) or ZH_STORY_RE.search(normalized) or JA_STORY_RE.search(normalized))
         if not has_story_stmt:
             errors.append(
                 f"[{us_id}] Missing canonical User Story statement "

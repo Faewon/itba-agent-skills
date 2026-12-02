@@ -71,7 +71,20 @@ def recommend_skill_pipeline(domain_id: str, category: str) -> list[str]:
     ]
 
 
-def build_blueprint(query: str, project_name: str | None = None) -> tuple[str, str]:
+def load_perspective(slug: str | None) -> dict[str, str] | None:
+    if not slug:
+        return None
+    for _, row in load_rows("perspectives"):
+        if row.get("slug", "").strip().lower() == slug.strip().lower():
+            return row
+    return None
+
+
+def build_blueprint(
+    query: str,
+    project_name: str | None = None,
+    perspective: str | None = None,
+) -> tuple[str, str]:
     domain_hits = bm25_search(query, domain="domains", top_k=1)
     if domain_hits:
         dom = domain_hits[0]["data"]
@@ -79,10 +92,13 @@ def build_blueprint(query: str, project_name: str | None = None) -> tuple[str, s
         # Fallback to first general enterprise SaaS row if query is ultra-generic
         dom = load_rows("domains")[0][1]
 
+    persp = load_perspective(perspective)
     nfr_query = f"{query} {dom['keywords']} {dom['mandatory_controls']}"
     nfr_hits = bm25_search(nfr_query, domain="nfr", top_k=4)
     ap_hits = bm25_search(f"{query} {dom['domain_anti_patterns']} brd stakeholder state", domain="anti-patterns", top_k=4)
     rev_hits = bm25_search(f"{query} critical security traceability state", domain="review", top_k=5)
+    tech_query = f"{query} {persp['key_techniques'] if persp else dom['mandatory_controls']}"
+    tech_hits = bm25_search(tech_query, domain="techniques", top_k=4)
 
     title = (project_name or dom["domain"]).upper()
     W = 88
@@ -97,9 +113,10 @@ def build_blueprint(query: str, project_name: str | None = None) -> tuple[str, s
         border,
         pad(f"ITBA MASTER BLUEPRINT: {title}"),
         pad(f"DOMAIN: {dom['domain']} ({dom['category']})  |  ID: {dom['id']}"),
-        border,
-        pad(""),
     ]
+    if persp:
+        ascii_lines.append(pad(f"BABOK v3 PERSPECTIVE: {persp['perspective']} ({persp['id']})"))
+    ascii_lines.extend([border, pad("")])
 
     for block_label, block_val in [
         ("CHANNEL SPLIT", dom["channel_split"]),
@@ -131,13 +148,22 @@ def build_blueprint(query: str, project_name: str | None = None) -> tuple[str, s
             ascii_lines.append(pad(f"{prefix}{ln}"))
     ascii_lines.append(pad(""))
 
-    pipeline = recommend_skill_pipeline(dom["id"], dom["category"])
+    if persp and persp.get("recommended_pipeline"):
+        pipeline = [s.strip() for s in persp["recommended_pipeline"].split("->") if s.strip()]
+    else:
+        pipeline = recommend_skill_pipeline(dom["id"], dom["category"])
     pipeline_str = " -> ".join(pipeline)
 
     ascii_lines.append(pad("  RECOMMENDED SKILL PIPELINE:"))
     for ln in textwrap.wrap(pipeline_str, width=W - 11):
         ascii_lines.append(pad(f"     {ln}"))
     ascii_lines.append(pad(""))
+
+    if tech_hits:
+        tech_summary = "; ".join(f"{h['data']['id']} {h['data']['technique']}" for h in tech_hits)
+        for ln in wrap_box_lines("TOP BABOK v3 TECHNIQUES", tech_summary, width=W - 2):
+            ascii_lines.append(pad(ln))
+        ascii_lines.append(pad(""))
 
     ascii_lines.append(pad("  PRE-DELIVERY QUALITY GATES:"))
     for hit in rev_hits[:5]:
@@ -155,6 +181,13 @@ def build_blueprint(query: str, project_name: str | None = None) -> tuple[str, s
         "",
         f"- **Matched Domain:** `{dom['id']}` — {dom['domain']} ({dom['category']})",
         f"- **Query:** `{query}`",
+    ]
+    if persp:
+        md_lines.append(f"- **BABOK v3 Perspective:** `{persp['id']}` — {persp['perspective']} (`{persp['methodologies']}`)")
+    md_lines.extend([
+        "",
+        "## 0. BACCM Framing (BABOK v3 Core Concept Model)",
+        "- **Change / Need / Solution / Stakeholder / Value / Context:** Ground every downstream requirement in measurable value delivery across both Customer App and Ops Portal.",
         "",
         "## 1. Channel Split & Scope Boundary",
         dom["channel_split"],
@@ -169,7 +202,7 @@ def build_blueprint(query: str, project_name: str | None = None) -> tuple[str, s
         dom["mandatory_controls"],
         "",
         "## 5. Quantified NFR Benchmarks",
-    ]
+    ])
     for hit in nfr_hits:
         r = hit["data"]
         md_lines.append(f"- **`{r['id']}` ({r['category']}):** {r['quantified_target']} *(Verify: {r['verification_method']})*")
@@ -182,8 +215,14 @@ def build_blueprint(query: str, project_name: str | None = None) -> tuple[str, s
     md_lines.append("")
     md_lines.append("## 7. Recommended ITBA Skill Pipeline")
     md_lines.append("`" + "` -> `".join(pipeline) + "`")
+    if tech_hits:
+        md_lines.append("")
+        md_lines.append("## 8. Recommended BABOK v3 Techniques")
+        for hit in tech_hits:
+            r = hit["data"]
+            md_lines.append(f"- **`{r['id']}` {r['technique']}:** {r['purpose']} *(Skill: `{r['mapped_skill']}`)*")
     md_lines.append("")
-    md_lines.append("## 8. Pre-Delivery Review Checklist")
+    md_lines.append("## 9. Pre-Delivery Review Checklist")
     for hit in rev_hits[:5]:
         r = hit["data"]
         md_lines.append(f"- [ ] **[{r['severity']}] `{r['id']}`:** {r['check_rule']}")
@@ -193,8 +232,14 @@ def build_blueprint(query: str, project_name: str | None = None) -> tuple[str, s
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate an ITBA Master Blueprint from query.")
-    parser.add_argument("query", help="Project description or keywords (EN or VI)")
+    parser.add_argument("query", help="Project description or keywords (EN, VI, ZH, or JA)")
     parser.add_argument("--project", default=None, help="Optional project name for the header")
+    parser.add_argument(
+        "--perspective",
+        default=None,
+        choices=["agile", "bi", "it", "business-architecture", "bpm"],
+        help="Optional BABOK v3 Perspective lens (agile, bi, it, business-architecture, bpm)",
+    )
     parser.add_argument(
         "--persist",
         default=None,
@@ -202,7 +247,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    ascii_box, md_doc = build_blueprint(args.query, project_name=args.project)
+    ascii_box, md_doc = build_blueprint(args.query, project_name=args.project, perspective=args.perspective)
     print(ascii_box)
 
     if args.persist:

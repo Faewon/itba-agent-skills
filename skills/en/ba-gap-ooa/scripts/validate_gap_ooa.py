@@ -25,17 +25,17 @@ SEP_CELL_RE = re.compile(r"^:?-+:?$")
 GAP_ID_RE = re.compile(r"\bGAP-\d+\b")
 
 DIMENSIONS: list[tuple[str, re.Pattern[str]]] = [
-    ("Process / Quy trình", re.compile(r"(\bprocess\b|quy\s+trình)", re.IGNORECASE)),
-    ("System / Hệ thống", re.compile(r"(\bsystem\b|\bfeatures?\b|hệ\s+thống|chức\s+năng)", re.IGNORECASE)),
-    ("Data / Dữ liệu", re.compile(r"(\bdata\b|dữ\s+liệu)", re.IGNORECASE)),
-    ("Integration / Tích hợp", re.compile(r"(\bintegrations?\b|tích\s+hợp)", re.IGNORECASE)),
+    ("Process / Quy trình", re.compile(r"(\bprocess\b|quy\s+trình|流程|プロセス)", re.IGNORECASE)),
+    ("System / Hệ thống", re.compile(r"(\bsystem\b|\bfeatures?\b|hệ\s+thống|chức\s+năng|系统|功能|システム|機能)", re.IGNORECASE)),
+    ("Data / Dữ liệu", re.compile(r"(\bdata\b|dữ\s+liệu|数据|データ)", re.IGNORECASE)),
+    ("Integration / Tích hợp", re.compile(r"(\bintegrations?\b|tích\s+hợp|集成|接口|連携)", re.IGNORECASE)),
     (
         "People & Operations / Vận hành & Đào tạo",
-        re.compile(r"(\bpeople\b|\boperations?\b|\bops\b|\btraining\b|con\s+người|vận\s+hành|đào\s+tạo)", re.IGNORECASE),
+        re.compile(r"(\bpeople\b|\boperations?\b|\bops\b|\btraining\b|con\s+người|vận\s+hành|đào\s+tạo|人员|运营|运维|培训|人員|運用|教育|トレーニング)", re.IGNORECASE),
     ),
 ]
 
-ACTOR_RE = re.compile(r"(\bactors?\b|tác\s+nhân)", re.IGNORECASE)
+ACTOR_RE = re.compile(r"(\bactors?\b|tác\s+nhân|参与者|角色|アクター)", re.IGNORECASE)
 
 
 def split_md_row(line: str) -> list[str]:
@@ -77,13 +77,13 @@ def parse_markdown_tables(text: str) -> list[tuple[list[str], list[list[str]]]]:
 def find_gap_table(tables: list[tuple[list[str], list[list[str]]]]) -> tuple[list[str], list[list[str]], int | None] | None:
     for headers, rows in tables:
         joined = " | ".join(h.lower() for h in headers)
-        has_gap = any(k in joined for k in ("gap", "khoảng cách", "as-is", "hiện trạng"))
-        has_dim = any(k in joined for k in ("dimension", "khía cạnh", "trục", "category", "nhóm"))
-        if has_gap and (has_dim or "to-be" in joined or "mục tiêu" in joined):
+        has_gap = any(k in joined for k in ("gap", "khoảng cách", "as-is", "hiện trạng", "差距", "现状", "ギャップ", "現行"))
+        has_dim = any(k in joined for k in ("dimension", "khía cạnh", "trục", "category", "nhóm", "维度", "类别", "観点", "領域"))
+        if has_gap and (has_dim or "to-be" in joined or "mục tiêu" in joined or "目标" in joined or "将来" in joined):
             dim_idx = None
             for idx, h in enumerate(headers):
                 hl = h.lower()
-                if any(k in hl for k in ("dimension", "khía cạnh", "trục", "category", "nhóm")):
+                if any(k in hl for k in ("dimension", "khía cạnh", "trục", "category", "nhóm", "维度", "类别", "観点", "領域")):
                     dim_idx = idx
                     break
             return headers, rows, dim_idx
@@ -100,14 +100,14 @@ def find_ooa_table(
         meth_idx = None
         for idx, h in enumerate(headers):
             hl = h.lower()
-            if obj_idx is None and any(k in hl for k in ("object", "đối tượng", "entity", "thực thể")):
+            if obj_idx is None and any(k in hl for k in ("object", "đối tượng", "entity", "thực thể", "对象", "实体", "オブジェクト", "エンティティ")):
                 # Avoid matching 'Object & Method' mapping table where first col is Candidate ID
-                if "method" not in hl and "phương thức" not in hl:
+                if "method" not in hl and "phương thức" not in hl and "方法" not in hl and "メソッド" not in hl:
                     obj_idx = idx
-            if attr_idx is None and any(k in hl for k in ("attribute", "thuộc tính")):
+            if attr_idx is None and any(k in hl for k in ("attribute", "thuộc tính", "属性")):
                 attr_idx = idx
             if meth_idx is None and any(
-                k in hl for k in ("method", "behavior", "behaviour", "hành vi", "phương thức")
+                k in hl for k in ("method", "behavior", "behaviour", "hành vi", "phương thức", "方法", "行为", "メソッド", "振る舞い")
             ):
                 meth_idx = idx
         if obj_idx is not None and attr_idx is not None and meth_idx is not None:

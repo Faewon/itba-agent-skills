@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "type_matrix": {
+    "surrogate_pk": {
+      "logical": "UUID",
+      "postgres": "UUID",
+      "mysql": "BINARY(16) / CHAR(36)",
+      "oracle": "RAW(16)"
+    },
+    "money_amount": {
+      "logical": "DECIMAL(19,4)",
+      "postgres": "NUMERIC(19,4)",
+      "mysql": "DECIMAL(19,4)",
+      "oracle": "NUMBER(19,4)",
+      "forbidden": [
+        "FLOAT",
+        "DOUBLE",
+        "REAL"
+      ]
+    },
+    "timestamp_utc": {
+      "logical": "TIMESTAMPTZ",
+      "postgres": "TIMESTAMPTZ",
+      "mysql": "DATETIME(6)",
+      "oracle": "TIMESTAMP WITH TIME ZONE"
+    },
+    "pii_encrypted": {
+      "logical": "VARCHAR(256)",
+      "cipher": "AES-256-GCM",
+      "blind_index": "CHAR(64) HMAC-SHA256"
+    }
+  },
+  "mutability_policies": {
+    "master_entity": [
+      "created_at",
+      "updated_at",
+      "deleted_at",
+      "version"
+    ],
+    "immutable_ledger": [
+      "occurred_at (NO UPDATE, NO DELETE; reversal entries only)"
+    ]
+  }
+}

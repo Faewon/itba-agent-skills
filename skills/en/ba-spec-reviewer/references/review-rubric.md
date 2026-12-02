@@ -49,3 +49,26 @@ python3 ./scripts/audit_spec_traceability.py brd.md use-cases.md uat-test-suite.
 # Early discovery / draft audit allowing open TBC markers
 python3 ./scripts/audit_spec_traceability.py path/to/draft-specs/ --allow-tbc
 ```
+
+---
+
+## BABOK 7.2 Verification vs. 7.3 Validation, Traceability Types & Review Methods
+
+### 1. Verification (`7.2` — "Built the Spec Right"): All 9 Quality Characteristics
+Audit every requirement against all 9 BABOK v3 quality criteria:
+1. **Atomic** (self-contained, single capability)
+2. **Complete** (sufficient for next stage)
+3. **Consistent** (zero contradictions across specs/models)
+4. **Concise** (no extraneous fluff)
+5. **Feasible** (achievable within budget/schedule/tech constraints)
+6. **Unambiguous** (single objective interpretation)
+7. **Testable** (verifiable pass/fail acceptance criteria)
+8. **Prioritized** (ranked via MoSCoW / 8 BABOK bases)
+9. **Understandable** (consistent domain Glossary terminology)
+
+### 2. Validation (`7.3` — "Built the Right Spec")
+- Confirm every requirement traces upward to validated Business Objectives (`OBJ-xx`) and delivers measurable business value within Solution Scope (flag gold-plating).
+
+### 3. Four Official BABOK Traceability Relationships (`5.1`) & Five Review Types (`10.37`)
+- **Relationships:** `Derive` (from higher need), `Depends` (necessity/effort), `Satisfy` (design fulfills req), `Validate` (test proves req).
+- **Review Types (`10.37`):** Formal Inspection, Walkthrough, Single-Issue Review, Desk Check, Pass-Around.

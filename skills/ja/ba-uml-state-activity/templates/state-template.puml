@@ -1,0 +1,34 @@
+@startuml
+title eKYC 申込案件 状態遷移図（ライフサイクル）
+
+[*] --> Draft : 申込開始
+
+state "下書き (Draft)" as Draft
+state "検証待ち (PendingVerification)" as PendingVerification
+state "手動審査中 (UnderReview)" as UnderReview
+state "再提出待ち (ResubmissionRequired)" as ResubmissionRequired
+state "承認済 (Approved)" as Approved
+state "却下 (Rejected)" as Rejected
+state "失効 (Expired)" as Expired
+state "取消 (Cancelled)" as Cancelled
+
+Draft --> PendingVerification : 書類・生体データを送信
+Draft --> Cancelled : 顧客が申込取消
+Draft --> Expired : 24時間未送信で自動失効
+
+PendingVerification --> Approved : 自動検証合格 [生体>=0.85 & 満18歳以上]
+PendingVerification --> UnderReview : 灰ゾーン判定 [0.70<=生体<0.85]
+PendingVerification --> Rejected : 自動拒否 [18歳未満またはブラックリスト]
+
+UnderReview --> Approved : 承認者が最終承認 [Checker != Maker]
+UnderReview --> ResubmissionRequired : 書類再提出を依頼
+UnderReview --> Rejected : 標準却下コードで却下
+
+ResubmissionRequired --> PendingVerification : 顧客が鮮明画像を再提出
+ResubmissionRequired --> Expired : 7日間未提出で失効 [CRON-01]
+
+Approved --> [*]
+Rejected --> [*]
+Expired --> [*]
+Cancelled --> [*]
+@enduml

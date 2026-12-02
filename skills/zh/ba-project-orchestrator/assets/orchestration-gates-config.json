@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "tracks": {
+    "track_a_greenfield": [
+      "ba-stakeholder-scope", "ba-elicitation-plan", "ba-meeting-minutes",
+      "ba-gap-ooa", "ba-bpmn-architect", "ba-brd-writer",
+      "ba-srs-writer", "ba-usecase-spec", "ba-uml-state-activity", "ba-user-story",
+      "ba-screen-ui-spec", "ba-wireframe-prototype", "ba-rbac-audit-spec", "ba-erd-data-model", "ba-api-integration-spec",
+      "ba-sql-analytics-report", "ba-spec-reviewer", "ba-uat-test-suite"
+    ],
+    "track_b_migration": [
+      "ba-stakeholder-scope", "ba-gap-ooa", "ba-erd-data-model",
+      "ba-data-migration-cutover", "ba-sql-analytics-report", "ba-uat-test-suite", "ba-spec-reviewer"
+    ],
+    "track_c_change_request": [
+      "ba-change-request-impact", "ba-spec-reviewer", "ba-uat-test-suite"
+    ]
+  },
+  "allowed_artifact_statuses": ["DONE", "IN_PROGRESS", "BLOCKED", "PENDING", "N/A"],
+  "allowed_overall_statuses": ["IN_PROGRESS", "READY_FOR_DEV", "SIGN_OFF", "BLOCKED"],
+  "gates_required_for_dev": ["Gate 1", "Gate 2", "Gate 3", "Gate 4"]
+}

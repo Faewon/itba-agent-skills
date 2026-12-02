@@ -18,3 +18,18 @@
 - **Gate 4 Exit:** `SCR-xx` covers 5 UI states (+ optional interactive HTML wireframe); RBAC has 0 Maker–Checker SoD conflicts; ERD passes `validate_erd_puml.py`; API Sequence passes `validate_sequence_puml.py`.
 - **Gate 5 Exit:** SQL queries pass linter; Migration plan mandates `0.00` financial variance & timed Rollback.
 - **Gate 6 Exit:** `ba-spec-reviewer` issues `PASS` (`0 Critical`); UAT covers 100% `FR-xx -> TC-xx`; `0` unresolved `[TO BE CONFIRMED]` markers.
+
+---
+
+## 3. BABOK v3 Perspectives & Extended Tracks (Gate 0 & Gate 7)
+
+| BABOK v3 Perspective | Recommended Skill Pipeline Focus |
+| :--- | :--- |
+| **11.1 Agile** | `ba-strategy-analysis` -> `ba-stakeholder-scope` -> `ba-user-story` -> `ba-screen-ui-spec` -> `ba-wireframe-prototype` -> `ba-api-integration-spec` -> `ba-uat-test-suite` -> `ba-solution-evaluation` |
+| **11.2 Business Intelligence (BI)** | `ba-planning-governance` -> `ba-stakeholder-scope` -> `ba-strategy-analysis` -> `ba-erd-data-model` -> `ba-sql-analytics-report` -> `ba-data-migration-cutover` -> `ba-solution-evaluation` |
+| **11.3 Information Technology (IT)** | `ba-planning-governance` -> `ba-strategy-analysis` -> `ba-stakeholder-scope` -> `ba-brd-writer` -> `ba-srs-writer` -> `ba-usecase-spec` -> `ba-screen-ui-spec` -> `ba-rbac-audit-spec` -> `ba-erd-data-model` -> `ba-api-integration-spec` -> `ba-spec-reviewer` -> `ba-uat-test-suite` -> `ba-solution-evaluation` |
+| **11.4 Business Architecture** | `ba-strategy-analysis` -> `ba-planning-governance` -> `ba-risk-analysis` -> `ba-business-case-value` -> `ba-decision-rules-model` -> `ba-gap-ooa` -> `ba-solution-evaluation` |
+| **11.5 BPM** | `ba-strategy-analysis` -> `ba-stakeholder-scope` -> `ba-gap-ooa` -> `ba-bpmn-architect` -> `ba-decision-rules-model` -> `ba-brd-writer` -> `ba-rbac-audit-spec` -> `ba-solution-evaluation` |
+
+- **Gate 0 (Planning & Strategy — Optional Track D):** `ba-planning-governance` -> `ba-strategy-analysis` -> `ba-risk-analysis` -> `ba-business-case-value` (BACCM, SWOT, ROI/NPV/TCO, `TRN-xx` Transition Requirements).
+- **Gate 7 (Post-Launch Solution Evaluation — Optional Track E):** `ba-solution-evaluation` (Balanced Scorecard 4 dimensions, `SLIM-xx` vs. `ELIM-xx`, Sunk Cost & Value-Increase Recommendations).

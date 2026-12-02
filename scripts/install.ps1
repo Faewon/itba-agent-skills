@@ -13,7 +13,7 @@
 
 [CmdletBinding()]
 param(
-    [ValidateSet("en", "vi")]
+    [ValidateSet("en", "vi", "zh", "ja")]
     [string]$Lang = "en",
 
     [ValidateSet("antigravity", "claude", "cursor", "copilot", "codex", "windsurf", "all")]

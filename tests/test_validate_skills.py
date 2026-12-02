@@ -9,7 +9,7 @@ LINK_RE = re.compile(r"\]\(([^)]+)\)")
 
 
 class TestRepositoryIntegrity(unittest.TestCase):
-    def test_validate_skills_script_passes_all_42_five_component_packages(self) -> None:
+    def test_validate_skills_script_passes_all_90_five_component_packages(self) -> None:
         result = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "validate_skills.py")],
             capture_output=True,
@@ -21,18 +21,23 @@ class TestRepositoryIntegrity(unittest.TestCase):
             0,
             msg=f"validate_skills.py failed:\nSTDOUT:\n{result.stdout}\nSTDERR:\n{result.stderr}",
         )
-        self.assertIn("EN <-> VI 5-component parity (21 skills matched)", result.stdout)
-        self.assertIn("Checked 42 skills across en, vi | Errors: 0", result.stdout)
+        self.assertIn("EN/VI/ZH/JA 5-component parity (21 shared skills x 4 languages + 6 EN-first = 90 packages)", result.stdout)
+        self.assertIn("Checked 90 skills across en, vi, zh, ja | Errors: 0", result.stdout)
 
     def test_markdown_local_links_resolve(self) -> None:
         md_files = [
             ROOT / "README.md",
             ROOT / "README.vi.md",
+            ROOT / "README.zh.md",
+            ROOT / "README.ja.md",
             ROOT / "CHANGELOG.md",
             ROOT / "CONTRIBUTING.md",
             ROOT / "docs" / "README.md",
             ROOT / "docs" / "en" / "METHODOLOGY.md",
+            ROOT / "docs" / "en" / "BABOK-V3-COVERAGE-MATRIX.md",
             ROOT / "docs" / "vi" / "METHODOLOGY.md",
+            ROOT / "docs" / "zh" / "METHODOLOGY.md",
+            ROOT / "docs" / "ja" / "METHODOLOGY.md",
         ]
         for md_path in md_files:
             text = md_path.read_text(encoding="utf-8")

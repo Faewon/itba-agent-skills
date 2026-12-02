@@ -23,15 +23,15 @@ import sys
 from pathlib import Path
 
 OBJ_HEADING_RE = re.compile(
-    r"^#{1,3}\s+.*(?:objective|mục tiêu khảo sát|mục tiêu elicitation|mục tiêu\s*&)",
+    r"^#{1,3}\s+.*(?:objective|mục tiêu khảo sát|mục tiêu elicitation|mục tiêu\s*&|调研目标|需求获取目标|ヒアリング目的|要件聴取目標)",
     re.IGNORECASE | re.MULTILINE,
 )
 SCHEDULE_HEADING_RE = re.compile(
-    r"^#{1,3}\s+.*(?:schedule|session|stakeholder|lịch phiên|kế hoạch phỏng vấn|lịch khảo sát|phiên khảo sát)",
+    r"^#{1,3}\s+.*(?:schedule|session|stakeholder|lịch phiên|kế hoạch phỏng vấn|lịch khảo sát|phiên khảo sát|访谈计划|调研日程|会议日程|ヒアリングスケジュール|セッション計画)",
     re.IGNORECASE | re.MULTILINE,
 )
 DOC_GAP_HEADING_RE = re.compile(
-    r"^#{1,3}\s+.*(?:document analysis|pre-interview|pre-read|gap log|phân tích tài liệu|khoảng trống|tài liệu trước)",
+    r"^#{1,3}\s+.*(?:document analysis|pre-interview|pre-read|gap log|phân tích tài liệu|khoảng trống|tài liệu trước|文档分析|资料缺口|事前資料分析|ギャップ記録|資料分析)",
     re.IGNORECASE | re.MULTILINE,
 )
 TABLE_ROW_RE = re.compile(r"^\s*\|.+\|\s*$", re.MULTILINE)
@@ -70,7 +70,9 @@ CLOSED_VI_RE = re.compile(
 OPEN_PROBE_RE = re.compile(
     r"\b(?:how|why|what|which|when|where|who|walk\s+me\s+through|describe|explain|under\s+what)\b|"
     r"(?:như thế nào|ra sao|tại sao|vì sao|trường hợp nào|điều kiện nào|quy trình nào|"
-    r"ai là người|khi nào|ở đâu|hãy mô tả|cụ thể)",
+    r"ai là người|khi nào|ở đâu|hãy mô tả|cụ thể|"
+    r"如何|怎么|为什么|哪些|什么情况|什么条件|谁负责|何时|请描述|具体|"
+    r"どのように|なぜ|どのような|いつ|誰が|具体的に|説明してください)",
     re.IGNORECASE,
 )
 
@@ -80,6 +82,7 @@ def extract_questions(text: str) -> list[dict[str, str]]:
 
     for match in Q_TABLE_ROW_RE.finditer(text):
         qid, role, third_col, fourth_col, fifth_col = (s.strip() for s in match.groups())
+        # Detect whether column 3 is Linked Gap (short ID) and column 4 is Primary Question
         if len(third_col) <= 28 and len(fourth_col) > len(third_col):
             q_text = f"{fourth_col} {fifth_col}".strip()
         else:
@@ -106,6 +109,7 @@ def is_closed_without_probe(question_text: str) -> bool:
     closed_start = bool(CLOSED_EN_START_RE.search(cleaned) or CLOSED_VI_RE.search(cleaned))
     if not closed_start:
         return False
+    # Allow if an explicit open probing clause accompanies the prompt
     if OPEN_PROBE_RE.search(cleaned):
         return False
     return True

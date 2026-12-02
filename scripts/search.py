@@ -31,21 +31,34 @@ DOMAIN_FILES: dict[str, Path] = {
     "anti-patterns": DATA_DIR / "ba-anti-patterns.csv",
     "glossary": DATA_DIR / "glossary-itba.csv",
     "review": DATA_DIR / "review-checklist.csv",
+    "tasks": DATA_DIR / "babok-tasks.csv",
+    "techniques": DATA_DIR / "babok-techniques.csv",
+    "competencies": DATA_DIR / "babok-competencies.csv",
+    "perspectives": DATA_DIR / "babok-perspectives.csv",
 }
 
-TOKEN_RE = re.compile(r"[a-z0-9]+")
+LATIN_TOKEN_RE = re.compile(r"[a-z0-9]+")
+CJK_RUN_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]+")
 
 
 def normalize_text(text: str) -> str:
-    """Lowercase and strip Vietnamese diacritics (including đ -> d) for robust matching."""
+    """Lowercase and strip Vietnamese/Latin diacritics while preserving CJK (ZH/JA) characters."""
     text = text.replace("đ", "d").replace("Đ", "D")
     nfkd = unicodedata.normalize("NFKD", text)
-    ascii_str = "".join(ch for ch in nfkd if not unicodedata.combining(ch))
-    return ascii_str.lower()
+    cleaned = "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+    return cleaned.lower()
 
 
 def tokenize(text: str) -> list[str]:
-    return TOKEN_RE.findall(normalize_text(text))
+    norm = normalize_text(text)
+    tokens = LATIN_TOKEN_RE.findall(norm)
+    for run in CJK_RUN_RE.findall(norm):
+        if len(run) == 1:
+            tokens.append(run)
+        else:
+            tokens.extend(run[i : i + 2] for i in range(len(run) - 1))
+            tokens.extend(list(run))
+    return tokens
 
 
 def load_rows(domain: str) -> list[tuple[str, dict[str, str]]]:

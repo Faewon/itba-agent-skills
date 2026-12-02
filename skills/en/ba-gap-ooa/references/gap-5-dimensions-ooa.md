@@ -27,3 +27,9 @@
 | `OnboardingApplication` | `app_id`, `status`, `submitted_at`, `reject_reason`, `verified_by` | `submit()`, `verify()`, `approve()`, `reject()`, `expire()` | N–1 `Customer`, 1–1 `IdentityDocument` |
 | `IdentityDocument` | `doc_id`, `id_type`, `front_img_ref`, `back_img_ref`, `ocr_score`, `liveness_score` | `capture()`, `extractOCR()`, `verifyLiveness()` | 1–1 `OnboardingApplication` |
 | `PaymentAccount` | `account_no`, `cif`, `tier`, `status`, `opened_at` | `allocateNumber()`, `activate()`, `freeze()` | 1–1 `OnboardingApplication` |
+
+---
+
+## BABOK v3 Extensions: Functional Decomposition (BABOK 10.22) & Process Analysis (10.34)
+- **Functional Decomposition (`10.22`):** Break complex business areas into hierarchical capabilities -> functions -> sub-processes before assigning `FR-xx` and `UC-xx`.
+- **Process Analysis (`10.34`):** Apply SIPOC (Suppliers, Inputs, Process, Outputs, Customers) and bottleneck/handoff waste analysis before automating As-Is workflows. For upstream BACCM, SWOT, and Transition Requirements (`TRN-xx`), invoke `ba-strategy-analysis`.

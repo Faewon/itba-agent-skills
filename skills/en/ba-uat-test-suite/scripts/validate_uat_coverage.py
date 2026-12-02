@@ -22,26 +22,26 @@ from pathlib import Path
 
 TC_RE = re.compile(r"\bTC-\d+\b")
 FR_RE = re.compile(r"\bFR-\d+\b")
-TBC_RE = re.compile(r"\[(?:TO BE CONFIRMED|CẦN XÁC NHẬN)\]", re.IGNORECASE)
+TBC_RE = re.compile(r"\[(?:TO BE CONFIRMED|CẦN XÁC NHẬN|待确认|要確認)\]", re.IGNORECASE)
 
 ENTRY_RE = re.compile(
-    r"(?:entry\s+criteria|tiêu\s+chí\s+bắt\s+đầu|điều\s+kiện\s+bắt\s+đầu|tiêu\s+chí\s+đầu\s+vào)",
+    r"(?:entry\s+criteria|tiêu\s+chí\s+bắt\s+đầu|điều\s+kiện\s+bắt\s+đầu|tiêu\s+chí\s+đầu\s+vào|准入标准|入口条件|開始条件|エントリー基準)",
     re.IGNORECASE,
 )
 EXIT_RE = re.compile(
-    r"(?:exit\s+criteria|tiêu\s+chí\s+kết\s+thúc|điều\s+kiện\s+kết\s+thúc|tiêu\s+chí\s+đầu\s+ra)",
+    r"(?:exit\s+criteria|tiêu\s+chí\s+kết\s+thúc|điều\s+kiện\s+kết\s+thúc|tiêu\s+chí\s+đầu\s+ra|准出标准|出口条件|終了条件|イグジット基準)",
     re.IGNORECASE,
 )
 SIGNOFF_RE = re.compile(
-    r"(?:sign-?off|phê\s+duyệt\s+uat|ký\s+duyệt|biên\s+bản\s+nghiệm\s+thu)",
+    r"(?:sign-?off|phê\s+duyệt\s+uat|ký\s+duyệt|biên\s+bản\s+nghiệm\s+thu|验收签字|签署确认|签字确认|受入承認|サインオフ|検収承認)",
     re.IGNORECASE,
 )
 HAPPY_CAT_RE = re.compile(
-    r"(?:happy\s*path|positive|luồng\s+chính|tích\s+cực|thành\s+công)",
+    r"(?:happy\s*path|positive|luồng\s+chính|tích\s+cực|thành\s+công|正向|正常流程|正常系)",
     re.IGNORECASE,
 )
 NEG_BOUNDARY_CAT_RE = re.compile(
-    r"(?:negative|boundary|\bBVA\b|tiêu\s+cực|ngoại\s+lệ|giá\s+trị\s+biên|biên)",
+    r"(?:negative|boundary|\bBVA\b|tiêu\s+cực|ngoại\s+lệ|giá\s+trị\s+biên|biên|负向|异常|边界值|異常系|境界値)",
     re.IGNORECASE,
 )
 

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCR-01 — 低保真可交互 BA 线框原型</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    body { margin: 0; background: #F8FAFC; color: #0F172A; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 20px; background: #0F172A; color: #FFF; }
+    .toolbar button { background: #1E293B; color: #E2E8F0; border: 1px solid #475569; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+    .toolbar button.active { background: #FFFFFF; color: #0F172A; font-weight: 700; }
+    .layout { max-width: 1120px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    .wire-card { background: #FFFFFF; border: 2px solid #0F172A; border-radius: 6px; padding: 20px; }
+    .badge { display: inline-block; font-family: monospace; font-size: 12px; border: 1px solid #0F172A; padding: 2px 8px; border-radius: 3px; background: #F1F5F9; }
+    .state-panel { display: none; margin-top: 16px; }
+    .state-panel.active { display: block; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+    input, select { width: 100%; padding: 8px 10px; border: 1.5px solid #94A3B8; border-radius: 4px; background: #FFF; }
+    input:disabled { background: #F1F5F9; color: #64748B; }
+    .btn { margin-top: 16px; padding: 9px 16px; border: 2px solid #0F172A; background: #0F172A; color: #FFF; border-radius: 4px; cursor: pointer; font-weight: 600; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .skeleton { height: 34px; background: #E2E8F0; border-radius: 4px; margin: 10px 0; }
+    .error-box { border: 1.5px solid #991B1B; background: #FEF2F2; color: #991B1B; padding: 10px 12px; border-radius: 4px; font-size: 13px; margin-bottom: 12px; }
+    .field-err { color: #991B1B; font-size: 12px; margin-top: 4px; }
+    .notes { background: #F1F5F9; border: 1.5px dashed #64748B; border-radius: 6px; padding: 16px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <strong>BA 线框评审模式：</strong>
+    <span class="badge" style="color:#0F172A;">SCR-01</span>
+    <button type="button" class="active" onclick="setState('success', this)">1. 有数据 / 成功</button>
+    <button type="button" onclick="setState('empty', this)">2. 空状态</button>
+    <button type="button" onclick="setState('loading', this)">3. 加载中</button>
+    <button type="button" onclick="setState('error', this)">4. 错误异常</button>
+    <button type="button" onclick="setState('readonly', this)">5. 只读锁定</button>
+  </header>
+
+  <main class="layout">
+    <section class="wire-card">
+      <div class="badge">SCR-01 · FR-01 · BR-01</div>
+      <h2>业务申请与交易提交表单</h2>
+
+      <div class="state-panel active" data-state="success">
+        <label>客户身份证号（18位）*</label>
+        <input type="text" value="**************1234" />
+        <label>申请金额（CNY）*</label>
+        <input type="text" value="5,000.00" />
+        <button class="btn" type="button">提交申请（500ms 防抖）</button>
+      </div>
+
+      <div class="state-panel" data-state="empty">
+        <p>当前暂无进行中的业务申请，请点击下方按钮发起首笔申请。</p>
+        <button class="btn" type="button">发起首笔申请</button>
+      </div>
+
+      <div class="state-panel" data-state="loading">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <button class="btn" type="button" disabled>正在提交校验...</button>
+      </div>
+
+      <div class="state-panel" data-state="error">
+        <div class="error-box">ERR_UNDERAGE_BR01：申请人须年满 18 周岁，或外部核验服务响应超时。</div>
+        <label>申请金额（CNY）*</label>
+        <input type="text" value="999,999.00" style="border-color:#991B1B;" />
+        <div class="field-err">金额超过单日上限（50,000.00 CNY）。</div>
+        <button class="btn" type="button">重新提交</button>
+      </div>
+
+      <div class="state-panel" data-state="readonly">
+        <label>客户身份证号（脱敏展示）</label>
+        <input type="text" value="**************1234" disabled />
+        <label>当前状态</label>
+        <input type="text" value="APPROVED（已审批锁定）" disabled />
+      </div>
+    </section>
+
+    <aside class="notes">
+      <h3>BA 需求追溯批注</h3>
+      <ul>
+        <li><strong>画面编号：</strong> <code>SCR-01</code></li>
+        <li><strong>关联标识：</strong> <code>FR-01</code>、<code>BR-01</code>、<code>API-01</code></li>
+        <li><strong>防重机制：</strong> 500ms 按钮防抖 + <code>Idempotency-Key</code>。</li>
+        <li><strong>待确认项：</strong> 与合规部最终确认错误提示文案 <code>[待确认]</code>。</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script>
+    function setState(state, btn) {
+      document.querySelectorAll('.state-panel').forEach(el => el.classList.toggle('active', el.dataset.state === state));
+      document.querySelectorAll('.toolbar button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

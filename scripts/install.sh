@@ -13,9 +13,9 @@ LIST_ONLY="false"
 
 usage() {
   echo "Usage:"
-  echo "  $0 [--lang en|vi] --list"
-  echo "  $0 [--lang en|vi] [--target antigravity|claude|cursor|copilot|codex|windsurf|all] [--skill name1,name2] --global"
-  echo "  $0 [--lang en|vi] [--target antigravity|claude|cursor|copilot|codex|windsurf|all] [--skill name1,name2] --workspace /path/to/project"
+  echo "  $0 [--lang en|vi|zh|ja] --list"
+  echo "  $0 [--lang en|vi|zh|ja] [--target antigravity|claude|cursor|copilot|codex|windsurf|all] [--skill name1,name2] --global"
+  echo "  $0 [--lang en|vi|zh|ja] [--target antigravity|claude|cursor|copilot|codex|windsurf|all] [--skill name1,name2] --workspace /path/to/project"
   exit 1
 }
 
@@ -59,8 +59,8 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ "$LANG_CODE" != "en" && "$LANG_CODE" != "vi" ]]; then
-  echo "Error: --lang must be 'en' or 'vi'." >&2
+if [[ "$LANG_CODE" != "en" && "$LANG_CODE" != "vi" && "$LANG_CODE" != "zh" && "$LANG_CODE" != "ja" ]]; then
+  echo "Error: --lang must be 'en', 'vi', 'zh', or 'ja'." >&2
   exit 1
 fi
 

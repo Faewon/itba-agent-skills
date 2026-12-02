@@ -25,33 +25,33 @@ import sys
 from pathlib import Path
 
 SCR_ID_RE = re.compile(r"\bSCR-\d+\b")
-TBC_RE = re.compile(r"\[(?:TO BE CONFIRMED|CẦN XÁC NHẬN)\]", re.IGNORECASE)
+TBC_RE = re.compile(r"\[(?:TO BE CONFIRMED|CẦN XÁC NHẬN|待确认|要確認)\]", re.IGNORECASE)
 
 UI_STATE_PATTERNS: dict[str, re.Pattern[str]] = {
-    "Empty": re.compile(r"\b(?:Empty|Zero[- ]Data|Trống|Rỗng)\b", re.IGNORECASE),
-    "Loading": re.compile(r"\b(?:Loading|Skeleton|Shimmer|Đang tải)\b", re.IGNORECASE),
+    "Empty": re.compile(r"(?:\b(?:Empty|Zero[- ]Data|Trống|Rỗng)\b|空状态|无数据|空状態|データなし)", re.IGNORECASE),
+    "Loading": re.compile(r"(?:\b(?:Loading|Skeleton|Shimmer|Đang tải)\b|加载中|骨架屏|読み込み中|ローディング)", re.IGNORECASE),
     "Populated/Success": re.compile(
-        r"\b(?:Populated|Success|Nominal|Có dữ liệu|Thành công|Hiển thị dữ liệu)\b", re.IGNORECASE
+        r"(?:\b(?:Populated|Success|Nominal|Có dữ liệu|Thành công|Hiển thị dữ liệu)\b|有数据|成功|正常表示|データあり)", re.IGNORECASE
     ),
-    "Error": re.compile(r"\b(?:Error|Lỗi)\b", re.IGNORECASE),
+    "Error": re.compile(r"(?:\b(?:Error|Lỗi)\b|错误|异常|エラー)", re.IGNORECASE),
     "Disabled/Read-Only": re.compile(
-        r"\b(?:Disabled|Read[- ]Only|Vô hiệu|Chỉ đọc|Khóa chỉnh sửa)\b", re.IGNORECASE
+        r"(?:\b(?:Disabled|Read[- ]Only|Vô hiệu|Chỉ đọc|Khóa chỉnh sửa)\b|禁用|只读|無効|読み取り専用)", re.IGNORECASE
     ),
 }
 
-MANDATORY_COL_RE = re.compile(r"\b(?:Mandatory|Required|Bắt buộc)\b", re.IGNORECASE)
+MANDATORY_COL_RE = re.compile(r"(?:\b(?:Mandatory|Required|Bắt buộc)\b|必填|必须|必須)", re.IGNORECASE)
 LEN_FMT_COL_RE = re.compile(
-    r"\b(?:Length|Regex|Format|Độ dài|Định dạng)\b", re.IGNORECASE
+    r"(?:\b(?:Length|Regex|Format|Độ dài|Định dạng)\b|长度|格式|正则|桁数|文字数|形式)", re.IGNORECASE
 )
 ERR_MSG_COL_RE = re.compile(
-    r"(?:Error Message|Thông báo lỗi|Nội dung lỗi)", re.IGNORECASE
+    r"(?:Error Message|Thông báo lỗi|Nội dung lỗi|错误提示|错误信息|エラーメッセージ)", re.IGNORECASE
 )
 
 ACTION_TABLE_RE = re.compile(
-    r"(?:Action ID|BTN-\d+|Mã Hành động|Nút bấm|Button\s*&\s*Event)", re.IGNORECASE
+    r"(?:Action ID|BTN-\d+|Mã Hành động|Nút bấm|Button\s*&\s*Event|操作编号|按钮|ボタン|イベント)", re.IGNORECASE
 )
 DEBOUNCE_RE = re.compile(
-    r"(?:debounce|double[- ]click|double[- ]submit|spinner|chống bấm đúp|khóa nút)",
+    r"(?:debounce|double[- ]click|double[- ]submit|spinner|chống bấm đúp|khóa nút|防抖|防重复提交|防连点|二重送信防止|多重クリック防止|デバウンス)",
     re.IGNORECASE,
 )
 TARGET_BINDING_RE = re.compile(r"\b(?:UC-\d+|API-\d+)\b")

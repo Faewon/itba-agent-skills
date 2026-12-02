@@ -64,3 +64,16 @@ Every stakeholder views the system through a distinct risk lens. Tailor vocabula
 | **Solution-Biased** | *"Should we add a 'Force Approve' button on the Ops dashboard?"* | *"What happens when a VIP customer's chipped ID chip cannot be read via NFC—under what compliance evidence can an application still proceed, and who authorizes it?"* |
 | **Vague NFR Fishing** | *"Does the system need to be fast and handle high traffic?"* | *"What was the highest concurrent submission spike during last year's promotional campaign, and at what response delay do applicants abandon the flow?"* |
 | **Compound Multi-Ask** | *"Can users edit phone numbers and how does OTP work and does Core sync immediately?"* | Split into separate `Q-xx`: (1) post-submission edit eligibility rule, (2) authentication factor policy, (3) Core CIF synchronization timing. |
+
+---
+
+## BABOK v3 Full 9-Technique Elicitation Playbook
+1. **Brainstorming (`10.5`):** Divergent idea generation without premature critique, followed by clustering and ranking.
+2. **Collaborative Games (`10.10`):** Product Box, Affinity Mapping, Fishbowl, Buy-a-Feature to surface hidden priorities.
+3. **Document Analysis (`10.18`):** Mine existing SOPs, regulations, forms, and system logs *before* meetings to build the Document Gap Log.
+4. **Focus Groups (`10.21`):** Moderated 6–12 person qualitative sessions for customer/user attitudes (requires neutral Moderator + Recorder).
+5. **Interviews (`10.25`):** Structured or unstructured 1:1 deep dives with open probing questions (`<= 40%` closed Yes/No).
+6. **Mind Mapping (`10.29`):** Visual radiating synthesis of topics/sub-topics during live discovery sessions.
+7. **Observation (`10.31`):** Active or passive workplace shadowing to uncover tacit workarounds users forget to mention.
+8. **Survey or Questionnaire (`10.45`):** Scalable quantitative elicitation across large geographically distributed user groups.
+9. **Workshops (`10.50`):** Timeboxed facilitated cross-functional sessions (Facilitator, Scribe, Sponsor, SMEs) to reach rapid consensus.

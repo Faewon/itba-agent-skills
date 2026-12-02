@@ -29,7 +29,7 @@ SYS_RE = re.compile(r"\bSYS-\d+\b")
 UC_RE = re.compile(r"\bUC-\d+\b")
 US_RE = re.compile(r"\bUS-\d+\b")
 TC_RE = re.compile(r"\bTC-\d+\b")
-TBC_RE = re.compile(r"\[(?:TO BE CONFIRMED|CẦN XÁC NHẬN)\]", re.IGNORECASE)
+TBC_RE = re.compile(r"\[(?:TO BE CONFIRMED|CẦN XÁC NHẬN|待确认|要確認)\]", re.IGNORECASE)
 
 
 def collect_md_files(paths: list[str]) -> list[Path]:
