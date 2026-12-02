@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "babok_tasks": [
+    "7.5",
+    "7.6"
+  ],
+  "babok_techniques": [
+    "10.7",
+    "10.16",
+    "10.19",
+    "10.20",
+    "10.49"
+  ],
+  "formulas": {
+    "ROI": "(Total Benefits - Total Costs) / Total Costs * 100%",
+    "PV": "Sum(Net Benefit_t / (1 + r)^t)",
+    "NPV": "PV - Initial Investment",
+    "Payback": "Initial Investment / Annual Net Cash Inflow"
+  },
+  "weight_sum_target": 100.0
+}

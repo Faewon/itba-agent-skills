@@ -1,13 +1,6 @@
 #!/usr/bin/env python3
 """
-Deterministic Validator for BABOK v3 Risk Analysis & RAID Registers.
-
-Checks:
-1. Presence of Risk Tolerance statement and traceable RSK-xx IDs.
-2. Risk Register Markdown table with Likelihood, Impact, Exposure, Treatment, and Owner columns.
-3. Validates every row uses one of the 5 official BABOK treatments (Avoid/Transfer/Mitigate/Accept/Increase),
-   has a non-empty Owner, and has consistent Likelihood x Impact == Exposure math when numeric.
-4. Presence of explicit Assumptions (ASM-xx) and Constraints (CON-xx) logs.
+Deterministic Validator for BABOK v3 Risk Analysis & RAID Registers (EN/VI/ZH/JA).
 """
 
 from __future__ import annotations
@@ -20,14 +13,21 @@ from pathlib import Path
 RSK_RE = re.compile(r"\bRSK-\d+\b")
 ASM_RE = re.compile(r"\bASM-\d+\b")
 CON_RE = re.compile(r"\bCON-\d+\b")
-TOLERANCE_RE = re.compile(r"risk\s+tolerance", re.IGNORECASE)
-VALID_TREATMENTS = {"avoid", "transfer", "mitigate", "accept", "increase"}
+TOLERANCE_RE = re.compile(
+    r"(?:risk\s+tolerance|ngưỡng\s+chấp\s+nhận\s+rủi\s+ro|khẩu\s+vị\s+rủi\s+ro|风险容忍|风险承受|リスク許容)",
+    re.IGNORECASE,
+)
+VALID_TREATMENTS = (
+    "avoid", "transfer", "mitigate", "accept", "increase",
+    "tránh", "chuyển giao", "giảm thiểu", "chấp nhận", "tăng cường",
+    "规避", "转移", "缓解", "接受", "增强",
+    "回避", "転嫁", "低減", "受容", "強化",
+)
 SEP_RE = re.compile(r"^:?-+:?$")
 
 
 def split_row(line: str) -> list[str]:
-    s = line.strip().strip("|")
-    return [c.strip() for c in s.split("|")]
+    return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
 def parse_tables(text: str) -> list[tuple[list[str], list[list[str]]]]:
@@ -65,7 +65,10 @@ def validate_risk_doc(path: Path) -> list[str]:
     risk_tbl = None
     for headers, rows in parse_tables(text):
         hl = [h.lower() for h in headers]
-        if any("likelihood" in h or "probability" in h for h in hl) and any("treatment" in h for h in hl) and any("owner" in h for h in hl):
+        has_l = any(any(k in h for k in ("likelihood", "probability", "xác suất", "khả năng", "可能性", "概率", "発生確率")) for h in hl)
+        has_t = any(any(k in h for k in ("treatment", "biện pháp", "xử lý", "应对", "处理", "対応", "対策")) for h in hl)
+        has_o = any(any(k in h for k in ("owner", "chủ sở hữu", "phụ trách", "负责人", "担当者")) for h in hl)
+        if has_l and has_t and has_o:
             risk_tbl = (hl, rows)
             break
 
@@ -73,11 +76,11 @@ def validate_risk_doc(path: Path) -> list[str]:
         errors.append("Missing Risk Register table with Likelihood, Impact, Exposure, Treatment, and Owner columns.")
     else:
         hl, rows = risk_tbl
-        l_idx = next((i for i, h in enumerate(hl) if "likelihood" in h or "probability" in h), None)
-        i_idx = next((i for i, h in enumerate(hl) if "impact" in h), None)
-        e_idx = next((i for i, h in enumerate(hl) if "exposure" in h or "score" in h), None)
-        t_idx = next((i for i, h in enumerate(hl) if "treatment" in h), None)
-        o_idx = next((i for i, h in enumerate(hl) if "owner" in h), None)
+        l_idx = next((i for i, h in enumerate(hl) if any(k in h for k in ("likelihood", "probability", "xác suất", "khả năng", "可能性", "概率", "発生確率"))), None)
+        i_idx = next((i for i, h in enumerate(hl) if any(k in h for k in ("impact", "tác động", "影响", "影響度"))), None)
+        e_idx = next((i for i, h in enumerate(hl) if any(k in h for k in ("exposure", "score", "mức độ", "điểm", "敞口", "评分", "スコア", "エクスポージャー"))), None)
+        t_idx = next((i for i, h in enumerate(hl) if any(k in h for k in ("treatment", "biện pháp", "xử lý", "应对", "处理", "対応", "対策"))), None)
+        o_idx = next((i for i, h in enumerate(hl) if any(k in h for k in ("owner", "chủ sở hữu", "phụ trách", "负责人", "担当者"))), None)
         if not rows:
             errors.append("Risk Register table contains 0 rows.")
         for r_i, row in enumerate(rows, 1):

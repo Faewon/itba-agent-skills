@@ -27,7 +27,7 @@ class TestAllEmbeddedSkillValidators(unittest.TestCase):
                     msg=f"Script drift detected between scripts/{script_name} and {emb.relative_to(ROOT)}",
                 )
 
-    def test_all_90_skill_validators_pass_on_own_templates(self) -> None:
+    def test_all_108_skill_validators_pass_on_own_templates(self) -> None:
         checked = 0
         for lang in ("en", "vi", "zh", "ja"):
             for sdir in sorted((SKILLS / lang).iterdir()):
@@ -71,7 +71,7 @@ class TestAllEmbeddedSkillValidators(unittest.TestCase):
                             ),
                         )
                         checked += 1
-        self.assertGreaterEqual(checked, 90)
+        self.assertGreaterEqual(checked, 108)
 
     def _run_negative(self, skill: str, script: str, filename: str, content: str) -> subprocess.CompletedProcess:
         with tempfile.TemporaryDirectory() as tmp:

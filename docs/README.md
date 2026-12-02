@@ -1,6 +1,6 @@
 # ITBA Agent Skills — Documentation Index
 
-> Status: v1.0.0 Release · 27 EN BABOK v3 5-Component Skills + 21 Core VI/ZH/JA (`90 packages`) · 9 CSV Knowledge Datasets (264 rules across 10 domains & full BABOK v3) · Standard: `agentskills.io`
+> Status: v1.0.0 Release · 27 BABOK v3 5-Component Skills × 4 Languages (EN / VI / ZH / JA = `108 packages`) · 9 CSV Knowledge Datasets (264 rules across 10 domains & full BABOK v3) · Standard: `agentskills.io`
 
 Start at [README.md](../README.md) (English), [README.vi.md](../README.vi.md) (Tiếng Việt), [README.zh.md](../README.zh.md) (简体中文), or [README.ja.md](../README.ja.md) (日本語) for installation, live blueprint preview, and quick start.
 
@@ -21,7 +21,7 @@ Start at [README.md](../README.md) (English), [README.vi.md](../README.vi.md) (T
 | End-to-end verified Clinic Booking showcase (VI, 5 artifacts) | [brd.md](../examples/dat-lich-phong-kham/brd.md) · [use-cases.md](../examples/dat-lich-phong-kham/use-cases.md) · [erd.puml](../examples/dat-lich-phong-kham/erd.puml) · [lifecycle.puml](../examples/dat-lich-phong-kham/lifecycle.puml) · [uat-cases.md](../examples/dat-lich-phong-kham/uat-cases.md) |
 | Offline BM25 search, blueprint & Word/Excel exporter | [scripts/search.py](../scripts/search.py) · [scripts/ba_blueprint.py](../scripts/ba_blueprint.py) · [scripts/export_office.py](../scripts/export_office.py) |
 | Deterministic auditors & validators | [scripts/validate_skills.py](../scripts/validate_skills.py) · [scripts/validate_data.py](../scripts/validate_data.py) · [scripts/validate_triggers.py](../scripts/validate_triggers.py) · [scripts/validate_state_puml.py](../scripts/validate_state_puml.py) · [scripts/validate_erd_puml.py](../scripts/validate_erd_puml.py) · [scripts/validate_sequence_puml.py](../scripts/validate_sequence_puml.py) · [scripts/validate_drawio_xml.py](../scripts/validate_drawio_xml.py) · [scripts/audit_spec_traceability.py](../scripts/audit_spec_traceability.py) |
-| Trigger disambiguation benchmark (90 multilingual cases) | [evals/trigger-evals.json](../evals/trigger-evals.json) |
+| Trigger disambiguation benchmark (108 multilingual cases) | [evals/trigger-evals.json](../evals/trigger-evals.json) |
 | Multi-platform installers & manifest | [scripts/install.sh](../scripts/install.sh) · [scripts/install.ps1](../scripts/install.ps1) · [skill.json](../skill.json) |
 | Automated unit tests | [tests/test_validate_skills.py](../tests/test_validate_skills.py) · [tests/test_validators.py](../tests/test_validators.py) · [tests/test_skill_validators.py](../tests/test_skill_validators.py) · [tests/test_knowledge_engine.py](../tests/test_knowledge_engine.py) |
 

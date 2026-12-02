@@ -4,16 +4,16 @@
 
 # ITBA Agent Skills
 
-**Trọn Bộ 21 Agent Skills Đa Ngữ (VI / EN / 简体中文 / 日本語) Chuẩn 5 Thành Phần, Knowledge Engine Offline & Trình Xuất Word/Excel cho IT Business Analyst & System Analyst**
+**Trọn Bộ 27 Agent Skills Chuẩn BABOK® v3 Đa Ngữ (VI / EN / 简体中文 / 日本語 — 108 Gói) Chuẩn 5 Thành Phần, Knowledge Engine Offline & Trình Xuất Word/Excel cho IT Business Analyst & System Analyst**
 
-*Biến yêu cầu thô thành BRD, SRS (IEEE 29148), BPMN 2.0 Draw.io XML, ERD chân chim 3NF, API Mapping & Sequence Diagram, Wireframe HTML tương tác, Ma trận Phân quyền RBAC/4-Mắt, SQL Đối soát, UAT & Hồ sơ Word/Excel trên 6 nền tảng AI.*
+*Biến yêu cầu thô thành Chiến lược & Business Case, BRD, SRS (IEEE 29148), BPMN 2.0 Draw.io XML, ERD chân chim 3NF, API Mapping & Sequence Diagram, Wireframe HTML tương tác, Ma trận Phân quyền RBAC/4-Mắt, SQL Đối soát, UAT, Đánh giá Giải pháp sau Go-Live & Hồ sơ Word/Excel trên 6 nền tảng AI.*
 
 <br/>
 
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
-  <a href="#danh-mục-21-skills-4-ngôn-ngữ--84-gói-tự-thân"><img src="https://img.shields.io/badge/Skills-21%20x%204%20Langs%20(84%20Packages)-059669.svg?style=for-the-badge" alt="21 Multilingual Skills"/></a>
-  <a href="#knowledge-engine-offline--xem-trước-blueprint"><img src="https://img.shields.io/badge/Knowledge_Base-96%20Structured%20Rules-111827.svg?style=for-the-badge" alt="96 Structured Rules"/></a>
+  <a href="#danh-mục-27-skills-4-ngôn-ngữ--108-gói-tự-thân"><img src="https://img.shields.io/badge/Skills-27%20x%204%20Langs%20(108%20Packages)-059669.svg?style=for-the-badge" alt="27 Multilingual Skills"/></a>
+  <a href="#knowledge-engine-offline--xem-trước-blueprint"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="264 Structured Rules"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
@@ -22,7 +22,8 @@
 
 [Blueprint Preview](#knowledge-engine-offline--xem-trước-blueprint) •
 [Cấu trúc 5 Thành phần](#cấu-trúc-chuẩn-5-thành-phần-tự-thân-của-mỗi-skill) •
-[Danh mục 21 Skills](#danh-mục-21-skills-4-ngôn-ngữ--84-gói-tự-thân) •
+[Danh mục 27 Skills](#danh-mục-27-skills-4-ngôn-ngữ--108-gói-tự-thân) •
+[Ma trận BABOK v3](docs/en/BABOK-V3-COVERAGE-MATRIX.md) •
 [Xuất Word / Excel](#xuất-file-word-docx--excel-xlsx-offline) •
 [Cài đặt đa nền tảng](#cài-đặt-đa-nền-tảng) •
 [Kiểm thử & CI](#kiểm-thử--ci) •
@@ -38,7 +39,7 @@
 >
 > Dùng prompt rời rạc cho công việc ITBA & System Analyst rất dễ thủng chuẩn kỹ thuật: mỗi phiên chat mới AI quên bảng `Stakeholder Register` 10 cột, trộn đề xuất chưa chốt vào quyết định họp, viết NFR cảm tính (*"nhanh, bảo mật"*), dùng `FLOAT` lưu tiền tệ gây sai số làm tròn, cấp trùng quyền khởi tạo & tự duyệt (vi phạm nguyên tắc 4 mắt), hoặc tự bịa quy định thay vì gắn nhãn `[CẦN XÁC NHẬN]`.
 >
-> **ITBA Agent Skills v1.0** đóng gói **21 bộ skill tự thân đủ 5 thành phần** (đồng bộ 4 bản Tiếng Việt, English, 简体中文 & 日本語 — **84 gói độc lập**), **5 bảng tri thức CSV (96 quy tắc trên 10 miền nghiệp vụ)** kèm **bộ máy tìm kiếm BM25 & sinh Blueprint offline**, **trình xuất Word `.docx` / Excel `.xlsx` thuần Python**, và **hệ thống script kiểm định tự động** phủ kín 7 giai đoạn SDLC.
+> **ITBA Agent Skills v1.0** đóng gói **27 bộ skill chuẩn BABOK® v3 tự thân đủ 5 thành phần** (đồng bộ 100% 4 bản Tiếng Việt, English, 简体中文 & 日本語 — **108 gói độc lập**), **9 bảng tri thức CSV (264 quy tắc trên 10 miền nghiệp vụ & toàn bộ BABOK® v3)** kèm **bộ máy tìm kiếm BM25 & sinh Blueprint theo Perspective offline**, **trình xuất Word `.docx` / Excel `.xlsx` thuần Python**, và **hệ thống script kiểm định tự động** phủ kín toàn bộ vòng đời SDLC & hậu Go-Live.
 
 ---
 
@@ -62,7 +63,7 @@ Mọi thư mục skill trong `skills/vi/`, `skills/en/`, `skills/zh/` và `skill
 Sinh ngay **ITBA Master Blueprint** theo đúng ngành hoàn toàn offline (không cần API key, chỉ dùng Python chuẩn):
 
 ```bash
-python3 scripts/ba_blueprint.py "online eKYC banking onboarding" --project "Digital Bank eKYC" --persist ./ba-spec
+python3 scripts/ba_blueprint.py "online eKYC banking onboarding" --project "Digital Bank eKYC" --perspective it --persist ./ba-spec
 ```
 
 ```text
@@ -105,9 +106,9 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 
 ---
 
-## Danh mục 21 Skills (4 Ngôn ngữ = 84 Gói Tự thân)
+## Danh mục 27 Skills (4 Ngôn ngữ = 108 Gói Tự thân)
 
-Bốn phiên bản (`skills/vi/`, `skills/en/`, `skills/zh/`, `skills/ja/`) đóng gói trọn bộ **21 skill chuẩn 5 thành phần (84 gói)** được CI khóa đồng bộ cấu trúc 100%:
+Bốn phiên bản (`skills/vi/`, `skills/en/`, `skills/zh/`, `skills/ja/`) đóng gói trọn bộ **27 skill chuẩn BABOK® v3 5 thành phần (108 gói)** (`100%` 30 tác vụ, 50 kỹ thuật, 29 năng lực & 5 góc nhìn BABOK — xem [BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md)) được CI khóa đồng bộ cấu trúc 100%:
 
 | Giai đoạn SDLC | Skill | Chuẩn nghiệp vụ & Kỹ thuật áp dụng | Script kiểm định nhúng sẵn (`scripts/`) | VI | EN | ZH | JA |
 | :---: | :--- | :--- | :--- | :-: | :-: | :-: | :-: |
@@ -132,6 +133,12 @@ Bốn phiên bản (`skills/vi/`, `skills/en/`, `skills/zh/`, `skills/ja/`) đó
 | **6. QA & Kiểm toán** | **`ba-spec-reviewer`** | Cổng rà soát đặc tả trước khi code (`Critical/Major/Minor`), kiểm tra chéo mã truy vết, kết luận `ĐẠT / CHƯA ĐẠT` | `audit_spec_traceability.py` | [VI](skills/vi/ba-spec-reviewer/SKILL.md) | [EN](skills/en/ba-spec-reviewer/SKILL.md) | [ZH](skills/zh/ba-spec-reviewer/SKILL.md) | [JA](skills/ja/ba-spec-reviewer/SKILL.md) |
 | **6. QA & Kiểm toán** | **`ba-uat-test-suite`** | Kế hoạch UAT, bộ Test Cases (`TC-xx`) phủ đủ 6 nhóm (Happy/Alt/Negative/Boundary/RBAC/Concurrency), RTM toàn trình & Sign-off | `validate_uat_coverage.py` | [VI](skills/vi/ba-uat-test-suite/SKILL.md) | [EN](skills/en/ba-uat-test-suite/SKILL.md) | [ZH](skills/zh/ba-uat-test-suite/SKILL.md) | [JA](skills/ja/ba-uat-test-suite/SKILL.md) |
 | **7. Quản trị CR** | **`ba-change-request-impact`** | Tài liệu Yêu cầu Thay đổi (`CR-xx`) đối chiếu Trước/Sau + Phân tích Tác động 6 Tầng (BR, Scope, UI, DB, API, UAT/Timeline) | `validate_cr_impact.py` | [VI](skills/vi/ba-change-request-impact/SKILL.md) | [EN](skills/en/ba-change-request-impact/SKILL.md) | [ZH](skills/zh/ba-change-request-impact/SKILL.md) | [JA](skills/ja/ba-change-request-impact/SKILL.md) |
+| **0. Kế hoạch BABOK** | **`ba-planning-governance`** | BABOK Ch 3 & 7.4: BA Approach (Predictive/Adaptive), Quản trị phê duyệt, Tái sử dụng yêu cầu, BA KPIs & Viewpoints | `validate_ba_plan.py` | [VI](skills/vi/ba-planning-governance/SKILL.md) | [EN](skills/en/ba-planning-governance/SKILL.md) | [ZH](skills/zh/ba-planning-governance/SKILL.md) | [JA](skills/ja/ba-planning-governance/SKILL.md) |
+| **0. Chiến lược** | **`ba-strategy-analysis`** | BABOK Ch 2 & 6: BACCM (6 khái niệm), Hiện trạng/Tương lai, BMC, SWOT, 5 Whys/Fishbone, Sẵn sàng tổ chức & `TRN-xx` | `validate_strategy_analysis.py` | [VI](skills/vi/ba-strategy-analysis/SKILL.md) | [EN](skills/en/ba-strategy-analysis/SKILL.md) | [ZH](skills/zh/ba-strategy-analysis/SKILL.md) | [JA](skills/ja/ba-strategy-analysis/SKILL.md) |
+| **0. Rủi ro & RAID** | **`ba-risk-analysis`** | BABOK 6.3 & 10.38: Sổ Rủi ro định lượng (`RSK-xx` L×I), Ngưỡng chấp nhận, 5 chiến lược ứng phó & nhật ký `ASM/CON/DEP` | `validate_risk_register.py` | [VI](skills/vi/ba-risk-analysis/SKILL.md) | [EN](skills/en/ba-risk-analysis/SKILL.md) | [ZH](skills/zh/ba-risk-analysis/SKILL.md) | [JA](skills/ja/ba-risk-analysis/SKILL.md) |
+| **2. Giá trị & ROI** | **`ba-business-case-value`** | BABOK 7.5–7.6 & 10.20/10.49: Phương án Build vs. Buy, Tài chính ROI/NPV/IRR/Payback/TCO & Chấm điểm Vendor RFP | `validate_business_case.py` | [VI](skills/vi/ba-business-case-value/SKILL.md) | [EN](skills/en/ba-business-case-value/SKILL.md) | [ZH](skills/zh/ba-business-case-value/SKILL.md) | [JA](skills/ja/ba-business-case-value/SKILL.md) |
+| **3. Quy tắc & DMN** | **`ba-decision-rules-model`** | BABOK 10.9/10.17/10.11/10.13: Tách Quy tắc Định nghĩa/Hành vi, Bảng quyết định DMN (Hit Policy), Concept Model & DFD | `validate_decision_rules.py` | [VI](skills/vi/ba-decision-rules-model/SKILL.md) | [EN](skills/en/ba-decision-rules-model/SKILL.md) | [ZH](skills/zh/ba-decision-rules-model/SKILL.md) | [JA](skills/ja/ba-decision-rules-model/SKILL.md) |
+| **8. Hậu Go-Live** | **`ba-solution-evaluation`** | BABOK Ch 8 (Đủ 5 Tác vụ): Balanced Scorecard 4 chiều, `SLIM-xx` vs. `ELIM-xx`, Kỷ luật Chi phí chìm & Đề xuất tăng giá trị | `validate_solution_eval.py` | [VI](skills/vi/ba-solution-evaluation/SKILL.md) | [EN](skills/en/ba-solution-evaluation/SKILL.md) | [ZH](skills/zh/ba-solution-evaluation/SKILL.md) | [JA](skills/ja/ba-solution-evaluation/SKILL.md) |
 
 ---
 
@@ -152,25 +159,25 @@ Kho dữ liệu [`data/domains.csv`](data/domains.csv) phủ sẵn 10 nhóm nghi
 
 ```mermaid
 flowchart TD
-    subgraph KB["1. KHO TRI THỨC CẤU TRÚC (data/*.csv — 96 Quy tắc)"]
-        D1["domains.csv (10) · nfr-benchmarks.csv (16)"]
-        D2["ba-anti-patterns.csv (24) · glossary-itba.csv (26) · review-checklist.csv (20)"]
+    subgraph KB["1. KHO TRI THỨC CẤU TRÚC (9 CSVs — 264 Quy tắc)"]
+        D1["domains (10) · nfr-benchmarks (22) · anti-patterns (32) · glossary (56) · checklist (30)"]
+        D2["babok-tasks (30) · babok-techniques (50) · babok-competencies (29) · babok-perspectives (5)"]
     end
 
     subgraph Engine["2. BỘ MÁY TÌM KIẾM & BLUEPRINT OFFLINE (scripts/)"]
-        Search["search.py (BM25 không phân biệt dấu VI/EN)"]
-        Blue["ba_blueprint.py (Xuất ASCII + MASTER.md)"]
+        Search["search.py (BM25 đa ngữ EN/VI/ZH/JA)"]
+        Blue["ba_blueprint.py (Perspective + BACCM + MASTER.md)"]
     end
 
-    subgraph Pipeline["3. TỔ HỢP 21 SKILLS CHUẨN 5 THÀNH PHẦN (skills/vi & skills/en — 42 Gói)"]
-        P1["1-2. Khảo sát & Phân tích: stakeholder · elicitation · mom · gap-ooa · bpmn · brd"]
-        P2["3. Đặc tả Chức năng: srs · usecase · uml-state-activity · user-story"]
-        P3["4. Thiết kế Kỹ thuật: screen-ui · rbac-audit · erd-data-model · api-integration"]
-        P4["5-7. Dữ liệu, UAT & CR: sql-report · migration-cutover · spec-reviewer · uat · cr-impact"]
+    subgraph Pipeline["3. TỔ HỢP 27 SKILLS CHUẨN 5 THÀNH PHẦN (en / vi / zh / ja — 108 Gói)"]
+        P1["0-2. Chiến lược & Phân tích: plan · strategy · risk · stakeholder · elicitation · mom · gap-ooa · bpmn · brd · business-case"]
+        P2["3. Chức năng & Quy tắc: srs · usecase · uml-state-activity · user-story · decision-rules"]
+        P3["4. Thiết kế Kỹ thuật: screen-ui · wireframe · rbac-audit · erd-data-model · api-integration"]
+        P4["5-8. Dữ liệu, UAT, CR & Đánh giá: sql-report · migration-cutover · spec-reviewer · uat · cr-impact · solution-evaluation"]
     end
 
     subgraph Auditors["4. BỘ KIỂM ĐỊNH TỰ ĐỘNG & CI"]
-        V1["validate_skills.py (Chuẩn 5 Thành phần & Đồng bộ EN<->VI)"]
+        V1["validate_skills.py (Chuẩn 5 Thành phần & Đồng bộ EN/VI/ZH/JA)"]
         V2["validate_data.py (Toàn vẹn CSV RFC-4180)"]
         V3["Kiểm định State · ERD · Sequence · Draw.io XML · Truy vết RTM"]
     end
@@ -197,7 +204,7 @@ flowchart TD
 git clone https://github.com/Faewon/itba-agent-skills.git
 cd itba-agent-skills
 
-# macOS / Linux: cài trọn bộ 21 skill Tiếng Việt vào global cho Antigravity
+# macOS / Linux: cài trọn bộ 27 skill Tiếng Việt vào global cho Antigravity
 ./scripts/install.sh --lang vi --target antigravity --global
 
 # Cài chọn lọc vài skill lẻ vào thư mục dự án

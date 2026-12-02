@@ -1,12 +1,6 @@
 #!/usr/bin/env python3
 """
-Deterministic Validator for BABOK v3 Business Cases, Design Options & Financial Analysis.
-
-Checks:
-1. At least 2 Design Options (OPT-xx) plus a Do Nothing / Baseline comparison.
-2. Presence of quantified financial metrics: TCO, ROI, NPV, and Payback Period.
-3. Weighted Decision Matrix table whose criteria weights sum to 100% (+/- 0.5%).
-4. Explicit Solution Recommendation section.
+Deterministic Validator for BABOK v3 Business Cases, Design Options & Financial Analysis (EN/VI/ZH/JA).
 """
 
 from __future__ import annotations
@@ -17,8 +11,14 @@ import sys
 from pathlib import Path
 
 OPT_RE = re.compile(r"\bOPT-\d+\b")
-BASELINE_RE = re.compile(r"(?:do\s+nothing|status\s+quo|baseline)", re.IGNORECASE)
-REC_RE = re.compile(r"(?:recommended\s+option|solution\s+recommendation|recommendation)", re.IGNORECASE)
+BASELINE_RE = re.compile(
+    r"(?:do\s+nothing|status\s+quo|baseline|không\s+làm\s+gì|giữ\s+nguyên\s+hiện\s+trạng|维持现状|不做变更|現状維持|何もしない)",
+    re.IGNORECASE,
+)
+REC_RE = re.compile(
+    r"(?:recommended\s+option|solution\s+recommendation|recommendation|khuyến\s+nghị|đề\s+xuất\s+giải\s+pháp|推荐方案|方案建议|推奨|ソリューション推奨)",
+    re.IGNORECASE,
+)
 SEP_RE = re.compile(r"^:?-+:?$")
 
 
@@ -66,14 +66,13 @@ def validate_business_case(path: Path) -> list[str]:
     weight_tbl_found = False
     for headers, rows in parse_tables(text):
         hl = [h.lower() for h in headers]
-        w_idx = next((idx for idx, h in enumerate(hl) if "weight" in h), None)
+        w_idx = next((idx for idx, h in enumerate(hl) if any(k in h for k in ("weight", "trọng số", "权重", "重み"))), None)
         if w_idx is not None:
             weight_tbl_found = True
             total_w = 0.0
             for row in rows:
                 if w_idx < len(row):
-                    # Skip summary total row if present
-                    if row and re.search(r"\btotal\b", row[0], re.IGNORECASE):
+                    if row and re.search(r"(?:\btotal\b|tổng|合计|合計)", row[0], re.IGNORECASE):
                         continue
                     m = re.search(r"(\d+(?:\.\d+)?)", row[w_idx])
                     if m:

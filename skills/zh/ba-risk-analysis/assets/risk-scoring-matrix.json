@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "babok_task": "6.3",
+  "babok_technique": "10.38",
+  "scale": {
+    "min": 1,
+    "max": 5
+  },
+  "bands": {
+    "Low": [
+      1,
+      5
+    ],
+    "Medium": [
+      6,
+      11
+    ],
+    "High": [
+      12,
+      19
+    ],
+    "Critical": [
+      20,
+      25
+    ]
+  },
+  "valid_treatments": [
+    "Avoid",
+    "Transfer",
+    "Mitigate",
+    "Accept",
+    "Increase"
+  ]
+}

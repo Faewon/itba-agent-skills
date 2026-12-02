@@ -4,16 +4,16 @@
 
 # ITBA Agent Skills
 
-**面向 IT 业务分析师（ITBA）与系统分析师（SA）的 21 项四语（EN / VI / 简体中文 / 日本語）5 组件 Agent Skills 全栈套件、离线知识检索引擎与 Word/Excel 导出器**
+**面向 IT 业务分析师（ITBA）与系统分析师（SA）的 27 项 BABOK® v3 四语（EN / VI / 简体中文 / 日本語 — 108 个包）5 组件 Agent Skills 全栈套件、离线知识检索引擎与 Word/Excel 导出器**
 
-*将原始业务简报高效转化为双向可追溯的 BRD、ISO/IEC/IEEE 29148 SRS、BPMN 2.0 Draw.io XML、3NF 鸦爪 ERD、OpenAPI 与时序图契约、离线可交互 HTML 线框原型、RBAC/四眼职责分离矩阵、生产安全对账 SQL、UAT 套件及 Word/Excel 交付包，无缝支持 6 大 AI 编码平台。*
+*将原始业务简报高效转化为战略与商业论证、双向可追溯 BRD、ISO/IEC/IEEE 29148 SRS、BPMN 2.0 Draw.io XML、3NF 鸦爪 ERD、OpenAPI 与时序图契约、离线可交互 HTML 线框原型、RBAC/四眼职责分离矩阵、生产安全对账 SQL、UAT 套件、上线后解决方案评估及 Word/Excel 交付包，无缝支持 6 大 AI 编码平台。*
 
 <br/>
 
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
-  <a href="#技能目录21-项技能--4-语种--84-个独立包"><img src="https://img.shields.io/badge/Skills-21%20x%204%20Langs%20(84%20Packages)-059669.svg?style=for-the-badge" alt="21 Multilingual Skills"/></a>
-  <a href="#离线知识引擎与蓝图预览"><img src="https://img.shields.io/badge/Knowledge_Base-96%20Structured%20Rules-111827.svg?style=for-the-badge" alt="96 Structured Rules"/></a>
+  <a href="#技能目录27-项技能--4-语种--108-个独立包"><img src="https://img.shields.io/badge/Skills-27%20x%204%20Langs%20(108%20Packages)-059669.svg?style=for-the-badge" alt="27 Multilingual Skills"/></a>
+  <a href="#离线知识引擎与蓝图预览"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="264 Structured Rules"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
@@ -22,7 +22,8 @@
 
 [蓝图预览](#离线知识引擎与蓝图预览) •
 [5 组件架构](#标准-5-组件独立技能包结构) •
-[技能目录 (21)](#技能目录21-项技能--4-语种--84-个独立包) •
+[技能目录 (27)](#技能目录27-项技能--4-语种--108-个独立包) •
+[BABOK v3 矩阵](docs/en/BABOK-V3-COVERAGE-MATRIX.md) •
 [Word / Excel 导出](#离线导出-word-docx-与-excel-xlsx) •
 [多平台安装](#多平台一键安装) •
 [校验与 CI](#自动化校验与-ci) •
@@ -38,7 +39,7 @@
 >
 > 零散的对话提示词在真实企业级 ITBA 与系统分析工作中极易失控：每次新对话 AI 都会遗忘 10 列干系人登记册、把未拍板的提议混入已确认决策、写出无法测试的空泛 NFR（如“系统快速、安全”）、用 `FLOAT` 存金额导致精度丢失、给同一人同时授予创建与审批权限（违反四眼原则），或自行编造政策阈值而非显式标注 `[待确认]`。
 >
-> **ITBA Agent Skills v1.0** 封装了 **21 项独立 5 组件技能**（完整同步 **English / Tiếng Việt / 简体中文 / 日本語** 四语版本 — 共 **84 个可移植技能包**）、**5 张结构化 CSV 行业知识库（10 大行业 96 条验证规则）**、**离线 BM25 检索与蓝图生成器**、**零依赖 Word (`.docx`) / Excel (`.xlsx`) 导出器** 以及覆盖 7 大 SDLC 阶段的 **确定性 Python 校验脚本**。
+> **ITBA Agent Skills v1.0** 封装了 **27 项 BABOK® v3 独立 5 组件技能**（100% 同步 **English / Tiếng Việt / 简体中文 / 日本語** 四语版本 — 共 **108 个可移植技能包**）、**9 张结构化 CSV 知识库（10 大行业与完整 BABOK® v3 共 264 条验证规则）**、**离线 BM25 检索与视角化蓝图生成器**、**零依赖 Word (`.docx`) / Excel (`.xlsx`) 导出器** 以及覆盖全生命周期与上线后评估的 **确定性 Python 校验脚本**。
 
 ---
 
@@ -62,7 +63,7 @@
 单条命令离线生成行业级 **ITBA Master Blueprint**（无需任何 API Key，纯 Python 标准库）：
 
 ```bash
-python3 scripts/ba_blueprint.py "online eKYC banking onboarding" --project "Digital Bank eKYC" --persist ./ba-spec
+python3 scripts/ba_blueprint.py "online eKYC banking onboarding" --project "Digital Bank eKYC" --perspective it --persist ./ba-spec
 ```
 
 支持中/日/英/越跨语种分词的离线 BM25 知识检索：
@@ -75,9 +76,9 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 
 ---
 
-## 技能目录（21 项技能 × 4 语种 = 84 个独立包）
+## 技能目录（27 项技能 × 4 语种 = 108 个独立包）
 
-四套语言目录（`skills/zh/`、`skills/en/`、`skills/vi/`、`skills/ja/`）均由 CI 强制锁定 **100% 5 组件结构对等**：
+四套语言目录（`skills/zh/`、`skills/en/`、`skills/vi/`、`skills/ja/`）完整覆盖 BABOK® v3（30 任务、50 技术、29 能力、5 视角 — 详见 [BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md)），并由 CI 强制锁定 **100% 5 组件结构对等**：
 
 | SDLC 阶段 | 技能名称 | 核心交付物与内控红线 | 内置校验脚本（`scripts/`） | 中文 | EN | VI | 日本語 |
 | :---: | :--- | :--- | :--- | :-: | :-: | :-: | :-: |
@@ -102,6 +103,12 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 | **6. 质量审计** | **`ba-spec-reviewer`** | 16 条分级审校准则（`REV-01..16`）、跨文档 RTM 追溯扫描与 `PASS/FAIL` 放行裁决 | `audit_spec_traceability.py` | [ZH](skills/zh/ba-spec-reviewer/SKILL.md) | [EN](skills/en/ba-spec-reviewer/SKILL.md) | [VI](skills/vi/ba-spec-reviewer/SKILL.md) | [JA](skills/ja/ba-spec-reviewer/SKILL.md) |
 | **6. 质量审计** | **`ba-uat-test-suite`** | UAT 测试计划、6 大类测试用例（`TC-xx` 含 BVA/权限/幂等）、100% RTM 与验收签字 | `validate_uat_coverage.py` | [ZH](skills/zh/ba-uat-test-suite/SKILL.md) | [EN](skills/en/ba-uat-test-suite/SKILL.md) | [VI](skills/vi/ba-uat-test-suite/SKILL.md) | [JA](skills/ja/ba-uat-test-suite/SKILL.md) |
 | **7. 变更治理** | **`ba-change-request-impact`** | 基线后变更请求（`CR-xx`）前后对比 + 6 层影响评估、版本升级与 CCB 审批决议 | `validate_cr_impact.py` | [ZH](skills/zh/ba-change-request-impact/SKILL.md) | [EN](skills/en/ba-change-request-impact/SKILL.md) | [VI](skills/vi/ba-change-request-impact/SKILL.md) | [JA](skills/ja/ba-change-request-impact/SKILL.md) |
+| **0. BABOK 规划** | **`ba-planning-governance`** | BABOK 第 3 章 & 7.4：预测/适应型 BA 方法、治理审批、需求复用库、BA KPI 与架构视图 | `validate_ba_plan.py` | [ZH](skills/zh/ba-planning-governance/SKILL.md) | [EN](skills/en/ba-planning-governance/SKILL.md) | [VI](skills/vi/ba-planning-governance/SKILL.md) | [JA](skills/ja/ba-planning-governance/SKILL.md) |
+| **0. 战略分析** | **`ba-strategy-analysis`** | BABOK 第 2 & 6 章：BACCM 六概念、现状/未来态、BMC、SWOT、5 Whys、准备度与过渡需求 `TRN-xx` | `validate_strategy_analysis.py` | [ZH](skills/zh/ba-strategy-analysis/SKILL.md) | [EN](skills/en/ba-strategy-analysis/SKILL.md) | [VI](skills/vi/ba-strategy-analysis/SKILL.md) | [JA](skills/ja/ba-strategy-analysis/SKILL.md) |
+| **0. 风险与 RAID** | **`ba-risk-analysis`** | BABOK 6.3 & 10.38：量化风险登记册（`RSK-xx` L×I）、风险容忍度、5 种应对策略与 `ASM/CON/DEP` | `validate_risk_register.py` | [ZH](skills/zh/ba-risk-analysis/SKILL.md) | [EN](skills/en/ba-risk-analysis/SKILL.md) | [VI](skills/vi/ba-risk-analysis/SKILL.md) | [JA](skills/ja/ba-risk-analysis/SKILL.md) |
+| **2. 价值与 ROI** | **`ba-business-case-value`** | BABOK 7.5–7.6 & 10.20/10.49：自研/外购方案、ROI/NPV/IRR/回收期/TCO 与加权供应商 RFP 评分卡 | `validate_business_case.py` | [ZH](skills/zh/ba-business-case-value/SKILL.md) | [EN](skills/en/ba-business-case-value/SKILL.md) | [VI](skills/vi/ba-business-case-value/SKILL.md) | [JA](skills/ja/ba-business-case-value/SKILL.md) |
+| **3. 规则与 DMN** | **`ba-decision-rules-model`** | BABOK 10.9/10.17/10.11/10.13：定义/行为型业务规则、DMN 决策表（命中策略）、概念模型与 DFD | `validate_decision_rules.py` | [ZH](skills/zh/ba-decision-rules-model/SKILL.md) | [EN](skills/en/ba-decision-rules-model/SKILL.md) | [VI](skills/vi/ba-decision-rules-model/SKILL.md) | [JA](skills/ja/ba-decision-rules-model/SKILL.md) |
+| **8. 上线后评估** | **`ba-solution-evaluation`** | BABOK 第 8 章（全 5 任务）：四维平衡计分卡、`SLIM-xx` 与 `ELIM-xx`、沉没成本纪律与价值提升建议 | `validate_solution_eval.py` | [ZH](skills/zh/ba-solution-evaluation/SKILL.md) | [EN](skills/en/ba-solution-evaluation/SKILL.md) | [VI](skills/vi/ba-solution-evaluation/SKILL.md) | [JA](skills/ja/ba-solution-evaluation/SKILL.md) |
 
 ---
 
@@ -111,7 +118,7 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 git clone https://github.com/Faewon/itba-agent-skills.git
 cd itba-agent-skills
 
-# macOS / Linux：全局安装全部 21 项简体中文 5 组件技能（Antigravity / Claude / Cursor / Copilot / Codex / Windsurf）
+# macOS / Linux：全局安装全部 27 项简体中文 5 组件技能（Antigravity / Claude / Cursor / Copilot / Codex / Windsurf）
 ./scripts/install.sh --lang zh --target antigravity --global
 
 # 按需安装指定技能到项目工作区

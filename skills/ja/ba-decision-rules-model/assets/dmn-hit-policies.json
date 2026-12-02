@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "babok_techniques": [
+    "10.9",
+    "10.11",
+    "10.13",
+    "10.17"
+  ],
+  "hit_policies": [
+    "Unique",
+    "First",
+    "Priority",
+    "Any",
+    "Collect",
+    "Rule Order"
+  ],
+  "rule_types": [
+    "Definitional",
+    "Behavioural"
+  ],
+  "dfd_elements": [
+    "External Entity",
+    "Process",
+    "Data Store",
+    "Data Flow"
+  ]
+}

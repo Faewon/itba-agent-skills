@@ -4,7 +4,7 @@
 
 # ITBA Agent Skills
 
-**Complete 27-Skill BABOK® v3 Multilingual (27 EN + 21 VI/ZH/JA = 90 Packages) 5-Component Agent Skills Suite, Offline Knowledge Engine & Office Exporter for IT Business Analysts & System Analysts**
+**Complete 27-Skill BABOK® v3 Multilingual (EN / VI / 简体中文 / 日本語 — 108 Packages) 5-Component Agent Skills Suite, Offline Knowledge Engine & Office Exporter for IT Business Analysts & System Analysts**
 
 *Turn raw stakeholder briefs into traceable BRDs, IEEE 29148 SRS, BPMN 2.0 Draw.io XML, Crow's Foot ERDs, OpenAPI & Sequence contracts, interactive HTML wireframes, RBAC/SoD matrices, SQL reconciliation specs, UAT suites, and Word/Excel handover packs across 6 AI coding platforms.*
 
@@ -12,8 +12,8 @@
 
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
-  <a href="#skill-catalog-21-skills-x-4-languages--84-packages"><img src="https://img.shields.io/badge/Skills-27%20EN%20%2F%2090%20Packages-059669.svg?style=for-the-badge" alt="21 Multilingual Skills"/></a>
-  <a href="#offline-knowledge-engine--blueprint-preview"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="96 Structured Rules"/></a>
+  <a href="#skill-catalog-27-skills--4-languages--108-packages"><img src="https://img.shields.io/badge/Skills-27%20x%204%20Langs%20(108%20Packages)-059669.svg?style=for-the-badge" alt="27 Multilingual Skills"/></a>
+  <a href="#offline-knowledge-engine--blueprint-preview"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="264 Structured Rules"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
@@ -22,7 +22,7 @@
 
 [Blueprint Preview](#offline-knowledge-engine--blueprint-preview) •
 [Skill Anatomy](#complete-5-component-skill-anatomy) •
-[Skill Catalog (27)](#skill-catalog-27-babok-v3-skills--90-packages) •
+[Skill Catalog (27)](#skill-catalog-27-skills--4-languages--108-packages) •
 [BABOK v3 Matrix](docs/en/BABOK-V3-COVERAGE-MATRIX.md) •
 [Word / Excel Export](#offline-word-docx--excel-xlsx-export) •
 [Installation](#multi-platform-installation) •
@@ -39,7 +39,7 @@
 >
 > Ad-hoc AI prompts fail on real enterprise IT Business Analysis & System Analysis: every new chat forgets your 10-column `Stakeholder Register`, blurs undecided proposals into confirmed decisions, writes unmeasurable NFRs (*"fast, secure"*), uses `FLOAT` on monetary columns, allows Maker = Checker self-approval in RBAC, or hallucinates policies instead of flagging `[TO BE CONFIRMED]`.
 >
-> **ITBA Agent Skills v1.0** packages **21 self-contained 5-component skills** (across English, Vietnamese, Simplified Chinese & Japanese — **84 portable packages**), a **5-table CSV Knowledge Base (96 verified rules across 10 domains)** with an **offline BM25 search & blueprint engine**, a **zero-dependency Word (`.docx`) / Excel (`.xlsx`) exporter**, and **deterministic Python validators** across the entire 7-phase SDLC.
+> **ITBA Agent Skills v1.0** packages **27 self-contained BABOK® v3 5-component skills** (100% parity across English, Vietnamese, Simplified Chinese & Japanese — **108 portable packages**), a **9-table CSV Knowledge Base (264 verified rules across 10 domains & full BABOK® v3)** with an **offline BM25 search & perspective-aware blueprint engine**, a **zero-dependency Word (`.docx`) / Excel (`.xlsx`) exporter**, and **deterministic Python validators** across the entire SDLC.
 
 ---
 
@@ -112,9 +112,9 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 
 ---
 
-## Skill Catalog (27 BABOK v3 Skills = 90 Packages)
+## Skill Catalog (27 Skills × 4 Languages = 108 Packages)
 
-Ships **27 English BABOK® v3 5-component skills** (`100%` coverage of all 30 tasks, 50 techniques, 29 competencies & 5 perspectives — see [BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md)) plus **21 core skills localized across VI, ZH & JA** (**90 total packages**):
+Ships **27 BABOK® v3 5-component skills** (`100%` coverage of all 30 tasks, 50 techniques, 29 competencies & 5 perspectives — see [BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md)) localized at **100% parity across EN, VI, ZH & JA** (**108 total packages**):
 
 | SDLC Phase | Skill | Core Deliverable & Guardrails | Embedded Validator (`scripts/`) | EN | VI | ZH | JA |
 | :---: | :--- | :--- | :--- | :-: | :-: | :-: | :-: |
@@ -139,12 +139,12 @@ Ships **27 English BABOK® v3 5-component skills** (`100%` coverage of all 30 ta
 | **6. QA & Audit** | **`ba-spec-reviewer`** | Pre-dev Specification Quality Gate (`Critical/Major/Minor` rubric), cross-artifact traceability check, `PASS/FAIL` verdict | `audit_spec_traceability.py` | [EN](skills/en/ba-spec-reviewer/SKILL.md) | [VI](skills/vi/ba-spec-reviewer/SKILL.md) | [ZH](skills/zh/ba-spec-reviewer/SKILL.md) | [JA](skills/ja/ba-spec-reviewer/SKILL.md) |
 | **6. QA & Audit** | **`ba-uat-test-suite`** | UAT Test Plan, 6-category Test Cases (`TC-xx`: Happy/Alt/Negative/Boundary/RBAC/Concurrency), full RTM & Sign-off Pack | `validate_uat_coverage.py` | [EN](skills/en/ba-uat-test-suite/SKILL.md) | [VI](skills/vi/ba-uat-test-suite/SKILL.md) | [ZH](skills/zh/ba-uat-test-suite/SKILL.md) | [JA](skills/ja/ba-uat-test-suite/SKILL.md) |
 | **7. Governance** | **`ba-change-request-impact`** | Formal Change Request (`CR-xx`) Before/After diff + 6-Layer Impact Assessment (BR, Scope, UI, DB, API, UAT/Timeline) | `validate_cr_impact.py` | [EN](skills/en/ba-change-request-impact/SKILL.md) | [VI](skills/vi/ba-change-request-impact/SKILL.md) | [ZH](skills/zh/ba-change-request-impact/SKILL.md) | [JA](skills/ja/ba-change-request-impact/SKILL.md) |
-| **0. BABOK Plan** | **`ba-planning-governance`** | BABOK Ch 3 & 7.4: Predictive/Adaptive BA Approach, Governance/Approvals, Traceability/Reuse, BA KPIs & Viewpoints | `validate_ba_plan.py` | [EN](skills/en/ba-planning-governance/SKILL.md) | *EN-first* | *EN-first* | *EN-first* |
-| **0. Strategy** | **`ba-strategy-analysis`** | BABOK Ch 2 & 6: BACCM (6 concepts), Current/Future State, BMC, SWOT, 5 Whys/Fishbone, Enterprise Readiness & `TRN-xx` | `validate_strategy_analysis.py` | [EN](skills/en/ba-strategy-analysis/SKILL.md) | *EN-first* | *EN-first* | *EN-first* |
-| **0. Risk & RAID** | **`ba-risk-analysis`** | BABOK 6.3 & 10.38: Quantified Risk Register (`RSK-xx` L×I), Risk Tolerance, 5 BABOK Treatments & `ASM/CON/DEP` log | `validate_risk_register.py` | [EN](skills/en/ba-risk-analysis/SKILL.md) | *EN-first* | *EN-first* | *EN-first* |
-| **2. Value & ROI** | **`ba-business-case-value`** | BABOK 7.5–7.6 & 10.20/10.49: Build vs. Buy Design Options, ROI/NPV/IRR/Payback/TCO & Weighted Vendor RFP Scorecard | `validate_business_case.py` | [EN](skills/en/ba-business-case-value/SKILL.md) | *EN-first* | *EN-first* | *EN-first* |
-| **3. Rules & DMN** | **`ba-decision-rules-model`** | BABOK 10.9/10.17/10.11/10.13: Definitional vs. Behavioural Rules, DMN Decision Tables (Hit Policies), Concept Model & DFD | `validate_decision_rules.py` | [EN](skills/en/ba-decision-rules-model/SKILL.md) | *EN-first* | *EN-first* | *EN-first* |
-| **8. Post-Launch** | **`ba-solution-evaluation`** | BABOK Ch 8 (All 5 Tasks): 4-Dim Balanced Scorecard, `SLIM-xx` vs. `ELIM-xx`, Sunk Cost Discipline & Value Recommendations | `validate_solution_eval.py` | [EN](skills/en/ba-solution-evaluation/SKILL.md) | *EN-first* | *EN-first* | *EN-first* |
+| **0. BABOK Plan** | **`ba-planning-governance`** | BABOK Ch 3 & 7.4: Predictive/Adaptive BA Approach, Governance/Approvals, Traceability/Reuse, BA KPIs & Viewpoints | `validate_ba_plan.py` | [EN](skills/en/ba-planning-governance/SKILL.md) | [VI](skills/vi/ba-planning-governance/SKILL.md) | [ZH](skills/zh/ba-planning-governance/SKILL.md) | [JA](skills/ja/ba-planning-governance/SKILL.md) |
+| **0. Strategy** | **`ba-strategy-analysis`** | BABOK Ch 2 & 6: BACCM (6 concepts), Current/Future State, BMC, SWOT, 5 Whys/Fishbone, Enterprise Readiness & `TRN-xx` | `validate_strategy_analysis.py` | [EN](skills/en/ba-strategy-analysis/SKILL.md) | [VI](skills/vi/ba-strategy-analysis/SKILL.md) | [ZH](skills/zh/ba-strategy-analysis/SKILL.md) | [JA](skills/ja/ba-strategy-analysis/SKILL.md) |
+| **0. Risk & RAID** | **`ba-risk-analysis`** | BABOK 6.3 & 10.38: Quantified Risk Register (`RSK-xx` L×I), Risk Tolerance, 5 BABOK Treatments & `ASM/CON/DEP` log | `validate_risk_register.py` | [EN](skills/en/ba-risk-analysis/SKILL.md) | [VI](skills/vi/ba-risk-analysis/SKILL.md) | [ZH](skills/zh/ba-risk-analysis/SKILL.md) | [JA](skills/ja/ba-risk-analysis/SKILL.md) |
+| **2. Value & ROI** | **`ba-business-case-value`** | BABOK 7.5–7.6 & 10.20/10.49: Build vs. Buy Design Options, ROI/NPV/IRR/Payback/TCO & Weighted Vendor RFP Scorecard | `validate_business_case.py` | [EN](skills/en/ba-business-case-value/SKILL.md) | [VI](skills/vi/ba-business-case-value/SKILL.md) | [ZH](skills/zh/ba-business-case-value/SKILL.md) | [JA](skills/ja/ba-business-case-value/SKILL.md) |
+| **3. Rules & DMN** | **`ba-decision-rules-model`** | BABOK 10.9/10.17/10.11/10.13: Definitional vs. Behavioural Rules, DMN Decision Tables (Hit Policies), Concept Model & DFD | `validate_decision_rules.py` | [EN](skills/en/ba-decision-rules-model/SKILL.md) | [VI](skills/vi/ba-decision-rules-model/SKILL.md) | [ZH](skills/zh/ba-decision-rules-model/SKILL.md) | [JA](skills/ja/ba-decision-rules-model/SKILL.md) |
+| **8. Post-Launch** | **`ba-solution-evaluation`** | BABOK Ch 8 (All 5 Tasks): 4-Dim Balanced Scorecard, `SLIM-xx` vs. `ELIM-xx`, Sunk Cost Discipline & Value Recommendations | `validate_solution_eval.py` | [EN](skills/en/ba-solution-evaluation/SKILL.md) | [VI](skills/vi/ba-solution-evaluation/SKILL.md) | [ZH](skills/zh/ba-solution-evaluation/SKILL.md) | [JA](skills/ja/ba-solution-evaluation/SKILL.md) |
 
 ---
 
@@ -165,21 +165,21 @@ Built-in domain playbooks in [`data/domains.csv`](data/domains.csv) ground stake
 
 ```mermaid
 flowchart TD
-    subgraph KB["1. STRUCTURED KNOWLEDGE BASE (data/*.csv — 96 Rules)"]
-        D1["domains.csv (10) · nfr-benchmarks.csv (16)"]
-        D2["ba-anti-patterns.csv (24) · glossary-itba.csv (26) · review-checklist.csv (20)"]
+    subgraph KB["1. STRUCTURED KNOWLEDGE BASE (9 CSVs — 264 Rules)"]
+        D1["domains (10) · nfr-benchmarks (22) · anti-patterns (32) · glossary (56) · checklist (30)"]
+        D2["babok-tasks (30) · babok-techniques (50) · babok-competencies (29) · babok-perspectives (5)"]
     end
 
     subgraph Engine["2. OFFLINE REASONING ENGINE (scripts/)"]
-        Search["search.py (BM25 EN/VI Diacritic-Insensitive)"]
-        Blue["ba_blueprint.py (ASCII + MASTER.md Generator)"]
+        Search["search.py (BM25 EN/VI/ZH/JA Multilingual)"]
+        Blue["ba_blueprint.py (Perspective + BACCM + MASTER.md Generator)"]
     end
 
-    subgraph Pipeline["3. 21-SKILL 5-COMPONENT MULTILINGUAL SUITE (en / vi / zh / ja — 84 Packages)"]
-        P1["1-2. Discovery & Analysis: stakeholder · elicitation · mom · gap-ooa · bpmn · brd"]
-        P2["3. Functional Spec: srs · usecase · uml-state-activity · user-story"]
-        P3["4. Tech Design: screen-ui · rbac-audit · erd-data-model · api-integration"]
-        P4["5-7. Data, UAT & CR: sql-report · migration-cutover · spec-reviewer · uat · cr-impact"]
+    subgraph Pipeline["3. 27-SKILL 5-COMPONENT MULTILINGUAL SUITE (en / vi / zh / ja — 108 Packages)"]
+        P1["0-2. Strategy, Plan & Analysis: plan · strategy · risk · stakeholder · elicitation · mom · gap-ooa · bpmn · brd · business-case"]
+        P2["3. Functional & Rules: srs · usecase · uml-state-activity · user-story · decision-rules"]
+        P3["4. Tech Design: screen-ui · wireframe · rbac-audit · erd-data-model · api-integration"]
+        P4["5-8. Data, UAT, CR & Eval: sql-report · migration-cutover · spec-reviewer · uat · cr-impact · solution-evaluation"]
     end
 
     subgraph Auditors["4. DETERMINISTIC VALIDATORS & CI"]
@@ -210,7 +210,7 @@ flowchart TD
 git clone https://github.com/Faewon/itba-agent-skills.git
 cd itba-agent-skills
 
-# macOS / Linux: install all 21 5-component skills globally (--lang en|vi|zh|ja)
+# macOS / Linux: install all 27 5-component skills globally (--lang en|vi|zh|ja)
 ./scripts/install.sh --lang en --target antigravity --global
 ./scripts/install.sh --lang zh --target antigravity --global
 ./scripts/install.sh --lang ja --target antigravity --global

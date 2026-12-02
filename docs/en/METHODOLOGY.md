@@ -1,12 +1,12 @@
 # ITBA Methodology, 5-Component Skill Standard & Quality Gates
 
-Internal specification governing all **27 English BABOK v3 skills + 21 core localized VI/ZH/JA skills (90 self-contained skill packages)** in `itba-agent-skills` so every artifact across discovery, analysis, modeling, technical system design, data/migration, UAT, and change governance supports **bi-directional traceability** and deterministic auditing.
+Internal specification governing all **27 BABOK v3 skills across 4 languages (EN / VI / ZH / JA — 108 self-contained skill packages)** in `itba-agent-skills` so every artifact across discovery, analysis, modeling, technical system design, data/migration, UAT, and change governance supports **bi-directional traceability** and deterministic auditing.
 
 ---
 
 ## 1. The 5-Component Self-Contained Skill Standard
 
-Every skill directory in `skills/en/<skill-name>/` and `skills/vi/<skill-name>/` ships all five components so it operates identically inside this repository or installed standalone in `~/.claude/skills/`, `~/.cursor/skills/`, or `~/.gemini/config/skills/`:
+Every skill directory in `skills/en/`, `skills/vi/`, `skills/zh/`, and `skills/ja/` ships all five components so it operates identically inside this repository or installed standalone in `~/.claude/skills/`, `~/.cursor/skills/`, or `~/.gemini/config/skills/`:
 
 1. **`SKILL.md` (`<= 500` lines):** `agentskills.io` YAML frontmatter (`name`, `description`, `license`, `compatibility`, `metadata`) + Negative Routing + Input Discovery Gate + Imperative Workflow + Anti-Patterns.
 2. **`scripts/`:** Zero-dependency Python 3 validators supporting `--help` and returning deterministic `0`/`1` exit codes.

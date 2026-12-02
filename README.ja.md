@@ -4,16 +4,16 @@
 
 # ITBA Agent Skills
 
-**IT ビジネスアナリスト（ITBA）・システムアナリスト（SA）向け 21 スキル × 4 言語（EN / VI / 简体中文 / 日本語）自己完結型 5 コンポーネント Agent Skills スイート・オフライン知識エンジン＆Word/Excel エクスポーター**
+**IT ビジネスアナリスト（ITBA）・システムアナリスト（SA）向け BABOK® v3 完全対応 27 スキル × 4 言語（EN / VI / 简体中文 / 日本語 — 108 パッケージ）自己完結型 5 コンポーネント Agent Skills スイート・オフライン知識エンジン＆Word/Excel エクスポーター**
 
-*初期の企画概要から、双方向トレーサブルな要件定義書（BRD）、ISO/IEC/IEEE 29148 SRS、BPMN 2.0 Draw.io XML、3NF クロウズフット ERD、OpenAPI・シーケンス契約、オフライン対話型 HTML ワイヤーフレーム、RBAC/四眼チェック権限マトリクス、本番安全突合 SQL、UAT テストスイート、Word/Excel 納品資料までを 6 つの AI 開発プラットフォーム上で一貫生成します。*
+*初期の企画概要から、戦略分析・ビジネスケース、双方向トレーサブルな要件定義書（BRD）、ISO/IEC/IEEE 29148 SRS、BPMN 2.0 Draw.io XML、3NF クロウズフット ERD、OpenAPI・シーケンス契約、オフライン対話型 HTML ワイヤーフレーム、RBAC/四眼チェック権限マトリクス、本番安全突合 SQL、UAT テストスイート、リリース後ソリューション評価、Word/Excel 納品資料までを 6 つの AI 開発プラットフォーム上で一貫生成します。*
 
 <br/>
 
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
-  <a href="#スキルカタログ21-スキル--4-言語--84-パッケージ"><img src="https://img.shields.io/badge/Skills-21%20x%204%20Langs%20(84%20Packages)-059669.svg?style=for-the-badge" alt="21 Multilingual Skills"/></a>
-  <a href="#オフライン知識エンジンブループリント生成"><img src="https://img.shields.io/badge/Knowledge_Base-96%20Structured%20Rules-111827.svg?style=for-the-badge" alt="96 Structured Rules"/></a>
+  <a href="#スキルカタログ27-スキル--4-言語--108-パッケージ"><img src="https://img.shields.io/badge/Skills-27%20x%204%20Langs%20(108%20Packages)-059669.svg?style=for-the-badge" alt="27 Multilingual Skills"/></a>
+  <a href="#オフライン知識エンジンブループリント生成"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="264 Structured Rules"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
@@ -22,7 +22,8 @@
 
 [ブループリント](#オフライン知識エンジンブループリント生成) •
 [5 コンポーネント構造](#標準-5-コンポーネント自己完結スキル構造) •
-[スキル一覧 (21)](#スキルカタログ21-スキル--4-言語--84-パッケージ) •
+[スキル一覧 (27)](#スキルカタログ27-スキル--4-言語--108-パッケージ) •
+[BABOK v3 マトリクス](docs/en/BABOK-V3-COVERAGE-MATRIX.md) •
 [Word / Excel 出力](#オフライン-word-docx--excel-xlsx-出力) •
 [インストール](#マルチプラットフォーム導入) •
 [検証・CI](#自動検証と-ci) •
@@ -38,7 +39,7 @@
 >
 > 場当たり的なプロンプトではエンタープライズ要件定義・基本設計の品質を保てません。新しいチャットごとに 10 列ステークホルダー登録簿を忘れ、未確定提案を決定事項に混ぜ、「高速・安全」といった曖昧な NFR を書き、金額列に `FLOAT` を使い、作成者と承認者を同一ロールに許可して四眼原則（SoD）を破り、不明な仕様を `[要確認]` にせず捏造してしまいます。
 >
-> **ITBA Agent Skills v1.0** は **21 の自己完結型 5 コンポーネントスキル**（**English / Tiếng Việt / 简体中文 / 日本語** の 4 言語・計 **84 パッケージ**）、**5 テーブル CSV 知識ベース（10 業界 96 ルール）**、**オフライン BM25 検索＆ブループリントエンジン**、**外部依存ゼロの Word (`.docx`) / Excel (`.xlsx`) エクスポーター**、および SDLC 全 7 フェーズを網羅する **決定論的 Python 検証スクリプト** を統合しています。
+> **ITBA Agent Skills v1.0** は **27 の BABOK® v3 対応自己完結型 5 コンポーネントスキル**（**English / Tiếng Việt / 简体中文 / 日本語** の 4 言語 100% 同一構成・計 **108 パッケージ**）、**9 テーブル CSV 知識ベース（10 業界・BABOK® v3 完全収録 264 ルール）**、**オフライン BM25 検索＆パースペクティブ対応ブループリントエンジン**、**外部依存ゼロの Word (`.docx`) / Excel (`.xlsx`) エクスポーター**、および全 SDLC とリリース後評価を網羅する **決定論的 Python 検証スクリプト** を統合しています。
 
 ---
 
@@ -62,7 +63,7 @@
 API キー不要・Python 標準ライブラリのみでドメイン特化型の **ITBA Master Blueprint** をオフライン生成できます：
 
 ```bash
-python3 scripts/ba_blueprint.py "online eKYC banking onboarding" --project "Digital Bank eKYC" --persist ./ba-spec
+python3 scripts/ba_blueprint.py "online eKYC banking onboarding" --project "Digital Bank eKYC" --perspective it --persist ./ba-spec
 ```
 
 CJK（日本語・中国語）および英越対応のオフライン BM25 検索：
@@ -75,9 +76,9 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 
 ---
 
-## スキルカタログ（21 スキル × 4 言語 = 84 パッケージ）
+## スキルカタログ（27 スキル × 4 言語 = 108 パッケージ）
 
-4 言語版（`skills/ja/`、`skills/en/`、`skills/vi/`、`skills/zh/`）は CI により **100% 5 コンポーネント同一構成** が保証されています：
+4 言語版（`skills/ja/`、`skills/en/`、`skills/vi/`、`skills/zh/`）は BABOK® v3 全 30 タスク・50 テクニック・29 コンピテンシー・5 パースペクティブを 100% カバー（[BABOK-V3-COVERAGE-MATRIX.md](docs/en/BABOK-V3-COVERAGE-MATRIX.md)）し、CI により **100% 5 コンポーネント同一構成** が保証されています：
 
 | SDLC フェーズ | スキル名 | 主な成果物とガードレール | 同梱検証スクリプト（`scripts/`） | 日本語 | EN | VI | 中文 |
 | :---: | :--- | :--- | :--- | :-: | :-: | :-: | :-: |
@@ -102,6 +103,12 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 | **6. 品質・UAT** | **`ba-spec-reviewer`** | 16 項目重要度別監査（`REV-01..16`）、横断 RTM 監査、公式 `PASS/FAIL` 判定 | `audit_spec_traceability.py` | [JA](skills/ja/ba-spec-reviewer/SKILL.md) | [EN](skills/en/ba-spec-reviewer/SKILL.md) | [VI](skills/vi/ba-spec-reviewer/SKILL.md) | [ZH](skills/zh/ba-spec-reviewer/SKILL.md) |
 | **6. 品質・UAT** | **`ba-uat-test-suite`** | UAT 計画、6 カテゴリテストケース（`TC-xx`：正常/代替/異常/BVA/権限/冪等）、100% RTM、サインオフ | `validate_uat_coverage.py` | [JA](skills/ja/ba-uat-test-suite/SKILL.md) | [EN](skills/en/ba-uat-test-suite/SKILL.md) | [VI](skills/vi/ba-uat-test-suite/SKILL.md) | [ZH](skills/zh/ba-uat-test-suite/SKILL.md) |
 | **7. 変更統制** | **`ba-change-request-impact`** | 変更要求書（`CR-xx`）変更前後差分 ＋ 6 層影響分析、版数更新一覧、CCB 決裁 | `validate_cr_impact.py` | [JA](skills/ja/ba-change-request-impact/SKILL.md) | [EN](skills/en/ba-change-request-impact/SKILL.md) | [VI](skills/vi/ba-change-request-impact/SKILL.md) | [ZH](skills/zh/ba-change-request-impact/SKILL.md) |
+| **0. BABOK 計画** | **`ba-planning-governance`** | BABOK 第 3 章 & 7.4：予測型/適応型 BA アプローチ、ガバナンス承認、要求再利用、BA KPI、ビューポイント | `validate_ba_plan.py` | [JA](skills/ja/ba-planning-governance/SKILL.md) | [EN](skills/en/ba-planning-governance/SKILL.md) | [VI](skills/vi/ba-planning-governance/SKILL.md) | [ZH](skills/zh/ba-planning-governance/SKILL.md) |
+| **0. 戦略分析** | **`ba-strategy-analysis`** | BABOK 第 2・6 章：BACCM 6 概念、現状/将来状態、BMC、SWOT、5 Whys、組織レディネス、移行要求 `TRN-xx` | `validate_strategy_analysis.py` | [JA](skills/ja/ba-strategy-analysis/SKILL.md) | [EN](skills/en/ba-strategy-analysis/SKILL.md) | [VI](skills/vi/ba-strategy-analysis/SKILL.md) | [ZH](skills/zh/ba-strategy-analysis/SKILL.md) |
+| **0. リスク・RAID** | **`ba-risk-analysis`** | BABOK 6.3 & 10.38：定量リスク登録簿（`RSK-xx` L×I）、リスク許容度、5 対応戦略、`ASM/CON/DEP` ログ | `validate_risk_register.py` | [JA](skills/ja/ba-risk-analysis/SKILL.md) | [EN](skills/en/ba-risk-analysis/SKILL.md) | [VI](skills/vi/ba-risk-analysis/SKILL.md) | [ZH](skills/zh/ba-risk-analysis/SKILL.md) |
+| **2. 価値・ROI** | **`ba-business-case-value`** | BABOK 7.5–7.6 & 10.20/10.49：内製対購入オプション、ROI/NPV/IRR/回収期間/TCO、加重ベンダー RFP 評価 | `validate_business_case.py` | [JA](skills/ja/ba-business-case-value/SKILL.md) | [EN](skills/en/ba-business-case-value/SKILL.md) | [VI](skills/vi/ba-business-case-value/SKILL.md) | [ZH](skills/zh/ba-business-case-value/SKILL.md) |
+| **3. ルール・DMN** | **`ba-decision-rules-model`** | BABOK 10.9/10.17/10.11/10.13：定義/行動ルール分離、DMN デシジョンテーブル（ヒットポリシー）、概念モデル、DFD | `validate_decision_rules.py` | [JA](skills/ja/ba-decision-rules-model/SKILL.md) | [EN](skills/en/ba-decision-rules-model/SKILL.md) | [VI](skills/vi/ba-decision-rules-model/SKILL.md) | [ZH](skills/zh/ba-decision-rules-model/SKILL.md) |
+| **8. リリース後評価** | **`ba-solution-evaluation`** | BABOK 第 8 章（全 5 タスク）：4 視点 BSC、`SLIM-xx` 対 `ELIM-xx`、サンクコスト規律、価値向上施策 | `validate_solution_eval.py` | [JA](skills/ja/ba-solution-evaluation/SKILL.md) | [EN](skills/en/ba-solution-evaluation/SKILL.md) | [VI](skills/vi/ba-solution-evaluation/SKILL.md) | [ZH](skills/zh/ba-solution-evaluation/SKILL.md) |
 
 ---
 
@@ -111,7 +118,7 @@ python3 scripts/search.py "maker checker sod" --domain glossary --top 3
 git clone https://github.com/Faewon/itba-agent-skills.git
 cd itba-agent-skills
 
-# macOS / Linux：全 21 日本語 5 コンポーネントスキルをグローバル導入（Antigravity / Claude / Cursor / Copilot / Codex / Windsurf）
+# macOS / Linux：全 27 日本語 5 コンポーネントスキルをグローバル導入（Antigravity / Claude / Cursor / Copilot / Codex / Windsurf）
 ./scripts/install.sh --lang ja --target antigravity --global
 
 # プロジェクトワークスペースへ特定スキルのみ選択導入

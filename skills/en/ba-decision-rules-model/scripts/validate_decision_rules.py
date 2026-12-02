@@ -1,12 +1,6 @@
 #!/usr/bin/env python3
 """
-Deterministic Validator for BABOK v3 Business Rules, DMN Decision Tables & DFD/Concept Specs.
-
-Checks:
-1. Presence of BR-xx Business Rules explicitly classified as Definitional and/or Behavioural.
-2. Presence of DMN-xx Decision Table with a valid Hit Policy (Unique/First/Priority/Any/Collect/Rule Order),
-   explicit Input and Output columns, and >= 2 decision rows.
-3. Presence of Concept Model (Noun/Verb concepts) or Data Flow Diagram elements (External, Process, Data Store, Data Flow).
+Deterministic Validator for BABOK v3 Business Rules, DMN Decision Tables & DFD/Concept Specs (EN/VI/ZH/JA).
 """
 
 from __future__ import annotations
@@ -18,13 +12,24 @@ from pathlib import Path
 
 BR_RE = re.compile(r"\bBR-\d+\b")
 DMN_RE = re.compile(r"\bDMN-\d+\b")
-RULE_TYPE_RE = re.compile(r"\b(?:definitional|behavioural|behavioral)\b", re.IGNORECASE)
-HIT_POLICY_RE = re.compile(
-    r"hit\s+policy\s*[:\-*` ]+\s*`?(Unique|First|Priority|Any|Collect|Rule\s+Order)`?",
+RULE_TYPE_RE = re.compile(
+    r"(?:\b(?:definitional|behavioural|behavioral)\b|định\s+nghĩa|hành\s+vi|定义型|行为型|定義型|行動型|定義ルール|行動ルール)",
     re.IGNORECASE,
 )
-DFD_ELEMENTS = ("External", "Process", "Data Store", "Data Flow")
-CONCEPT_RE = re.compile(r"(?:noun\s+concept|verb\s+concept|concept\s+model)", re.IGNORECASE)
+HIT_POLICY_RE = re.compile(
+    r"(?:hit\s+policy|chính\s+sách\s+khớp|命中策略|ヒットポリシー)[^\n]{0,25}\b(Unique|First|Priority|Any|Collect|Rule\s+Order)\b",
+    re.IGNORECASE,
+)
+DFD_CHECKS = (
+    re.compile(r"(?:\bexternal\b|tác\s+nhân\s+ngoài|外部实体|外部エンティティ)", re.IGNORECASE),
+    re.compile(r"(?:\bprocess|tiến\s+trình|处理过程|プロセス)", re.IGNORECASE),
+    re.compile(r"(?:data\s+store|kho\s+dữ\s+liệu|数据存储|データストア)", re.IGNORECASE),
+    re.compile(r"(?:data\s+flow|luồng\s+dữ\s+liệu|数据流|データフロー)", re.IGNORECASE),
+)
+CONCEPT_RE = re.compile(
+    r"(?:noun\s+concept|verb\s+concept|concept\s+model|mô\s+hình\s+khái\s+niệm|概念模型|概念モデル)",
+    re.IGNORECASE,
+)
 SEP_RE = re.compile(r"^:?-+:?$")
 
 
@@ -71,15 +76,17 @@ def validate_decision_doc(path: Path) -> list[str]:
     dmn_tbl = None
     for headers, rows in parse_tables(text):
         joined = " | ".join(h.lower() for h in headers)
-        if "input" in joined and "output" in joined:
+        has_in = any(k in joined for k in ("input", "đầu vào", "输入", "入力"))
+        has_out = any(k in joined for k in ("output", "đầu ra", "输出", "出力"))
+        if has_in and has_out:
             dmn_tbl = (headers, rows)
             break
     if not dmn_tbl:
-        errors.append("Missing DMN Decision Table with explicit 'Input:' and 'Output:' columns.")
+        errors.append("Missing DMN Decision Table with explicit 'Input' and 'Output' columns.")
     elif len(dmn_tbl[1]) < 2:
         errors.append(f"DMN Decision Table has only {len(dmn_tbl[1])} rule row(s); define at least 2 decision rules.")
 
-    has_dfd = all(re.search(rf"\b{el}", text, re.IGNORECASE) for el in DFD_ELEMENTS)
+    has_dfd = all(pat.search(text) for pat in DFD_CHECKS)
     has_concept = bool(CONCEPT_RE.search(text))
     if not (has_dfd or has_concept):
         errors.append("Missing Data Flow Diagram (External, Process, Data Store, Data Flow) or Concept Model section.")

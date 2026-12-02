@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "babok_tasks": [
+    "6.1",
+    "6.2",
+    "6.4"
+  ],
+  "baccm_concepts": [
+    "Change",
+    "Need",
+    "Solution",
+    "Stakeholder",
+    "Value",
+    "Context"
+  ],
+  "swot_quadrants": [
+    "Strengths",
+    "Weaknesses",
+    "Opportunities",
+    "Threats"
+  ],
+  "bmc_blocks": [
+    "Customer Segments",
+    "Value Propositions",
+    "Channels",
+    "Customer Relationships",
+    "Revenue Streams",
+    "Key Resources",
+    "Key Activities",
+    "Key Partnerships",
+    "Cost Structure"
+  ]
+}

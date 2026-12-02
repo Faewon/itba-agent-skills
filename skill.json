@@ -2,7 +2,7 @@
   "name": "itba-agent-skills",
   "version": "1.0.0",
   "standard": "agentskills.io",
-  "description": "Complete 27-skill BABOK v3 aligned multilingual (27 EN + 21 VI/ZH/JA = 90 packages) 5-component Agent Skills suite, 9-table offline BM25 knowledge engine & Word/Excel exporter for IT Business Analysts (ITBA) and System Analysts (SA).",
+  "description": "Complete 27-skill BABOK v3 aligned multilingual (EN/VI/ZH/JA — 108 packages) 5-component Agent Skills suite, 9-table offline BM25 knowledge engine & Word/Excel exporter for IT Business Analysts (ITBA) and System Analysts (SA).",
   "license": "MIT",
   "repository": "https://github.com/Faewon/itba-agent-skills",
   "editions": {
@@ -13,10 +13,8 @@
   },
   "skill_count": {
     "unique_skills": 27,
-    "en_skills": 27,
-    "localized_core_skills": 21,
     "languages": 4,
-    "total_packages": 90
+    "total_packages": 108
   },
   "supported_targets": [
     "antigravity",

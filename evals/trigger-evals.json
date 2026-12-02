@@ -541,6 +541,114 @@
       "lang": "en",
       "expected_skill": "ba-solution-evaluation",
       "prompt": "Run a post-launch solution evaluation using a 4-dimension balanced scorecard, assess solution limitations SLIM-xx vs enterprise limitations ELIM-xx, and recommend value-increase actions ignoring sunk cost"
+    },
+    {
+      "id": "TR-91",
+      "lang": "vi",
+      "expected_skill": "ba-planning-governance",
+      "prompt": "Lập kế hoạch BA Approach Predictive và Adaptive, khung quản trị BA Governance, quản lý thông tin và kho tái sử dụng yêu cầu, kiến trúc yêu cầu Viewpoints và chỉ số đo lường hiệu suất BA"
+    },
+    {
+      "id": "TR-92",
+      "lang": "vi",
+      "expected_skill": "ba-strategy-analysis",
+      "prompt": "Thực hiện phân tích chiến lược BABOK với 6 khái niệm BACCM, Business Model Canvas, ma trận SWOT, phân tích nguyên nhân gốc 5 Whys, đánh giá mức độ sẵn sàng tổ chức và yêu cầu chuyển đổi TRN-xx"
+    },
+    {
+      "id": "TR-93",
+      "lang": "vi",
+      "expected_skill": "ba-risk-analysis",
+      "prompt": "Lập sổ đăng ký rủi ro định lượng RSK-xx chấm điểm xác suất nhân tác động Likelihood x Impact, ngưỡng chấp nhận rủi ro Risk Tolerance, 5 chiến lược ứng phó BABOK và nhật ký giả định ràng buộc RAID"
+    },
+    {
+      "id": "TR-94",
+      "lang": "vi",
+      "expected_skill": "ba-business-case-value",
+      "prompt": "Viết tài liệu Business Case so sánh phương án tự xây hay mua Build vs Buy kèm phân tích tài chính ROI NPV IRR thời gian hoàn vốn Payback TCO và bảng chấm điểm đánh giá nhà cung cấp RFP"
+    },
+    {
+      "id": "TR-95",
+      "lang": "vi",
+      "expected_skill": "ba-decision-rules-model",
+      "prompt": "Mô hình hóa quy tắc nghiệp vụ tách biệt Definitional và Behavioural, xây dựng bảng quyết định DMN có Hit Policy, Concept Model và sơ đồ luồng dữ liệu DFD Level-0"
+    },
+    {
+      "id": "TR-96",
+      "lang": "vi",
+      "expected_skill": "ba-solution-evaluation",
+      "prompt": "Đánh giá giải pháp sau go-live bằng Thẻ điểm cân bằng Balanced Scorecard 4 chiều, phân tích hạn chế giải pháp SLIM-xx và hạn chế doanh nghiệp ELIM-xx, đề xuất hành động tăng giá trị bỏ qua chi phí chìm sunk cost"
+    },
+    {
+      "id": "TR-97",
+      "lang": "zh",
+      "expected_skill": "ba-planning-governance",
+      "prompt": "制定预测型Predictive与适应型Adaptive业务分析方法、BA治理计划、需求复用库与信息管理、需求架构视图Viewpoints以及BA绩效度量指标"
+    },
+    {
+      "id": "TR-98",
+      "lang": "zh",
+      "expected_skill": "ba-strategy-analysis",
+      "prompt": "基于BABOK开展战略分析，包含BACCM六大核心概念、商业模式画布BMC、SWOT分析、5 Whys根因分析、企业准备度评估和过渡需求TRN-xx"
+    },
+    {
+      "id": "TR-99",
+      "lang": "zh",
+      "expected_skill": "ba-risk-analysis",
+      "prompt": "建立量化风险登记册RSK-xx计算可能性乘以影响风险敞口，明确风险容忍度、5种BABOK风险应对策略以及假设与约束RAID日志"
+    },
+    {
+      "id": "TR-100",
+      "lang": "zh",
+      "expected_skill": "ba-business-case-value",
+      "prompt": "编写商业论证Business Case对比自研与外购Build vs Buy设计方案，提供ROI NPV IRR投资回收期TCO财务分析与加权供应商RFP评估评分卡"
+    },
+    {
+      "id": "TR-101",
+      "lang": "zh",
+      "expected_skill": "ba-decision-rules-model",
+      "prompt": "对业务规则进行建模以区分定义型和行为型规则，构建带命中策略Hit Policy的DMN决策表、概念模型和零层数据流图DFD"
+    },
+    {
+      "id": "TR-102",
+      "lang": "zh",
+      "expected_skill": "ba-solution-evaluation",
+      "prompt": "上线后使用四维度平衡计分卡Balanced Scorecard开展解决方案评估，区分方案局限SLIM-xx与企业局限ELIM-xx，并忽略沉没成本提出价值提升行动建议"
+    },
+    {
+      "id": "TR-103",
+      "lang": "ja",
+      "expected_skill": "ba-planning-governance",
+      "prompt": "予測型Predictiveと適応型AdaptiveのBAアプローチ、BAガバナンス計画、要求再利用リポジトリと情報管理、要求アーキテクチャのビューポイント、BAパフォーマンス指標を策定して"
+    },
+    {
+      "id": "TR-104",
+      "lang": "ja",
+      "expected_skill": "ba-strategy-analysis",
+      "prompt": "BACCMの6つの中核概念、ビジネスモデルキャンバスBMC、SWOT分析、5 Whys根本原因分析、組織レディネス評価、移行要求TRN-xxを含むBABOK戦略アナリシスを作成して"
+    },
+    {
+      "id": "TR-105",
+      "lang": "ja",
+      "expected_skill": "ba-risk-analysis",
+      "prompt": "発生確率と影響度の乗算でエクスポージャーを定量化するリスク登録簿RSK-xx、リスク許容度、BABOKの5つのリスク対応戦略、前提条件制約RAIDログを作成して"
+    },
+    {
+      "id": "TR-106",
+      "lang": "ja",
+      "expected_skill": "ba-business-case-value",
+      "prompt": "内製対購入Build vs Buyの設計オプションを比較するビジネスケースを作成し、ROI NPV IRR回収期間TCOの財務分析と加重ベンダーRFP評価スコアカードをまとめて"
+    },
+    {
+      "id": "TR-107",
+      "lang": "ja",
+      "expected_skill": "ba-decision-rules-model",
+      "prompt": "定義ルールと行動ルールを分離したビジネスルールモデリング、ヒットポリシー付きDMNデシジョンテーブル、概念モデル、レベル0データフロー図DFDを作成して"
+    },
+    {
+      "id": "TR-108",
+      "lang": "ja",
+      "expected_skill": "ba-solution-evaluation",
+      "prompt": "リリース後のソリューション評価を4視点バランストスコアカードで実施し、ソリューション制約SLIM-xxとエンタープライズ制約ELIM-xxを分析し埋没費用サンクコストを除外した価値向上施策を提案して"
     }
   ]
 }
