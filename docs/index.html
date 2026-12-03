@@ -55,8 +55,12 @@ pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; ov
   <h2>Interactive Skill Catalog</h2>
   <div id="skills" class="grid"></div>
 
-  <h2 style="margin-top:32px">One-Line Install, Unified CLI &amp; Local MCP Server</h2>
-  <pre># macOS / Linux zero-clone bootstrapper
+  <h2 style="margin-top:32px">One-Line Install (`npx` / `curl` / PowerShell), CLI &amp; Local MCP Server</h2>
+  <pre># NPX zero-clone one-command install (macOS / Linux / Windows — Node.js 18+)
+npx github:Faewon/itba-agent-skills --lang en --target antigravity --global
+# (After npm publish: npx itba-agent-skills --lang en --target antigravity --global)
+
+# macOS / Linux zero-clone bootstrapper
 curl -fsSL https://raw.githubusercontent.com/Faewon/itba-agent-skills/main/scripts/bootstrap.sh | bash -s -- --lang en --target antigravity --global
 
 # Windows PowerShell zero-clone bootstrapper

@@ -33,6 +33,32 @@ class TestToolingMcpAndShowcases(unittest.TestCase):
         self.assertIn("install.ps1", txt)
         self.assertIn("Expand-Archive", txt)
 
+    def test_npx_node_installer_lists_and_installs_cleanly(self) -> None:
+        pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        self.assertEqual(pkg["name"], "itba-agent-skills")
+        self.assertEqual(pkg["dependencies"], {})
+
+        node_check = subprocess.run(["node", "-v"], capture_output=True, text=True, check=False)
+        if node_check.returncode != 0:
+            self.skipTest("Node.js not installed in test environment")
+
+        bin_js = str(ROOT / "bin" / "itba-skills.mjs")
+        r_list = subprocess.run(["node", bin_js, "--lang", "en", "--list"], capture_output=True, text=True, check=False)
+        self.assertEqual(r_list.returncode, 0, msg=r_list.stderr)
+        self.assertIn("ba-brd-writer", r_list.stdout)
+        self.assertIn("31 skills", r_list.stdout)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            r_inst = subprocess.run(
+                ["node", bin_js, "--lang", "vi", "--target", "cursor", "--skill", "ba-brd-writer,ba-ai-agent-requirements", "--workspace", tmp],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(r_inst.returncode, 0, msg=r_inst.stdout + r_inst.stderr)
+            installed = Path(tmp) / ".cursor" / "skills" / "ba-brd-writer"
+            for comp in ("SKILL.md", "scripts", "references", "assets", "templates"):
+                self.assertTrue((installed / comp).exists(), f"Missing component: {comp}")
+            self.assertFalse(any(installed.rglob("__pycache__")), "__pycache__ must not be copied")
+
     def test_export_backlog_all_five_formats(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             jira_csv = Path(tmp) / "jira.csv"

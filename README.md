@@ -210,10 +210,15 @@ flowchart TD
 - `bash` (macOS / Linux / Git Bash) or PowerShell 5.1+ / 7+ (Windows `scripts/install.ps1`)
 - Python 3.9+ (standard library only — zero external packages required)
 
-### Install in One Command (Linux / macOS & Windows)
+### Install in One Command (`npx` / Linux / macOS / Windows)
 
 ```bash
-# Zero-clone one-line install (macOS / Linux)
+# NPX zero-clone one-command install (macOS / Linux / Windows — Node.js 18+)
+npx github:Faewon/itba-agent-skills --lang en --target antigravity --global
+# Or after npm publish:
+npx itba-agent-skills --lang en --target claude --global
+
+# Zero-clone one-line install (macOS / Linux — curl + bash)
 curl -fsSL https://raw.githubusercontent.com/Faewon/itba-agent-skills/main/scripts/bootstrap.sh | bash -s -- --lang en --target antigravity --global
 
 # Zero-clone one-line install (Windows PowerShell)

@@ -1,0 +1,52 @@
+{
+  "name": "itba-agent-skills",
+  "version": "1.1.0",
+  "description": "Zero-dependency BABOK Guide v3 + Modern Enterprise ITBA Agent Skills suite (31 skills x 4 languages = 124 packages), offline CLI exporters, Spec Quality Scorecard, and local MCP server.",
+  "license": "MIT",
+  "type": "module",
+  "author": "Faewon <khaihoanggia69x4@gmail.com>",
+  "homepage": "https://faewon.github.io/itba-agent-skills/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Faewon/itba-agent-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Faewon/itba-agent-skills/issues"
+  },
+  "keywords": [
+    "agent-skills",
+    "agentskills",
+    "itba",
+    "business-analysis",
+    "babok",
+    "babok-v3",
+    "system-analysis",
+    "mcp-server",
+    "claude-code",
+    "cursor",
+    "antigravity",
+    "requirements-engineering"
+  ],
+  "bin": {
+    "itba-agent-skills": "./bin/itba-skills.mjs",
+    "itba-skills": "./bin/itba-skills.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "scripts/",
+    "data/",
+    "mcp/",
+    "evals/",
+    "docs/en/BABOK-V3-COVERAGE-MATRIX.md",
+    "skill.json",
+    "README.md",
+    "LICENSE",
+    "!**/__pycache__/**",
+    "!**/*.pyc"
+  ],
+  "dependencies": {}
+}

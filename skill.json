@@ -59,6 +59,7 @@
     "install_unix": "scripts/install.sh",
     "bootstrap_unix": "scripts/bootstrap.sh",
     "install_windows": "scripts/install.ps1",
-    "bootstrap_windows": "scripts/bootstrap.ps1"
+    "bootstrap_windows": "scripts/bootstrap.ps1",
+    "npx_cli": "bin/itba-skills.mjs"
   }
 }
