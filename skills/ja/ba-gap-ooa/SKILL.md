@@ -10,7 +10,7 @@ license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: "1.0.0"
+  version: \"1.1.0\"
   category: business-analysis
   sdlc_phase: phase-2-analysis
 ---

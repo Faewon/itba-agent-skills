@@ -1,8 +1,9 @@
 {
   "name": "itba-agent-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "standard": "agentskills.io",
-  "description": "Complete 31-skill BABOK v3 + Modern Enterprise multilingual (EN/VI/ZH/JA — 124 packages) 5-component Agent Skills suite, 9-table offline BM25 knowledge engine, local MCP server, Jira/ADO/RTM/HTML Portal & Word/Excel exporters for ITBA & SA.",
+  "homepage": "https://faewon.github.io/itba-agent-skills/",
+  "description": "Complete 31-skill BABOK v3 + Modern Enterprise multilingual (EN/VI/ZH/JA — 124 packages) 5-component Agent Skills suite, 9-table offline BM25 knowledge engine (286 rows / 16 domains), unified CLI, 8-tool MCP server, Spec Quality Scorecard, Jira/ADO/Linear/GitHub/Confluence/Notion/RTM/HTML Portal & Word/Excel exporters for ITBA & SA.",
   "license": "MIT",
   "repository": "https://github.com/Faewon/itba-agent-skills",
   "editions": {
@@ -37,10 +38,13 @@
     "babok_perspectives": "data/babok-perspectives.csv"
   },
   "scripts": {
+    "cli": "scripts/itba.py",
     "search": "scripts/search.py",
     "blueprint": "scripts/ba_blueprint.py",
+    "score_spec_suite": "scripts/score_spec_suite.py",
     "export_office": "scripts/export_office.py",
     "export_backlog": "scripts/export_backlog.py",
+    "export_wiki": "scripts/export_wiki.py",
     "generate_rtm": "scripts/generate_rtm.py",
     "export_html_portal": "scripts/export_html_portal.py",
     "build_docs_site": "scripts/build_docs_site.py",
@@ -54,6 +58,7 @@
     "audit_spec_traceability": "scripts/audit_spec_traceability.py",
     "install_unix": "scripts/install.sh",
     "bootstrap_unix": "scripts/bootstrap.sh",
-    "install_windows": "scripts/install.ps1"
+    "install_windows": "scripts/install.ps1",
+    "bootstrap_windows": "scripts/bootstrap.ps1"
   }
 }

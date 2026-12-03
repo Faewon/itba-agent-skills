@@ -13,13 +13,14 @@
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
   <a href="#skill-catalog-31-skills--4-languages--124-packages"><img src="https://img.shields.io/badge/Skills-31%20x%204%20Langs%20(124%20Packages)-059669.svg?style=for-the-badge" alt="31 Multilingual Skills"/></a>
-  <a href="#offline-knowledge-engine--blueprint-preview"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="264 Structured Rules"/></a>
-  <a href="mcp/README.md"><img src="https://img.shields.io/badge/MCP_Server-Zero--Dep%20Stdio-7C3AED.svg?style=for-the-badge" alt="Local MCP Server"/></a>
+  <a href="#offline-knowledge-engine--blueprint-preview"><img src="https://img.shields.io/badge/BABOK_v3_KB-286%20Rules%20(16%20Domains)-111827.svg?style=for-the-badge" alt="286 Structured Rules"/></a>
+  <a href="mcp/README.md"><img src="https://img.shields.io/badge/MCP_Server-8%20Tools%20%2B%204%20Prompts-7C3AED.svg?style=for-the-badge" alt="Local MCP Server"/></a>
+  <a href="https://faewon.github.io/itba-agent-skills/"><img src="https://img.shields.io/badge/Live_Catalog-GitHub%20Pages-0284C7.svg?style=for-the-badge" alt="Live Interactive Catalog"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
 
-**Language:** **English** | [Tiếng Việt](README.vi.md) | [简体中文](README.zh.md) | [日本語](README.ja.md) | [Interactive Catalog](docs/index.html)
+**Language:** **English** | [Tiếng Việt](README.vi.md) | [简体中文](README.zh.md) | [日本語](README.ja.md) | [Live Interactive Catalog](https://faewon.github.io/itba-agent-skills/)
 
 [Blueprint Preview](#offline-knowledge-engine--blueprint-preview) •
 [Skill Catalog (31)](#skill-catalog-31-skills--4-languages--124-packages) •
@@ -40,7 +41,7 @@
 >
 > Ad-hoc AI prompts fail on real enterprise IT Business Analysis & System Analysis: every new chat forgets your 10-column `Stakeholder Register`, blurs undecided proposals into confirmed decisions, writes unmeasurable NFRs (*"fast, secure"*), uses `FLOAT` on monetary columns, allows Maker = Checker self-approval in RBAC, or hallucinates policies instead of flagging `[TO BE CONFIRMED]`.
 >
-> **ITBA Agent Skills v1.0** packages **31 self-contained BABOK® v3 + Modern Enterprise 5-component skills** (100% parity across English, Vietnamese, Simplified Chinese & Japanese — **124 portable packages**), a **9-table CSV Knowledge Base (264 verified rules)** with an **offline BM25 search & perspective-aware blueprint engine**, a **zero-dependency Local MCP Server**, **Word/Excel/Jira/ADO/RTM/HTML Portal exporters**, and **deterministic Python validators** across the entire SDLC.
+> **ITBA Agent Skills v1.1** packages **31 self-contained BABOK® v3 + Modern Enterprise 5-component skills** (100% parity across English, Vietnamese, Simplified Chinese & Japanese — **124 portable packages**), a **9-table CSV Knowledge Base (286 verified rules across 16 enterprise domains)** with an **offline BM25 search & perspective-aware blueprint engine**, a **unified offline CLI (`itba`)**, an **8-tool + 4-prompt zero-dependency Local MCP Server**, a **0–100 Spec Quality Scorecard**, **Word/Excel/Jira/ADO/Linear/GitHub/Confluence/Notion/RTM/HTML Portal exporters**, and **deterministic Python validators** across the entire SDLC.
 
 ---
 
@@ -215,6 +216,9 @@ flowchart TD
 # Zero-clone one-line install (macOS / Linux)
 curl -fsSL https://raw.githubusercontent.com/Faewon/itba-agent-skills/main/scripts/bootstrap.sh | bash -s -- --lang en --target antigravity --global
 
+# Zero-clone one-line install (Windows PowerShell)
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Faewon/itba-agent-skills/main/scripts/bootstrap.ps1))) -Lang en -Target antigravity -Global
+
 # Or clone and install all 31 5-component skills globally (--lang en|vi|zh|ja)
 git clone https://github.com/Faewon/itba-agent-skills.git
 cd itba-agent-skills
@@ -245,18 +249,22 @@ cd itba-agent-skills
 
 ## Offline Word (`.docx`) & Excel (`.xlsx`) Export
 
-Export any specification directory into Word, Excel, Jira/ADO Backlog CSV, Bi-Directional RTM, or a single-file offline HTML Spec Portal (zero external packages):
+Use the unified offline CLI (`scripts/itba.py`, or `pip install -e .` for `itba` / `itba-mcp`) to export any specification directory into Word, Excel, Jira/ADO/Linear/GitHub Issues, Confluence/Notion wikis, Bi-Directional RTM, a single-file offline HTML Spec Portal (with Quality Gate badges & `--diff-base`), or a 0–100 Spec Quality Scorecard (zero external packages):
 
 ```bash
-python3 scripts/export_office.py --docx examples/ekyc-onboarding/ -o ./out/ekyc-spec.docx
-python3 scripts/export_office.py --xlsx examples/ekyc-onboarding/ -o ./out/ekyc-tables.xlsx
-python3 scripts/export_backlog.py examples/ekyc-onboarding/ --format jira -o ./out/jira-backlog.csv
-python3 scripts/generate_rtm.py examples/ekyc-onboarding/ --md ./out/rtm.md --csv ./out/rtm.csv --html ./out/rtm.html
-python3 scripts/export_html_portal.py examples/ekyc-onboarding/ -o ./out/ekyc-portal.html --title "eKYC Spec Portal"
+python3 scripts/itba.py office --docx examples/ekyc-onboarding/ -o ./out/ekyc-spec.docx
+python3 scripts/itba.py office --xlsx examples/ekyc-onboarding/ -o ./out/ekyc-tables.xlsx
+python3 scripts/itba.py backlog examples/ekyc-onboarding/ --format linear -o ./out/linear-backlog.csv
+python3 scripts/itba.py backlog examples/ekyc-onboarding/ --format github -o ./out/github-issues.json
+python3 scripts/itba.py wiki examples/ai-support-copilot/ --format confluence -o ./out/confluence/
+python3 scripts/itba.py wiki examples/ai-support-copilot/ --format notion -o ./out/notion/
+python3 scripts/itba.py rtm examples/ekyc-onboarding/ --md ./out/rtm.md --csv ./out/rtm.csv --html ./out/rtm.html
+python3 scripts/itba.py portal examples/ai-support-copilot/ -o ./out/ai-portal.html --title "AI Copilot Portal"
+python3 scripts/itba.py score examples/ai-support-copilot/ --min-score 85
 ```
 
-### Local MCP Server (Claude Desktop / Cursor / Windsurf / Antigravity)
-Expose all 9 CSV datasets, Blueprint Generator, 31 validators, and RTM auditor natively over JSON-RPC stdio — see [mcp/README.md](mcp/README.md):
+### Local MCP Server v1.1 (Claude Desktop / Cursor / Windsurf / Antigravity)
+Expose all 9 CSV datasets, Blueprint Generator, 31 validators, Spec Quality Scorecard, RTM/Backlog exporters (8 tools), 4 guided workflow prompts, and on-demand `itba://skills/{lang}/{skill_name}` resources natively over JSON-RPC stdio — see [mcp/README.md](mcp/README.md):
 
 ```bash
 python3 mcp/itba_mcp_server.py --self-test
@@ -264,12 +272,13 @@ python3 mcp/itba_mcp_server.py --self-test
 
 ---
 
-## Verified End-to-End Showcases (EN / VI / ZH / JA)
+## Verified End-to-End Showcases (EN / VI / ZH / JA — 5 Suites)
 
+- **English Enterprise AI / Privacy / Event / ORR Showcase — [`examples/ai-support-copilot/`](examples/ai-support-copilot/):** 8 verified artifacts (**100/100 Grade A**) covering `ai-agent-spec.md`, `privacy-compliance.md`, `event-architecture.md`, `release-readiness.md`, `brd.md`, `use-cases.md`, `erd.puml`, `lifecycle.puml`.
 - **English FinTech Showcase — [`examples/ekyc-onboarding/`](examples/ekyc-onboarding/):** 11 verified artifacts (`brd.md`, `srs.md`, `use-cases.md`, `uat-cases.md`, `lifecycle.puml`, `erd.puml`, `api-sequence.puml`, `process.drawio`, `strategy-analysis.md`, `business-case.md`, `solution-evaluation.md`).
 - **Vietnamese Healthcare Showcase — [`examples/dat-lich-phong-kham/`](examples/dat-lich-phong-kham/):** 8 verified artifacts (`brd.md`, `use-cases.md`, `erd.puml`, `lifecycle.puml`, `uat-cases.md`, `strategy-analysis.md`, `business-case.md`, `solution-evaluation.md`).
-- **Chinese E-Commerce Showcase — [`examples/zh-ecommerce-order/`](examples/zh-ecommerce-order/):** 5 verified artifacts (`brd.md`, `use-cases.md`, `uat-cases.md`, `erd.puml`, `lifecycle.puml`).
-- **Japanese B2B SaaS Showcase — [`examples/ja-expense-approval/`](examples/ja-expense-approval/):** 5 verified artifacts (`brd.md`, `use-cases.md`, `uat-cases.md`, `erd.puml`, `lifecycle.puml`).
+- **Chinese E-Commerce Showcase — [`examples/zh-ecommerce-order/`](examples/zh-ecommerce-order/):** 6 verified artifacts (`brd.md`, `strategy-analysis.md`, `use-cases.md`, `uat-cases.md`, `erd.puml`, `lifecycle.puml`).
+- **Japanese B2B SaaS Showcase — [`examples/ja-expense-approval/`](examples/ja-expense-approval/):** 6 verified artifacts (`brd.md`, `strategy-analysis.md`, `use-cases.md`, `uat-cases.md`, `erd.puml`, `lifecycle.puml`).
 
 ---
 
@@ -278,14 +287,8 @@ python3 mcp/itba_mcp_server.py --self-test
 Run the full verification suite from the repository root:
 
 ```bash
-python3 scripts/validate_skills.py
-python3 scripts/validate_data.py
-python3 scripts/validate_triggers.py
-python3 scripts/validate_state_puml.py examples/ekyc-onboarding/lifecycle.puml
-python3 scripts/validate_erd_puml.py examples/ekyc-onboarding/erd.puml
-python3 scripts/validate_sequence_puml.py examples/ekyc-onboarding/api-sequence.puml
-python3 scripts/validate_drawio_xml.py examples/ekyc-onboarding/process.drawio
-python3 scripts/audit_spec_traceability.py examples/ekyc-onboarding/ --require-tc
+python3 scripts/itba.py doctor
+for d in examples/*/; do python3 scripts/score_spec_suite.py "$d" --min-score 85; done
 python3 -m unittest discover -s tests -v
 ```
 

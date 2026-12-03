@@ -11,7 +11,7 @@ license: MIT
 compatibility: 面向支持 agentskills.io 5 组件规范的 AI 编码代理
 metadata:
   author: itba-agent-skills
-  version: "1.0.0"
+  version: \"1.1.0\"
   language: zh
   category: business-analysis
 ---

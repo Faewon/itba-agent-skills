@@ -1,0 +1,45 @@
+@startuml
+title Enterprise AI Support Copilot — Domain ERD
+
+entity "SupportSession" as sess {
+  * session_id : UUID <<PK>>
+  --
+  * tenant_id : UUID
+  * customer_id : UUID
+  * status : VARCHAR(32)
+  * token_cost_usd : DECIMAL(19,4)
+  * created_at : TIMESTAMP
+}
+
+entity "ChatTurn" as turn {
+  * turn_id : UUID <<PK>>
+  --
+  * session_id : UUID <<FK>>
+  * redacted_prompt : TEXT
+  * confidence_score : DECIMAL(5,4)
+  * ttft_ms : INTEGER
+  * created_at : TIMESTAMP
+}
+
+entity "OutboxEvent" as outbox {
+  * event_id : UUID <<PK>>
+  --
+  * session_id : UUID <<FK>>
+  * topic_name : VARCHAR(128)
+  * schema_version : VARCHAR(16)
+  * published_at : TIMESTAMP
+}
+
+entity "ConsentLedger" as consent {
+  * consent_id : UUID <<PK>>
+  --
+  * customer_id : UUID
+  * consent_version : VARCHAR(32)
+  * opt_in : BOOLEAN
+  * recorded_at : TIMESTAMP
+}
+
+sess ||--o{ turn : records
+sess ||--o{ outbox : emits
+consent ||--o{ sess : governs
+@enduml

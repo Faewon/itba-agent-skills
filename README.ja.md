@@ -13,8 +13,9 @@
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
   <a href="#スキルカタログ31-スキル--4-言語--124-パッケージ"><img src="https://img.shields.io/badge/Skills-31%20x%204%20Langs%20(124%20Packages)-059669.svg?style=for-the-badge" alt="31 Multilingual Skills"/></a>
-  <a href="#オフライン知識エンジンブループリント生成"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="264 Structured Rules"/></a>
-  <a href="mcp/README.md"><img src="https://img.shields.io/badge/MCP_Server-Zero--Dep%20Stdio-7C3AED.svg?style=for-the-badge" alt="Local MCP Server"/></a>
+  <a href="#オフライン知識エンジンブループリント生成"><img src="https://img.shields.io/badge/BABOK_v3_KB-286%20Rules%20(16%20Domains)-111827.svg?style=for-the-badge" alt="286 Structured Rules"/></a>
+  <a href="mcp/README.md"><img src="https://img.shields.io/badge/MCP_Server-8%20Tools%20%2B%204%20Prompts-7C3AED.svg?style=for-the-badge" alt="Local MCP Server"/></a>
+  <a href="https://faewon.github.io/itba-agent-skills/"><img src="https://img.shields.io/badge/Live_Catalog-GitHub%20Pages-0284C7.svg?style=for-the-badge" alt="Live Interactive Catalog"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
@@ -23,7 +24,7 @@
 
 [ブループリント](#オフライン知識エンジンブループリント生成) •
 [5 コンポーネント構造](#標準-5-コンポーネント自己完結スキル構造) •
-[スキル一覧 (27)](#スキルカタログ27-スキル--4-言語--108-パッケージ) •
+[スキル一覧 (31)](#スキルカタログ31-スキル--4-言語--124-パッケージ) •
 [BABOK v3 マトリクス](docs/en/BABOK-V3-COVERAGE-MATRIX.md) •
 [Word / Excel 出力](#オフライン-word-docx--excel-xlsx-出力) •
 [インストール](#マルチプラットフォーム導入) •
@@ -40,7 +41,7 @@
 >
 > 場当たり的なプロンプトではエンタープライズ要件定義・基本設計の品質を保てません。新しいチャットごとに 10 列ステークホルダー登録簿を忘れ、未確定提案を決定事項に混ぜ、「高速・安全」といった曖昧な NFR を書き、金額列に `FLOAT` を使い、作成者と承認者を同一ロールに許可して四眼原則（SoD）を破り、不明な仕様を `[要確認]` にせず捏造してしまいます。
 >
-> **ITBA Agent Skills v1.0** は **27 の BABOK® v3 対応自己完結型 5 コンポーネントスキル**（**English / Tiếng Việt / 简体中文 / 日本語** の 4 言語 100% 同一構成・計 **108 パッケージ**）、**9 テーブル CSV 知識ベース（10 業界・BABOK® v3 完全収録 264 ルール）**、**オフライン BM25 検索＆パースペクティブ対応ブループリントエンジン**、**外部依存ゼロの Word (`.docx`) / Excel (`.xlsx`) エクスポーター**、および全 SDLC とリリース後評価を網羅する **決定論的 Python 検証スクリプト** を統合しています。
+> **ITBA Agent Skills v1.1** は **31 の BABOK® v3 ＋ モダンエンタープライズ自己完結型 5 コンポーネントスキル**（**English / Tiếng Việt / 简体中文 / 日本語** の 4 言語 100% 同一構成・計 **124 パッケージ**）、**9 テーブル CSV 知識ベース（16 業界・BABOK® v3 完全収録 286 ルール）**、**統合オフライン CLI（`scripts/itba.py`）**、**8 ツール＋4 ワークフロープロンプト対応ローカル MCP サーバー**、**0–100 点仕様品質スコアカード（`score_spec_suite.py`）**、および外部依存ゼロの **Word/Excel/Jira/ADO/Linear/GitHub/Confluence/Notion/RTM/HTML Portal エクスポーター** を統合しています。
 
 ---
 

@@ -1,14 +1,28 @@
 #!/usr/bin/env python3
 """
-Zero-Dependency Local MCP (Model Context Protocol) Server for ITBA Agent Skills.
+Zero-Dependency Local MCP (Model Context Protocol) Server for ITBA Agent Skills (v1.1.0).
 
 Implements JSON-RPC 2.0 over stdio (protocolVersion 2024-11-05) using pure Python 3
 standard library so Claude Desktop, Cursor, Windsurf, and Antigravity can invoke:
-  - search_knowledge(query, domain="all", top_k=5)
-  - generate_blueprint(query, project_name, perspective=None)
-  - list_skills(lang="en")
-  - validate_artifact(skill_name, file_path, allow_tbc=False)
-  - audit_spec_directory(spec_dir, require_tc=False)
+  Tools (8):
+    - search_knowledge(query, domain="all", top_k=5)
+    - generate_blueprint(query, project_name, perspective=None)
+    - list_skills(lang="en")
+    - validate_artifact(skill_name, file_path, allow_tbc=False)
+    - audit_spec_directory(spec_dir, require_tc=False)
+    - score_spec_suite(spec_dir)
+    - export_rtm(spec_dir, format="markdown")
+    - export_backlog(spec_dir, format="jira")
+  Resources (3 static + 1 dynamic template):
+    - itba://catalog/skills
+    - itba://babok/matrix
+    - itba://evals/quality-rubrics
+    - itba://skills/{lang}/{skill_name}
+  Prompts (4 guided workflows):
+    - kickoff_project
+    - draft_brd
+    - audit_and_fix_specs
+    - impact_change_request
 
 Usage:
   python3 mcp/itba_mcp_server.py              # Run stdio MCP server
@@ -19,8 +33,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -29,12 +45,15 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from audit_spec_traceability import audit_traceability, collect_md_files  # noqa: E402
 from ba_blueprint import build_blueprint  # noqa: E402
-from generate_rtm import build_rtm_data  # noqa: E402
+from export_backlog import export_backlog_csv  # noqa: E402
+from generate_rtm import build_rtm_data, render_markdown as render_rtm_markdown  # noqa: E402
+from score_spec_suite import score_spec_directory  # noqa: E402
 from search import bm25_search  # noqa: E402
 from validate_skills import parse_frontmatter  # noqa: E402
 
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "itba-agent-skills", "version": "1.0.0"}
+SERVER_INFO = {"name": "itba-agent-skills", "version": "1.1.0"}
+SKILL_URI_RE = re.compile(r"^itba://skills/(en|vi|zh|ja)/([a-z0-9-]+)$")
 
 TOOLS = [
     {
@@ -103,6 +122,45 @@ TOOLS = [
             "required": ["spec_dir"],
         },
     },
+    {
+        "name": "score_spec_suite",
+        "description": "Compute a deterministic 0-100 Spec Quality Scorecard (Grade A-F) across 6 ITBA rubric dimensions.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "spec_dir": {"type": "string", "description": "Directory containing specification artifacts"},
+            },
+            "required": ["spec_dir"],
+        },
+    },
+    {
+        "name": "export_rtm",
+        "description": "Generate a Bi-Directional Requirements Traceability Matrix (Markdown or JSON) from a spec directory.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "spec_dir": {"type": "string", "description": "Directory containing Markdown specifications"},
+                "format": {"type": "string", "enum": ["markdown", "json"], "default": "markdown"},
+            },
+            "required": ["spec_dir"],
+        },
+    },
+    {
+        "name": "export_backlog",
+        "description": "Export US/UC/FR/TC backlog items from a spec directory as Jira CSV, ADO CSV, Linear CSV, GitHub Issues JSON, or Markdown checklist.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "spec_dir": {"type": "string", "description": "Directory containing Markdown specifications"},
+                "format": {
+                    "type": "string",
+                    "enum": ["jira", "ado", "linear", "github", "checklist"],
+                    "default": "jira",
+                },
+            },
+            "required": ["spec_dir"],
+        },
+    },
 ]
 
 RESOURCES = [
@@ -116,7 +174,63 @@ RESOURCES = [
         "name": "BABOK Guide v3 100% Coverage Matrix",
         "mimeType": "text/markdown",
     },
+    {
+        "uri": "itba://evals/quality-rubrics",
+        "name": "ITBA 100-Point Specification Quality Rubric (JSON)",
+        "mimeType": "application/json",
+    },
 ]
+
+RESOURCE_TEMPLATES = [
+    {
+        "uriTemplate": "itba://skills/{lang}/{skill_name}",
+        "name": "ITBA Skill Instructions (SKILL.md)",
+        "description": "Read the full SKILL.md instructions for any of the 31 skills in en, vi, zh, or ja.",
+        "mimeType": "text/markdown",
+    }
+]
+
+PROMPTS = [
+    {
+        "name": "kickoff_project",
+        "description": "Start a new ITBA engagement with a domain-grounded BABOK v3 Master Blueprint and artifact plan.",
+        "arguments": [
+            {"name": "project_name", "description": "Project title", "required": True},
+            {"name": "domain_query", "description": "Domain & feature description", "required": True},
+            {"name": "perspective", "description": "agile | bi | it | business-architecture | bpm", "required": False},
+            {"name": "lang", "description": "en | vi | zh | ja", "required": False},
+        ],
+    },
+    {
+        "name": "draft_brd",
+        "description": "Draft a validated Business Requirements Document (BRD) with traceable OBJ/BR/FR/NFR IDs.",
+        "arguments": [
+            {"name": "project_name", "description": "Project title", "required": True},
+            {"name": "brief", "description": "Stakeholder goals, constraints, and in/out scope", "required": True},
+            {"name": "lang", "description": "en | vi | zh | ja", "required": False},
+        ],
+    },
+    {
+        "name": "audit_and_fix_specs",
+        "description": "Run RTM traceability audit + 0-100 quality scorecard on a spec folder and remediate all gaps.",
+        "arguments": [
+            {"name": "spec_dir", "description": "Path to specification directory", "required": True},
+        ],
+    },
+    {
+        "name": "impact_change_request",
+        "description": "Perform BABOK v3 Requirements Governance impact analysis for a proposed scope change.",
+        "arguments": [
+            {"name": "change_summary", "description": "Description of the requested change", "required": True},
+            {"name": "spec_dir", "description": "Path to baseline specification directory", "required": True},
+        ],
+    },
+]
+
+
+def _resolve_path(raw: str) -> Path:
+    p = Path(raw)
+    return p if p.is_absolute() else (ROOT / p).resolve()
 
 
 def _list_skills_data(lang: str = "en") -> list[dict[str, str]]:
@@ -136,6 +250,56 @@ def _list_skills_data(lang: str = "en") -> list[dict[str, str]]:
             }
         )
     return out
+
+
+def _get_prompt(name: str, arguments: dict[str, Any]) -> dict[str, Any] | None:
+    if name == "kickoff_project":
+        project = str(arguments.get("project_name", "New ITBA Project"))
+        domain = str(arguments.get("domain_query", "enterprise software"))
+        perspective = str(arguments.get("perspective", "agile"))
+        lang = str(arguments.get("lang", "en"))
+        text = (
+            f"Run an ITBA kickoff for '{project}' ({domain}) in language '{lang}' using BABOK perspective '{perspective}'.\n"
+            f"1. Call `generate_blueprint(query={domain!r}, project_name={project!r}, perspective={perspective!r})`.\n"
+            f"2. Call `search_knowledge(query={domain!r}, domain='anti-patterns', top_k=5)` to surface domain pitfalls.\n"
+            f"3. Read `itba://skills/{lang}/ba-project-orchestrator` and propose the phased artifact delivery roadmap."
+        )
+        return {"description": f"Kickoff workflow for {project}", "messages": [{"role": "user", "content": {"type": "text", "text": text}}]}
+
+    if name == "draft_brd":
+        project = str(arguments.get("project_name", "Project"))
+        brief = str(arguments.get("brief", ""))
+        lang = str(arguments.get("lang", "en"))
+        text = (
+            f"Draft a complete BRD for '{project}' in language '{lang}'.\n"
+            f"Brief: {brief}\n"
+            f"1. Read `itba://skills/{lang}/ba-brd-writer` and follow its exact structure and ID rules (OBJ/BR/FR/NFR).\n"
+            f"2. Call `search_knowledge` for domain controls and quantified NFR benchmarks.\n"
+            f"3. Validate the saved file with `validate_artifact(skill_name='ba-brd-writer', file_path=...)`."
+        )
+        return {"description": f"BRD drafting workflow for {project}", "messages": [{"role": "user", "content": {"type": "text", "text": text}}]}
+
+    if name == "audit_and_fix_specs":
+        spec_dir = str(arguments.get("spec_dir", "."))
+        text = (
+            f"Audit the specification directory `{spec_dir}`:\n"
+            f"1. Call `audit_spec_directory(spec_dir={spec_dir!r}, require_tc=True)`.\n"
+            f"2. Call `score_spec_suite(spec_dir={spec_dir!r})`.\n"
+            f"3. List every failing validator, orphan FR, unresolved TBC, and vague NFR, then propose concrete fixes to reach Grade A (>=90/100)."
+        )
+        return {"description": f"Audit and remediate {spec_dir}", "messages": [{"role": "user", "content": {"type": "text", "text": text}}]}
+
+    if name == "impact_change_request":
+        change = str(arguments.get("change_summary", ""))
+        spec_dir = str(arguments.get("spec_dir", "."))
+        text = (
+            f"Assess change impact on `{spec_dir}` for CR: {change}\n"
+            f"1. Call `export_rtm(spec_dir={spec_dir!r}, format='json')` to map impacted OBJ/BR/FR/UC/API/TC chains.\n"
+            f"2. Read `itba://skills/en/ba-change-request-impact` and output a formal CR impact assessment with effort, risk, and regression test scope."
+        )
+        return {"description": f"Change Request impact analysis for {spec_dir}", "messages": [{"role": "user", "content": {"type": "text", "text": text}}]}
+
+    return None
 
 
 def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
@@ -161,9 +325,7 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
 
     if name == "validate_artifact":
         skill = str(arguments["skill_name"])
-        target = Path(str(arguments["file_path"]))
-        if not target.is_absolute():
-            target = (ROOT / target).resolve()
+        target = _resolve_path(str(arguments["file_path"]))
         scripts = sorted((ROOT / "skills" / "en" / skill / "scripts").glob("*.py"))
         if not scripts:
             return {"isError": True, "content": [{"type": "text", "text": f"Unknown skill or missing validator: {skill}"}]}
@@ -178,14 +340,51 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         return {"isError": res.returncode != 0, "content": [{"type": "text", "text": output}]}
 
     if name == "audit_spec_directory":
-        spec_dir = Path(str(arguments["spec_dir"]))
-        if not spec_dir.is_absolute():
-            spec_dir = (ROOT / spec_dir).resolve()
+        spec_dir = _resolve_path(str(arguments["spec_dir"]))
         md_files = collect_md_files([str(spec_dir)])
         summary, errors = audit_traceability(md_files, require_tc=bool(arguments.get("require_tc", False)))
         rtm = build_rtm_data(spec_dir) if md_files else {}
-        payload = {"audit_summary": summary, "errors": errors, "rtm_coverage": {"fr_total": rtm.get("fr_total", 0), "fr_uc_pct": rtm.get("fr_uc_pct", 0.0), "fr_tc_pct": rtm.get("fr_tc_pct", 0.0)}}
+        payload = {
+            "audit_summary": summary,
+            "errors": errors,
+            "rtm_coverage": {
+                "fr_total": rtm.get("fr_total", 0),
+                "fr_uc_pct": rtm.get("fr_uc_pct", 0.0),
+                "fr_tc_pct": rtm.get("fr_tc_pct", 0.0),
+            },
+        }
         return {"isError": bool(errors), "content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False, indent=2)}]}
+
+    if name == "score_spec_suite":
+        spec_dir = _resolve_path(str(arguments["spec_dir"]))
+        try:
+            report = score_spec_directory(spec_dir)
+        except ValueError as exc:
+            return {"isError": True, "content": [{"type": "text", "text": str(exc)}]}
+        return {"content": [{"type": "text", "text": json.dumps(report, ensure_ascii=False, indent=2)}]}
+
+    if name == "export_rtm":
+        spec_dir = _resolve_path(str(arguments["spec_dir"]))
+        fmt = str(arguments.get("format", "markdown"))
+        try:
+            data = build_rtm_data(spec_dir)
+        except ValueError as exc:
+            return {"isError": True, "content": [{"type": "text", "text": str(exc)}]}
+        text = json.dumps(data, ensure_ascii=False, indent=2) if fmt == "json" else render_rtm_markdown(data)
+        return {"content": [{"type": "text", "text": text}]}
+
+    if name == "export_backlog":
+        spec_dir = _resolve_path(str(arguments["spec_dir"]))
+        fmt = str(arguments.get("format", "jira"))
+        if fmt not in ("jira", "ado", "linear", "github", "checklist"):
+            return {"isError": True, "content": [{"type": "text", "text": f"Unsupported backlog format: {fmt}"}]}
+        with tempfile.TemporaryDirectory() as td:
+            out_file = Path(td) / f"backlog.{fmt}"
+            try:
+                export_backlog_csv([str(spec_dir)], fmt, out_file)
+            except ValueError as exc:
+                return {"isError": True, "content": [{"type": "text", "text": str(exc)}]}
+            return {"content": [{"type": "text", "text": out_file.read_text(encoding="utf-8")}]}
 
     return {"isError": True, "content": [{"type": "text", "text": f"Unknown tool: {name}"}]}
 
@@ -204,7 +403,7 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any] | None:
             "result": {
                 "protocolVersion": PROTOCOL_VERSION,
                 "serverInfo": SERVER_INFO,
-                "capabilities": {"tools": {}, "resources": {}},
+                "capabilities": {"tools": {}, "resources": {}, "prompts": {}},
             },
         }
     if method == "ping":
@@ -216,6 +415,8 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any] | None:
         return {"jsonrpc": "2.0", "id": req_id, "result": res}
     if method == "resources/list":
         return {"jsonrpc": "2.0", "id": req_id, "result": {"resources": RESOURCES}}
+    if method == "resources/templates/list":
+        return {"jsonrpc": "2.0", "id": req_id, "result": {"resourceTemplates": RESOURCE_TEMPLATES}}
     if method == "resources/read":
         uri = str(params.get("uri", ""))
         if uri == "itba://catalog/skills":
@@ -224,7 +425,32 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any] | None:
         if uri == "itba://babok/matrix":
             txt = (ROOT / "docs" / "en" / "BABOK-V3-COVERAGE-MATRIX.md").read_text(encoding="utf-8")
             return {"jsonrpc": "2.0", "id": req_id, "result": {"contents": [{"uri": uri, "mimeType": "text/markdown", "text": txt}]}}
+        if uri == "itba://evals/quality-rubrics":
+            txt = (ROOT / "evals" / "quality-rubrics.json").read_text(encoding="utf-8")
+            return {"jsonrpc": "2.0", "id": req_id, "result": {"contents": [{"uri": uri, "mimeType": "application/json", "text": txt}]}}
+        m = SKILL_URI_RE.match(uri)
+        if m:
+            lang, skill_name = m.group(1), m.group(2)
+            md_path = ROOT / "skills" / lang / skill_name / "SKILL.md"
+            if md_path.exists():
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "contents": [{"uri": uri, "mimeType": "text/markdown", "text": md_path.read_text(encoding="utf-8")}]
+                    },
+                }
         return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": f"Unknown resource URI: {uri}"}}
+
+    if method == "prompts/list":
+        return {"jsonrpc": "2.0", "id": req_id, "result": {"prompts": PROMPTS}}
+    if method == "prompts/get":
+        pname = str(params.get("name", ""))
+        pargs = dict(params.get("arguments") or {})
+        prompt_res = _get_prompt(pname, pargs)
+        if prompt_res is None:
+            return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": f"Unknown prompt: {pname}"}}
+        return {"jsonrpc": "2.0", "id": req_id, "result": prompt_res}
 
     if req_id is None:
         return None
@@ -234,8 +460,9 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any] | None:
 def run_self_test() -> int:
     r1 = handle_request({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
     assert r1 and r1["result"]["serverInfo"]["name"] == "itba-agent-skills"
+    assert "prompts" in r1["result"]["capabilities"]
     r2 = handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
-    assert r2 and len(r2["result"]["tools"]) == 5
+    assert r2 and len(r2["result"]["tools"]) == 8
     r3 = handle_request({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "list_skills", "arguments": {"lang": "en"}}})
     skills = json.loads(r3["result"]["content"][0]["text"])
     assert len(skills) >= 31, f"Expected >= 31 skills, got {len(skills)}"
@@ -243,7 +470,17 @@ def run_self_test() -> int:
     assert "10.3" in r4["result"]["content"][0]["text"]
     r5 = handle_request({"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "audit_spec_directory", "arguments": {"spec_dir": "examples/ekyc-onboarding", "require_tc": True}}})
     assert not r5["result"].get("isError")
-    print(f"[PASS] MCP server self-test passed (5 tools, {len(skills)} skills indexed, 0 errors)")
+    r6 = handle_request({"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "score_spec_suite", "arguments": {"spec_dir": "examples/ekyc-onboarding"}}})
+    score_data = json.loads(r6["result"]["content"][0]["text"])
+    assert score_data["total_score"] >= 80, f"Unexpected low score: {score_data['total_score']}"
+    r7 = handle_request({"jsonrpc": "2.0", "id": 7, "method": "prompts/list", "params": {}})
+    assert r7 and len(r7["result"]["prompts"]) == 4
+    r8 = handle_request({"jsonrpc": "2.0", "id": 8, "method": "resources/read", "params": {"uri": "itba://skills/en/ba-brd-writer"}})
+    assert r8 and "ba-brd-writer" in r8["result"]["contents"][0]["text"]
+    print(
+        f"[PASS] MCP server self-test passed (8 tools, 4 prompts, 3+1 resources, "
+        f"{len(skills)} skills indexed, eKYC score={score_data['total_score']}/100, 0 errors)"
+    )
     return 0
 
 

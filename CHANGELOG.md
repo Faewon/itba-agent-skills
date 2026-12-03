@@ -2,6 +2,28 @@
 
 All notable changes to **`itba-agent-skills`** are documented in this file.
 
+## [1.1.0] — 2026-12-03
+
+### Highlights — Distribution, Daily Workflow Velocity & Enterprise Depth
+- **Live Interactive GitHub Pages Catalog & Freshness Guard:**
+  - Published live interactive catalog at `https://faewon.github.io/itba-agent-skills/` and fixed `scripts/build_docs_site.py` to populate all 50 BABOK® v3 technique names, purposes, mapped tasks, and skills cleanly.
+  - Added `--check` freshness guard to [scripts/build_docs_site.py](scripts/build_docs_site.py) and enforced it in CI.
+- **Unified Offline CLI, Windows Bootstrapper & Zero-Dep `pyproject.toml`:**
+  - Added unified CLI router [scripts/itba.py](scripts/itba.py) (`search`, `blueprint`, `audit`, `rtm`, `portal`, `backlog`, `wiki`, `office`, `score`, `mcp`, `doctor`) and stdlib-only [pyproject.toml](pyproject.toml) exposing `itba` and `itba-mcp`.
+  - Added zero-clone Windows PowerShell one-line bootstrapper [scripts/bootstrap.ps1](scripts/bootstrap.ps1).
+- **Expanded Exporters & HTML Portal v1.1:**
+  - Extended [scripts/export_backlog.py](scripts/export_backlog.py) with **Linear CSV** (`--format linear`), **GitHub Issues JSON** (`--format github`), and **Markdown Checklist** (`--format checklist`) alongside Jira & Azure DevOps.
+  - Added [scripts/export_wiki.py](scripts/export_wiki.py) exporting spec packages to **Confluence Storage Format XHTML** (`--format confluence`) and **Notion-ready Markdown** (`--format notion`).
+  - Upgraded [scripts/export_html_portal.py](scripts/export_html_portal.py) with automatic per-artifact **Skill Validator Quality Badges** (`PASS`/`FAIL`/`INFO`) and an offline **Change Impact Diff** tab (`--diff-base`).
+- **Local MCP Server v1.1 (8 Tools + 4 Guided Prompts + Dynamic Skill Resources):**
+  - Upgraded [mcp/itba_mcp_server.py](mcp/itba_mcp_server.py) from 5 → **8 tools** (added `score_spec_suite`, `export_rtm`, `export_backlog`), added **4 MCP Prompts** (`kickoff_project`, `draft_brd`, `audit_and_fix_specs`, `impact_change_request`), added `itba://evals/quality-rubrics`, and added dynamic resource template `itba://skills/{lang}/{skill_name}`.
+- **Deterministic Spec Quality Scorecard & Adversarial Evals:**
+  - Added [evals/quality-rubrics.json](evals/quality-rubrics.json) and [scripts/score_spec_suite.py](scripts/score_spec_suite.py) computing a **0–100 Quality Score (Grade A–F)** across 6 weighted dimensions with `--min-score` CI gate.
+  - Added [tests/test_adversarial_specs.py](tests/test_adversarial_specs.py) verifying validators catch subtle BA anti-patterns (`FLOAT` currency, M:N ERD, dead-end states, vague NFRs, missing AI/Privacy/Event/ORR guardrails).
+- **Enterprise Knowledge Base Expansion & 5th Verified Showcase:**
+  - Expanded CSV knowledge base from **264 → 286 rows**: added 6 industry domains (`DOM-11`..`DOM-16`: Enterprise AI/RAG, PropTech, Manufacturing MES/IoT, GovTech, Travel/OTA, Telecom Billing), +8 NFR benchmarks (`NFR-23`..`NFR-30`), and +8 BA anti-patterns (`AP-33`..`AP-40`).
+  - Added 5th end-to-end showcase `examples/ai-support-copilot/` (**100/100 Grade A**) covering all 4 next-gen enterprise skills (`ba-ai-agent-requirements`, `ba-compliance-privacy-spec`, `ba-event-architecture-spec`, `ba-release-readiness-training`), and enriched ZH & JA showcases with Strategy Analysis & full validator compliance (all 5 showcases ≥ 85/100).
+
 ## [1.0.0] — 2026-12-01
 
 ### Highlights — Official v1.0.0 Release

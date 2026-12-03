@@ -1,0 +1,50 @@
+{
+  "version": "1.1.0",
+  "description": "Deterministic 100-point ITBA Specification Quality Rubric across 6 weighted dimensions.",
+  "grade_thresholds": {
+    "A": 90,
+    "B": 80,
+    "C": 70,
+    "D": 60,
+    "F": 0
+  },
+  "default_min_score": 80,
+  "dimensions": [
+    {
+      "id": "structural_validators",
+      "name": "Structural & Validator Health",
+      "max_points": 25,
+      "description": "Artifacts conform to ITBA skill templates and pass deterministic skill validators."
+    },
+    {
+      "id": "traceability",
+      "name": "Bi-Directional Traceability",
+      "max_points": 25,
+      "description": "FR IDs trace cleanly to BR/OBJ upstream and UC/US + TC downstream with zero broken references."
+    },
+    {
+      "id": "tbc_hygiene",
+      "name": "TBC Hygiene",
+      "max_points": 15,
+      "description": "Zero unresolved [TO BE CONFIRMED] / [CẦN XÁC NHẬN] / [待确认] / [要確認] placeholders at sign-off."
+    },
+    {
+      "id": "measurability",
+      "name": "Quantified Measurability",
+      "max_points": 15,
+      "description": "Requirements and NFRs use concrete quantitative targets (ms, %, TPS, HTTP codes, SLAs) rather than vague adjectives."
+    },
+    {
+      "id": "exception_coverage",
+      "name": "Exception & Edge-Case Coverage",
+      "max_points": 10,
+      "description": "Specs define failure modes, timeouts, idempotency, rollback/fallback paths, and boundary conditions."
+    },
+    {
+      "id": "diagrams_contracts",
+      "name": "Diagram & Contract Alignment",
+      "max_points": 10,
+      "description": "Suite pairs prose specs with valid PlantUML/Draw.io diagrams or structured API/Event/Data contracts."
+    }
+  ]
+}

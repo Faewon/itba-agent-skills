@@ -11,7 +11,7 @@ license: MIT
 compatibility: Thiết kế cho AI coding agents hỗ trợ chuẩn 5 thành phần agentskills.io
 metadata:
   author: itba-agent-skills
-  version: "1.0.0"
+  version: \"1.1.0\"
   language: vi
   category: business-analysis
 ---

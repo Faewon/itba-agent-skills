@@ -13,8 +13,9 @@
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
   <a href="#技能目录31-项技能--4-语种--124-个独立包"><img src="https://img.shields.io/badge/Skills-31%20x%204%20Langs%20(124%20Packages)-059669.svg?style=for-the-badge" alt="31 Multilingual Skills"/></a>
-  <a href="#离线知识引擎与蓝图预览"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="264 Structured Rules"/></a>
-  <a href="mcp/README.md"><img src="https://img.shields.io/badge/MCP_Server-Zero--Dep%20Stdio-7C3AED.svg?style=for-the-badge" alt="Local MCP Server"/></a>
+  <a href="#离线知识引擎与蓝图预览"><img src="https://img.shields.io/badge/BABOK_v3_KB-286%20Rules%20(16%20Domains)-111827.svg?style=for-the-badge" alt="286 Structured Rules"/></a>
+  <a href="mcp/README.md"><img src="https://img.shields.io/badge/MCP_Server-8%20Tools%20%2B%204%20Prompts-7C3AED.svg?style=for-the-badge" alt="Local MCP Server"/></a>
+  <a href="https://faewon.github.io/itba-agent-skills/"><img src="https://img.shields.io/badge/Live_Catalog-GitHub%20Pages-0284C7.svg?style=for-the-badge" alt="Live Interactive Catalog"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
@@ -23,7 +24,7 @@
 
 [蓝图预览](#离线知识引擎与蓝图预览) •
 [5 组件架构](#标准-5-组件独立技能包结构) •
-[技能目录 (27)](#技能目录27-项技能--4-语种--108-个独立包) •
+[技能目录 (31)](#技能目录31-项技能--4-语种--124-个独立包) •
 [BABOK v3 矩阵](docs/en/BABOK-V3-COVERAGE-MATRIX.md) •
 [Word / Excel 导出](#离线导出-word-docx-与-excel-xlsx) •
 [多平台安装](#多平台一键安装) •
@@ -40,7 +41,7 @@
 >
 > 零散的对话提示词在真实企业级 ITBA 与系统分析工作中极易失控：每次新对话 AI 都会遗忘 10 列干系人登记册、把未拍板的提议混入已确认决策、写出无法测试的空泛 NFR（如“系统快速、安全”）、用 `FLOAT` 存金额导致精度丢失、给同一人同时授予创建与审批权限（违反四眼原则），或自行编造政策阈值而非显式标注 `[待确认]`。
 >
-> **ITBA Agent Skills v1.0** 封装了 **27 项 BABOK® v3 独立 5 组件技能**（100% 同步 **English / Tiếng Việt / 简体中文 / 日本語** 四语版本 — 共 **108 个可移植技能包**）、**9 张结构化 CSV 知识库（10 大行业与完整 BABOK® v3 共 264 条验证规则）**、**离线 BM25 检索与视角化蓝图生成器**、**零依赖 Word (`.docx`) / Excel (`.xlsx`) 导出器** 以及覆盖全生命周期与上线后评估的 **确定性 Python 校验脚本**。
+> **ITBA Agent Skills v1.1** 封装了 **31 项 BABOK® v3 + 现代企业级独立 5 组件技能**（100% 同步 **English / Tiếng Việt / 简体中文 / 日本語** 四语版本 — 共 **124 个可移植技能包**）、**9 张结构化 CSV 知识库（16 大行业与完整 BABOK® v3 共 286 条验证规则）**、**统一离线 CLI（`scripts/itba.py`）**、**8 工具 + 4 工作流提示词本地 MCP Server**、**0–100 分规格质量评分卡（`score_spec_suite.py`）**，以及零依赖 **Word/Excel/Jira/ADO/Linear/GitHub/Confluence/Notion/RTM/HTML Portal 导出器**。
 
 ---
 

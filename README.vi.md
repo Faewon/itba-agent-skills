@@ -13,8 +13,9 @@
 <p align="center">
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Standard-agentskills.io%20(5--Component)-0284C7.svg?style=for-the-badge" alt="agentskills.io Standard"/></a>
   <a href="#danh-mục-31-skills-4-ngôn-ngữ--124-gói-tự-thân"><img src="https://img.shields.io/badge/Skills-31%20x%204%20Langs%20(124%20Packages)-059669.svg?style=for-the-badge" alt="31 Multilingual Skills"/></a>
-  <a href="#knowledge-engine-offline--xem-trước-blueprint"><img src="https://img.shields.io/badge/BABOK_v3_KB-264%20Rules%20(9%20CSVs)-111827.svg?style=for-the-badge" alt="264 Structured Rules"/></a>
-  <a href="mcp/README.md"><img src="https://img.shields.io/badge/MCP_Server-Zero--Dep%20Stdio-7C3AED.svg?style=for-the-badge" alt="Local MCP Server"/></a>
+  <a href="#knowledge-engine-offline--xem-trước-blueprint"><img src="https://img.shields.io/badge/BABOK_v3_KB-286%20Rules%20(16%20Domains)-111827.svg?style=for-the-badge" alt="286 Structured Rules"/></a>
+  <a href="mcp/README.md"><img src="https://img.shields.io/badge/MCP_Server-8%20Tools%20%2B%204%20Prompts-7C3AED.svg?style=for-the-badge" alt="Local MCP Server"/></a>
+  <a href="https://faewon.github.io/itba-agent-skills/"><img src="https://img.shields.io/badge/Live_Catalog-GitHub%20Pages-0284C7.svg?style=for-the-badge" alt="Live Interactive Catalog"/></a>
   <a href=".github/workflows/skills-checks.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-475569.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
@@ -42,7 +43,7 @@
 >
 > Dùng prompt rời rạc cho công việc ITBA & System Analyst rất dễ thủng chuẩn kỹ thuật: mỗi phiên chat mới AI quên bảng `Stakeholder Register` 10 cột, trộn đề xuất chưa chốt vào quyết định họp, viết NFR cảm tính (*"nhanh, bảo mật"*), dùng `FLOAT` lưu tiền tệ gây sai số làm tròn, cấp trùng quyền khởi tạo & tự duyệt (vi phạm nguyên tắc 4 mắt), hoặc tự bịa quy định thay vì gắn nhãn `[CẦN XÁC NHẬN]`.
 >
-> **ITBA Agent Skills v1.0** đóng gói **27 bộ skill chuẩn BABOK® v3 tự thân đủ 5 thành phần** (đồng bộ 100% 4 bản Tiếng Việt, English, 简体中文 & 日本語 — **108 gói độc lập**), **9 bảng tri thức CSV (264 quy tắc trên 10 miền nghiệp vụ & toàn bộ BABOK® v3)** kèm **bộ máy tìm kiếm BM25 & sinh Blueprint theo Perspective offline**, **trình xuất Word `.docx` / Excel `.xlsx` thuần Python**, và **hệ thống script kiểm định tự động** phủ kín toàn bộ vòng đời SDLC & hậu Go-Live.
+> **ITBA Agent Skills v1.1** đóng gói **31 bộ skill chuẩn BABOK® v3 + Doanh nghiệp hiện đại tự thân đủ 5 thành phần** (đồng bộ 100% 4 bản Tiếng Việt, English, 简体中文 & 日本語 — **124 gói độc lập**), **9 bảng tri thức CSV (286 quy tắc trên 16 miền nghiệp vụ & toàn bộ BABOK® v3)** kèm **bộ máy tìm kiếm BM25 & sinh Blueprint theo Perspective offline**, **CLI thống nhất (`scripts/itba.py`)**, **Local MCP Server 8 công cụ + 4 Prompts**, **Bảng chấm điểm chất lượng đặc tả 0–100 (`score_spec_suite.py`)**, và **trình xuất Word/Excel/Jira/ADO/Linear/GitHub/Confluence/Notion/RTM/HTML Portal thuần Python**.
 
 ---
 

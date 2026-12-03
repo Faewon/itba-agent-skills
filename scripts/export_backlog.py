@@ -1,25 +1,35 @@
 #!/usr/bin/env python3
 """
-Offline Jira & Azure DevOps (ADO) Backlog CSV Exporter (Zero External Dependencies).
+Offline Backlog Exporter: Jira, Azure DevOps, Linear, GitHub Issues & Markdown Checklist.
+Zero external dependencies (pure Python 3 stdlib).
 
 Parses ITBA Markdown specifications (User Stories US-xx, Use Cases UC-xx,
 Functional Requirements FR-xx, and UAT Test Cases TC-xx) across EN/VI/ZH/JA
-and exports RFC-4180 CSV files ready for direct import into Jira or Azure DevOps.
+and exports ready-to-import files for:
+  - jira       (RFC-4180 CSV for Jira CSV Importer)
+  - ado        (RFC-4180 CSV for Azure DevOps Boards)
+  - linear     (RFC-4180 CSV for Linear CSV Importer)
+  - github     (JSON array ready for GitHub Issues / gh CLI batch creation)
+  - checklist  (Markdown checklist grouped by type/priority)
 
 Usage:
   python3 scripts/export_backlog.py examples/ekyc-onboarding/ --format jira -o ./out/jira-backlog.csv
   python3 scripts/export_backlog.py examples/ekyc-onboarding/ --format ado -o ./out/ado-backlog.csv
+  python3 scripts/export_backlog.py examples/ekyc-onboarding/ --format linear -o ./out/linear-backlog.csv
+  python3 scripts/export_backlog.py examples/ekyc-onboarding/ --format github -o ./out/github-issues.json
+  python3 scripts/export_backlog.py examples/ekyc-onboarding/ --format checklist -o ./out/backlog.md
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import json
 import re
 import sys
 from pathlib import Path
 
-ID_RE = re.compile(r"\b(?:OBJ|BR|FR|NFR|SYS|UC|US|API|TC|CR|DE|AI|PII|ORR)-\d+\b")
+ID_RE = re.compile(r"\b(?:OBJ|BR|FR|NFR|SYS|UC|US|API|TC|CR|DE|AI|PII|ORR|EVT|TRN|SLIM|ELIM)-\d+\b")
 HEADING_ITEM_RE = re.compile(r"^#{2,4}\s+`?(?P<id>(?:US|UC|TC|FR)-\d+)`?\s*[:：\-—]?\s*(?P<title>.+)$")
 TABLE_ROW_RE = re.compile(r"^\|(.+)\|$")
 PRIORITY_MAP = {
@@ -35,6 +45,13 @@ PRIORITY_MAP = {
     "p3": "Low",
     "won't": "Lowest",
     "wont": "Lowest",
+}
+LINEAR_PRIORITY_MAP = {
+    "Highest": "Urgent",
+    "High": "High",
+    "Medium": "Medium",
+    "Low": "Low",
+    "Lowest": "No priority",
 }
 
 
@@ -65,6 +82,12 @@ def issue_type_for(item_id: str, fmt: str) -> str:
         if prefix == "FR":
             return "Feature"
         return "User Story"
+    if fmt == "linear":
+        if prefix == "TC":
+            return "QA"
+        if prefix == "FR":
+            return "Feature"
+        return "Story"
     if prefix == "TC":
         return "Test"
     if prefix == "FR":
@@ -77,7 +100,7 @@ def parse_markdown_items(md_path: Path) -> list[dict[str, str]]:
     items: list[dict[str, str]] = []
     seen_ids: set[str] = set()
 
-    # 1. Parse heading-based US-xx / UC-xx / TC-xx blocks
+    # 1. Parse heading-based US-xx / UC-xx / TC-xx / FR-xx blocks
     idx = 0
     while idx < len(lines):
         m = HEADING_ITEM_RE.match(lines[idx].strip())
@@ -109,6 +132,7 @@ def parse_markdown_items(md_path: Path) -> list[dict[str, str]]:
                     "labels": f"itba,{md_path.stem},{item_id.split('-')[0].lower()}",
                     "acceptance_criteria": " | ".join(ac_lines[:6]) if ac_lines else "See specification section.",
                     "traceability": ", ".join(trace_ids),
+                    "source_file": md_path.name,
                 }
             )
             seen_ids.add(item_id)
@@ -141,6 +165,7 @@ def parse_markdown_items(md_path: Path) -> list[dict[str, str]]:
                 "labels": f"itba,{md_path.stem},{item_id.split('-')[0].lower()}",
                 "acceptance_criteria": cells[-1] if len(cells) >= 3 else row_joined,
                 "traceability": ", ".join(trace_ids),
+                "source_file": md_path.name,
             }
         )
         seen_ids.add(item_id)
@@ -148,7 +173,7 @@ def parse_markdown_items(md_path: Path) -> list[dict[str, str]]:
     return items
 
 
-def export_backlog_csv(paths: list[str], fmt: str, out_path: Path) -> int:
+def collect_backlog_items(paths: list[str]) -> list[dict[str, str]]:
     md_files = collect_md_files(paths)
     if not md_files:
         raise ValueError("No Markdown files found in provided input paths.")
@@ -163,8 +188,91 @@ def export_backlog_csv(paths: list[str], fmt: str, out_path: Path) -> int:
 
     if not all_items:
         raise ValueError("No US-xx, UC-xx, FR-xx, or TC-xx backlog items found in input Markdown files.")
+    return all_items
 
+
+def export_backlog_csv(paths: list[str], fmt: str, out_path: Path) -> int:
+    all_items = collect_backlog_items(paths)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if fmt == "github":
+        issues = []
+        for item in all_items:
+            labels = [lbl.strip() for lbl in item["labels"].split(",") if lbl.strip()]
+            labels.append(f"priority:{item['priority'].lower()}")
+            body_parts = [
+                f"**Source:** `{item['source_file']}`",
+                f"**Type:** {issue_type_for(item['id'], 'jira')} | **Priority:** {item['priority']}",
+            ]
+            if item["traceability"]:
+                body_parts.append(f"**Traceability:** {item['traceability']}")
+            body_parts.append("")
+            body_parts.append("### Specification")
+            body_parts.append(item["description"])
+            body_parts.append("")
+            body_parts.append("### Acceptance Criteria")
+            body_parts.append(item["acceptance_criteria"])
+            issues.append(
+                {
+                    "id": item["id"],
+                    "title": item["summary"],
+                    "body": "\n".join(body_parts),
+                    "labels": labels,
+                    "priority": item["priority"],
+                    "traceability": [t.strip() for t in item["traceability"].split(",") if t.strip()],
+                }
+            )
+        out_path.write_text(json.dumps(issues, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return len(issues)
+
+    if fmt == "checklist":
+        lines = [
+            "# ITBA Delivery Backlog Checklist",
+            "",
+            f"- **Total Work Items:** {len(all_items)}",
+            "",
+        ]
+        for item in all_items:
+            trace = f" | Traces: `{item['traceability']}`" if item["traceability"] else ""
+            lines.append(
+                f"- [ ] **{item['summary']}** _(Priority: {item['priority']} | Source: `{item['source_file']}`{trace})_"
+            )
+        out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return len(all_items)
+
+    if fmt == "linear":
+        headers = [
+            "Title",
+            "Description",
+            "Priority",
+            "Status",
+            "Labels",
+            "Estimate",
+            "Identifier",
+        ]
+        with out_path.open("w", encoding="utf-8", newline="") as fh:
+            writer = csv.writer(fh, quoting=csv.QUOTE_MINIMAL)
+            writer.writerow(headers)
+            for item in all_items:
+                desc = item["description"]
+                if item["acceptance_criteria"]:
+                    desc += f"\n\nAcceptance Criteria:\n{item['acceptance_criteria']}"
+                if item["traceability"]:
+                    desc += f"\n\nTraceability: {item['traceability']}"
+                linear_labels = f"{item['labels']},{issue_type_for(item['id'], 'linear').lower()}"
+                writer.writerow(
+                    [
+                        item["summary"],
+                        desc,
+                        LINEAR_PRIORITY_MAP.get(item["priority"], "Medium"),
+                        "Backlog",
+                        linear_labels,
+                        "",
+                        item["id"],
+                    ]
+                )
+        return len(all_items)
+
     if fmt == "ado":
         headers = [
             "Work Item Type",
@@ -205,10 +313,17 @@ def export_backlog_csv(paths: list[str], fmt: str, out_path: Path) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Export ITBA Markdown specs to Jira or Azure DevOps CSV.")
+    parser = argparse.ArgumentParser(
+        description="Export ITBA Markdown specs to Jira, Azure DevOps, Linear, GitHub Issues, or Checklist."
+    )
     parser.add_argument("paths", nargs="+", help="Markdown files or specification directories")
-    parser.add_argument("--format", choices=("jira", "ado"), default="jira", help="Target CSV format (jira or ado)")
-    parser.add_argument("-o", "--output", required=True, help="Output CSV path")
+    parser.add_argument(
+        "--format",
+        choices=("jira", "ado", "linear", "github", "checklist"),
+        default="jira",
+        help="Target format: jira | ado | linear | github | checklist",
+    )
+    parser.add_argument("-o", "--output", required=True, help="Output file path (.csv, .json, or .md)")
     args = parser.parse_args()
 
     try:

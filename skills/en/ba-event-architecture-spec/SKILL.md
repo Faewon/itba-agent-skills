@@ -12,7 +12,7 @@ license: MIT
 compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: "1.0.0"
+  version: \"1.1.0\"
   language: en
   category: business-analysis
 ---

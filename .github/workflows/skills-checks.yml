@@ -13,37 +13,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate 5-Component Agent Skills & EN/VI/ZH/JA Parity
-        run: python3 scripts/validate_skills.py
-      - name: Validate CSV Knowledge Base
-        run: python3 scripts/validate_data.py
-      - name: Run Skill Trigger Disambiguation Evals
-        run: python3 scripts/validate_triggers.py
-      - name: Verify Local MCP Server & Bootstrapper
+      - name: Run Unified ITBA Doctor (Skills, Data, Triggers, Docs Freshness, MCP)
+        run: python3 scripts/itba.py doctor
+      - name: Verify Bootstrappers
+        run: bash -n scripts/bootstrap.sh
+      - name: Score & Audit All 5 Verified End-to-End Showcases
         run: |
-          python3 mcp/itba_mcp_server.py --self-test
-          bash -n scripts/bootstrap.sh
-      - name: Audit 4-Language End-to-End Showcase Artifacts
-        run: |
-          python3 scripts/validate_state_puml.py examples/ekyc-onboarding/lifecycle.puml
-          python3 scripts/validate_erd_puml.py examples/ekyc-onboarding/erd.puml
-          python3 scripts/validate_sequence_puml.py examples/ekyc-onboarding/api-sequence.puml
-          python3 scripts/validate_drawio_xml.py examples/ekyc-onboarding/process.drawio
+          for d in examples/*/; do
+            python3 scripts/score_spec_suite.py "$d" --min-score 85
+          done
           python3 scripts/audit_spec_traceability.py examples/ekyc-onboarding/ --require-tc
-          python3 skills/en/ba-strategy-analysis/scripts/validate_strategy_analysis.py examples/ekyc-onboarding/strategy-analysis.md
-          python3 skills/en/ba-business-case-value/scripts/validate_business_case.py examples/ekyc-onboarding/business-case.md
-          python3 skills/en/ba-solution-evaluation/scripts/validate_solution_eval.py examples/ekyc-onboarding/solution-evaluation.md
-          python3 scripts/validate_state_puml.py examples/dat-lich-phong-kham/lifecycle.puml
-          python3 scripts/validate_erd_puml.py examples/dat-lich-phong-kham/erd.puml
           python3 scripts/audit_spec_traceability.py examples/dat-lich-phong-kham/ --require-tc
-          python3 skills/vi/ba-strategy-analysis/scripts/validate_strategy_analysis.py examples/dat-lich-phong-kham/strategy-analysis.md
-          python3 skills/vi/ba-business-case-value/scripts/validate_business_case.py examples/dat-lich-phong-kham/business-case.md
-          python3 skills/vi/ba-solution-evaluation/scripts/validate_solution_eval.py examples/dat-lich-phong-kham/solution-evaluation.md
-          python3 scripts/validate_state_puml.py examples/zh-ecommerce-order/lifecycle.puml
-          python3 scripts/validate_erd_puml.py examples/zh-ecommerce-order/erd.puml
           python3 scripts/audit_spec_traceability.py examples/zh-ecommerce-order/ --require-tc
-          python3 scripts/validate_state_puml.py examples/ja-expense-approval/lifecycle.puml
-          python3 scripts/validate_erd_puml.py examples/ja-expense-approval/erd.puml
           python3 scripts/audit_spec_traceability.py examples/ja-expense-approval/ --require-tc
-      - name: Run Repository, Tooling & MCP Unit Tests
+          python3 scripts/audit_spec_traceability.py examples/ai-support-copilot/ --require-tc
+      - name: Run Repository, Tooling, Adversarial & MCP Unit Tests
         run: python3 -m unittest discover -s tests -v

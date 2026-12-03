@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "itba-agent-skills"
+version = "1.1.0"
+description = "Zero-dependency BABOK Guide v3 + Modern Enterprise ITBA Agent Skills suite (31 skills x 4 languages), offline CLI exporters, quality scorecard, and local MCP server."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "Faewon", email = "khaihoanggia69x4@gmail.com" }
+]
+keywords = [
+  "business-analysis",
+  "itba",
+  "babok",
+  "agent-skills",
+  "mcp-server",
+  "requirements-engineering",
+  "plantuml",
+  "rtm"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Documentation"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://faewon.github.io/itba-agent-skills/"
+Repository = "https://github.com/Faewon/itba-agent-skills"
+Issues = "https://github.com/Faewon/itba-agent-skills/issues"
+
+[project.scripts]
+itba = "scripts.itba:main"
+itba-mcp = "mcp.itba_mcp_server:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scripts*", "mcp*"]

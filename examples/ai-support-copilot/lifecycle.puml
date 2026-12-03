@@ -1,0 +1,13 @@
+@startuml
+title Support Session Lifecycle
+
+[*] --> Active : start_session
+Active --> Answered : confidence >= 0.72
+Answered --> Active : follow_up_question
+Active --> Escalated : confidence < 0.72 / guardrail / timeout
+Answered --> Escalated : user_requests_human
+Escalated --> Resolved : tier2_agent_closes
+Answered --> Resolved : user_marks_solved
+Resolved --> Anonymized : dsar_or_retention_purge
+Anonymized --> [*]
+@enduml
