@@ -109,6 +109,10 @@ def audit_traceability(
 
         if f in uat_files:
             tested_fr.update(FR_RE.findall(text))
+        elif f in non_brd_downstream and TC_RE.search(text):
+            for line in text.splitlines():
+                if TC_RE.search(line):
+                    tested_fr.update(FR_RE.findall(line))
 
     errors: list[str] = []
     orphan_fr = sorted(defined_fr - mapped_fr) if non_brd_downstream else []

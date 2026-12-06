@@ -136,19 +136,27 @@ def run_sync(check_only: bool = False) -> tuple[int, int, list[str]]:
                 if not check_only:
                     md_path.write_text(updated, encoding="utf-8")
 
-        # 2. Sync validator scripts byte-for-byte from skills/en -> vi, zh, ja
+        # 2. Sync shared root scripts -> skills/en, then skills/en -> vi, zh, ja
         en_scripts_dir = en_skill_dir / "scripts"
         if en_scripts_dir.is_dir():
-            for src_script in sorted(en_scripts_dir.glob("*.py")):
-                src_bytes = src_script.read_bytes()
+            for en_script in sorted(en_scripts_dir.glob("*.py")):
+                root_shared = ROOT / "scripts" / en_script.name
+                if root_shared.is_file():
+                    root_bytes = root_shared.read_bytes()
+                    if en_script.read_bytes() != root_bytes:
+                        scripts_changed += 1
+                        drifts.append(f"en/{skill_name}/scripts/{en_script.name}: differs from scripts/{en_script.name}")
+                        if not check_only:
+                            shutil.copy2(root_shared, en_script)
+                src_bytes = root_shared.read_bytes() if root_shared.is_file() else en_script.read_bytes()
                 for lang in TARGET_LANGS:
-                    dst_script = SKILLS_ROOT / lang / skill_name / "scripts" / src_script.name
+                    dst_script = SKILLS_ROOT / lang / skill_name / "scripts" / en_script.name
                     if not dst_script.exists() or dst_script.read_bytes() != src_bytes:
                         scripts_changed += 1
-                        drifts.append(f"{lang}/{skill_name}/scripts/{src_script.name}: differs from en")
+                        drifts.append(f"{lang}/{skill_name}/scripts/{en_script.name}: differs from canonical source")
                         if not check_only:
                             dst_script.parent.mkdir(parents=True, exist_ok=True)
-                            shutil.copy2(src_script, dst_script)
+                            shutil.copy2(root_shared if root_shared.is_file() else en_script, dst_script)
 
     return fm_changed, scripts_changed, drifts
 
