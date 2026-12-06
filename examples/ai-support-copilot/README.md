@@ -29,6 +29,6 @@ python3 scripts/itba.py portal examples/ai-support-copilot/ -o /tmp/ai-copilot-p
 | [event-architecture.md](./event-architecture.md) | `ba-event-architecture-spec` | Async domain events, AsyncAPI envelope, Outbox & DLQ replay rules |
 | [erd.puml](./erd.puml) | `ba-erd-data-model` | 3NF Crow's Foot data model |
 | [lifecycle.puml](./lifecycle.puml) | `ba-uml-state-activity` | Ticket & escalation state transitions |
-| [privacy-dpia.md](./privacy-dpia.md) | `ba-compliance-privacy-spec` | PII inventory, retention & DSAR compliance |
+| [privacy-compliance.md](./privacy-compliance.md) | `ba-compliance-privacy-spec` | PII inventory, retention & DSAR compliance |
 | [release-readiness.md](./release-readiness.md) | `ba-release-readiness-training` | Go-Live ORR checklist & rollout plan |
-| [uat-cases.md](./uat-cases.md) | `ba-uat-test-suite` | End-to-end UAT & negative test cases |
+| [use-cases.md](./use-cases.md) | `ba-usecase-spec` / `ba-uat-test-suite` | Detailed actor flows & embedded UAT test cases |

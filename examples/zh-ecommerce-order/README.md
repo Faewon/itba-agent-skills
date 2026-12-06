@@ -25,5 +25,6 @@ python3 scripts/itba.py audit examples/zh-ecommerce-order/
 | [brd.md](./brd.md) | `ba-brd-writer` | 可追踪商业目标、业务规则、MoSCoW 功能清单与量化 NFR |
 | [erd.puml](./erd.puml) | `ba-erd-data-model` | 第三范式（3NF）实体关系图 |
 | [lifecycle.puml](./lifecycle.puml) | `ba-uml-state-activity` | 订单与履约状态机流转图 |
+| [use-cases.md](./use-cases.md) | `ba-usecase-spec` | 用例规格说明（主流程、备选与异常流） |
 | [uat-cases.md](./uat-cases.md) | `ba-uat-test-suite` | 正向、异常与并发防超卖 UAT 测试用例 |
 | [solution-evaluation.md](./solution-evaluation.md) | `ba-solution-evaluation` | 上线后 KPI 与业务价值评估 |

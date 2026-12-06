@@ -25,5 +25,6 @@ python3 scripts/itba.py audit examples/ja-expense-approval/
 | [brd.md](./brd.md) | `ba-brd-writer` | 追跡可能な業務目標・業務ルール・機能要件・非機能要件 |
 | [erd.puml](./erd.puml) | `ba-erd-data-model` | 第 3 正規形（3NF）論理 ERD |
 | [lifecycle.puml](./lifecycle.puml) | `ba-uml-state-activity` | 経費申請のライフサイクル状態遷移図 |
+| [use-cases.md](./use-cases.md) | `ba-usecase-spec` | ユースケース仕様（基本・代替・例外フロー） |
 | [uat-cases.md](./uat-cases.md) | `ba-uat-test-suite` | 正常系・異常系・SoD 検証を含む UAT ケース |
 | [solution-evaluation.md](./solution-evaluation.md) | `ba-solution-evaluation` | 導入後 KPI・価値実現評価 |

@@ -31,4 +31,4 @@ python3 scripts/itba.py portal examples/dat-lich-phong-kham/ -o /tmp/medi-portal
 | [lifecycle.puml](./lifecycle.puml) | `ba-uml-state-activity` | Vòng đời trạng thái lịch hẹn khám |
 | [solution-evaluation.md](./solution-evaluation.md) | `ba-solution-evaluation` | Đánh giá hiệu quả giải pháp sau triển khai |
 | [uat-cases.md](./uat-cases.md) | `ba-uat-test-suite` | Bộ kịch bản nghiệm thu UAT |
-| [wireframe.html](./wireframe.html) | `ba-screen-ui-spec` | Wireframe HTML tương tác 5 trạng thái |
+| [use-cases.md](./use-cases.md) | `ba-usecase-spec` | Đặc tả ca sử dụng chi tiết theo tác nhân |
