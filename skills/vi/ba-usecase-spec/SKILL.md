@@ -1,16 +1,16 @@
 ---
 name: ba-usecase-spec
 description: >-
-  Vẽ biểu đồ Use Case bằng PlantUML (chuẩn ngữ nghĩa <<include>>, <<extend>>, Generalization) và
-  viết bảng Đặc tả Use Case 13 trường (UC-xx) phân biệt rạch ròi Trigger vs. Pre-Condition và
-  Alternative Flow (4a) vs. Exception Flow (E1), tích hợp script kiểm chứng tự động. Kích hoạt khi
-  người dùng nói "use case", "vẽ use case", "đặc tả use case", "use case spec", "UC specification",
-  "include extend", hoặc "luồng chính / luồng ngoại lệ".
+  Kích hoạt khi người dùng nói "use case", "vẽ use case", "đặc tả use case", "use case spec",
+  "UC specification", "include extend", hoặc "luồng chính / luồng ngoại lệ". Vẽ biểu đồ Use Case
+  bằng PlantUML (chuẩn ngữ nghĩa <<include>>, <<extend>>, Generalization) và viết bảng Đặc tả
+  Use Case 13 trường (UC-xx) phân biệt rạch ròi Trigger vs. Pre-Condition và Alternative Flow
+  (4a) vs. Exception Flow (E1), tích hợp script kiểm chứng tự động.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: functional-spec
   sdlc_phase: phase-3-functional-spec
 ---

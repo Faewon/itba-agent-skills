@@ -1,18 +1,17 @@
 ---
 name: ba-ai-agent-requirements
 description: >-
-  Specify production AI, LLM, RAG, and Agentic system requirements (AI-xx),
-  golden evaluation datasets, quantified accuracy/hallucination/latency/token-cost
-  SLOs, prompt-injection and refusal guardrails, RAG freshness/citation contracts,
-  and Human-in-the-Loop (HITL) escalation workflows. Use when defining AI copilot,
-  chatbot, RAG search, or autonomous agent product specs. Do NOT use for classic
-  deterministic rule tables (use ba-decision-rules-model) or standard REST APIs
-  (use ba-api-integration-spec).
+  Use when defining AI copilot, chatbot, RAG search, or autonomous agent product specs. Specify
+  production AI, LLM, RAG, and Agentic system requirements (AI-xx), golden evaluation datasets,
+  quantified accuracy/hallucination/latency/token-cost SLOs, prompt-injection and refusal
+  guardrails, RAG freshness/citation contracts, and Human-in-the-Loop (HITL) escalation
+  workflows. Do NOT use for classic deterministic rule tables (use ba-decision-rules-model) or
+  standard REST APIs (use ba-api-integration-spec).
 license: MIT
 compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: en
   category: business-analysis
 ---

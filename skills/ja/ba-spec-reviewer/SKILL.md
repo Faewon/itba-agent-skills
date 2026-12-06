@@ -1,15 +1,16 @@
 ---
 name: ba-spec-reviewer
 description: >-
-  16項目の重要度別監査基準（REV-01..REV-16）に基づき、BRD、SRS、ユースケース仕様、
-  ユーザーストーリー、ERD、API/シーケンス契約、画面・RBAC仕様、UML/BPMN図およびUAT網羅率を
-  監査し、決定論的なドキュメント横断トレーサビリティ検証を実行して正式な PASS/FAIL 判定を下す。
-  「仕様書レビュー」「BRD監査」「SRSチェック」「トレーサビリティ監査」「要件漏れチェック」「review SRS」の依頼で使用する。
+  「仕様書レビュー」「BRD監査」「SRSチェック」「トレーサビリティ監査」「要件漏れチェック」「
+  review SRS」の依頼で使用する。16項目の重要度別監査基準（REV-01..REV-16
+  ）に基づき、BRD、SRS、ユースケース仕様、ユーザーストーリー、ERD、API/シーケンス契約
+  、画面・RBAC仕様、UML/BPMN図およびUAT網羅率を監査し、決定論的なドキュメント横断ト
+  レーサビリティ検証を実行して正式な PASS/FAIL 判定を下す。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: quality-governance
   sdlc_phase: phase-6-qa-governance
 ---

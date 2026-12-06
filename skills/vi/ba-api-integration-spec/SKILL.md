@@ -1,16 +1,17 @@
 ---
 name: ba-api-integration-spec
 description: >-
-  Soạn đặc tả tích hợp REST & Webhook API doanh nghiệp (API-xx), hợp đồng OpenAPI 3.1, Bảng ánh xạ
-  Trường dữ liệu Nguồn–Đích (xử lý null/mặc định & quy tắc biến đổi), Bảng mã lỗi HTTP + Nghiệp vụ,
-  cơ chế chịu lỗi (Idempotency-Key, timeout, exponential backoff, chữ ký HMAC webhook), và Sơ đồ
-  Tuần tự PlantUML kiểm định bằng scripts/validate_sequence_puml.py. Dùng khi cần "đặc tả API",
-  "mapping API", "sequence diagram", "sơ đồ tuần tự", "tích hợp đối tác", "webhook".
+  Dùng khi cần "đặc tả API", "mapping API", "sequence diagram", "sơ đồ tuần tự", "tích hợp đối
+  tác", "webhook". Soạn đặc tả tích hợp REST & Webhook API doanh nghiệp (API-xx), hợp đồng
+  OpenAPI 3.1, Bảng ánh xạ Trường dữ liệu Nguồn–Đích (xử lý null/mặc định & quy tắc biến đổi),
+  Bảng mã lỗi HTTP + Nghiệp vụ, cơ chế chịu lỗi (Idempotency-Key, timeout, exponential backoff,
+  chữ ký HMAC webhook), và Sơ đồ Tuần tự PlantUML kiểm định bằng
+  scripts/validate_sequence_puml.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

@@ -1,15 +1,16 @@
 ---
 name: ba-brd-writer
 description: >-
-  编写可追溯的企业级业务需求文档（BRD），贯通业务目标（OBJ-xx）、业务规则（BR-xx）、
-  按渠道拆分的 MoSCoW 功能需求（FR-xx，Must 上限 <=70%，拆分客户端与运营后台）、
-  全量量化非功能需求（NFR-xx）及安全与数据完整性红线。适用于"写 BRD"、"业务需求文档"、
-  "功能清单"、"MoSCoW 优先级"、"write BRD"、"business requirements"。
+  适用于"写 BRD"、"业务需求文档"、"功能清单"、"MoSCoW 优先级"、"write
+  BRD"、"business requirements"。编写可追溯的企业级业务需求文档（BRD
+  ），贯通业务目标（OBJ-xx）、业务规则（BR-xx）、按渠道拆分的 MoSCoW
+  功能需求（FR-xx，Must 上限
+  <=70%，拆分客户端与运营后台）、全量量化非功能需求（NFR-xx）及安全与数据完整性红线。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: business-analysis
   sdlc_phase: phase-2-analysis
 ---

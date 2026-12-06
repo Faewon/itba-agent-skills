@@ -1,16 +1,16 @@
 ---
 name: ba-spec-reviewer
 description: >-
-  Audit BRD, SRS, Use Case specs, Agile User Stories, ERD, API/Sequence contracts, Screen/RBAC
-  specs, UML/BPMN diagrams, and UAT coverage against a 16-rule severity rubric (REV-01..REV-16),
-  execute deterministic cross-artifact traceability checks, and issue a formal PASS/FAIL verdict.
   Trigger when asked to "review SRS", "review BRD", "audit specification", "check traceability",
-  "find requirement gaps", "rà soát đặc tả", or "soát lỗi SRS".
+  "find requirement gaps", "rà soát đặc tả", or "soát lỗi SRS". Audit BRD, SRS, Use Case specs,
+  Agile User Stories, ERD, API/Sequence contracts, Screen/RBAC specs, UML/BPMN diagrams, and UAT
+  coverage against a 16-rule severity rubric (REV-01..REV-16), execute deterministic
+  cross-artifact traceability checks, and issue a formal PASS/FAIL verdict.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: quality-governance
   sdlc_phase: phase-6-qa-governance
 ---

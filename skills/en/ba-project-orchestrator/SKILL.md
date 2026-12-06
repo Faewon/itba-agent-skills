@@ -1,17 +1,17 @@
 ---
 name: ba-project-orchestrator
 description: >-
-  Orchestrate an end-to-end ITBA project workflow from a raw business idea across all 6 SDLC
-  Quality Gates, select the optimal skill track (Greenfield Build, Core Migration, or Post-Baseline
-  CR), coordinate specialist BA skills in sequence, and maintain a living ba-spec/MASTER.md
-  progress tracker verified by scripts/validate_master_tracker.py. Use when asked to "run full BA
-  workflow", "orchestrate BA project", "start BA autopilot", "plan BA deliverables end-to-end",
-  or "track ba-spec MASTER.md".
+  Use when asked to "run full BA workflow", "orchestrate BA project", "start BA autopilot",
+  "plan BA deliverables end-to-end", or "track ba-spec MASTER. Orchestrate an end-to-end ITBA
+  project workflow from a raw business idea across all 6 SDLC Quality Gates, select the optimal
+  skill track (Greenfield Build, Core Migration, or Post-Baseline CR), coordinate specialist BA
+  skills in sequence, and maintain a living ba-spec/MASTER.md progress tracker verified by
+  scripts/validate_master_tracker.py. md".
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: orchestration
   sdlc_phase: end-to-end-lifecycle
 ---

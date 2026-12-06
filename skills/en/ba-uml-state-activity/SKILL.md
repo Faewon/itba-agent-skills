@@ -1,16 +1,17 @@
 ---
 name: ba-uml-state-activity
 description: >-
-  Generate UML State Diagrams and Swimlane Activity Diagrams in PlantUML covering full single-object
-  lifecycles (Pending, UnderReview, Approved, Rejected, Expired, Cancelled) and the 10 standard
-  Activity constructs, backed by deterministic graph validation to prevent dead-end and unreachable
-  states. Trigger when users ask for a "state diagram", "state machine", "object lifecycle",
-  "activity diagram", "swimlane flow", "plantuml state", "biểu đồ trạng thái", or "biểu đồ hoạt động".
+  Trigger when users ask for a "state diagram", "state machine", "object lifecycle", "activity
+  diagram", "swimlane flow", "plantuml state", "biểu đồ trạng thái", or "biểu đồ hoạt động".
+  Generate UML State Diagrams and Swimlane Activity Diagrams in PlantUML covering full
+  single-object lifecycles (Pending, UnderReview, Approved, Rejected, Expired, Cancelled) and
+  the 10 standard Activity constructs, backed by deterministic graph validation to prevent
+  dead-end and unreachable states.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: behavioral-modeling
   sdlc_phase: phase-3-functional-spec
 ---

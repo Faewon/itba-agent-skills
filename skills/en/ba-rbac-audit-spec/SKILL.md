@@ -1,17 +1,17 @@
 ---
 name: ba-rbac-audit-spec
 description: >-
+  Trigger when users ask for "RBAC matrix", "permission matrix", "Maker-Checker", "Segregation
+  of Duties", "notification matrix", "audit log spec", or operational security governance.
   Specify enterprise Access Control (RBAC/ABAC Permission Matrices across C/R/U/D/Approve/Export
   and Tenant/Branch scopes), Segregation of Duties (SoD / 4-Eyes Maker-Checker governance),
   Multi-Channel Notification Matrices (EVT-xx across Push, ZNS, SMS, Email, In-App with
-  fallback), and Immutable WORM Audit Trail JSON Schemas with PII masking. Trigger when users
-  ask for "RBAC matrix", "permission matrix", "Maker-Checker", "Segregation of Duties",
-  "notification matrix", "audit log spec", or operational security governance.
+  fallback), and Immutable WORM Audit Trail JSON Schemas with PII masking.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

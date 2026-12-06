@@ -1,16 +1,16 @@
 ---
 name: ba-erd-data-model
 description: >-
-  Design Third-Normal-Form (3NF) Logical Entity-Relationship Diagrams in PlantUML Crow's Foot
-  notation and author enterprise Data Dictionaries (PK/FK/UK, associative junction tables for M:N,
-  DECIMAL(19,4) monetary precision, PII encryption/masking, Soft Delete vs. immutable append-only
-  ledgers) verified by scripts/validate_erd_puml.py. Use when asked for "ERD", "data model",
-  "database schema", "data dictionary", or "entity relationship diagram".
+  Use when asked for "ERD", "data model", "database schema", "data dictionary", or "entity
+  relationship diagram". Design Third-Normal-Form (3NF) Logical Entity-Relationship Diagrams in
+  PlantUML Crow's Foot notation and author enterprise Data Dictionaries (PK/FK/UK, associative
+  junction tables for M:N, DECIMAL(19,4) monetary precision, PII encryption/masking, Soft Delete
+  vs. immutable append-only ledgers) verified by scripts/validate_erd_puml.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

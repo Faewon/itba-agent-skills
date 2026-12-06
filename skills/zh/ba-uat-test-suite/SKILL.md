@@ -1,16 +1,18 @@
 ---
 name: ba-uat-test-suite
 description: >-
-  编写企业级用户验收测试（UAT）计划、6 大类别 UAT 测试用例集（TC-xx：正向主路径、备选分支、
-  负向异常、边界值分析 BVA、RBAC/SoD 权限与并发幂等测试）、测试数据矩阵、双向需求可追溯性矩阵
-  （OBJ -> BR -> FR -> UC/US -> TC）以及 UAT 验收签字包，经 scripts/validate_uat_coverage.py
-  校验。适用于"UAT 测试用例"、"UAT 测试计划"、"验收测试场景"、"RTM 追踪矩阵"、"UAT 签字验收"、
-  "UAT test cases"、"UAT plan"、"RTM traceability"。
+  适用于"UAT 测试用例"、"UAT 测试计划"、"验收测试场景"、"RTM
+  追踪矩阵"、"UAT 签字验收"、"UAT test cases"、"UAT
+  plan"、"RTM traceability"。编写企业级用户验收测试（UAT）计划、6
+  大类别 UAT 测试用例集（TC-xx：正向主路径、备选分支、负向异常、边界值分析
+  BVA、RBAC/SoD 权限与并发幂等测试）、测试数据矩阵、双向需求可追溯性矩阵（OBJ ->
+  BR -> FR -> UC/US -> TC）以及 UAT 验收签字包，经
+  scripts/validate_uat_coverage.py校验。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: quality-governance
   sdlc_phase: phase-6-qa-governance
 ---

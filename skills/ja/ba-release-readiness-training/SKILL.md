@@ -1,16 +1,17 @@
 ---
 name: ba-release-readiness-training
 description: >-
-  本番リリース運用準備レビュー（ORR-xx）チェックリスト、カナリア・フィーチャーフラグ
-  段階展開とキルスイッチ切り戻し計画、役割別運用手順書（SOP）とユーザー研修計画、
-  ハイパーケア（Hypercare）L1/L2/L3 エスカレーション SLA、Go/No-Go 承認サインオフを
-  作成します。本番稼働準備・運用引継ぎに使用してください。データ移行 ETL マッピング
-  （ba-data-migration-cutover）や UAT（ba-uat-test-suite）には使用しないでください。
+  本番稼働準備・運用引継ぎに使用してください。本番リリース運用準備レビュー（ORR-xx）チェック
+  リスト、カナリア・フィーチャーフラグ段階展開とキルスイッチ切り戻し計画、役割別運用手順書（SOP
+  ）とユーザー研修計画、ハイパーケア（Hypercare）L1/L2/L3 エスカレーション
+  SLA、Go/No-Go 承認サインオフを作成します。データ移行 ETL
+  マッピング（ba-data-migration-cutover）や
+  UAT（ba-uat-test-suite）には使用しないでください。
 license: MIT
-compatibility: agentskills.io 5 コンポーネント仕様に対応する AI コーディングエージェント向け
+compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: ja
   category: business-analysis
 ---

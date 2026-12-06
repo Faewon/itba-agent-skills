@@ -1,16 +1,17 @@
 ---
 name: ba-screen-ui-spec
 description: >-
-  開発者が即座に実装可能な画面仕様書（SCR-xx）を作成する。ASCII/Markdown レイアウト図、
-  必須5つのUI状態（空状態、ローディング、データあり/成功、エラー、無効/読み取り専用）、
-  項目バリデーションマトリクス（必須、桁数・形式・正規表現、PIIマスキング、エラーメッセージ）、
-  および二重送信防止（デバウンス）と UC-xx/API-xx 紐付けを備えたボタン・イベント定義表を含む。
-  「画面仕様書」「UI仕様」「項目チェック定義」「バリデーションマトリクス」「SCR-xx」「screen spec」の依頼で使用する。
+  「画面仕様書」「UI仕様」「項目チェック定義」「バリデーションマトリクス」「SCR-xx」「sc
+  reen spec」の依頼で使用する。開発者が即座に実装可能な画面仕様書（SCR-xx）を作成す
+  る。ASCII/Markdown レイアウト図、必須5つのUI状態（空状態、ローディング、データ
+  あり/成功、エラー、無効/読み取り専用）、項目バリデーションマトリクス（必須、桁数・形式・正規表
+  現、PIIマスキング、エラーメッセージ）、および二重送信防止（デバウンス）と
+  UC-xx/API-xx 紐付けを備えたボタン・イベント定義表を含む。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

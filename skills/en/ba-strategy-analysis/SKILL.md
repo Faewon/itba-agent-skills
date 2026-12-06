@@ -1,19 +1,19 @@
 ---
 name: ba-strategy-analysis
 description: >-
-  Conduct BABOK v3 Strategy Analysis covering the 6-concept BACCM framework (Change, Need, Solution,
-  Stakeholder, Value, Context), Current State Analysis (6.1), Future State Definition (6.2), Business
-  Model Canvas (9 blocks), SWOT Analysis (4 quadrants), Business Capability Mapping (CAP-xx), Root
-  Cause Analysis (5 Whys & Fishbone), Enterprise Readiness Assessment, Change Strategy (6.4), and
-  temporary Transition Requirements (TRN-xx), verified by scripts/validate_strategy_analysis.py.
   Trigger when asked for "strategy analysis", "BACCM", "business model canvas", "SWOT analysis",
   "root cause analysis", "5 whys", "fishbone", "capability map", "change strategy", "enterprise
-  readiness", or "transition requirements".
+  readiness", or "transition requirements". Conduct BABOK v3 Strategy Analysis covering the
+  6-concept BACCM framework (Change, Need, Solution, Stakeholder, Value, Context), Current State
+  Analysis (6.1), Future State Definition (6.2), Business Model Canvas (9 blocks), SWOT Analysis
+  (4 quadrants), Business Capability Mapping (CAP-xx), Root Cause Analysis (5 Whys & Fishbone),
+  Enterprise Readiness Assessment, Change Strategy (6.4), and temporary Transition Requirements
+  (TRN-xx), verified by scripts/validate_strategy_analysis.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: strategy-analysis
   sdlc_phase: phase-0-strategy
 ---

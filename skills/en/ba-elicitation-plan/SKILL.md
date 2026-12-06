@@ -1,16 +1,16 @@
 ---
 name: ba-elicitation-plan
 description: >-
-  Prepare a structured Pre-Meeting Elicitation Plan, Pre-Interview Document Analysis gap log,
-  BABOK technique selection matrix, and Role-Segmented Open/Probing Interview Question Bank
-  (Sponsor, Operations/Risk/Compliance, IT/Core Systems) before stakeholder workshops or interviews.
   Use when asked to "prepare interview questions", "create elicitation plan", "plan stakeholder
-  workshop", "discovery plan", "pre-interview analysis", or "what to ask stakeholders".
+  workshop", "discovery plan", "pre-interview analysis", or "what to ask stakeholders". Prepare
+  a structured Pre-Meeting Elicitation Plan, Pre-Interview Document Analysis gap log, BABOK
+  technique selection matrix, and Role-Segmented Open/Probing Interview Question Bank (Sponsor,
+  Operations/Risk/Compliance, IT/Core Systems) before stakeholder workshops or interviews.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: discovery-elicitation
   sdlc_phase: phase-1-initiation
 ---

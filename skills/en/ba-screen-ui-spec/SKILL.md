@@ -1,17 +1,17 @@
 ---
 name: ba-screen-ui-spec
 description: >-
-  Specify developer-ready UI/UX Screen Specifications (SCR-xx) featuring ASCII/Markdown
-  wireframe layouts, all 5 mandatory UI states (Empty, Loading, Populated/Success, Error,
-  Disabled/Read-Only), exhaustive 10-column Field Validation Matrices (mandatory rules,
-  min/max length, regex/format, PII masking, inline error copy), and Button/Event Action
-  tables with double-click debounce and UC-xx/API-xx bindings. Trigger when users ask for
-  "screen spec", "UI spec", "field validation matrix", "wireframe specification", or "SCR-xx".
+  Trigger when users ask for "screen spec", "UI spec", "field validation matrix", "wireframe
+  specification", or "SCR-xx". Specify developer-ready UI/UX Screen Specifications (SCR-xx)
+  featuring ASCII/Markdown wireframe layouts, all 5 mandatory UI states (Empty, Loading,
+  Populated/Success, Error, Disabled/Read-Only), exhaustive 10-column Field Validation Matrices
+  (mandatory rules, min/max length, regex/format, PII masking, inline error copy), and
+  Button/Event Action tables with double-click debounce and UC-xx/API-xx bindings.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

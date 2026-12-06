@@ -1,16 +1,17 @@
 ---
 name: ba-uat-test-suite
 description: >-
-  Author an enterprise User Acceptance Testing (UAT) Test Plan, 6-category UAT Test Cases (TC-xx:
-  Happy Path, Alternative, Negative, Boundary Value Analysis, RBAC/SoD Permission, Concurrency /
-  Idempotency), Test Data Matrix, bi-directional Requirements Traceability Matrix (OBJ -> BR -> FR ->
-  UC/US -> TC), and UAT Sign-Off Pack verified by scripts/validate_uat_coverage.py. Use when asked
-  for "UAT test cases", "UAT plan", "test scenarios", "RTM traceability", or "UAT sign-off".
+  Use when asked for "UAT test cases", "UAT plan", "test scenarios", "RTM traceability", or "UAT
+  sign-off". Author an enterprise User Acceptance Testing (UAT) Test Plan, 6-category UAT Test
+  Cases (TC-xx: Happy Path, Alternative, Negative, Boundary Value Analysis, RBAC/SoD Permission,
+  Concurrency / Idempotency), Test Data Matrix, bi-directional Requirements Traceability Matrix
+  (OBJ -> BR -> FR -> UC/US -> TC), and UAT Sign-Off Pack verified by
+  scripts/validate_uat_coverage.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: quality-governance
   sdlc_phase: phase-6-qa-governance
 ---

@@ -1,18 +1,17 @@
 ---
 name: ba-ai-agent-requirements
 description: >-
-  Đặc tả yêu cầu hệ thống AI, LLM, RAG và Agentic (AI-xx), bộ kiểm thử vàng
-  Golden Eval Dataset, chỉ số SLO lượng hóa độ chính xác/tỷ lệ ảo giác/độ trễ
-  p95/chi phí token, rào chắn chống Prompt-Injection & từ chối ngoài phạm vi,
-  hợp đồng trích dẫn RAG và quy trình chuyển người Human-in-the-Loop (HITL).
-  Dùng khi thiết kế sản phẩm AI copilot, chatbot RAG hoặc tác tử tự động.
-  KHÔNG dùng cho bảng luật tất định DMN (dùng ba-decision-rules-model) hay API
-  REST thông thường (dùng ba-api-integration-spec).
+  Dùng khi thiết kế sản phẩm AI copilot, chatbot RAG hoặc tác tử tự động. Đặc tả yêu cầu hệ
+  thống AI, LLM, RAG và Agentic (AI-xx), bộ kiểm thử vàng Golden Eval Dataset, chỉ số SLO lượng
+  hóa độ chính xác/tỷ lệ ảo giác/độ trễ p95/chi phí token, rào chắn chống Prompt-Injection & từ
+  chối ngoài phạm vi, hợp đồng trích dẫn RAG và quy trình chuyển người Human-in-the-Loop (HITL).
+  KHÔNG dùng cho bảng luật tất định DMN (dùng ba-decision-rules-model) hay API REST thông thường
+  (dùng ba-api-integration-spec).
 license: MIT
-compatibility: Thiết kế cho AI coding agents hỗ trợ chuẩn 5 thành phần agentskills.io
+compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: vi
   category: business-analysis
 ---

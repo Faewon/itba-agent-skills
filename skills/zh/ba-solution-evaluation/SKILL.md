@@ -1,16 +1,18 @@
 ---
 name: ba-solution-evaluation
 description: >-
-  执行覆盖 BABOK v3 第 8 章全部 5 项任务的上线后解决方案评估：衡量方案绩效（8.1）、
-  分析绩效指标（8.2）、评估方案局限（8.3：SLIM-xx）、评估企业局限（8.4：ELIM-xx 含文化/组织/运营）
-  以及提出提升价值建议（8.5：优化、组织变革、消除浪费或下线退役，严格遵循沉没成本 Sunk Cost 纪律），
-  结合四维平衡计分卡（10.3），经 scripts/validate_solution_eval.py 校验。适用于"解决方案评估"、
-  "上线后 KPI 复盘"、"平衡计分卡"、"方案局限 SLIM"、"企业局限 ELIM"、"价值实现评估"。
+  适用于"解决方案评估"、"上线后 KPI 复盘"、"平衡计分卡"、"方案局限
+  SLIM"、"企业局限 ELIM"、"价值实现评估"。执行覆盖 BABOK v3 第 8 章全部
+  5 项任务的上线后解决方案评估：衡量方案绩效（8.1）、分析绩效指标（8.2）、评估方案局限（8
+  .3：SLIM-xx）、评估企业局限（8.4：ELIM-xx 含文化/组织/运营）以及提出提升价
+  值建议（8.5：优化、组织变革、消除浪费或下线退役，严格遵循沉没成本 Sunk Cost
+  纪律），结合四维平衡计分卡（10.3），经
+  scripts/validate_solution_eval.py 校验。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: solution-evaluation
   sdlc_phase: phase-8-post-launch
 ---

@@ -1,16 +1,18 @@
 ---
 name: ba-rbac-audit-spec
 description: >-
-  编写企业级访问控制与内控治理规格说明书，覆盖 RBAC/ABAC 权限矩阵（增删改查/审批/导出与
-  租户/分行数据范围）、职责分离（SoD 四眼经办-复核原则）、多渠道消息通知矩阵（EVT-xx 涵盖
-  App 推送、短信、邮件、站内信与备用降级渠道）以及含 PII 脱敏与 WORM 留存期限的不可篡改审计日志
-  Schema。适用于"RBAC 权限矩阵"、"权限表"、"四眼复核"、"职责分离 SoD"、"消息通知矩阵"、
-  "审计日志规范"、"RBAC matrix"、"Maker-Checker"。
+  适用于"RBAC 权限矩阵"、"权限表"、"四眼复核"、"职责分离
+  SoD"、"消息通知矩阵"、"审计日志规范"、"RBAC
+  matrix"、"Maker-Checker"。编写企业级访问控制与内控治理规格说明书，覆盖
+  RBAC/ABAC 权限矩阵（增删改查/审批/导出与租户/分行数据范围）、职责分离（SoD
+  四眼经办-复核原则）、多渠道消息通知矩阵（EVT-xx 涵盖App
+  推送、短信、邮件、站内信与备用降级渠道）以及含 PII 脱敏与 WORM
+  留存期限的不可篡改审计日志Schema。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

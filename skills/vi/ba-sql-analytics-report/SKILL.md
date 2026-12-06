@@ -1,16 +1,17 @@
 ---
 name: ba-sql-analytics-report
 description: >-
-  Viết truy vấn SQL chẩn đoán & đối soát dữ liệu an toàn cho ITBA (bắt bản ghi mồ côi LEFT JOIN IS NULL,
-  tìm trùng lặp ROW_NUMBER, kiểm tra NULL/trạng thái treo, đối soát sổ cái vs. giao dịch chuẩn DECIMAL)
-  và đặc tả Báo cáo Vận hành / BI KPI (RPT-xx, KPI-xx) chặt chẽ gồm công thức tử/mẫu số, giờ khóa sổ
-  T+0/T+1, múi giờ, làm tròn HALF_UP, phân quyền che mờ PII và giới hạn xuất Excel/CSV.
-  Dùng khi cần "viết SQL đối soát", "đặc tả báo cáo", "BI dashboard spec", "công thức KPI", "data profiling".
+  Dùng khi cần "viết SQL đối soát", "đặc tả báo cáo", "BI dashboard spec", "công thức KPI",
+  "data profiling". Viết truy vấn SQL chẩn đoán & đối soát dữ liệu an toàn cho ITBA (bắt bản ghi
+  mồ côi LEFT JOIN IS NULL, tìm trùng lặp ROW_NUMBER, kiểm tra NULL/trạng thái treo, đối soát sổ
+  cái vs. giao dịch chuẩn DECIMAL) và đặc tả Báo cáo Vận hành / BI KPI (RPT-xx, KPI-xx) chặt chẽ
+  gồm công thức tử/mẫu số, giờ khóa sổ T+0/T+1, múi giờ, làm tròn HALF_UP, phân quyền che mờ PII
+  và giới hạn xuất Excel/CSV.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: data-analytics
   sdlc_phase: phase-5-data-cutover
 ---

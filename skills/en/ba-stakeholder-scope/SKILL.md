@@ -1,16 +1,16 @@
 ---
 name: ba-stakeholder-scope
 description: >-
+  Trigger when kicking off a project, mapping stakeholders, or scoping phases ("stakeholder
+  register", "power-interest", "in-scope", "out-of-scope", "bên liên quan", "phạm vi dự án").
   Analyze project stakeholders using the Power-Interest Matrix (4 quadrants), build a 10-column
   ITBA Stakeholder Register, and define channel-split In-Scope vs. Out-of-Scope boundaries
-  separating Customer App and Ops Portal. Trigger when kicking off a project, mapping stakeholders,
-  or scoping phases ("stakeholder register", "power-interest", "in-scope", "out-of-scope",
-  "bên liên quan", "phạm vi dự án").
+  separating Customer App and Ops Portal.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: discovery-elicitation
   sdlc_phase: phase-1-initiation
 ---

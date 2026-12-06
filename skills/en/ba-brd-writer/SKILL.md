@@ -1,15 +1,16 @@
 ---
 name: ba-brd-writer
 description: >-
-  Author a traceable ITBA Business Requirements Document (BRD) linking OBJ-xx objectives to BR-xx
-  Business Rules, channel-split FR-xx Functional Requirements (MoSCoW <=70% Must ceiling, Customer
-  App vs. Ops Portal), quantified NFR-xx metrics, and Security/Data Integrity gates. Trigger on
-  "write BRD", "business requirements", "function list", "MoSCoW", "viết BRD", "đặc tả yêu cầu nghiệp vụ".
+  Trigger on "write BRD", "business requirements", "function list", "MoSCoW", "viết BRD", "đặc
+  tả yêu cầu nghiệp vụ". Author a traceable ITBA Business Requirements Document (BRD) linking
+  OBJ-xx objectives to BR-xx Business Rules, channel-split FR-xx Functional Requirements (MoSCoW
+  <=70% Must ceiling, Customer App vs. Ops Portal), quantified NFR-xx metrics, and Security/Data
+  Integrity gates.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: business-analysis
   sdlc_phase: phase-2-analysis
 ---

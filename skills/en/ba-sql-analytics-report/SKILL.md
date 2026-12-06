@@ -1,17 +1,18 @@
 ---
 name: ba-sql-analytics-report
 description: >-
-  Write production-safe BA Diagnostic & Reconciliation SQL queries (orphan detection, ROW_NUMBER
-  duplicates, null/status profiling, DECIMAL ledger vs. transaction reconciliation) and author
-  traceable BI / Operational Report & KPI Specifications (RPT-xx, KPI-xx) with exact numerator/denominator
-  formulas, T+0/T+1 cut-off windows, timezones, HALF_UP rounding, RBAC masking, and export limits.
-  Use when asked for "BA SQL query", "reconciliation SQL", "data profiling", "report specification",
-  "BI dashboard spec", or "KPI formula definition".
+  Use when asked for "BA SQL query", "reconciliation SQL", "data profiling", "report
+  specification", "BI dashboard spec", or "KPI formula definition". Write production-safe BA
+  Diagnostic & Reconciliation SQL queries (orphan detection, ROW_NUMBER duplicates, null/status
+  profiling, DECIMAL ledger vs. transaction reconciliation) and author traceable BI /
+  Operational Report & KPI Specifications (RPT-xx, KPI-xx) with exact numerator/denominator
+  formulas, T+0/T+1 cut-off windows, timezones, HALF_UP rounding, RBAC masking, and export
+  limits.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: data-analytics
   sdlc_phase: phase-5-data-cutover
 ---

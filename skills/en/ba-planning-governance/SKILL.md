@@ -1,18 +1,18 @@
 ---
 name: ba-planning-governance
 description: >-
-  Author a BABOK v3 Business Analysis Planning, Governance, Information Management, and
-  Requirements Architecture Plan covering Predictive vs. Adaptive BA Approach (3.1), Decision,
-  Change Control & Approval Governance (3.3), Traceability/Reuse/Attributes Information Management
-  (3.4), BA Performance Metrics & Lessons Learned (3.5), and Requirements Viewpoints/Views (7.4),
-  verified by scripts/validate_ba_plan.py. Trigger when asked for "BA approach", "BA planning and
-  monitoring", "BA governance plan", "information management approach", "requirements architecture",
-  "requirements reuse", or "BA performance metrics".
+  Trigger when asked for "BA approach", "BA planning and monitoring", "BA governance plan",
+  "information management approach", "requirements architecture", "requirements reuse", or "BA
+  performance metrics". Author a BABOK v3 Business Analysis Planning, Governance, Information
+  Management, and Requirements Architecture Plan covering Predictive vs. Adaptive BA Approach
+  (3.1), Decision, Change Control & Approval Governance (3.3), Traceability/Reuse/Attributes
+  Information Management (3.4), BA Performance Metrics & Lessons Learned (3.5), and Requirements
+  Viewpoints/Views (7.4), verified by scripts/validate_ba_plan.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: planning-governance
   sdlc_phase: phase-0-planning
 ---

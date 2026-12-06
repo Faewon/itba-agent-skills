@@ -1,15 +1,17 @@
 ---
 name: ba-user-story
 description: >-
-  编写冲刺就绪的敏捷用户故事（US-xx：作为<角色>，我希望<目标>，以便<业务价值>），
-  配套可测试的 BDD 验收标准（Given/When/Then 或 假设/当/那么）并向上追溯至 FR-xx/BR-xx，
-  遵循 INVEST 垂直切片拆分原则，由确定性脚本校验格式与验收标准完整性。适用于"写用户故事"、
-  "User Story"、"验收标准 AC"、"Given When Then"、"BDD"、"INVEST 拆分"、"待办梳理"。
+  适用于"写用户故事"、"User Story"、"验收标准 AC"、"Given When
+  Then"、"BDD"、"INVEST 拆分"、"待办梳理"。编写冲刺就绪的敏捷用户故事（US-
+  xx：作为<角色>，我希望<目标>，以便<业务价值>），配套可测试的 BDD
+  验收标准（Given/When/Then 或 假设/当/那么）并向上追溯至
+  FR-xx/BR-xx，遵循 INVEST
+  垂直切片拆分原则，由确定性脚本校验格式与验收标准完整性。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: agile-backlog
   sdlc_phase: phase-3-functional-spec
 ---

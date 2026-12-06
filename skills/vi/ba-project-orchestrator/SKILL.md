@@ -1,16 +1,17 @@
 ---
 name: ba-project-orchestrator
 description: >-
-  Điều phối toàn bộ quy trình ITBA đầu-cuối từ một ý tưởng thô đi qua đủ 6 Cổng Chất lượng SDLC,
-  chọn lộ trình phù hợp (Xây mới Greenfield, Chuyển đổi Core Migration, hoặc Change Request sau
-  baseline), điều hướng gọi tuần tự các skill chuyên môn và duy trì bảng theo dõi ba-spec/MASTER.md
-  kiểm định bằng scripts/validate_master_tracker.py. Dùng khi cần "chạy quy trình BA trọn gói",
-  "điều phối dự án BA", "BA autopilot", "lập lộ trình tài liệu BA", "theo dõi MASTER.md".
+  Dùng khi cần "chạy quy trình BA trọn gói", "điều phối dự án BA", "BA autopilot", "lập lộ trình
+  tài liệu BA", "theo dõi MASTER. Điều phối toàn bộ quy trình ITBA đầu-cuối từ một ý tưởng thô
+  đi qua đủ 6 Cổng Chất lượng SDLC, chọn lộ trình phù hợp (Xây mới Greenfield, Chuyển đổi Core
+  Migration, hoặc Change Request sau baseline), điều hướng gọi tuần tự các skill chuyên môn và
+  duy trì bảng theo dõi ba-spec/MASTER.md kiểm định bằng scripts/validate_master_tracker.py.
+  md".
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: orchestration
   sdlc_phase: end-to-end-lifecycle
 ---

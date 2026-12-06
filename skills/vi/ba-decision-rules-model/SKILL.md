@@ -1,17 +1,17 @@
 ---
 name: ba-decision-rules-model
 description: >-
-  Mô hình hóa luật nghiệp vụ và quyết định vận hành lặp lại theo BABOK v3 gồm Phân tích Luật
-  Nghiệp vụ (10.9: Luật Định nghĩa vs. Luật Hành vi), Mô hình hóa Quyết định DMN (10.17: Bảng
-  Quyết định kèm Chính sách khớp Hit Policy Unique/First/Priority/Collect), Mô hình Khái niệm
-  (10.11) và Sơ đồ Luồng Dữ liệu DFD (10.13), kiểm định bằng scripts/validate_decision_rules.py.
-  Kích hoạt khi yêu cầu "bảng quyết định DMN", "mô hình hóa quyết định", "phân tích luật nghiệp vụ",
-  "luật định nghĩa và luật hành vi", "sơ đồ luồng dữ liệu DFD", "mô hình khái niệm".
+  Kích hoạt khi yêu cầu "bảng quyết định DMN", "mô hình hóa quyết định", "phân tích luật nghiệp
+  vụ", "luật định nghĩa và luật hành vi", "sơ đồ luồng dữ liệu DFD", "mô hình khái niệm". Mô
+  hình hóa luật nghiệp vụ và quyết định vận hành lặp lại theo BABOK v3 gồm Phân tích Luật Nghiệp
+  vụ (10.9: Luật Định nghĩa vs. Luật Hành vi), Mô hình hóa Quyết định DMN (10.17: Bảng Quyết
+  định kèm Chính sách khớp Hit Policy Unique/First/Priority/Collect), Mô hình Khái niệm (10.11)
+  và Sơ đồ Luồng Dữ liệu DFD (10.13), kiểm định bằng scripts/validate_decision_rules.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: business-analysis
   sdlc_phase: phase-3-functional-spec
 ---

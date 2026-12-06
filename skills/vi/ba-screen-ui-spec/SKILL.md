@@ -1,17 +1,18 @@
 ---
 name: ba-screen-ui-spec
 description: >-
-  Đặc tả Màn hình & Giao diện Người dùng (UI/UX Screen Specification, SCR-xx) sẵn sàng cho
-  Frontend/QA gồm bố cục Wireframe ASCII/Markdown, đầy đủ 5 trạng thái UI bắt buộc (Empty/Trống,
-  Loading/Đang tải, Populated/Thành công, Error/Lỗi, Disabled/Chỉ đọc), Ma trận Kiểm tra Trường
-  Dữ liệu 10 cột (bắt buộc, độ dài min/max, regex/định dạng, che giấu PII, thông báo lỗi inline)
-  và Bảng Hành động Nút bấm chống bấm đúp gắn mã UC-xx/API-xx. Kích hoạt khi yêu cầu "đặc tả màn hình",
-  "screen spec", "UI spec", "ma trận kiểm tra trường nhập liệu", "wireframe", hoặc "SCR-xx".
+  Kích hoạt khi yêu cầu "đặc tả màn hình", "screen spec", "UI spec", "ma trận kiểm tra trường
+  nhập liệu", "wireframe", hoặc "SCR-xx". Đặc tả Màn hình & Giao diện Người dùng (UI/UX Screen
+  Specification, SCR-xx) sẵn sàng cho Frontend/QA gồm bố cục Wireframe ASCII/Markdown, đầy đủ 5
+  trạng thái UI bắt buộc (Empty/Trống, Loading/Đang tải, Populated/Thành công, Error/Lỗi,
+  Disabled/Chỉ đọc), Ma trận Kiểm tra Trường Dữ liệu 10 cột (bắt buộc, độ dài min/max,
+  regex/định dạng, che giấu PII, thông báo lỗi inline) và Bảng Hành động Nút bấm chống bấm đúp
+  gắn mã UC-xx/API-xx.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

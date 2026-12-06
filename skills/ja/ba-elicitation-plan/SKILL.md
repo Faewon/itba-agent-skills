@@ -1,17 +1,17 @@
 ---
 name: ba-elicitation-plan
 description: >-
-  ステークホルダーへのインタビューや要件ワークショップ開催前に、体系的なヒアリング計画
-  （Elicitation Plan）、事前資料分析とギャップ記録（Pre-Interview Document Gap Log）、
-  BABOK 要件抽出技法の選定マトリクス、および役割別のオープンクエスチョン質問集
-  （スポンサー、運用・リスク・コンプライアンス、IT・基幹システム）を作成する。
-  「ヒアリング項目を準備」「要件聴取計画を作成」「インタビューガイド作成」「事前資料分析」
-  「業務部門に何を聞くべきか」「elicitation plan」の依頼で使用する。
+  「ヒアリング項目を準備」「要件聴取計画を作成」「インタビューガイド作成」「事前資料分析」「業務部
+  門に何を聞くべきか」「elicitation plan」の依頼で使用する。ステークホルダーへのイ
+  ンタビューや要件ワークショップ開催前に、体系的なヒアリング計画（Elicitation
+  Plan）、事前資料分析とギャップ記録（Pre-Interview Document Gap
+  Log）、BABOK 要件抽出技法の選定マトリクス、および役割別のオープンクエスチョン質問集（ス
+  ポンサー、運用・リスク・コンプライアンス、IT・基幹システム）を作成する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: discovery-elicitation
   sdlc_phase: phase-1-initiation
 ---

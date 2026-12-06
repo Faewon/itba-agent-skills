@@ -1,15 +1,16 @@
 ---
 name: ba-meeting-minutes
 description: >-
-  Convert raw elicitation notes or meeting transcripts into auditable ITBA Meeting Minutes (MoM)
-  with attendees, As-Is/To-Be summary, DEC-xx confirmed decisions, tracked action items (named owner
-  + concrete deadline), OQ-xx open questions, and a client confirmation email. Trigger on raw notes
-  or transcripts ("meeting minutes", "MoM", "confirmation email", "biên bản họp", "tổng hợp khảo sát").
+  Trigger on raw notes or transcripts ("meeting minutes", "MoM", "confirmation email", "biên bản
+  họp", "tổng hợp khảo sát"). Convert raw elicitation notes or meeting transcripts into
+  auditable ITBA Meeting Minutes (MoM) with attendees, As-Is/To-Be summary, DEC-xx confirmed
+  decisions, tracked action items (named owner + concrete deadline), OQ-xx open questions, and a
+  client confirmation email.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: discovery-elicitation
   sdlc_phase: phase-1-initiation
 ---

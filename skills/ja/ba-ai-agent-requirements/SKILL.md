@@ -1,17 +1,18 @@
 ---
 name: ba-ai-agent-requirements
 description: >-
-  本番 AI・LLM・RAG・エージェントシステムの要件仕様（AI-xx）、ゴールデン評価
-  データセット、定量化された精度・ハルシネーション率・p95 レイテンシ・トークン
-  コスト SLO、プロンプトインジェクション対策および拒否ガードレール、RAG 引用契約、
-  Human-in-the-Loop（HITL）エスカレーションを定義します。AI コパイロットや RAG
-  チャットボット設計時に使用してください。決定論的ルール表（ba-decision-rules-model）
-  や通常の REST API（ba-api-integration-spec）には使用しないでください。
+  AI コパイロットや RAGチャットボット設計時に使用してください。本番 AI・LLM・RAG・
+  エージェントシステムの要件仕様（AI-xx）、ゴールデン評価データセット、定量化された精度・ハル
+  シネーション率・p95 レイテンシ・トークンコスト
+  SLO、プロンプトインジェクション対策および拒否ガードレール、RAG 引用契約、Human-in
+  -the-Loop（HITL）エスカレーションを定義します。決定論的ルール表（ba-decisi
+  on-rules-model）や通常の REST
+  API（ba-api-integration-spec）には使用しないでください。
 license: MIT
-compatibility: agentskills.io 5 コンポーネント仕様に対応する AI コーディングエージェント向け
+compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: ja
   category: business-analysis
 ---

@@ -1,16 +1,17 @@
 ---
 name: ba-srs-writer
 description: >-
-  编写符合 ISO/IEC/IEEE 29148 标准的软件需求规格说明书（SRS）或企业级功能规格说明书
-  （FSD），将业务需求（FR-xx、BR-xx）精准转化为系统需求（SYS-xx）、系统上下文与外部接口、
-  精确计算与舍入公式、决策表、定时批处理任务规范（CRON-xx）、并发控制及可量化 RTO/RPO
-  非功能指标。适用于"写 SRS"、"编写 FSD"、"软件需求规格说明书"、"系统需求规格"、
-  "定时任务规范"、"write SRS"、"create FSD"。
+  适用于"写 SRS"、"编写
+  FSD"、"软件需求规格说明书"、"系统需求规格"、"定时任务规范"、"write
+  SRS"、"create FSD"。编写符合 ISO/IEC/IEEE 29148 标准的软件需
+  求规格说明书（SRS）或企业级功能规格说明书（FSD），将业务需求（FR-xx、BR-xx）精准
+  转化为系统需求（SYS-xx）、系统上下文与外部接口、精确计算与舍入公式、决策表、定时批处理任务
+  规范（CRON-xx）、并发控制及可量化 RTO/RPO非功能指标。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-3-functional-spec
 ---

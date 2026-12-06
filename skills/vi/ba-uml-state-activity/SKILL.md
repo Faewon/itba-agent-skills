@@ -1,17 +1,17 @@
 ---
 name: ba-uml-state-activity
 description: >-
-  Sinh biểu đồ trạng thái (UML State Diagram) và biểu đồ hoạt động phân làn (Swimlane Activity
-  Diagram) bằng PlantUML bao phủ trọn vẹn vòng đời một đối tượng (Pending, UnderReview, Approved,
-  Rejected, Expired, Cancelled) cùng 10 ký hiệu Activity chuẩn, tích hợp script kiểm chứng đồ thị
-  tự động bắt lỗi trạng thái cụt và cô lập. Kích hoạt khi người dùng yêu cầu "state diagram",
-  "biểu đồ trạng thái", "vòng đời đối tượng", "activity diagram", "biểu đồ hoạt động", "state machine",
-  hoặc "plantuml".
+  Kích hoạt khi người dùng yêu cầu "state diagram", "biểu đồ trạng thái", "vòng đời đối tượng",
+  "activity diagram", "biểu đồ hoạt động", "state machine", hoặc "plantuml". Sinh biểu đồ trạng
+  thái (UML State Diagram) và biểu đồ hoạt động phân làn (Swimlane Activity Diagram) bằng
+  PlantUML bao phủ trọn vẹn vòng đời một đối tượng (Pending, UnderReview, Approved, Rejected,
+  Expired, Cancelled) cùng 10 ký hiệu Activity chuẩn, tích hợp script kiểm chứng đồ thị tự động
+  bắt lỗi trạng thái cụt và cô lập.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: behavioral-modeling
   sdlc_phase: phase-3-functional-spec
 ---

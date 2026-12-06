@@ -1,16 +1,20 @@
 ---
 name: ba-decision-rules-model
 description: >-
-  BABOK v3 業務ルール分析（10.9：定義ルール vs. 行動ルール）、DMN 意思決定モデリング
-  （10.17：ヒットポリシー Unique/First/Priority/Collect 付きデシジョンテーブル）、
-  概念モデル（10.11）、およびデータフロー図 DFD（10.13：コンテキスト・レベル0 DFD）を
-  作成し、scripts/validate_decision_rules.py で検証する。「DMN デシジョンテーブル」
-  「意思決定モデリング」「業務ルール分析」「定義ルールと行動ルール」「ヒットポリシー」「DFD データフロー図」の依頼で使用する。
+  「DMN デシジョンテーブル」「意思決定モデリング」「業務ルール分析」「定義ルールと行動ルール」
+  「ヒットポリシー」「DFD データフロー図」の依頼で使用する。BABOK v3
+  業務ルール分析（10.9：定義ルール vs. 行動ルール）、DMN
+  意思決定モデリング（10.17：ヒットポリシー
+  Unique/First/Priority/Collect
+  付きデシジョンテーブル）、概念モデル（10.11）、およびデータフロー図
+  DFD（10.13：コンテキスト・レベル0
+  DFD）を作成し、scripts/validate_decision_rules.py
+  で検証する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: business-analysis
   sdlc_phase: phase-3-functional-spec
 ---

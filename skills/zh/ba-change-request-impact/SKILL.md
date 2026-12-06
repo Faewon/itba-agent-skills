@@ -1,16 +1,18 @@
 ---
 name: ba-change-request-impact
 description: >-
-  编写基线签收后的正式变更请求书（CR-xx），包含变更前（As-Specified）与变更后（Proposed）
-  精准差异对比、6 层业务与技术影响评估（业务合规规则、BRD/SRS 范围、UI 与 RBAC、数据库 ERD
-  与迁移、API 与外部伙伴、UAT 回归与工作量排期）、受影响交付物版本升级清单以及变更控制委员会
-  （CCB）审批决议，经 scripts/validate_cr_impact.py 校验。适用于"变更请求"、"CR 影响评估"、
-  "需求变更分析"、"基线后变更"、"change request"、"impact analysis"。
+  适用于"变更请求"、"CR 影响评估"、"需求变更分析"、"基线后变更"、"change
+  request"、"impact analysis"。编写基线签收后的正式变更请求书（CR-xx
+  ），包含变更前（As-Specified）与变更后（Proposed）精准差异对比、6
+  层业务与技术影响评估（业务合规规则、BRD/SRS 范围、UI 与 RBAC、数据库
+  ERD与迁移、API 与外部伙伴、UAT
+  回归与工作量排期）、受影响交付物版本升级清单以及变更控制委员会（CCB）审批决议，经
+  scripts/validate_cr_impact.py 校验。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: change-governance
   sdlc_phase: phase-7-change-governance
 ---

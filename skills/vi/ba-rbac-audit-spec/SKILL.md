@@ -1,16 +1,17 @@
 ---
 name: ba-rbac-audit-spec
 description: >-
-  Đặc tả Phân quyền Truy cập RBAC/ABAC (Vai trò x Tài nguyên x C/R/U/D/Approve/Export kèm phạm vi
-  Chi nhánh/Tenant), Phân tách Nhiệm vụ (SoD / Kiểm soát chéo 4-Mắt Maker-Checker), Ma trận Thông báo
-  Đa kênh (EVT-xx qua Push, Zalo ZNS, SMS, Email, In-App có kênh dự phòng) và Lược đồ Nhật ký Kiểm toán
-  Bất biến (WORM Audit Trail JSON Schema) che giấu PII. Kích hoạt khi yêu cầu "ma trận phân quyền RBAC",
-  "Maker-Checker", "phân tách nhiệm vụ SoD", "ma trận thông báo", hoặc "đặc tả audit log".
+  Kích hoạt khi yêu cầu "ma trận phân quyền RBAC", "Maker-Checker", "phân tách nhiệm vụ SoD",
+  "ma trận thông báo", hoặc "đặc tả audit log". Đặc tả Phân quyền Truy cập RBAC/ABAC (Vai trò x
+  Tài nguyên x C/R/U/D/Approve/Export kèm phạm vi Chi nhánh/Tenant), Phân tách Nhiệm vụ (SoD /
+  Kiểm soát chéo 4-Mắt Maker-Checker), Ma trận Thông báo Đa kênh (EVT-xx qua Push, Zalo ZNS,
+  SMS, Email, In-App có kênh dự phòng) và Lược đồ Nhật ký Kiểm toán Bất biến (WORM Audit Trail
+  JSON Schema) che giấu PII.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

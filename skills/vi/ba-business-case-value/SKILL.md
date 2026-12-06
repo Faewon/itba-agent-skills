@@ -1,17 +1,18 @@
 ---
 name: ba-business-case-value
 description: >-
-  Lập Hồ sơ Kinh doanh (Business Case), Phân tích Phương án Thiết kế (BABOK 7.5: Tự xây dựng Create
-  vs. Mua COTS Purchase vs. Kết hợp Hybrid & Phân bổ yêu cầu), Phân tích Tài chính (BABOK 7.6 & 10.20:
-  ROI, NPV, IRR, Thời gian hoàn vốn Payback, TCO), Ma trận Quyết định có Trọng số (10.16), Ước lượng
-  (10.19) và Đánh giá Nhà cung cấp RFP (10.49), kiểm định bằng scripts/validate_business_case.py.
-  Kích hoạt khi yêu cầu "business case", "phân tích tài chính ROI NPV IRR", "tự xây hay mua build vs buy",
-  "so sánh phương án giải pháp", "đánh giá nhà cung cấp RFP".
+  Kích hoạt khi yêu cầu "business case", "phân tích tài chính ROI NPV IRR", "tự xây hay mua
+  build vs buy", "so sánh phương án giải pháp", "đánh giá nhà cung cấp RFP". Lập Hồ sơ Kinh
+  doanh (Business Case), Phân tích Phương án Thiết kế (BABOK 7.5: Tự xây dựng Create vs. Mua
+  COTS Purchase vs. Kết hợp Hybrid & Phân bổ yêu cầu), Phân tích Tài chính (BABOK 7.6 & 10.20:
+  ROI, NPV, IRR, Thời gian hoàn vốn Payback, TCO), Ma trận Quyết định có Trọng số (10.16), Ước
+  lượng (10.19) và Đánh giá Nhà cung cấp RFP (10.49), kiểm định bằng
+  scripts/validate_business_case.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: strategy-analysis
   sdlc_phase: phase-2-analysis
 ---

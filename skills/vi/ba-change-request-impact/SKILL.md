@@ -1,17 +1,17 @@
 ---
 name: ba-change-request-impact
 description: >-
-  Soạn tài liệu Yêu cầu Thay đổi sau chốt baseline (Change Request CR-xx) kèm bảng đối chiếu Trước
-  (As-Specified) vs. Sau (Proposed), Ma trận Phân tích Tác động 6 Tầng (Luật nghiệp vụ, Phạm vi
-  BRD/SRS, Giao diện & RBAC, CSDL ERD & Chuyển đổi dữ liệu cũ, API & Đối tác, Kiểm thử hồi quy UAT
-  & Nguồn lực/Tiến độ), Danh sách nâng phiên bản tài liệu và Quyết định CCB kiểm định bằng
-  scripts/validate_cr_impact.py. Dùng khi cần "viết CR", "change request", "phân tích tác động",
-  "đánh giá thay đổi yêu cầu", "quản lý scope creep".
+  Dùng khi cần "viết CR", "change request", "phân tích tác động", "đánh giá thay đổi yêu cầu",
+  "quản lý scope creep". Soạn tài liệu Yêu cầu Thay đổi sau chốt baseline (Change Request CR-xx)
+  kèm bảng đối chiếu Trước (As-Specified) vs. Sau (Proposed), Ma trận Phân tích Tác động 6 Tầng
+  (Luật nghiệp vụ, Phạm vi BRD/SRS, Giao diện & RBAC, CSDL ERD & Chuyển đổi dữ liệu cũ, API &
+  Đối tác, Kiểm thử hồi quy UAT & Nguồn lực/Tiến độ), Danh sách nâng phiên bản tài liệu và Quyết
+  định CCB kiểm định bằng scripts/validate_cr_impact.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: change-governance
   sdlc_phase: phase-7-change-governance
 ---

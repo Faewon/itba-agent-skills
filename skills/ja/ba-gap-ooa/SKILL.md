@@ -1,16 +1,17 @@
 ---
 name: ba-gap-ooa
 description: >-
-  5つの観点（プロセス、システム、データ、外部連携、人員・運用・教育）による体系的な
-  ITBA GAP分析（現行As-Is vs. 将来To-Be）および5ステップのオブジェクト指向分析
-  （OOA：ドメインオブジェクト、属性、メソッド/振る舞い、関連、アクター、候補機能）を実行し、
-  外部アクターとドメインオブジェクトを厳格に分離する。「GAP分析」「As-Is To-Be比較」
-  「オブジェクト指向分析」「OOA」「ドメインモデル整理」「GAP analysis」の依頼で使用する。
+  「GAP分析」「As-Is
+  To-Be比較」「オブジェクト指向分析」「OOA」「ドメインモデル整理」「GAP analysi
+  s」の依頼で使用する。5つの観点（プロセス、システム、データ、外部連携、人員・運用・教育）による
+  体系的なITBA GAP分析（現行As-Is vs. 将来To-Be）および5ステップのオブジェ
+  クト指向分析（OOA：ドメインオブジェクト、属性、メソッド/振る舞い、関連、アクター、候補機能）
+  を実行し、外部アクターとドメインオブジェクトを厳格に分離する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: business-analysis
   sdlc_phase: phase-2-analysis
 ---

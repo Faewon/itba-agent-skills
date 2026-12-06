@@ -1,17 +1,17 @@
 ---
 name: ba-event-architecture-spec
 description: >-
-  Đặc tả Kiến trúc Hướng Sự kiện (EDA) và nhắn tin bất đồng bộ Kafka/RabbitMQ/PubSub
-  gồm Danh mục Sự kiện Miền (DE-xx), ánh xạ Producer/Consumer/Topic & Khóa phân vùng
-  Partition Key, hợp đồng AsyncAPI/JSON Schema (event_id, occurred_at, schema_version),
-  Transactional Outbox & lũy đẳng Consumer, Hàng đợi Thư chết (DLQ) retry/replay và
-  trải nghiệm Nhất quán Cuối cùng (Eventual Consistency UX). Dùng khi thiết kế luồng
-  sự kiện bất đồng bộ. KHÔNG dùng cho REST API đồng bộ (dùng ba-api-integration-spec).
+  Dùng khi thiết kế luồng sự kiện bất đồng bộ. Đặc tả Kiến trúc Hướng Sự kiện (EDA) và nhắn tin
+  bất đồng bộ Kafka/RabbitMQ/PubSub gồm Danh mục Sự kiện Miền (DE-xx), ánh xạ
+  Producer/Consumer/Topic & Khóa phân vùng Partition Key, hợp đồng AsyncAPI/JSON Schema
+  (event_id, occurred_at, schema_version), Transactional Outbox & lũy đẳng Consumer, Hàng đợi
+  Thư chết (DLQ) retry/replay và trải nghiệm Nhất quán Cuối cùng (Eventual Consistency UX).
+  KHÔNG dùng cho REST API đồng bộ (dùng ba-api-integration-spec).
 license: MIT
-compatibility: Thiết kế cho AI coding agents hỗ trợ chuẩn 5 thành phần agentskills.io
+compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: vi
   category: business-analysis
 ---

@@ -1,15 +1,17 @@
 ---
 name: ba-planning-governance
 description: >-
-  依据 BABOK v3 编写业务分析规划、治理、信息管理与需求架构计划，涵盖预测型/适应型/混合型
-  BA 方法（3.1）、决策审批与变更控制治理（3.3）、需求追溯/属性/复用信息管理（3.4）、
-  BA 绩效指标与经验教训（3.5）以及需求架构视图（7.4），经 scripts/validate_ba_plan.py 校验。
-  适用于"BA 规划方法"、"BA 治理计划"、"需求信息管理"、"需求架构"、"需求复用"、"BA 绩效指标"。
+  适用于"BA 规划方法"、"BA
+  治理计划"、"需求信息管理"、"需求架构"、"需求复用"、"BA 绩效指标"。依据 BABOK
+  v3 编写业务分析规划、治理、信息管理与需求架构计划，涵盖预测型/适应型/混合型BA
+  方法（3.1）、决策审批与变更控制治理（3.3）、需求追溯/属性/复用信息管理（3.4）、BA
+  绩效指标与经验教训（3.5）以及需求架构视图（7.4），经
+  scripts/validate_ba_plan.py 校验。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: planning-governance
   sdlc_phase: phase-0-planning
 ---

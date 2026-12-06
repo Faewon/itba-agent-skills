@@ -1,16 +1,19 @@
 ---
 name: ba-uat-test-suite
 description: >-
-  エンタープライズ受入テスト（UAT）計画、6カテゴリ UAT テストケース（TC-xx：正常系、代替系、
-  異常系、境界値分析 BVA、RBAC/SoD 権限、同時実行・冪等性）、テストデータマトリクス、
-  双方向要件トレーサビリティマトリクス（OBJ -> BR -> FR -> UC/US -> TC）、および UAT 受入承認
-  サインオフ一式を作成し、scripts/validate_uat_coverage.py で検証する。「UAT テストケース」
-  「受入テスト計画」「テストシナリオ」「RTM トレーサビリティ」「UAT サインオフ」「UAT test cases」の依頼で使用する。
+  「UAT テストケース」「受入テスト計画」「テストシナリオ」「RTM トレーサビリティ」「UAT
+  サインオフ」「UAT test
+  cases」の依頼で使用する。エンタープライズ受入テスト（UAT）計画、6カテゴリ UAT
+  テストケース（TC-xx：正常系、代替系、異常系、境界値分析 BVA、RBAC/SoD
+  権限、同時実行・冪等性）、テストデータマトリクス、双方向要件トレーサビリティマトリクス（OBJ
+  -> BR -> FR -> UC/US -> TC）、および UAT
+  受入承認サインオフ一式を作成し、scripts/validate_uat_coverage.py
+  で検証する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: quality-governance
   sdlc_phase: phase-6-qa-governance
 ---

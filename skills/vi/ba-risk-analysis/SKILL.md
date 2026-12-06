@@ -1,17 +1,18 @@
 ---
 name: ba-risk-analysis
 description: >-
-  Thực hiện Phân tích & Quản trị Rủi ro theo BABOK v3 (Tác vụ 6.3 & Kỹ thuật 10.38): lập Sổ
-  Đăng ký Rủi ro định lượng (RSK-xx) với điểm Mức độ rủi ro (Xác suất x Tác động), Ngưỡng chấp nhận
-  rủi ro (Risk Tolerance), 5 Biện pháp xử lý chuẩn BABOK (Tránh, Chuyển giao, Giảm thiểu, Chấp nhận,
-  Tăng cường), Chủ sở hữu rõ ràng và Nhật ký Giả định (ASM-xx), Ràng buộc (CON-xx), Phụ thuộc (DEP-xx),
-  kiểm định bằng scripts/validate_risk_register.py. Kích hoạt khi yêu cầu "phân tích rủi ro",
-  "sổ đăng ký rủi ro", "risk register", "biện pháp giảm thiểu rủi ro", "RAID log".
+  Kích hoạt khi yêu cầu "phân tích rủi ro", "sổ đăng ký rủi ro", "risk register", "biện pháp
+  giảm thiểu rủi ro", "RAID log". Thực hiện Phân tích & Quản trị Rủi ro theo BABOK v3 (Tác vụ
+  6.3 & Kỹ thuật 10.38): lập Sổ Đăng ký Rủi ro định lượng (RSK-xx) với điểm Mức độ rủi ro (Xác
+  suất x Tác động), Ngưỡng chấp nhận rủi ro (Risk Tolerance), 5 Biện pháp xử lý chuẩn BABOK
+  (Tránh, Chuyển giao, Giảm thiểu, Chấp nhận, Tăng cường), Chủ sở hữu rõ ràng và Nhật ký Giả
+  định (ASM-xx), Ràng buộc (CON-xx), Phụ thuộc (DEP-xx), kiểm định bằng
+  scripts/validate_risk_register.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: risk-governance
   sdlc_phase: phase-0-strategy
 ---

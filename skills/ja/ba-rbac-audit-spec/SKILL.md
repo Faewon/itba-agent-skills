@@ -1,16 +1,18 @@
 ---
 name: ba-rbac-audit-spec
 description: >-
-  エンタープライズ向けアクセス制御（C/R/U/D/承認/エクスポートおよびテナント/支店データ範囲を含む
-  RBAC/ABAC 権限マトリクス）、職務分掌（SoD / 四眼チェック Maker-Checker 統制）、
-  マルチチャネル通知マトリクス（EVT-xx：Push、SMS、メール、アプリ内通知および代替フォールバック）、
-  PII マスキング付き改ざん不可 WORM 監査ログスキーマを設計する。「RBAC 権限マトリクス」
-  「権限一覧」「四眼チェック」「職務分掌 SoD」「通知マトリクス」「監査ログ仕様」「RBAC matrix」の依頼で使用する。
+  「RBAC 権限マトリクス」「権限一覧」「四眼チェック」「職務分掌
+  SoD」「通知マトリクス」「監査ログ仕様」「RBAC matrix」の依頼で使用する。エンタープ
+  ライズ向けアクセス制御（C/R/U/D/承認/エクスポートおよびテナント/支店データ範囲を含むR
+  BAC/ABAC 権限マトリクス）、職務分掌（SoD / 四眼チェック
+  Maker-Checker 統制）、マルチチャネル通知マトリクス（EVT-xx：Push、SMS
+  、メール、アプリ内通知および代替フォールバック）、PII マスキング付き改ざん不可 WORM
+  監査ログスキーマを設計する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

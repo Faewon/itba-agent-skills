@@ -1,16 +1,17 @@
 ---
 name: ba-change-request-impact
 description: >-
-  ベースライン承認後の正式な変更要求書（CR-xx）を作成する。現行仕様（変更前）vs. 変更案（変更後）
-  の差分比較、6層業務・技術影響分析（業務・法令ルール、BRD/SRSスコープ、UI/RBAC、
-  DB ERD・データ移行、API・外部連携、UAT回帰・工数/スケジュール）、影響成果物の版数更新一覧、
-  および変更管理委員会（CCB）決裁欄を含み、scripts/validate_cr_impact.py で検証する。
-  「変更要求書」「CR 作成」「影響分析」「仕様変更評価」「ベースライン後変更」「change request」の依頼で使用する。
+  「変更要求書」「CR 作成」「影響分析」「仕様変更評価」「ベースライン後変更」「change r
+  equest」の依頼で使用する。ベースライン承認後の正式な変更要求書（CR-xx）を作成する。現
+  行仕様（変更前）vs. 変更案（変更後）の差分比較、6層業務・技術影響分析（業務・法令ルール、B
+  RD/SRSスコープ、UI/RBAC、DB ERD・データ移行、API・外部連携、UAT回帰・工
+  数/スケジュール）、影響成果物の版数更新一覧、および変更管理委員会（CCB）決裁欄を含み、scr
+  ipts/validate_cr_impact.py で検証する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: change-governance
   sdlc_phase: phase-7-change-governance
 ---

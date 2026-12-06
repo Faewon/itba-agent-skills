@@ -1,15 +1,16 @@
 ---
 name: ba-bpmn-architect
 description: >-
-  Design BPMN 2.0 business process diagrams (White-box vs. Black-box Pools, Swimlanes, Solid
-  Sequence vs. Dashed Message Flows, Atomic Transactions, and balanced Gateways) and export
-  editable Draw.io (.drawio mxGraphModel XML) verified by ./scripts/validate_drawio_xml.py.
-  Trigger on "BPMN 2.0", "swimlane", "process flow", "drawio XML", "vẽ BPMN", "quy trình nghiệp vụ".
+  Trigger on "BPMN 2. Design BPMN 2.0 business process diagrams (White-box vs. Black-box Pools,
+  Swimlanes, Solid Sequence vs. Dashed Message Flows, Atomic Transactions, and balanced
+  Gateways) and export editable Draw.io (.drawio mxGraphModel XML) verified by
+  ./scripts/validate_drawio_xml.py. 0", "swimlane", "process flow", "drawio XML", "vẽ BPMN",
+  "quy trình nghiệp vụ".
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: process-modeling
   sdlc_phase: phase-2-analysis
 ---

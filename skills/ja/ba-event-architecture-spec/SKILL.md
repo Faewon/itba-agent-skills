@@ -1,17 +1,21 @@
 ---
 name: ba-event-architecture-spec
 description: >-
-  イベント駆動アーキテクチャ（EDA）および Kafka/RabbitMQ/PubSub 非同期メッセージング
-  仕様を作成します。ドメインイベントカタログ（DE-xx）、プロデューサー／コンシューマー
-  トピック・パーティションキー対応表、バージョン付き AsyncAPI/JSON Schema エンベロープ
-  （event_id、occurred_at、schema_version）、トランザクショナル Outbox と冪等性、
-  デッドレターキュー（DLQ）再試行・リプレイ手順、結果整合性 UX を定義します。同期
-  REST API（ba-api-integration-spec）には使用しないでください。
+  イベント駆動アーキテクチャ（EDA）、Kafka/RabbitMQ/PubSub
+  非同期メッセージング、AsyncAPI、Outbox/DLQ
+  仕様を作成する際に使用してください。イベント駆動アーキテクチャ（EDA）および
+  Kafka/RabbitMQ/PubSub 非同期メッセージング仕様を作成します。ドメインイベン
+  トカタログ（DE-xx）、プロデューサー／コンシューマートピック・パーティションキー対応表、バー
+  ジョン付き AsyncAPI/JSON Schema エンベロープ（event_id、occur
+  red_at、schema_version）、トランザクショナル Outbox
+  と冪等性、デッドレターキュー（DLQ）再試行・リプレイ手順、結果整合性 UX
+  を定義します。同期REST
+  API（ba-api-integration-spec）には使用しないでください。
 license: MIT
-compatibility: agentskills.io 5 コンポーネント仕様に対応する AI コーディングエージェント向け
+compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: ja
   category: business-analysis
 ---

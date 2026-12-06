@@ -1,16 +1,19 @@
 ---
 name: ba-business-case-value
 description: >-
-  编写 BABOK v3 商业论证（Business Case）、设计方案对比（任务 7.5 自研 Create vs. 采购
-  COTS vs. 混合 Hybrid 及需求分配）、财务价值分析（任务 7.6 & 技术 10.20：ROI、NPV、IRR、
-  投资回收期 Payback、总拥有成本 TCO）、加权决策矩阵（10.16）、估算（10.19）及供应商 RFP
-  评估记分卡（10.49），经 scripts/validate_business_case.py 校验。适用于"商业论证"、
-  "Business Case"、"ROI NPV IRR 财务测算"、"自研还是采购 build vs buy"、"供应商评估 RFP"。
+  适用于"商业论证"、"Business Case"、"ROI NPV IRR
+  财务测算"、"自研还是采购 build vs buy"、"供应商评估 RFP"。编写 BABOK
+  v3 商业论证（Business Case）、设计方案对比（任务 7.5 自研 Create
+  vs. 采购COTS vs. 混合 Hybrid 及需求分配）、财务价值分析（任务 7.6 &
+  技术 10.20：ROI、NPV、IRR、投资回收期 Payback、总拥有成本
+  TCO）、加权决策矩阵（10.16）、估算（10.19）及供应商
+  RFP评估记分卡（10.49），经
+  scripts/validate_business_case.py 校验。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: strategy-analysis
   sdlc_phase: phase-2-analysis
 ---

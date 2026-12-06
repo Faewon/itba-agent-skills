@@ -1,18 +1,18 @@
 ---
 name: ba-srs-writer
 description: >-
-  Author an ISO/IEC/IEEE 29148 Software Requirements Specification (SRS) or Enterprise
-  Functional Specification Document (FSD) that translates business requirements (FR-xx, BR-xx)
-  into deterministic system specifications (SYS-xx), system context interfaces, calculation
-  and rounding formulas, decision tables, batch/cron job schedules (CRON-xx), concurrency
-  controls, and quantified RTO/RPO non-functional requirements. Trigger when users ask to
-  "write SRS", "create FSD", "functional specification", "system requirements specification",
-  "batch job spec", or bridge BRD requirements into engineering-ready specs.
+  Trigger when users ask to "write SRS", "create FSD", "functional specification", "system
+  requirements specification", "batch job spec", or bridge BRD requirements into
+  engineering-ready specs. Author an ISO/IEC/IEEE 29148 Software Requirements Specification
+  (SRS) or Enterprise Functional Specification Document (FSD) that translates business
+  requirements (FR-xx, BR-xx) into deterministic system specifications (SYS-xx), system context
+  interfaces, calculation and rounding formulas, decision tables, batch/cron job schedules
+  (CRON-xx), concurrency controls, and quantified RTO/RPO non-functional requirements.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-3-functional-spec
 ---

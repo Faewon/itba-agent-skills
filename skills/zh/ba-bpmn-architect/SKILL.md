@@ -1,16 +1,17 @@
 ---
 name: ba-bpmn-architect
 description: >-
-  设计符合 BPMN 2.0 规范的跨部门业务流程图（白盒池 vs. 黑盒池、泳道 Swimlane、
-  实线顺序流 vs. 虚线消息流、原子事务与成对平衡网关），并导出可编辑的 Draw.io
-  （.drawio mxGraphModel XML）文件，经 ./scripts/validate_drawio_xml.py 确定性校验。
-  适用于"画 BPMN 2.0"、"泳道流程图"、"业务流程图"、"drawio XML"、"BPMN 2.0"、
-  "swimlane"、"process flow"。
+  适用于"画 BPMN 2.0"、"泳道流程图"、"业务流程图"、"drawio
+  XML"、"BPMN 2.0"、"swimlane"、"process flow"。设计符合
+  BPMN 2.0 规范的跨部门业务流程图（白盒池 vs. 黑盒池、泳道
+  Swimlane、实线顺序流 vs. 虚线消息流、原子事务与成对平衡网关），并导出可编辑的
+  Draw.io（.drawio mxGraphModel XML）文件，经
+  ./scripts/validate_drawio_xml.py 确定性校验。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: process-modeling
   sdlc_phase: phase-2-analysis
 ---

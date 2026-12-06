@@ -1,15 +1,16 @@
 ---
 name: ba-meeting-minutes
 description: >-
-  要件ヒアリングの生メモや会議文字起こしを、出席者・現行/将来サマリー（As-Is/To-Be）・
-  番号付き決定事項（DEC-xx）・担当者名と具体的な期日を持つアクションアイテム・
-  未決課題（OQ-xx）・顧客向け確認メール文案を備えた監査可能なITBA議事録（MoM）へ変換する。
-  「議事録作成」「MoM整理」「打ち合わせメモまとめ」「顧客確認メール作成」「meeting minutes」の依頼で使用する。
+  「議事録作成」「MoM整理」「打ち合わせメモまとめ」「顧客確認メール作成」「meeting mi
+  nutes」の依頼で使用する。要件ヒアリングの生メモや会議文字起こしを、出席者・現行/将来サマリ
+  ー（As-Is/To-Be）・番号付き決定事項（DEC-xx）・担当者名と具体的な期日を持つアク
+  ションアイテム・未決課題（OQ-xx）・顧客向け確認メール文案を備えた監査可能なITBA議事録（
+  MoM）へ変換する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: discovery-elicitation
   sdlc_phase: phase-1-initiation
 ---

@@ -1,16 +1,16 @@
 ---
 name: ba-wireframe-prototype
 description: >-
-  Sinh file Wireframe HTML đen-trắng tương tác offline độc lập từ Đặc tả Màn hình (SCR-xx), tích
-  hợp thanh chuyển nhanh 5 trạng thái UI (Có dữ liệu/Thành công, Trống Empty, Đang tải Loading,
-  Báo lỗi Error, Chỉ xem Read-Only) cùng bảng chú thích truy vết FR-xx/BR-xx được kiểm định bằng
-  scripts/validate_wireframe_html.py. Dùng khi cần "tạo wireframe HTML", "prototype tương tác",
-  "mockup bấm được", "demo luồng màn hình", "low-fi wireframe".
+  Dùng khi cần "tạo wireframe HTML", "prototype tương tác", "mockup bấm được", "demo luồng màn
+  hình", "low-fi wireframe". Sinh file Wireframe HTML đen-trắng tương tác offline độc lập từ Đặc
+  tả Màn hình (SCR-xx), tích hợp thanh chuyển nhanh 5 trạng thái UI (Có dữ liệu/Thành công,
+  Trống Empty, Đang tải Loading, Báo lỗi Error, Chỉ xem Read-Only) cùng bảng chú thích truy vết
+  FR-xx/BR-xx được kiểm định bằng scripts/validate_wireframe_html.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

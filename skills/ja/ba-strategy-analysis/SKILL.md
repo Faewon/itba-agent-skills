@@ -1,17 +1,19 @@
 ---
 name: ba-strategy-analysis
 description: >-
-  BABOK v3 戦略アナリシスを実行し、BACCM 6中核概念（変革、ニーズ、ソリューション、
-  ステークホルダー、価値、コンテキスト）、現行分析（6.1）、将来像定義（6.2）、ビジネスモデルキャンバス、
-  SWOT 4象限分析、ビジネスケイパビリティマップ（CAP-xx）、根本原因分析（なぜなぜ分析・特性要因図）、
-  組織準備度評価、変革戦略（6.4）、および一時的な移行要件（TRN-xx）を策定し、
-  scripts/validate_strategy_analysis.py で検証する。「戦略分析」「BACCM」「SWOT分析」
-  「根本原因分析 なぜなぜ分析」「ビジネスモデルキャンバス」「組織準備度」「移行要件 TRN」の依頼で使用する。
+  「戦略分析」「BACCM」「SWOT分析」「根本原因分析
+  なぜなぜ分析」「ビジネスモデルキャンバス」「組織準備度」「移行要件
+  TRN」の依頼で使用する。BABOK v3 戦略アナリシスを実行し、BACCM 6中核概念（変革
+  、ニーズ、ソリューション、ステークホルダー、価値、コンテキスト）、現行分析（6.1）、将来像定義
+  （6.2）、ビジネスモデルキャンバス、SWOT 4象限分析、ビジネスケイパビリティマップ（CAP
+  -xx）、根本原因分析（なぜなぜ分析・特性要因図）、組織準備度評価、変革戦略（6.4）、および一
+  時的な移行要件（TRN-xx）を策定し、scripts/validate_strategy_an
+  alysis.py で検証する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: strategy-analysis
   sdlc_phase: phase-0-strategy
 ---

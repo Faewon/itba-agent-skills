@@ -1,16 +1,18 @@
 ---
 name: ba-compliance-privacy-spec
 description: >-
-  编写企业级隐私保护、个人信息保护影响评估（DPIA / PIA）与合规规格书，覆盖
-  个人数据清单（PII-xx）、合法性基础与授权同意矩阵（PIPL、GDPR、PDPA、越南
-  第 13 号法令、APPI）、数据保留期限与删除权（DSAR）SLA、跨境传输控制及
-  PCI-DSS / ISO 27001 映射。适用于数据隐私与合规设计。切勿用于 RBAC 权限矩阵
-  （请用 ba-rbac-audit-spec）或数据库 ERD（请用 ba-erd-data-model）。
+  适用于数据隐私与合规设计。编写企业级隐私保护、个人信息保护影响评估（DPIA / PIA）与合规
+  规格书，覆盖个人数据清单（PII-xx）、合法性基础与授权同意矩阵（PIPL、GDPR、PDPA
+  、越南第 13
+  号法令、APPI）、数据保留期限与删除权（DSAR）SLA、跨境传输控制及PCI-DSS /
+  ISO 27001 映射。切勿用于 RBAC 权限矩阵（请用
+  ba-rbac-audit-spec）或数据库 ERD（请用
+  ba-erd-data-model）。
 license: MIT
-compatibility: 面向支持 agentskills.io 5 组件规范的 AI 编码代理
+compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: zh
   category: business-analysis
 ---

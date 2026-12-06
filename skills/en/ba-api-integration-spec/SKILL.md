@@ -1,16 +1,17 @@
 ---
 name: ba-api-integration-spec
 description: >-
-  Author enterprise REST & Webhook API Integration Specifications (API-xx), OpenAPI 3.1 contracts,
-  Source-to-Target Field Mapping tables (null/default & transformation logic), HTTP + Domain Error
-  Catalogs, resilience rules (Idempotency-Key, timeouts, exponential backoff, HMAC webhooks), and
-  PlantUML Sequence Diagrams verified by scripts/validate_sequence_puml.py. Use when asked for
-  "API spec", "integration mapping", "sequence diagram", "openapi contract", or "webhook spec".
+  Use when asked for "API spec", "integration mapping", "sequence diagram", "openapi contract",
+  or "webhook spec". Author enterprise REST & Webhook API Integration Specifications (API-xx),
+  OpenAPI 3.1 contracts, Source-to-Target Field Mapping tables (null/default & transformation
+  logic), HTTP + Domain Error Catalogs, resilience rules (Idempotency-Key, timeouts, exponential
+  backoff, HMAC webhooks), and PlantUML Sequence Diagrams verified by
+  scripts/validate_sequence_puml.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

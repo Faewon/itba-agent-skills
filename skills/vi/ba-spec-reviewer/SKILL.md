@@ -1,16 +1,16 @@
 ---
 name: ba-spec-reviewer
 description: >-
-  Rà soát chất lượng và kiểm chứng truy vết chéo toàn diện bộ tài liệu BRD, SRS, Đặc tả Use Case,
-  User Story, ERD, API/Sequence, UI/RBAC, sơ đồ UML/BPMN và độ phủ UAT theo bộ 16 quy tắc phân hạng
-  mức độ nghiêm trọng (REV-01..REV-16), ra phán quyết ĐẠT/CHƯA ĐẠT tường minh. Kích hoạt khi người
-  dùng nói "review SRS", "review BRD", "rà soát đặc tả", "soát lỗi tài liệu", "audit spec", hoặc
-  "kiểm tra truy vết".
+  Kích hoạt khi người dùng nói "review SRS", "review BRD", "rà soát đặc tả", "soát lỗi tài
+  liệu", "audit spec", hoặc "kiểm tra truy vết". Rà soát chất lượng và kiểm chứng truy vết chéo
+  toàn diện bộ tài liệu BRD, SRS, Đặc tả Use Case, User Story, ERD, API/Sequence, UI/RBAC, sơ đồ
+  UML/BPMN và độ phủ UAT theo bộ 16 quy tắc phân hạng mức độ nghiêm trọng (REV-01..REV-16), ra
+  phán quyết ĐẠT/CHƯA ĐẠT tường minh.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: quality-governance
   sdlc_phase: phase-6-qa-governance
 ---

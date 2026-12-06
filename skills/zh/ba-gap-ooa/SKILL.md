@@ -1,16 +1,18 @@
 ---
 name: ba-gap-ooa
 description: >-
-  执行 5 维度 ITBA 差距分析（As-Is 现状 vs. To-Be 目标，完整覆盖流程、系统、数据、
-  集成、人员与运营培训）以及 5 步面向对象分析（OOA：领域对象、属性、方法/行为、关系、
-  参与者与候选功能），严格分离外部参与者（Actor）与领域对象（Domain Object）。适用于
-  "差距分析"、"GAP 分析"、"现状目标对比"、"面向对象分析"、"OOA"、"领域对象建模"、
-  "GAP analysis"、"As-Is To-Be"、"domain objects"。
+  适用于"差距分析"、"GAP
+  分析"、"现状目标对比"、"面向对象分析"、"OOA"、"领域对象建模"、"GAP
+  analysis"、"As-Is To-Be"、"domain objects"。执行 5 维度
+  ITBA 差距分析（As-Is 现状 vs. To-Be
+  目标，完整覆盖流程、系统、数据、集成、人员与运营培训）以及 5 步面向对象分析（OOA：领域对象
+  、属性、方法/行为、关系、参与者与候选功能），严格分离外部参与者（Actor）与领域对象（Dom
+  ain Object）。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: business-analysis
   sdlc_phase: phase-2-analysis
 ---

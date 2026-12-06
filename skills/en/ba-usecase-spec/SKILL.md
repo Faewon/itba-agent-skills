@@ -1,16 +1,17 @@
 ---
 name: ba-usecase-spec
 description: >-
-  Generate UML Use Case Diagrams in PlantUML (with strict <<include>>, <<extend>>, and
-  Generalization semantics) and 13-field Use Case Specifications (UC-xx) cleanly separating Trigger
-  vs. Pre-Condition and Alternative Flow (4a) vs. Exception Flow (E1), backed by deterministic spec
-  validation. Trigger when asked for "use case diagram", "use case spec", "UC specification",
-  "include vs extend", "main/alternative/exception flow", "đặc tả use case", or "vẽ use case".
+  Trigger when asked for "use case diagram", "use case spec", "UC specification", "include vs
+  extend", "main/alternative/exception flow", "đặc tả use case", or "vẽ use case". Generate UML
+  Use Case Diagrams in PlantUML (with strict <<include>>, <<extend>>, and Generalization
+  semantics) and 13-field Use Case Specifications (UC-xx) cleanly separating Trigger vs.
+  Pre-Condition and Alternative Flow (4a) vs. Exception Flow (E1), backed by deterministic spec
+  validation.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: functional-spec
   sdlc_phase: phase-3-functional-spec
 ---

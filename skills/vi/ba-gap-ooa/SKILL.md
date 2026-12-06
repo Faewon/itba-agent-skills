@@ -1,15 +1,16 @@
 ---
 name: ba-gap-ooa
 description: >-
-  Thực hiện GAP Analysis 5 khía cạnh chuẩn ITBA (As-Is vs. To-Be trên Quy trình, Hệ thống, Dữ liệu,
-  Tích hợp, Con người/Vận hành/Đào tạo) và Phân tích Hướng đối tượng OOA 5 bước (Domain Objects,
-  Attributes, Methods, Relationships, Actors, System Functions) tách bạch Actor vs. Object. Kích hoạt
-  khi cần "GAP analysis", "phân tích khoảng cách", "As-Is To-Be", "OOA", "bảng đối tượng".
+  Kích hoạt khi cần "GAP analysis", "phân tích khoảng cách", "As-Is To-Be", "OOA", "bảng đối
+  tượng". Thực hiện GAP Analysis 5 khía cạnh chuẩn ITBA (As-Is vs. To-Be trên Quy trình, Hệ
+  thống, Dữ liệu, Tích hợp, Con người/Vận hành/Đào tạo) và Phân tích Hướng đối tượng OOA 5 bước
+  (Domain Objects, Attributes, Methods, Relationships, Actors, System Functions) tách bạch Actor
+  vs. Object.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: business-analysis
   sdlc_phase: phase-2-analysis
 ---

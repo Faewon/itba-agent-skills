@@ -49,6 +49,7 @@
     "export_html_portal": "scripts/export_html_portal.py",
     "build_docs_site": "scripts/build_docs_site.py",
     "validate_skills": "scripts/validate_skills.py",
+    "sync_skills": "scripts/sync_skills.py",
     "validate_data": "scripts/validate_data.py",
     "validate_triggers": "scripts/validate_triggers.py",
     "validate_state_puml": "scripts/validate_state_puml.py",

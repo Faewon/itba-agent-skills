@@ -1,16 +1,17 @@
 ---
 name: ba-risk-analysis
 description: >-
-  依据 BABOK v3 任务 6.3（风险评估）与技术 10.38（风险分析与管理）构建量化风险登记册
-  （RSK-xx：可能性 x 影响 = 敞口评分）、风险容忍度阈值、五大官方 BABOK 风险应对策略
-  （规避、转移、缓解、接受、增强）、具名负责人以及假设（ASM-xx）、约束（CON-xx）与依赖（DEP-xx）
-  RAID 日志，经 scripts/validate_risk_register.py 校验。适用于"风险分析"、"风险登记册"、
-  "风险缓解方案"、"RAID 日志"、"假设与约束清单"。
+  适用于"风险分析"、"风险登记册"、"风险缓解方案"、"RAID
+  日志"、"假设与约束清单"。依据 BABOK v3 任务 6.3（风险评估）与技术
+  10.38（风险分析与管理）构建量化风险登记册（RSK-xx：可能性 x 影响 =
+  敞口评分）、风险容忍度阈值、五大官方 BABOK 风险应对策略（规避、转移、缓解、接受、增强）、
+  具名负责人以及假设（ASM-xx）、约束（CON-xx）与依赖（DEP-xx）RAID 日志，经
+  scripts/validate_risk_register.py 校验。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: risk-governance
   sdlc_phase: phase-0-strategy
 ---

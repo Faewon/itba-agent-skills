@@ -1,16 +1,18 @@
 ---
 name: ba-decision-rules-model
 description: >-
-  使用 BABOK v3 业务规则分析（10.9：定义型规则 vs. 行为型规则）、DMN 决策建模
-  （10.17：带命中策略 Unique/First/Priority/Collect 的决策表）、概念模型（10.11）
-  与数据流图 DFD（10.13：上下文与 0 层 DFD）精准建模复杂可重复业务决策，经
-  scripts/validate_decision_rules.py 校验。适用于"DMN 决策表"、"决策建模"、"业务规则分析"、
-  "定义型与行为型规则"、"命中策略 Hit Policy"、"概念模型"、"数据流图 DFD"。
+  适用于"DMN 决策表"、"决策建模"、"业务规则分析"、"定义型与行为型规则"、"命中策略
+  Hit Policy"、"概念模型"、"数据流图 DFD"。使用 BABOK v3
+  业务规则分析（10.9：定义型规则 vs. 行为型规则）、DMN
+  决策建模（10.17：带命中策略 Unique/First/Priority/Collect
+  的决策表）、概念模型（10.11）与数据流图 DFD（10.13：上下文与 0 层 DFD）精准
+  建模复杂可重复业务决策，经scripts/validate_decision_rules.py
+  校验。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: business-analysis
   sdlc_phase: phase-3-functional-spec
 ---

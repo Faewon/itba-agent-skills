@@ -1,16 +1,17 @@
 ---
 name: ba-screen-ui-spec
 description: >-
-  编写面向前后端研发的页面交互与 UI 规格说明书（SCR-xx），包含 ASCII/Markdown 布局草图、
-  全部 5 种强制 UI 状态（空状态、加载中、有数据/成功、错误异常、禁用/只读）、完整 10 列
-  字段校验矩阵（必填、长度/正则格式、敏感脱敏、行内错误提示）以及带防抖防连点与 UC-xx/API-xx
-  绑定的按钮事件表。适用于"画面规格"、"页面 UI 规格"、"字段校验表"、"界面交互文档"、
-  "screen spec"、"UI spec"、"SCR-xx"。
+  适用于"画面规格"、"页面 UI 规格"、"字段校验表"、"界面交互文档"、"screen
+  spec"、"UI spec"、"SCR-xx"。编写面向前后端研发的页面交互与 UI
+  规格说明书（SCR-xx），包含 ASCII/Markdown 布局草图、全部 5 种强制 UI
+  状态（空状态、加载中、有数据/成功、错误异常、禁用/只读）、完整 10
+  列字段校验矩阵（必填、长度/正则格式、敏感脱敏、行内错误提示）以及带防抖防连点与
+  UC-xx/API-xx绑定的按钮事件表。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

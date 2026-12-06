@@ -1,16 +1,18 @@
 ---
 name: ba-planning-governance
 description: >-
-  BABOK v3 に準拠したビジネスアナリシス計画・ガバナンス・情報管理・要件アーキテクチャ計画を策定する。
-  予測型／適応型／ハイブリッド型 BA アプローチ（3.1）、意思決定・変更管理・承認ガバナンス（3.3）、
-  トレーサビリティ／属性／再利用の情報管理（3.4）、BA パフォーマンス指標と教訓（3.5）、
-  および要件ビューポイント（7.4）を網羅し、scripts/validate_ba_plan.py で検証する。
-  「BA アプローチ計画」「BA ガバナンス」「要件情報管理」「要件アーキテクチャ」「要件再利用」「BA KPI」の依頼で使用する。
+  「BA アプローチ計画」「BA
+  ガバナンス」「要件情報管理」「要件アーキテクチャ」「要件再利用」「BA
+  KPI」の依頼で使用する。BABOK v3 に準拠したビジネスアナリシス計画・ガバナンス・情報管
+  理・要件アーキテクチャ計画を策定する。予測型／適応型／ハイブリッド型 BA アプローチ（3.1）
+  、意思決定・変更管理・承認ガバナンス（3.3）、トレーサビリティ／属性／再利用の情報管理（3.4
+  ）、BA パフォーマンス指標と教訓（3.5）、および要件ビューポイント（7.4）を網羅し、scr
+  ipts/validate_ba_plan.py で検証する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: planning-governance
   sdlc_phase: phase-0-planning
 ---

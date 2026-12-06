@@ -1,15 +1,16 @@
 ---
 name: ba-brd-writer
 description: >-
-  Viết tài liệu đặc tả yêu cầu nghiệp vụ (BRD) chuẩn ITBA liên kết mục tiêu OBJ-xx tới luật nghiệp vụ
-  BR-xx, yêu cầu chức năng FR-xx tách kênh App vs. Ops Portal (ưu tiên MoSCoW trần Must <=70%), yêu cầu
-  phi chức năng NFR-xx lượng hóa bằng con số và cổng kiểm soát bảo mật/toàn vẹn dữ liệu. Kích hoạt khi
-  cần "viết BRD", "tạo BRD", "đặc tả yêu cầu nghiệp vụ", "Function List", "MoSCoW", "write BRD".
+  Kích hoạt khi cần "viết BRD", "tạo BRD", "đặc tả yêu cầu nghiệp vụ", "Function List",
+  "MoSCoW", "write BRD". Viết tài liệu đặc tả yêu cầu nghiệp vụ (BRD) chuẩn ITBA liên kết mục
+  tiêu OBJ-xx tới luật nghiệp vụ BR-xx, yêu cầu chức năng FR-xx tách kênh App vs. Ops Portal (ưu
+  tiên MoSCoW trần Must <=70%), yêu cầu phi chức năng NFR-xx lượng hóa bằng con số và cổng kiểm
+  soát bảo mật/toàn vẹn dữ liệu.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: business-analysis
   sdlc_phase: phase-2-analysis
 ---

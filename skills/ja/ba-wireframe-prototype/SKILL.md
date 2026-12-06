@@ -1,16 +1,17 @@
 ---
 name: ba-wireframe-prototype
 description: >-
-  画面仕様書（SCR-xx）に基づき、外部CDNゼロ・オフライン単体で動作するローファイ対話型
-  HTML ワイヤーフレームプロトタイプを生成する。リアルタイム5状態切替ツールバー
-  （データあり/成功、空状態、ローディング、エラー、読み取り専用）、モノクロ設計図スタイル、
-  インライン BA トレーサビリティ注釈（FR-xx、BR-xx）を備え、scripts/validate_wireframe_html.py で検証する。
-  「HTML ワイヤーフレーム」「対話型プロトタイプ」「クリック可能なモック」「ローファイモック」の依頼で使用する。
+  「HTML ワイヤーフレーム」「対話型プロトタイプ」「クリック可能なモック」「ローファイモック」
+  の依頼で使用する。画面仕様書（SCR-xx）に基づき、外部CDNゼロ・オフライン単体で動作するロ
+  ーファイ対話型HTML ワイヤーフレームプロトタイプを生成する。リアルタイム5状態切替ツールバー
+  （データあり/成功、空状態、ローディング、エラー、読み取り専用）、モノクロ設計図スタイル、インラ
+  イン BA トレーサビリティ注釈（FR-xx、BR-xx）を備え、scripts/validat
+  e_wireframe_html.py で検証する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

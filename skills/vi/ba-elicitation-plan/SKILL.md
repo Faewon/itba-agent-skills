@@ -1,15 +1,16 @@
 ---
 name: ba-elicitation-plan
 description: >-
-  Lập Kế hoạch Khảo sát Yêu cầu (Elicitation Plan), phân tích tài liệu trước phiên họp (Pre-Interview
-  Document Analysis), chọn kỹ thuật BABOK v3 và xây dựng Bộ câu hỏi phỏng vấn mở theo vai trò Stakeholder
-  (Sponsor, Vận hành/Rủi ro/Tuân thủ, IT/Core). Dùng khi người dùng cần "chuẩn bị câu hỏi phỏng vấn",
-  "lập kế hoạch khảo sát", "elicitation plan", "chuẩn bị workshop BA", hoặc "khảo sát yêu cầu".
+  Dùng khi người dùng cần "chuẩn bị câu hỏi phỏng vấn", "lập kế hoạch khảo sát", "elicitation
+  plan", "chuẩn bị workshop BA", hoặc "khảo sát yêu cầu". Lập Kế hoạch Khảo sát Yêu cầu
+  (Elicitation Plan), phân tích tài liệu trước phiên họp (Pre-Interview Document Analysis), chọn
+  kỹ thuật BABOK v3 và xây dựng Bộ câu hỏi phỏng vấn mở theo vai trò Stakeholder (Sponsor, Vận
+  hành/Rủi ro/Tuân thủ, IT/Core).
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: discovery-elicitation
   sdlc_phase: phase-1-initiation
 ---

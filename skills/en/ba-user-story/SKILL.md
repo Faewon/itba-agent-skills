@@ -1,16 +1,16 @@
 ---
 name: ba-user-story
 description: >-
-  Write sprint-ready Agile User Stories (US-xx: As a <role>, I want <goal>, so that <benefit>) with
-  testable BDD Given/When/Then Acceptance Criteria traced to FR-xx / BR-xx, enforce INVEST vertical
-  story splitting, and deterministically validate story structure. Trigger when asked for "user
-  story", "acceptance criteria", "AC", "Given When Then", "BDD", "INVEST", "backlog refinement",
-  "viết user story", or "tiêu chí chấp nhận".
+  Trigger when asked for "user story", "acceptance criteria", "AC", "Given When Then", "BDD",
+  "INVEST", "backlog refinement", "viết user story", or "tiêu chí chấp nhận". Write sprint-ready
+  Agile User Stories (US-xx: As a <role>, I want <goal>, so that <benefit>) with testable BDD
+  Given/When/Then Acceptance Criteria traced to FR-xx / BR-xx, enforce INVEST vertical story
+  splitting, and deterministically validate story structure.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: agile-backlog
   sdlc_phase: phase-3-functional-spec
 ---

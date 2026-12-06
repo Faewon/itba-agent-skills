@@ -1,15 +1,16 @@
 ---
 name: ba-gap-ooa
 description: >-
-  Perform a 5-dimension ITBA GAP Analysis (As-Is vs. To-Be across Process, System, Data,
-  Integration, and People/Operations/Training) and 5-step Object-Oriented Analysis (OOA: Domain
-  Objects, Attributes, Methods, Relationships, Actors, Candidate Functions) with strict Actor vs.
-  Object separation. Trigger on "GAP analysis", "As-Is To-Be", "OOA", "domain objects", "phân tích khoảng cách", "bảng đối tượng".
+  Trigger on "GAP analysis", "As-Is To-Be", "OOA", "domain objects", "phân tích khoảng cách",
+  "bảng đối tượng". Perform a 5-dimension ITBA GAP Analysis (As-Is vs. To-Be across Process,
+  System, Data, Integration, and People/Operations/Training) and 5-step Object-Oriented Analysis
+  (OOA: Domain Objects, Attributes, Methods, Relationships, Actors, Candidate Functions) with
+  strict Actor vs. Object separation.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: business-analysis
   sdlc_phase: phase-2-analysis
 ---

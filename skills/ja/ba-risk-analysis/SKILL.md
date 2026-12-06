@@ -1,16 +1,18 @@
 ---
 name: ba-risk-analysis
 description: >-
-  BABOK v3 タスク 6.3（リスク評価）および技法 10.38（リスク分析と管理）に基づき、
-  発生確率×影響度のスコア算出付きリスク登録簿（RSK-xx）、リスク許容度、BABOK 公式 5 対応策
-  （回避、転嫁、低減、受容、強化）、担当者名、および前提（ASM-xx）・制約（CON-xx）・依存（DEP-xx）
-  RAID ログを作成し、scripts/validate_risk_register.py で検証する。「リスク分析」「リスク登録簿」
-  「リスク対策」「RAID ログ」「前提・制約一覧」の依頼で使用する。
+  「リスク分析」「リスク登録簿」「リスク対策」「RAID
+  ログ」「前提・制約一覧」の依頼で使用する。BABOK v3 タスク
+  6.3（リスク評価）および技法 10.38（リスク分析と管理）に基づき、発生確率×影響度のスコア
+  算出付きリスク登録簿（RSK-xx）、リスク許容度、BABOK 公式 5 対応策（回避、転嫁、低
+  減、受容、強化）、担当者名、および前提（ASM-xx）・制約（CON-xx）・依存（DEP-xx
+  ）RAID ログを作成し、scripts/validate_risk_register.py
+  で検証する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: risk-governance
   sdlc_phase: phase-0-strategy
 ---

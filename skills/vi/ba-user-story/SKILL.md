@@ -1,16 +1,16 @@
 ---
 name: ba-user-story
 description: >-
-  Viết User Story chuẩn Agile (US-xx: Là <vai trò>, tôi muốn <mục tiêu>, để <lợi ích>) kèm tiêu chí
-  chấp nhận BDD Giả sử/Khi/Thì (hoặc Given/When/Then) liên kết FR-xx / BR-xx, áp dụng INVEST tách
-  lát cắt dọc và tự động kiểm chứng cấu trúc Backlog. Kích hoạt khi người dùng nói "viết user story",
-  "user story", "acceptance criteria", "AC", "tiêu chí chấp nhận", "Given When Then", "INVEST", hoặc
-  "backlog refinement".
+  Kích hoạt khi người dùng nói "viết user story", "user story", "acceptance criteria", "AC",
+  "tiêu chí chấp nhận", "Given When Then", "INVEST", hoặc "backlog refinement". Viết User Story
+  chuẩn Agile (US-xx: Là <vai trò>, tôi muốn <mục tiêu>, để <lợi ích>) kèm tiêu chí chấp nhận
+  BDD Giả sử/Khi/Thì (hoặc Given/When/Then) liên kết FR-xx / BR-xx, áp dụng INVEST tách lát cắt
+  dọc và tự động kiểm chứng cấu trúc Backlog.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: agile-backlog
   sdlc_phase: phase-3-functional-spec
 ---

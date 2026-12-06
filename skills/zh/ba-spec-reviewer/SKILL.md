@@ -1,15 +1,18 @@
 ---
 name: ba-spec-reviewer
 description: >-
-  依据 16 条分级审计准则（REV-01..REV-16）全面评审 BRD、SRS、用例规格、敏捷用户故事、
-  ERD、API/时序图契约、页面与 RBAC 规格、UML/BPMN 流程图及 UAT 覆盖率，执行确定性跨文档
-  需求可追溯性审计，并签发正式 PASS/FAIL 放行结论。适用于"评审 SRS"、"审核 BRD"、
-  "需求规格审计"、"检查需求追溯性"、"找需求漏洞"、"review SRS"、"audit specification"。
+  适用于"评审 SRS"、"审核
+  BRD"、"需求规格审计"、"检查需求追溯性"、"找需求漏洞"、"review
+  SRS"、"audit specification"。依据 16
+  条分级审计准则（REV-01..REV-16）全面评审
+  BRD、SRS、用例规格、敏捷用户故事、ERD、API/时序图契约、页面与 RBAC
+  规格、UML/BPMN 流程图及 UAT 覆盖率，执行确定性跨文档需求可追溯性审计，并签发正式
+  PASS/FAIL 放行结论。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: quality-governance
   sdlc_phase: phase-6-qa-governance
 ---

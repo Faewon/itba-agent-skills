@@ -20,6 +20,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-059669.svg?style=for-the-badge" alt="MIT License"/></a>
 </p>
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/faewon-itba-agent-skills-xvtq4g?v=e6888d72f7dfed66630088f2d1f6d03d)](https://m8ven.ai/mcp/faewon-itba-agent-skills-xvtq4g?s=readme)
+
 **语言版本：** [English](README.md) | [Tiếng Việt](README.vi.md) | **简体中文** | [日本語](README.ja.md)
 
 [蓝图预览](#离线知识引擎与蓝图预览) •

@@ -1,15 +1,17 @@
 ---
 name: ba-usecase-spec
 description: >-
-  PlantUML による UML ユースケース図（<<include>>、<<extend>>、汎化を厳密に区別）および
-  標準13項目のユースケース仕様書（UC-xx：トリガー vs. 事前条件、代替フロー 4a vs. 例外フロー E1 を
-  明確分離）を作成し、決定論的スクリプトで検証する。「ユースケース図」「ユースケース仕様書」
-  「UC仕様」「include と extend」「基本フロー・例外フロー」「use case spec」の依頼で使用する。
+  「ユースケース図」「ユースケース仕様書」「UC仕様」「include と
+  extend」「基本フロー・例外フロー」「use case
+  spec」の依頼で使用する。PlantUML による UML ユースケース図（<<include
+  >>、<<extend>>、汎化を厳密に区別）および標準13項目のユースケース仕様書（UC-xx
+  ：トリガー vs. 事前条件、代替フロー 4a vs. 例外フロー E1
+  を明確分離）を作成し、決定論的スクリプトで検証する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: functional-spec
   sdlc_phase: phase-3-functional-spec
 ---

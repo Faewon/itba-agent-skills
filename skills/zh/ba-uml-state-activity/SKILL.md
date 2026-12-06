@@ -1,16 +1,17 @@
 ---
 name: ba-uml-state-activity
 description: >-
-  使用 PlantUML 生成 UML 状态机图（State Diagram）与泳道活动图（Activity Diagram），
-  完整覆盖单一业务对象的全生命周期状态（Pending、UnderReview、Approved、Rejected、
-  Expired、Cancelled）及活动图十大标准构件，并由确定性图论校验脚本拦截死胡同状态与不可达状态。
-  适用于"状态图"、"状态机"、"生命周期流转"、"活动图"、"PlantUML 状态图"、
-  "state diagram"、"state machine"、"activity diagram"。
+  适用于"状态图"、"状态机"、"生命周期流转"、"活动图"、"PlantUML
+  状态图"、"state diagram"、"state machine"、"activity
+  diagram"。使用 PlantUML 生成 UML 状态机图（State
+  Diagram）与泳道活动图（Activity Diagram），完整覆盖单一业务对象的全生命周
+  期状态（Pending、UnderReview、Approved、Rejected、Expire
+  d、Cancelled）及活动图十大标准构件，并由确定性图论校验脚本拦截死胡同状态与不可达状态。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: behavioral-modeling
   sdlc_phase: phase-3-functional-spec
 ---

@@ -1,15 +1,16 @@
 ---
 name: ba-brd-writer
 description: >-
-  ビジネス目標（OBJ-xx）、業務ルール（BR-xx）、チャネル分離型MoSCoW機能要件（FR-xx：Must上限
-  <=70%、顧客アプリ vs. 運用管理画面）、定量化された非機能要件（NFR-xx）、およびセキュリティ・
-  データ整合性ガードレールを貫通させたトレーサブルなビジネス要件定義書（BRD）を作成する。
-  「BRD作成」「ビジネス要件定義書」「機能一覧」「MoSCoW優先度」「write BRD」の依頼で使用する。
+  「BRD作成」「ビジネス要件定義書」「機能一覧」「MoSCoW優先度」「write BRD」の依
+  頼で使用する。ビジネス目標（OBJ-xx）、業務ルール（BR-xx）、チャネル分離型MoSCoW
+  機能要件（FR-xx：Must上限<=70%、顧客アプリ vs. 運用管理画面）、定量化された非
+  機能要件（NFR-xx）、およびセキュリティ・データ整合性ガードレールを貫通させたトレーサブルな
+  ビジネス要件定義書（BRD）を作成する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: business-analysis
   sdlc_phase: phase-2-analysis
 ---

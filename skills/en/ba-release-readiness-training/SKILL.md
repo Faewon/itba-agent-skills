@@ -1,17 +1,17 @@
 ---
 name: ba-release-readiness-training
 description: >-
-  Author Go-Live Operational Readiness Review (ORR-xx) checklists, phased Canary
-  and Feature Flag rollout plans with kill-switch rollback, Role-Based SOPs and
-  End-User Training packs, Hypercare War-Room L1/L2/L3 support escalation SLAs,
-  and Go/No-Go sign-off packs. Use when preparing production launch readiness,
-  operational handover, or end-user enablement. Do NOT use for ETL data cutover
-  mapping (use ba-data-migration-cutover) or UAT test cases (use ba-uat-test-suite).
+  Use when preparing production launch readiness, operational handover, or end-user enablement.
+  Author Go-Live Operational Readiness Review (ORR-xx) checklists, phased Canary and Feature
+  Flag rollout plans with kill-switch rollback, Role-Based SOPs and End-User Training packs,
+  Hypercare War-Room L1/L2/L3 support escalation SLAs, and Go/No-Go sign-off packs. Do NOT use
+  for ETL data cutover mapping (use ba-data-migration-cutover) or UAT test cases (use
+  ba-uat-test-suite).
 license: MIT
 compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: en
   category: business-analysis
 ---

@@ -1,17 +1,17 @@
 ---
 name: ba-change-request-impact
 description: >-
-  Author formal post-baseline Change Requests (CR-xx) with As-Specified (Before) vs. Proposed
-  (After) diffs, a 6-Layer Technical & Business Impact Assessment (Business Rules, BRD/SRS Scope,
-  UI/RBAC, Database ERD & Migration, API & Partners, UAT Regression & Effort/Timeline), Affected
-  Artifact Version Bumps, and Change Control Board (CCB) dispositions verified by
-  scripts/validate_cr_impact.py. Use when asked for "change request", "CR spec", "impact analysis",
-  "scope change assessment", or "post-sign-off change".
+  Use when asked for "change request", "CR spec", "impact analysis", "scope change assessment",
+  or "post-sign-off change". Author formal post-baseline Change Requests (CR-xx) with
+  As-Specified (Before) vs. Proposed (After) diffs, a 6-Layer Technical & Business Impact
+  Assessment (Business Rules, BRD/SRS Scope, UI/RBAC, Database ERD & Migration, API & Partners,
+  UAT Regression & Effort/Timeline), Affected Artifact Version Bumps, and Change Control Board
+  (CCB) dispositions verified by scripts/validate_cr_impact.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: change-governance
   sdlc_phase: phase-7-change-governance
 ---

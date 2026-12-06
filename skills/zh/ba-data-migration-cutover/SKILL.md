@@ -1,17 +1,20 @@
 ---
 name: ba-data-migration-cutover
 description: >-
-  编写端到端数据迁移与上线割接方案（Data Migration & Cutover Specification），涵盖
-  迁移范围界定（活跃数据 vs. 历史归档）、源到目标数据映射规范（DMS / MAP-xx）、数据清洗与
-  脏数据隔离区规则（CLN-xx）、ETL 前后行数与财务总账零差额对账门禁（0.00 差额），以及精确到
-  分钟的割接与回滚演练手册（数据冻结窗口、Go/No-Go 放行决策、不可回退点 PoNR 与 RBK-xx 回滚步骤）。
-  适用于"数据迁移方案"、"源目标映射"、"上线割接计划"、"ETL 对账"、"上线回滚方案"、
-  "data migration spec"、"cutover plan"。
+  适用于"数据迁移方案"、"源目标映射"、"上线割接计划"、"ETL
+  对账"、"上线回滚方案"、"data migration spec"、"cutover
+  plan"。编写端到端数据迁移与上线割接方案（Data Migration & Cutover
+  Specification），涵盖迁移范围界定（活跃数据 vs.
+  历史归档）、源到目标数据映射规范（DMS /
+  MAP-xx）、数据清洗与脏数据隔离区规则（CLN-xx）、ETL
+  前后行数与财务总账零差额对账门禁（0.00
+  差额），以及精确到分钟的割接与回滚演练手册（数据冻结窗口、Go/No-Go 放行决策、不可回退点
+  PoNR 与 RBK-xx 回滚步骤）。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: data-migration
   sdlc_phase: phase-5-data-cutover
 ---

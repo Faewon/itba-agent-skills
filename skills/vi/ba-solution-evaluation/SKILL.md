@@ -1,18 +1,19 @@
 ---
 name: ba-solution-evaluation
 description: >-
-  Thực hiện Đánh giá Giải pháp sau Go-Live theo trọn bộ 5 tác vụ BABOK v3 Chương 8: Đo lường Hiệu suất
-  (8.1), Phân tích Chỉ số (8.2), Đánh giá Giới hạn Giải pháp (8.3: SLIM-xx), Đánh giá Giới hạn Doanh
-  nghiệp (8.4: ELIM-xx về văn hóa, tổ chức & vận hành) và Khuyến nghị Hành động gia tăng giá trị
-  (8.5: Tối ưu, Thay đổi tổ chức, Loại bỏ lãng phí hoặc Ngừng vận hành tuân thủ nguyên tắc Chi phí chìm
-  Sunk Cost) trên Thẻ Điểm Cân bằng 4 chiều (10.3), kiểm định bằng scripts/validate_solution_eval.py.
-  Kích hoạt khi yêu cầu "đánh giá giải pháp sau go-live", "thẻ điểm cân bằng balanced scorecard",
-  "giới hạn giải pháp SLIM", "giới hạn doanh nghiệp ELIM", "đánh giá hiện thực hóa giá trị".
+  Kích hoạt khi yêu cầu "đánh giá giải pháp sau go-live", "thẻ điểm cân bằng balanced
+  scorecard", "giới hạn giải pháp SLIM", "giới hạn doanh nghiệp ELIM", "đánh giá hiện thực hóa
+  giá trị". Thực hiện Đánh giá Giải pháp sau Go-Live theo trọn bộ 5 tác vụ BABOK v3 Chương 8: Đo
+  lường Hiệu suất (8.1), Phân tích Chỉ số (8.2), Đánh giá Giới hạn Giải pháp (8.3: SLIM-xx),
+  Đánh giá Giới hạn Doanh nghiệp (8.4: ELIM-xx về văn hóa, tổ chức & vận hành) và Khuyến nghị
+  Hành động gia tăng giá trị (8.5: Tối ưu, Thay đổi tổ chức, Loại bỏ lãng phí hoặc Ngừng vận
+  hành tuân thủ nguyên tắc Chi phí chìm Sunk Cost) trên Thẻ Điểm Cân bằng 4 chiều (10.3), kiểm
+  định bằng scripts/validate_solution_eval.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: solution-evaluation
   sdlc_phase: phase-8-post-launch
 ---

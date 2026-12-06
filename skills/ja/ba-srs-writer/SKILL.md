@@ -1,16 +1,17 @@
 ---
 name: ba-srs-writer
 description: >-
-  ISO/IEC/IEEE 29148 準拠のシステム要件仕様書（SRS）または基本機能仕様書（FSD）を作成し、
-  ビジネス要件（FR-xx、BR-xx）を決定論的なシステム要件（SYS-xx）、システムコンテキストと
-  外部インターフェース、計算・丸め処理ロジック、デシジョンテーブル、バッチ・定期ジョブ仕様
-  （CRON-xx）、同時実行制御、定量化された RTO/RPO 非機能要件へ展開する。「SRS作成」
-  「FSD作成」「システム要件仕様書」「バッチジョブ仕様」「write SRS」の依頼で使用する。
+  「SRS作成」「FSD作成」「システム要件仕様書」「バッチジョブ仕様」「write
+  SRS」の依頼で使用する。ISO/IEC/IEEE 29148 準拠のシステム要件仕様書（SRS
+  ）または基本機能仕様書（FSD）を作成し、ビジネス要件（FR-xx、BR-xx）を決定論的なシス
+  テム要件（SYS-xx）、システムコンテキストと外部インターフェース、計算・丸め処理ロジック、デ
+  シジョンテーブル、バッチ・定期ジョブ仕様（CRON-xx）、同時実行制御、定量化された
+  RTO/RPO 非機能要件へ展開する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-3-functional-spec
 ---

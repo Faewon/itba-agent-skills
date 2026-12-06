@@ -1,17 +1,16 @@
 ---
 name: ba-release-readiness-training
 description: >-
-  Lập Kế hoạch Sẵn sàng Phát hành (ORR-xx), triển khai từng phần Canary & Cờ
-  tính năng Feature Flag kèm Kill-Switch, Hướng dẫn Vận hành theo vai trò (SOP)
-  & Đào tạo Người dùng, Lịch trực chiến Hypercare War-Room SLA L1/L2/L3 và biên
-  bản phê duyệt Go/No-Go. Dùng khi chuẩn bị Go-Live và bàn giao vận hành. KHÔNG
-  dùng cho ánh xạ chuyển đổi dữ liệu ETL (dùng ba-data-migration-cutover) hay
-  kiểm thử UAT (dùng ba-uat-test-suite).
+  Dùng khi chuẩn bị Go-Live và bàn giao vận hành. Lập Kế hoạch Sẵn sàng Phát hành (ORR-xx),
+  triển khai từng phần Canary & Cờ tính năng Feature Flag kèm Kill-Switch, Hướng dẫn Vận hành
+  theo vai trò (SOP) & Đào tạo Người dùng, Lịch trực chiến Hypercare War-Room SLA L1/L2/L3 và
+  biên bản phê duyệt Go/No-Go. KHÔNG dùng cho ánh xạ chuyển đổi dữ liệu ETL (dùng
+  ba-data-migration-cutover) hay kiểm thử UAT (dùng ba-uat-test-suite).
 license: MIT
-compatibility: Thiết kế cho AI coding agents hỗ trợ chuẩn 5 thành phần agentskills.io
+compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: vi
   category: business-analysis
 ---

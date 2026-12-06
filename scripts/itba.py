@@ -45,6 +45,7 @@ COMMANDS: dict[str, tuple[Path, str]] = {
     "office": (ROOT / "scripts" / "export_office.py", "Export Markdown specs to native Word (.docx) or Excel (.xlsx)"),
     "score": (ROOT / "scripts" / "score_spec_suite.py", "Compute 0-100 deterministic Spec Quality Scorecard (6 dimensions)"),
     "validate-skills": (ROOT / "scripts" / "validate_skills.py", "Validate all 124 skill packages and 4-language 5-component parity"),
+    "sync-skills": (ROOT / "scripts" / "sync_skills.py", "Sync 4-language metadata & validator scripts from single canonical source"),
     "validate-data": (ROOT / "scripts" / "validate_data.py", "Validate all 9 CSV knowledge datasets"),
     "validate-triggers": (ROOT / "scripts" / "validate_triggers.py", "Run multilingual skill routing trigger evaluation suite"),
     "docs-site": (ROOT / "scripts" / "build_docs_site.py", "Build or verify static GitHub Pages catalog (docs/index.html)"),
@@ -86,6 +87,7 @@ def print_help() -> None:
 def run_doctor() -> int:
     checks: list[tuple[str, list[str]]] = [
         ("Skills 5-Component Parity", [sys.executable, str(ROOT / "scripts" / "validate_skills.py")]),
+        ("Skills Single-Source Sync", [sys.executable, str(ROOT / "scripts" / "sync_skills.py"), "--check"]),
         ("CSV Knowledge Datasets", [sys.executable, str(ROOT / "scripts" / "validate_data.py")]),
         ("Trigger Routing Evals", [sys.executable, str(ROOT / "scripts" / "validate_triggers.py")]),
         ("Docs Catalog Freshness", [sys.executable, str(ROOT / "scripts" / "build_docs_site.py"), "--check"]),

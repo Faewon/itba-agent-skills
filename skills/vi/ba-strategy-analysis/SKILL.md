@@ -1,18 +1,19 @@
 ---
 name: ba-strategy-analysis
 description: >-
-  Thực hiện Phân tích Chiến lược theo BABOK v3 gồm khung 6 khái niệm cốt lõi BACCM (Thay đổi,
-  Nhu cầu, Giải pháp, Bên liên quan, Giá trị, Bối cảnh), Phân tích Hiện trạng (6.1), Định nghĩa
-  Trạng thái Tương lai (6.2), Business Model Canvas 9 ô, phân tích SWOT 4 góc, Bản đồ Năng lực
-  Kinh doanh (CAP-xx), Phân tích Nguyên nhân gốc (5 Tại sao & Xương cá), Đánh giá Mức độ Sẵn sàng
-  Doanh nghiệp, Chiến lược Thay đổi (6.4) và Yêu cầu Chuyển đổi (TRN-xx), kiểm định bằng
-  scripts/validate_strategy_analysis.py. Kích hoạt khi yêu cầu "phân tích chiến lược", "BACCM",
-  "SWOT", "nguyên nhân gốc 5 tại sao xương cá", "business model canvas", "yêu cầu chuyển đổi TRN".
+  Kích hoạt khi yêu cầu "phân tích chiến lược", "BACCM", "SWOT", "nguyên nhân gốc 5 tại sao
+  xương cá", "business model canvas", "yêu cầu chuyển đổi TRN". Thực hiện Phân tích Chiến lược
+  theo BABOK v3 gồm khung 6 khái niệm cốt lõi BACCM (Thay đổi, Nhu cầu, Giải pháp, Bên liên
+  quan, Giá trị, Bối cảnh), Phân tích Hiện trạng (6.1), Định nghĩa Trạng thái Tương lai (6.2),
+  Business Model Canvas 9 ô, phân tích SWOT 4 góc, Bản đồ Năng lực Kinh doanh (CAP-xx), Phân
+  tích Nguyên nhân gốc (5 Tại sao & Xương cá), Đánh giá Mức độ Sẵn sàng Doanh nghiệp, Chiến lược
+  Thay đổi (6.4) và Yêu cầu Chuyển đổi (TRN-xx), kiểm định bằng
+  scripts/validate_strategy_analysis.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: strategy-analysis
   sdlc_phase: phase-0-strategy
 ---

@@ -1,16 +1,19 @@
 ---
 name: ba-sql-analytics-report
 description: >-
-  本番環境でも安全な BA 診断・突合 SQL クエリ（孤立レコード検出、ROW_NUMBER 重複検出、
-  Null/滞留ステータス調査、DECIMAL 固定小数点による元帳対取引残高照合）を作成し、
-  トレーサブルな BI・業務レポート／KPI 仕様書（RPT-xx、KPI-xx：厳密な分子/分母計算式、
-  T+0/T+1 締め処理カットオフ、タイムゾーン、HALF_UP 丸め、RBAC マスキング、出力上限）を定義する。
-  「突合 SQL」「照合クエリ」「データ調査 SQL」「レポート仕様書」「BI ダッシュボード仕様」「KPI 定義」の依頼で使用する。
+  「突合 SQL」「照合クエリ」「データ調査 SQL」「レポート仕様書」「BI
+  ダッシュボード仕様」「KPI 定義」の依頼で使用する。本番環境でも安全な BA 診断・突合
+  SQL クエリ（孤立レコード検出、ROW_NUMBER
+  重複検出、Null/滞留ステータス調査、DECIMAL
+  固定小数点による元帳対取引残高照合）を作成し、トレーサブルな BI・業務レポート／KPI
+  仕様書（RPT-xx、KPI-xx：厳密な分子/分母計算式、T+0/T+1
+  締め処理カットオフ、タイムゾーン、HALF_UP 丸め、RBAC
+  マスキング、出力上限）を定義する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: data-analytics
   sdlc_phase: phase-5-data-cutover
 ---

@@ -1,18 +1,17 @@
 ---
 name: ba-compliance-privacy-spec
 description: >-
-  Author enterprise Privacy, Data Protection Impact Assessment (DPIA), and
-  Regulatory Compliance specifications covering PII inventories (PII-xx), Lawful
-  Basis and Consent matrices (GDPR, PDPA, Vietnam Decree 13/2023/ND-CP, APPI,
-  PIPL), Data Retention and DSAR Right-to-Erasure SLAs, Cross-Border Transfer
-  controls, and PCI-DSS/ISO 27001 mapping. Use when specifying personal data
-  governance or regulatory privacy compliance. Do NOT use for RBAC role tables
-  (use ba-rbac-audit-spec) or database ERDs (use ba-erd-data-model).
+  Use when specifying personal data governance or regulatory privacy compliance. Author
+  enterprise Privacy, Data Protection Impact Assessment (DPIA), and Regulatory Compliance
+  specifications covering PII inventories (PII-xx), Lawful Basis and Consent matrices (GDPR,
+  PDPA, Vietnam Decree 13/2023/ND-CP, APPI, PIPL), Data Retention and DSAR Right-to-Erasure
+  SLAs, Cross-Border Transfer controls, and PCI-DSS/ISO 27001 mapping. Do NOT use for RBAC role
+  tables (use ba-rbac-audit-spec) or database ERDs (use ba-erd-data-model).
 license: MIT
 compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: en
   category: business-analysis
 ---

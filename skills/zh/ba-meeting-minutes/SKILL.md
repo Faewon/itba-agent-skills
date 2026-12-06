@@ -1,16 +1,16 @@
 ---
 name: ba-meeting-minutes
 description: >-
-  将原始需求调研笔记或会议记录转化为可审计的 ITBA 会议纪要（MoM），包含参会人、
-  现状/目标（As-Is/To-Be）摘要、带编号的已确认决策（DEC-xx）、可追踪行动项
+  适用于整理原始笔记、会议纪要、调研总结与发送确认邮件（"会议纪要"、"MoM"、"确认邮件"、"
+  调研记录整理"、"meeting minutes"、"confirmation
+  email"）。将原始需求调研笔记或会议记录转化为可审计的 ITBA 会议纪要（MoM），包含参
+  会人、现状/目标（As-Is/To-Be）摘要、带编号的已确认决策（DEC-xx）、可追踪行动项
   （具名负责人 + 具体截止日期）、待确认问题（OQ-xx）及面向客户的确认邮件草稿。
-  适用于整理原始笔记、会议纪要、调研总结与发送确认邮件（"会议纪要"、"MoM"、
-  "确认邮件"、"调研记录整理"、"meeting minutes"、"confirmation email"）。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: discovery-elicitation
   sdlc_phase: phase-1-initiation
 ---

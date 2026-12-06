@@ -1,16 +1,19 @@
 ---
 name: ba-data-migration-cutover
 description: >-
-  移行範囲（稼働データ vs. アーカイブ）、移行元-移行先データマッピング仕様（DMS / MAP-xx）、
-  データクレンジング＆隔離ルール（CLN-xx）、ETL 前後の件数および財務残高ゼロ差異突合（0.00 差異）、
-  分単位の本番カットオーバー・切り戻し手順書（データ凍結、Go/No-Go 移行判定、引き返し不能点 PoNR、
-  RBK-xx 切り戻し手順）を網羅したデータ移行・カットオーバー計画書を作成する。
-  「データ移行計画」「データマッピング仕様」「カットオーバー手順」「ETL 突合」「本番切り戻し計画」「migration plan」の依頼で使用する。
+  「データ移行計画」「データマッピング仕様」「カットオーバー手順」「ETL
+  突合」「本番切り戻し計画」「migration plan」の依頼で使用する。移行範囲（稼働データ
+  vs. アーカイブ）、移行元-移行先データマッピング仕様（DMS /
+  MAP-xx）、データクレンジング＆隔離ルール（CLN-xx）、ETL
+  前後の件数および財務残高ゼロ差異突合（0.00
+  差異）、分単位の本番カットオーバー・切り戻し手順書（データ凍結、Go/No-Go
+  移行判定、引き返し不能点 PoNR、RBK-xx
+  切り戻し手順）を網羅したデータ移行・カットオーバー計画書を作成する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: data-migration
   sdlc_phase: phase-5-data-cutover
 ---

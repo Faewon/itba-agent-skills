@@ -1,16 +1,17 @@
 ---
 name: ba-uat-test-suite
 description: >-
-  Soạn Kế hoạch Kiểm thử Nghiệm thu (UAT Plan), bộ Kịch bản Kiểm thử 6 nhóm (TC-xx: Happy Path,
-  Luồng thay thế, Tiêu cực/Ngoại lệ, Giá trị biên BVA, Phân quyền RBAC/4-Mắt, Bất đồng bộ / Chống
-  bấm đúp Idempotency), Ma trận Dữ liệu Test, Ma trận Truy vết RTM toàn trình (OBJ -> BR -> FR ->
-  UC/US -> TC) và Biên bản Ký duyệt Nghiệm thu kiểm định bằng scripts/validate_uat_coverage.py.
-  Dùng khi cần "viết UAT", "test case nghiệm thu", "kế hoạch UAT", "ma trận RTM", "sign-off UAT".
+  Dùng khi cần "viết UAT", "test case nghiệm thu", "kế hoạch UAT", "ma trận RTM", "sign-off
+  UAT". Soạn Kế hoạch Kiểm thử Nghiệm thu (UAT Plan), bộ Kịch bản Kiểm thử 6 nhóm (TC-xx: Happy
+  Path, Luồng thay thế, Tiêu cực/Ngoại lệ, Giá trị biên BVA, Phân quyền RBAC/4-Mắt, Bất đồng bộ
+  / Chống bấm đúp Idempotency), Ma trận Dữ liệu Test, Ma trận Truy vết RTM toàn trình (OBJ -> BR
+  -> FR -> UC/US -> TC) và Biên bản Ký duyệt Nghiệm thu kiểm định bằng
+  scripts/validate_uat_coverage.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: quality-governance
   sdlc_phase: phase-6-qa-governance
 ---

@@ -1,15 +1,16 @@
 ---
 name: ba-meeting-minutes
 description: >-
-  Chuyển ghi chú thô hoặc transcript buổi họp khảo sát thành Biên bản họp chuẩn ITBA (MoM) gồm
-  thành phần tham dự, tóm tắt As-Is/To-Be, quyết định đã chốt DEC-xx, Action Items (người phụ trách
-  + thời hạn cụ thể), câu hỏi mở OQ-xx và email xác nhận gửi khách hàng. Kích hoạt khi có ghi chú họp
-  ("biên bản họp", "meeting minutes", "MoM", "tổng hợp khảo sát", "email xác nhận họp").
+  Kích hoạt khi có ghi chú họp ("biên bản họp", "meeting minutes", "MoM", "tổng hợp khảo sát",
+  "email xác nhận họp"). Chuyển ghi chú thô hoặc transcript buổi họp khảo sát thành Biên bản họp
+  chuẩn ITBA (MoM) gồm thành phần tham dự, tóm tắt As-Is/To-Be, quyết định đã chốt DEC-xx,
+  Action Items (người phụ trách + thời hạn cụ thể), câu hỏi mở OQ-xx và email xác nhận gửi khách
+  hàng.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: discovery-elicitation
   sdlc_phase: phase-1-initiation
 ---

@@ -1,17 +1,18 @@
 ---
 name: ba-project-orchestrator
 description: >-
-  ビジネス構想から全6段階のSDLC品質ゲートにわたりITBAプロジェクト全体をエンドツーエンドで
-  オーケストレーションし、最適なデリバリートラック（新規開発 Track A、レガシー基幹移行 Track B、
-  ベースライン後の変更要求 Track C）を選定、各専門BAスキルを順次連携させ、
-  scripts/validate_master_tracker.py で検証される ba-spec/MASTER.md 進捗台帳を維持管理する。
-  「BAワークフロー全体を実行」「BAプロジェクトを統括」「BAオートパイロット開始」
-  「要件定義〜UATまで一気通貫で計画」「MASTER.md を管理」などの依頼で使用する。
+  「BAワークフロー全体を実行」「BAプロジェクトを統括」「BAオートパイロット開始」「要件定義〜
+  UATまで一気通貫で計画」「MASTER.md を管理」などの依頼で使用する。ビジネス構想から全
+  6段階のSDLC品質ゲートにわたりITBAプロジェクト全体をエンドツーエンドでオーケストレーショ
+  ンし、最適なデリバリートラック（新規開発 Track A、レガシー基幹移行 Track
+  B、ベースライン後の変更要求 Track C）を選定、各専門BAスキルを順次連携させ、scrip
+  ts/validate_master_tracker.py で検証される
+  ba-spec/MASTER.md 進捗台帳を維持管理する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: orchestration
   sdlc_phase: end-to-end-lifecycle
 ---

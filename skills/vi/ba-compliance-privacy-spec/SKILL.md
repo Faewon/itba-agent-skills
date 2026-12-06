@@ -1,17 +1,16 @@
 ---
 name: ba-compliance-privacy-spec
 description: >-
-  Soạn thảo đặc tả Bảo vệ Dữ liệu Cá nhân, Đánh giá Tác động Xử lý Dữ liệu
-  (DPIA) và Tuân thủ Pháp lý gồm Danh mục PII (PII-xx), Ma trận Cơ sở Pháp lý &
-  Sự Đồng ý (Nghị định 13/2023/NĐ-CP, GDPR, PDPA, APPI, PIPL), Lịch Lưu trữ &
-  SLA Xóa dữ liệu DSAR, Kiểm soát Chuyển dữ liệu Xuyên biên giới và ánh xạ
-  PCI-DSS / ISO 27001. Dùng khi đặc tả tuân thủ dữ liệu cá nhân. KHÔNG dùng cho
-  ma trận phân quyền RBAC (dùng ba-rbac-audit-spec) hay ERD (dùng ba-erd-data-model).
+  Dùng khi đặc tả tuân thủ dữ liệu cá nhân. Soạn thảo đặc tả Bảo vệ Dữ liệu Cá nhân, Đánh giá
+  Tác động Xử lý Dữ liệu (DPIA) và Tuân thủ Pháp lý gồm Danh mục PII (PII-xx), Ma trận Cơ sở
+  Pháp lý & Sự Đồng ý (Nghị định 13/2023/NĐ-CP, GDPR, PDPA, APPI, PIPL), Lịch Lưu trữ & SLA Xóa
+  dữ liệu DSAR, Kiểm soát Chuyển dữ liệu Xuyên biên giới và ánh xạ PCI-DSS / ISO 27001. KHÔNG
+  dùng cho ma trận phân quyền RBAC (dùng ba-rbac-audit-spec) hay ERD (dùng ba-erd-data-model).
 license: MIT
-compatibility: Thiết kế cho AI coding agents hỗ trợ chuẩn 5 thành phần agentskills.io
+compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: vi
   category: business-analysis
 ---

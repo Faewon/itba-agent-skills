@@ -1,16 +1,17 @@
 ---
 name: ba-data-migration-cutover
 description: >-
-  Soạn đặc tả Chuyển đổi Dữ liệu (Data Migration DMS) & Kịch bản Cutover Go-Live khép kín gồm Phạm vi
-  chuyển đổi (live OLTP vs. lưu trữ lạnh), Bảng ánh xạ Nguồn–Đích (MAP-xx), Quy tắc làm sạch & cách ly
-  dữ liệu bẩn (CLN-xx), Đối soát trước/sau ETL về Số dòng & Tổng số dư tài chính (sai số 0.00), và
-  Cutover/Rollback Runbook từng phút (Đóng băng dữ liệu, cổng Go/No-Go, Điểm không thể quay lui). Dùng khi
-  cần "chuyển đổi dữ liệu", "data migration", "mapping nguồn đích", "kịch bản cutover", "rollback go-live".
+  Dùng khi cần "chuyển đổi dữ liệu", "data migration", "mapping nguồn đích", "kịch bản cutover",
+  "rollback go-live". Soạn đặc tả Chuyển đổi Dữ liệu (Data Migration DMS) & Kịch bản Cutover
+  Go-Live khép kín gồm Phạm vi chuyển đổi (live OLTP vs. lưu trữ lạnh), Bảng ánh xạ Nguồn–Đích
+  (MAP-xx), Quy tắc làm sạch & cách ly dữ liệu bẩn (CLN-xx), Đối soát trước/sau ETL về Số dòng &
+  Tổng số dư tài chính (sai số 0.00), và Cutover/Rollback Runbook từng phút (Đóng băng dữ liệu,
+  cổng Go/No-Go, Điểm không thể quay lui).
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: data-migration
   sdlc_phase: phase-5-data-cutover
 ---

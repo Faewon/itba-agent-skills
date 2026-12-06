@@ -1,15 +1,16 @@
 ---
 name: ba-erd-data-model
 description: >-
-  Thiết kế Sơ đồ Thực thể Kết hợp (PlantUML Crow's Foot ERD chuẩn 3NF) và Từ điển Dữ liệu doanh nghiệp
-  (PK/FK/UK, tách bảng trung gian cho quan hệ N-N, kiểu DECIMAL(19,4) cho tiền tệ, phân loại mã hóa PII,
-  Soft Delete vs. bảng sổ cái bất biến append-only) kèm kiểm định tự động bằng scripts/validate_erd_puml.py.
-  Dùng khi cần "vẽ ERD", "thiết kế dữ liệu", "data dictionary", "từ điển dữ liệu", "thiết kế bảng CSDL".
+  Dùng khi cần "vẽ ERD", "thiết kế dữ liệu", "data dictionary", "từ điển dữ liệu", "thiết kế
+  bảng CSDL". Thiết kế Sơ đồ Thực thể Kết hợp (PlantUML Crow's Foot ERD chuẩn 3NF) và Từ điển Dữ
+  liệu doanh nghiệp (PK/FK/UK, tách bảng trung gian cho quan hệ N-N, kiểu DECIMAL(19,4) cho tiền
+  tệ, phân loại mã hóa PII, Soft Delete vs. bảng sổ cái bất biến append-only) kèm kiểm định tự
+  động bằng scripts/validate_erd_puml.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

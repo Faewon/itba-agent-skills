@@ -1,16 +1,18 @@
 ---
 name: ba-event-architecture-spec
 description: >-
-  编写事件驱动架构（EDA）与 Kafka/RabbitMQ/PubSub 异步消息契约，涵盖领域事件
-  目录（DE-xx）、生产者/消费者主题与分区键（Partition Key）映射、版本化 AsyncAPI
-  / JSON Schema 信封（event_id、occurred_at、schema_version）、事务性发件箱
-  （Outbox）与消费者幂等、死信队列（DLQ）重试回放手册及最终一致性 UX 规范。
-  适用于异步事件流集成设计。切勿用于同步 REST API（请用 ba-api-integration-spec）。
+  适用于异步事件流集成设计。编写事件驱动架构（EDA）与
+  Kafka/RabbitMQ/PubSub
+  异步消息契约，涵盖领域事件目录（DE-xx）、生产者/消费者主题与分区键（Partition
+  Key）映射、版本化 AsyncAPI/ JSON Schema 信封（event_id、occ
+  urred_at、schema_version）、事务性发件箱（Outbox）与消费者幂等、死信
+  队列（DLQ）重试回放手册及最终一致性 UX 规范。切勿用于同步 REST API（请用
+  ba-api-integration-spec）。
 license: MIT
-compatibility: 面向支持 agentskills.io 5 组件规范的 AI 编码代理
+compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: zh
   category: business-analysis
 ---

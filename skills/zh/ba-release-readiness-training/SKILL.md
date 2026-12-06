@@ -1,16 +1,17 @@
 ---
 name: ba-release-readiness-training
 description: >-
-  编写上线运维就绪评审（ORR-xx）检查表、灰度发布（Canary）与特性开关（Feature
-  Flag）熔断回滚方案、分角色操作手册（SOP）与用户培训计划、护航作战室（Hypercare）
-  L1/L2/L3 升级 SLA 及 Go/No-Go 上线评审签字包。适用于生产发布准备与运维交接。
-  切勿用于数据迁移 ETL 映射（请用 ba-data-migration-cutover）或 UAT 用例（请用
-  ba-uat-test-suite）。
+  适用于生产发布准备与运维交接。编写上线运维就绪评审（ORR-xx）检查表、灰度发布（Canary
+  ）与特性开关（FeatureFlag）熔断回滚方案、分角色操作手册（SOP）与用户培训计划、护航
+  作战室（Hypercare）L1/L2/L3 升级 SLA 及 Go/No-Go
+  上线评审签字包。切勿用于数据迁移 ETL 映射（请用
+  ba-data-migration-cutover）或 UAT
+  用例（请用ba-uat-test-suite）。
 license: MIT
-compatibility: 面向支持 agentskills.io 5 组件规范的 AI 编码代理
+compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: zh
   category: business-analysis
 ---

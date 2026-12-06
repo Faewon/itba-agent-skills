@@ -1,16 +1,18 @@
 ---
 name: ba-solution-evaluation
 description: >-
-  BABOK v3 第 8 章の全 5 タスク（性能測定 8.1、性能分析 8.2、ソリューション制限評価 8.3: SLIM-xx、
-  エンタープライズ制限評価 8.4: ELIM-xx 文化・組織・運用、価値向上アクション推奨 8.5：最適化・
-  組織変革・廃止およびサンクコスト規律）を 4 視点バランススコアカード（10.3）で実行し、
-  scripts/validate_solution_eval.py で検証する。「ソリューション評価」「リリース後 KPI 評価」
-  「バランススコアカード」「ソリューション制限 SLIM」「エンタープライズ制限 ELIM」「価値実現評価」の依頼で使用する。
+  「ソリューション評価」「リリース後 KPI 評価」「バランススコアカード」「ソリューション制限
+  SLIM」「エンタープライズ制限 ELIM」「価値実現評価」の依頼で使用する。BABOK v3
+  第 8 章の全 5 タスク（性能測定 8.1、性能分析 8.2、ソリューション制限評価 8.3:
+  SLIM-xx、エンタープライズ制限評価 8.4: ELIM-xx
+  文化・組織・運用、価値向上アクション推奨
+  8.5：最適化・組織変革・廃止およびサンクコスト規律）を 4 視点バランススコアカード（10.3
+  ）で実行し、scripts/validate_solution_eval.py で検証する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: solution-evaluation
   sdlc_phase: phase-8-post-launch
 ---

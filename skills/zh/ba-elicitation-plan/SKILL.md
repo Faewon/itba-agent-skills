@@ -1,16 +1,18 @@
 ---
 name: ba-elicitation-plan
 description: >-
-  在干系人访谈或需求工作坊召开前，编制结构化的需求调研计划（Elicitation Plan）、
-  会前资料分析与缺口记录（Pre-Interview Document Gap Log）、BABOK 需求获取技术选型矩阵，
-  以及按角色分组的开放式追问问题库（发起人、运营/风控/合规、IT/核心系统）。适用于
-  "准备访谈问题"、"制定需求调研计划"、"规划需求工作坊"、"会前文档分析"、"应该问业务方什么问题"、
-  "prepare interview questions"、"elicitation plan"。
+  适用于"准备访谈问题"、"制定需求调研计划"、"规划需求工作坊"、"会前文档分析"、"应该问业务
+  方什么问题"、"prepare interview
+  questions"、"elicitation
+  plan"。在干系人访谈或需求工作坊召开前，编制结构化的需求调研计划（Elicitation
+  Plan）、会前资料分析与缺口记录（Pre-Interview Document Gap
+  Log）、BABOK 需求获取技术选型矩阵，以及按角色分组的开放式追问问题库（发起人、运营/风控
+  /合规、IT/核心系统）。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: discovery-elicitation
   sdlc_phase: phase-1-initiation
 ---

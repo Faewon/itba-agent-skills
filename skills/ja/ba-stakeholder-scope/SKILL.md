@@ -1,16 +1,18 @@
 ---
 name: ba-stakeholder-scope
 description: >-
-  影響度-関心度マトリクス（Power-Interest Matrix 4象限）を用いてプロジェクトのステークホルダーを
-  分析し、標準10列のITBAステークホルダー登録簿（Stakeholder Register）を作成するとともに、
-  顧客アプリと運用管理画面（Ops Portal）を分離したスコープ内（In-Scope）／スコープ外（Out-of-Scope）
-  境界を定義する。「ステークホルダー分析」「ステークホルダー登録簿」「影響度関心度マトリクス」
-  「スコープ定義」「対象範囲・対象外」「stakeholder register」の依頼で使用する。
+  「ステークホルダー分析」「ステークホルダー登録簿」「影響度関心度マトリクス」「スコープ定義」「対
+  象範囲・対象外」「stakeholder
+  register」の依頼で使用する。影響度-関心度マトリクス（Power-Interest
+  Matrix 4象限）を用いてプロジェクトのステークホルダーを分析し、標準10列のITBAステー
+  クホルダー登録簿（Stakeholder
+  Register）を作成するとともに、顧客アプリと運用管理画面（Ops Portal）を分離した
+  スコープ内（In-Scope）／スコープ外（Out-of-Scope）境界を定義する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: discovery-elicitation
   sdlc_phase: phase-1-initiation
 ---

@@ -1,16 +1,18 @@
 ---
 name: ba-wireframe-prototype
 description: >-
-  基于页面规格说明书（SCR-xx）生成零外链、可离线双击运行的低保真可交互 HTML 线框原型，
-  内置实时 5 状态切换工具栏（有数据/成功、空状态、加载中、错误异常、禁用只读）、单色线框
-  建筑风格与内联 BA 可追溯批注（FR-xx、BR-xx），经 scripts/validate_wireframe_html.py
-  确定性校验。适用于"HTML 线框图"、"可交互原型"、"低保真原型"、"页面点击演示"、
-  "HTML wireframe"、"interactive prototype"。
+  适用于"HTML 线框图"、"可交互原型"、"低保真原型"、"页面点击演示"、"HTML
+  wireframe"、"interactive
+  prototype"。基于页面规格说明书（SCR-xx）生成零外链、可离线双击运行的低保真可交互
+  HTML 线框原型，内置实时 5
+  状态切换工具栏（有数据/成功、空状态、加载中、错误异常、禁用只读）、单色线框建筑风格与内联 BA
+  可追溯批注（FR-xx、BR-xx），经
+  scripts/validate_wireframe_html.py确定性校验。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

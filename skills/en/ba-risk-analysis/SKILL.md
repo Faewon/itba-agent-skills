@@ -1,18 +1,18 @@
 ---
 name: ba-risk-analysis
 description: >-
-  Conduct BABOK v3 Risk Analysis and Management (Task 6.3 Assess Risks & Technique 10.38) by
-  producing a quantified Risk Register (RSK-xx) with Likelihood x Impact Exposure scoring, Risk
-  Tolerance thresholds, the 5 official BABOK Risk Treatments (Avoid, Transfer, Mitigate, Accept,
-  Increase), named Risk Owners, and structured Assumptions (ASM-xx), Constraints (CON-xx), and
-  Dependencies (DEP-xx) logs verified by scripts/validate_risk_register.py. Trigger when asked for
-  "risk analysis", "risk register", "assess risks", "risk mitigation plan", "RAID log", or
-  "assumptions and constraints log".
+  Trigger when asked for "risk analysis", "risk register", "assess risks", "risk mitigation
+  plan", "RAID log", or "assumptions and constraints log". Conduct BABOK v3 Risk Analysis and
+  Management (Task 6.3 Assess Risks & Technique 10.38) by producing a quantified Risk Register
+  (RSK-xx) with Likelihood x Impact Exposure scoring, Risk Tolerance thresholds, the 5 official
+  BABOK Risk Treatments (Avoid, Transfer, Mitigate, Accept, Increase), named Risk Owners, and
+  structured Assumptions (ASM-xx), Constraints (CON-xx), and Dependencies (DEP-xx) logs verified
+  by scripts/validate_risk_register.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: risk-governance
   sdlc_phase: phase-0-strategy
 ---

@@ -1,16 +1,17 @@
 ---
 name: ba-wireframe-prototype
 description: >-
-  Generate a self-contained, offline interactive Low-Fidelity HTML Wireframe prototype from Screen
-  Specifications (SCR-xx) with a live 5-State UI Switcher (Populated/Success, Empty, Loading,
-  Error, Disabled/Read-Only), monochrome architectural styling, and inline BA traceability
-  annotations (FR-xx, BR-xx) verified by scripts/validate_wireframe_html.py. Use when asked for
-  "HTML wireframe", "interactive prototype", "clickable mockup", "low-fi wireframe", or "demo screen flow".
+  Use when asked for "HTML wireframe", "interactive prototype", "clickable mockup", "low-fi
+  wireframe", or "demo screen flow". Generate a self-contained, offline interactive Low-Fidelity
+  HTML Wireframe prototype from Screen Specifications (SCR-xx) with a live 5-State UI Switcher
+  (Populated/Success, Empty, Loading, Error, Disabled/Read-Only), monochrome architectural
+  styling, and inline BA traceability annotations (FR-xx, BR-xx) verified by
+  scripts/validate_wireframe_html.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

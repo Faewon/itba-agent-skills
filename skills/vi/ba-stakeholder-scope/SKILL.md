@@ -1,15 +1,16 @@
 ---
 name: ba-stakeholder-scope
 description: >-
-  Phân tích Stakeholder theo ma trận Power-Interest (4 nhóm), lập bảng Stakeholder Register 10 cột
-  chuẩn ITBA và phân định phạm vi dự án In-Scope vs. Out-of-Scope tách rõ Customer App và Ops Portal.
   Kích hoạt khi khởi động dự án, xác định các bên liên quan hoặc chốt phạm vi ("bên liên quan",
-  "stakeholder register", "power-interest", "phạm vi dự án", "in-scope", "out-of-scope").
+  "stakeholder register", "power-interest", "phạm vi dự án", "in-scope", "out-of-scope"). Phân
+  tích Stakeholder theo ma trận Power-Interest (4 nhóm), lập bảng Stakeholder Register 10 cột
+  chuẩn ITBA và phân định phạm vi dự án In-Scope vs. Out-of-Scope tách rõ Customer App và Ops
+  Portal.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: discovery-elicitation
   sdlc_phase: phase-1-initiation
 ---

@@ -1,16 +1,19 @@
 ---
 name: ba-compliance-privacy-spec
 description: >-
-  エンタープライズ向けプライバシー保護、データ保護影響評価（DPIA）、規制コンプライアンス
-  仕様を作成します。個人情報台帳（PII-xx）、法的根拠・同意マトリクス（個人情報保護法 APPI、
-  GDPR、PDPA、ベトナム政令 13 号、PIPL）、保存期間と削除権（DSAR）SLA、越境移転管理、
-  PCI-DSS / ISO 27001 マッピングを網羅します。RBAC 権限表（ba-rbac-audit-spec）や
-  ERD（ba-erd-data-model）には使用しないでください。
+  プライバシー保護、DPIA（データ保護影響評価）、個人情報台帳（PII-xx）、GDPR/APP
+  I/PDPA/PCI-DSS コンプライアンス仕様を作成する際に使用してください。エンタープライ
+  ズ向けプライバシー保護、データ保護影響評価（DPIA）、規制コンプライアンス仕様を作成します。個
+  人情報台帳（PII-xx）、法的根拠・同意マトリクス（個人情報保護法
+  APPI、GDPR、PDPA、ベトナム政令 13
+  号、PIPL）、保存期間と削除権（DSAR）SLA、越境移転管理、PCI-DSS / ISO
+  27001 マッピングを網羅します。RBAC 権限表（ba-rbac-audit-spec）やE
+  RD（ba-erd-data-model）には使用しないでください。
 license: MIT
-compatibility: agentskills.io 5 コンポーネント仕様に対応する AI コーディングエージェント向け
+compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: ja
   category: business-analysis
 ---

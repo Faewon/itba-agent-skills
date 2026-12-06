@@ -1,16 +1,18 @@
 ---
 name: ba-business-case-value
 description: >-
-  BABOK v3 ビジネスケース、設計オプション比較（タスク 7.5 自社開発 Create vs. パッケージ購入
-  COTS vs. ハイブリッド＋要件割当）、財務分析（タスク 7.6 & 技法 10.20：ROI、NPV、IRR、
-  投資回収期間 Payback、TCO）、加重意思決定マトリクス（10.16）、見積（10.19）、およびベンダー評価
-  RFP スコアカード（10.49）を作成し、scripts/validate_business_case.py で検証する。
-  「ビジネスケース」「ROI NPV IRR 投資対効果」「自社開発 vs 購入 build vs buy」「ベンダー評価 RFP」の依頼で使用する。
+  「ビジネスケース」「ROI NPV IRR 投資対効果」「自社開発 vs 購入 build vs
+  buy」「ベンダー評価 RFP」の依頼で使用する。BABOK v3
+  ビジネスケース、設計オプション比較（タスク 7.5 自社開発 Create vs.
+  パッケージ購入COTS vs. ハイブリッド＋要件割当）、財務分析（タスク 7.6 & 技法
+  10.20：ROI、NPV、IRR、投資回収期間 Payback、TCO）、加重意思決定マトリク
+  ス（10.16）、見積（10.19）、およびベンダー評価RFP スコアカード（10.49）を作成
+  し、scripts/validate_business_case.py で検証する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: strategy-analysis
   sdlc_phase: phase-2-analysis
 ---

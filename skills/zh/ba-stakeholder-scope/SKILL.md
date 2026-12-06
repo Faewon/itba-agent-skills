@@ -1,16 +1,17 @@
 ---
 name: ba-stakeholder-scope
 description: >-
-  使用权力-利益四象限矩阵（Power-Interest Matrix）分析项目干系人，构建标准 10 列
-  ITBA 干系人登记册（Stakeholder Register），并按客户端与运营后台清晰划分范围内
-  （In-Scope）与范围外（Out-of-Scope）边界。适用于项目启动、干系人识别与项目范围
-  界定（"干系人分析"、"干系人登记册"、"权力利益矩阵"、"项目范围"、"范围内范围外"、
-  "stakeholder register"、"in-scope out-of-scope"）。
+  适用于项目启动、干系人识别与项目范围界定（"干系人分析"、"干系人登记册"、"权力利益矩阵"、"
+  项目范围"、"范围内范围外"、"stakeholder register"、"in-scope
+  out-of-scope"）。使用权力-利益四象限矩阵（Power-Interest
+  Matrix）分析项目干系人，构建标准 10 列ITBA 干系人登记册（Stakeholder
+  Register），并按客户端与运营后台清晰划分范围内（In-Scope）与范围外（Out-of
+  -Scope）边界。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: discovery-elicitation
   sdlc_phase: phase-1-initiation
 ---

@@ -1,19 +1,20 @@
 ---
 name: ba-solution-evaluation
 description: >-
-  Conduct BABOK v3 Solution Evaluation across all 5 Chapter 8 tasks — Measure Solution Performance
-  (8.1), Analyze Performance Measures (8.2), Assess Solution Limitations (8.3: SLIM-xx), Assess
-  Enterprise Limitations (8.4: ELIM-xx covering culture, org structure & operations), and Recommend
-  Actions to Increase Solution Value (8.5: Optimize, Org Change, Eliminate Waste, or Retire Solution
-  with Sunk Cost discipline) — using a 4-dimension Balanced Scorecard (10.3), Benchmarking (10.4),
-  and Lessons Learned (10.27), verified by scripts/validate_solution_eval.py. Trigger when asked for
-  "solution evaluation", "post-launch KPI review", "balanced scorecard", "solution limitations",
-  "enterprise limitations", "value realization review", or "retire solution".
+  Trigger when asked for "solution evaluation", "post-launch KPI review", "balanced scorecard",
+  "solution limitations", "enterprise limitations", "value realization review", or "retire
+  solution". Conduct BABOK v3 Solution Evaluation across all 5 Chapter 8 tasks — Measure
+  Solution Performance (8.1), Analyze Performance Measures (8.2), Assess Solution Limitations
+  (8.3: SLIM-xx), Assess Enterprise Limitations (8.4: ELIM-xx covering culture, org structure &
+  operations), and Recommend Actions to Increase Solution Value (8.5: Optimize, Org Change,
+  Eliminate Waste, or Retire Solution with Sunk Cost discipline) — using a 4-dimension Balanced
+  Scorecard (10.3), Benchmarking (10.4), and Lessons Learned (10.27), verified by
+  scripts/validate_solution_eval.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: solution-evaluation
   sdlc_phase: phase-8-post-launch
 ---

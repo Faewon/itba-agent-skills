@@ -1,16 +1,18 @@
 ---
 name: ba-strategy-analysis
 description: >-
-  执行 BABOK v3 战略分析，覆盖 BACCM 六大核心概念（变更、需求、解决方案、干系人、价值、上下文）、
-  现状分析（6.1）、目标状态定义（6.2）、商业模式画布 BMC、SWOT 四象限分析、业务能力地图（CAP-xx）、
-  根因分析（5个为什么与鱼骨图）、企业就绪度评估、变革战略（6.4）以及过渡需求（TRN-xx），
-  经 scripts/validate_strategy_analysis.py 校验。适用于"战略分析"、"BACCM"、"SWOT 分析"、
-  "根因分析 5个为什么 鱼骨图"、"商业模式画布"、"企业就绪度"、"过渡需求 TRN"。
+  适用于"战略分析"、"BACCM"、"SWOT 分析"、"根因分析 5个为什么
+  鱼骨图"、"商业模式画布"、"企业就绪度"、"过渡需求 TRN"。执行 BABOK v3
+  战略分析，覆盖 BACCM 六大核心概念（变更、需求、解决方案、干系人、价值、上下文）、现状分析
+  （6.1）、目标状态定义（6.2）、商业模式画布 BMC、SWOT 四象限分析、业务能力地图（C
+  AP-xx）、根因分析（5个为什么与鱼骨图）、企业就绪度评估、变革战略（6.4）以及过渡需求（T
+  RN-xx），经 scripts/validate_strategy_analysis.py
+  校验。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: strategy-analysis
   sdlc_phase: phase-0-strategy
 ---

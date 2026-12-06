@@ -1,17 +1,18 @@
 ---
 name: ba-business-case-value
 description: >-
-  Author BABOK v3 Business Cases, Design Options Analysis (Task 7.5 Create vs. Purchase vs. Hybrid
-  & Requirements Allocation), Financial Analysis (Task 7.6 & Technique 10.20: ROI, NPV, IRR,
-  Payback Period, TCO, Cost-Benefit), Weighted Decision Analysis (10.16), Estimation (10.19), and
-  Vendor Assessment / COTS RFP Scorecards (10.49), verified by scripts/validate_business_case.py.
   Trigger when asked for "business case", "ROI NPV IRR payback", "financial analysis", "design
   options", "build vs buy", "vendor assessment", "RFP scorecard", or "recommend solution".
+  Author BABOK v3 Business Cases, Design Options Analysis (Task 7.5 Create vs. Purchase vs.
+  Hybrid & Requirements Allocation), Financial Analysis (Task 7.6 & Technique 10.20: ROI, NPV,
+  IRR, Payback Period, TCO, Cost-Benefit), Weighted Decision Analysis (10.16), Estimation
+  (10.19), and Vendor Assessment / COTS RFP Scorecards (10.49), verified by
+  scripts/validate_business_case.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: strategy-analysis
   sdlc_phase: phase-2-analysis
 ---

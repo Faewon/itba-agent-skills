@@ -1,15 +1,17 @@
 ---
 name: ba-bpmn-architect
 description: >-
-  BPMN 2.0 準拠の業務プロセス図（ホワイトボックスプール vs. ブラックボックスプール、
-  スイムレーン、実線シーケンスフロー vs. 破線メッセージフロー、バランスゲートウェイ）を設計し、
-  ./scripts/validate_drawio_xml.py で検証された編集可能な Draw.io（.drawio mxGraphModel XML）
-  として出力する。「BPMN 2.0 作成」「業務フロー図」「スイムレーン図」「drawio XML」の依頼で使用する。
+  「BPMN 2.0 作成」「業務フロー図」「スイムレーン図」「drawio
+  XML」の依頼で使用する。BPMN 2.0 準拠の業務プロセス図（ホワイトボックスプール vs.
+  ブラックボックスプール、スイムレーン、実線シーケンスフロー vs. 破線メッセージフロー、バラン
+  スゲートウェイ）を設計し、./scripts/validate_drawio_xml.py
+  で検証された編集可能な Draw.io（.drawio mxGraphModel
+  XML）として出力する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: process-modeling
   sdlc_phase: phase-2-analysis
 ---

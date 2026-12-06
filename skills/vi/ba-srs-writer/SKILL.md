@@ -1,17 +1,17 @@
 ---
 name: ba-srs-writer
 description: >-
-  Biên soạn tài liệu Đặc tả Yêu cầu Phần mềm (SRS theo chuẩn ISO/IEC/IEEE 29148) hoặc Đặc tả
-  Chức năng Hệ thống Doanh nghiệp (Enterprise FSD) chuyển hóa yêu cầu nghiệp vụ (FR-xx, BR-xx)
-  thành đặc tả hệ thống tất định (SYS-xx), bối cảnh và giao diện tích hợp ngoại vi, bảng quyết định,
-  công thức tính phí/lãi/làm tròn, tiến trình chạy ngầm Batch/Cron Job (CRON-xx), kiểm soát đồng thời
-  và chỉ tiêu RTO/RPO định lượng. Kích hoạt khi người dùng yêu cầu "viết SRS", "tạo FSD",
-  "đặc tả yêu cầu phần mềm", "đặc tả hệ thống", "đặc tả batch job / cron job".
+  Kích hoạt khi người dùng yêu cầu "viết SRS", "tạo FSD", "đặc tả yêu cầu phần mềm", "đặc tả hệ
+  thống", "đặc tả batch job / cron job". Biên soạn tài liệu Đặc tả Yêu cầu Phần mềm (SRS theo
+  chuẩn ISO/IEC/IEEE 29148) hoặc Đặc tả Chức năng Hệ thống Doanh nghiệp (Enterprise FSD) chuyển
+  hóa yêu cầu nghiệp vụ (FR-xx, BR-xx) thành đặc tả hệ thống tất định (SYS-xx), bối cảnh và giao
+  diện tích hợp ngoại vi, bảng quyết định, công thức tính phí/lãi/làm tròn, tiến trình chạy ngầm
+  Batch/Cron Job (CRON-xx), kiểm soát đồng thời và chỉ tiêu RTO/RPO định lượng.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-3-functional-spec
 ---

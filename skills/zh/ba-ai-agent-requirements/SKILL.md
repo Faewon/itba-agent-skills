@@ -1,17 +1,18 @@
 ---
 name: ba-ai-agent-requirements
 description: >-
-  编写生产级 AI、LLM、RAG 与智能体（Agentic）系统需求规格（AI-xx），涵盖黄金
-  评测集（Golden Eval Dataset）、量化准确率/幻觉率/p95 延迟/Token 成本 SLO、
-  提示词注入防御与越界拒答护栏、RAG 知识刷新与强制引用契约，以及人工介入
-  （HITL）升级兜底流程。适用于 AI 副驾驶、客服机器人或自主智能体需求设计。
-  切勿用于确定性规则表（请用 ba-decision-rules-model）或常规 REST API（请用
-  ba-api-integration-spec）。
+  适用于 AI 副驾驶、客服机器人或自主智能体需求设计。编写生产级 AI、LLM、RAG
+  与智能体（Agentic）系统需求规格（AI-xx），涵盖黄金评测集（Golden Eval
+  Dataset）、量化准确率/幻觉率/p95 延迟/Token 成本
+  SLO、提示词注入防御与越界拒答护栏、RAG
+  知识刷新与强制引用契约，以及人工介入（HITL）升级兜底流程。切勿用于确定性规则表（请用
+  ba-decision-rules-model）或常规 REST
+  API（请用ba-api-integration-spec）。
 license: MIT
-compatibility: 面向支持 agentskills.io 5 组件规范的 AI 编码代理
+compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: zh
   category: business-analysis
 ---

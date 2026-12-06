@@ -1,16 +1,20 @@
 ---
 name: ba-api-integration-spec
 description: >-
-  编写企业级 REST 与 Webhook API 集成规格说明书（API-xx）、OpenAPI 3.1 接口契约、
-  源到目标字段映射表（空值/默认值与转换逻辑）、HTTP 与业务错误码目录、系统韧性规范
-  （Idempotency-Key 幂等键、超时、指数退避重试、HMAC Webhook 验签）以及经
-  scripts/validate_sequence_puml.py 校验的 PlantUML 时序图。适用于"API 规格"、
-  "接口文档"、"字段映射"、"时序图"、"OpenAPI 契约"、"Webhook 规范"、"API spec"、"sequence diagram"。
+  适用于"API 规格"、"接口文档"、"字段映射"、"时序图"、"OpenAPI
+  契约"、"Webhook 规范"、"API spec"、"sequence
+  diagram"。编写企业级 REST 与 Webhook API
+  集成规格说明书（API-xx）、OpenAPI 3.1
+  接口契约、源到目标字段映射表（空值/默认值与转换逻辑）、HTTP
+  与业务错误码目录、系统韧性规范（Idempotency-Key
+  幂等键、超时、指数退避重试、HMAC Webhook
+  验签）以及经scripts/validate_sequence_puml.py 校验的
+  PlantUML 时序图。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

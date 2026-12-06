@@ -1,16 +1,17 @@
 ---
 name: ba-data-migration-cutover
 description: >-
-  Author an end-to-end Data Migration & Go-Live Cutover Specification including Migration Scope
-  (active vs. archive), Source-to-Target Data Mapping Specification (DMS), Data Cleansing & Quarantine
-  rules, Pre/Post-ETL Count & Financial Sum Reconciliation (0.00 variance), and a minute-by-minute
-  Cutover & Rollback Runbook (Data Freeze, Go/No-Go gate, Point of No Return). Use when asked for
-  "data migration spec", "source to target mapping", "cutover plan", "ETL reconciliation", or "go-live rollback".
+  Use when asked for "data migration spec", "source to target mapping", "cutover plan", "ETL
+  reconciliation", or "go-live rollback". Author an end-to-end Data Migration & Go-Live Cutover
+  Specification including Migration Scope (active vs. archive), Source-to-Target Data Mapping
+  Specification (DMS), Data Cleansing & Quarantine rules, Pre/Post-ETL Count & Financial Sum
+  Reconciliation (0.00 variance), and a minute-by-minute Cutover & Rollback Runbook (Data
+  Freeze, Go/No-Go gate, Point of No Return).
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: data-migration
   sdlc_phase: phase-5-data-cutover
 ---

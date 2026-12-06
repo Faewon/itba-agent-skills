@@ -1,15 +1,18 @@
 ---
 name: ba-erd-data-model
 description: >-
-  使用 PlantUML 鸦爪记法（Crow's Foot）设计符合第三范式（3NF）的逻辑实体关系图（ERD）
-  并编写企业级数据字典（主键 PK / 外键 FK / 唯一键 UK、多对多关联桥表、DECIMAL(19,4) 精确金额、
-  PII 加密与脱敏、逻辑删除 Soft Delete 与仅追加账本），经 scripts/validate_erd_puml.py 校验。
-  适用于"画 ERD"、"数据模型"、"数据库表设计"、"数据字典"、"实体关系图"、"ERD"、"data dictionary"。
+  适用于"画
+  ERD"、"数据模型"、"数据库表设计"、"数据字典"、"实体关系图"、"ERD"、"data
+  dictionary"。使用 PlantUML 鸦爪记法（Crow's
+  Foot）设计符合第三范式（3NF）的逻辑实体关系图（ERD）并编写企业级数据字典（主键 PK
+  / 外键 FK / 唯一键 UK、多对多关联桥表、DECIMAL(19,4) 精确金额、PII
+  加密与脱敏、逻辑删除 Soft Delete 与仅追加账本），经
+  scripts/validate_erd_puml.py 校验。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

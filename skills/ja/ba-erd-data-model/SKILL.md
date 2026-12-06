@@ -1,15 +1,17 @@
 ---
 name: ba-erd-data-model
 description: >-
-  PlantUML クロウズフット記法（Crow's Foot）による第3正規形（3NF）論理ERD設計および
-  エンタープライズ・データ辞書作成（PK/FK/UK、多対多中間テーブル、DECIMAL(19,4) 固定小数点金額、
-  PII暗号化・マスキング、論理削除 Soft Delete vs. 追記専用元帳）を行い、scripts/validate_erd_puml.py
-  で検証する。「ERD作成」「データモデル」「データベース設計」「データ辞書」「ER図」「entity relationship」の依頼で使用する。
+  「ERD作成」「データモデル」「データベース設計」「データ辞書」「ER図」「entity
+  relationship」の依頼で使用する。PlantUML クロウズフット記法（Crow's
+  Foot）による第3正規形（3NF）論理ERD設計およびエンタープライズ・データ辞書作成（PK/
+  FK/UK、多対多中間テーブル、DECIMAL(19,4)
+  固定小数点金額、PII暗号化・マスキング、論理削除 Soft Delete vs.
+  追記専用元帳）を行い、scripts/validate_erd_puml.pyで検証する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

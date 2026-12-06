@@ -1,15 +1,16 @@
 ---
 name: ba-uml-state-activity
 description: >-
-  PlantUML により単一オブジェクトの完全ライフサイクルを網羅する UML 状態遷移図
-  （Pending、UnderReview、Approved、Rejected、Expired、Cancelled）およびスイムレーン付き
-  アクティビティ図を作成し、行き止まり状態や到達不能状態を決定論的グラフ検証で防止する。
-  「状態遷移図」「ステートマシン図」「ライフサイクル図」「アクティビティ図」「PlantUML 状態図」の依頼で使用する。
+  「状態遷移図」「ステートマシン図」「ライフサイクル図」「アクティビティ図」「PlantUML
+  状態図」の依頼で使用する。PlantUML により単一オブジェクトの完全ライフサイクルを網羅する
+  UML 状態遷移図（Pending、UnderReview、Approved、Rejected、
+  Expired、Cancelled）およびスイムレーン付きアクティビティ図を作成し、行き止まり状
+  態や到達不能状態を決定論的グラフ検証で防止する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: behavioral-modeling
   sdlc_phase: phase-3-functional-spec
 ---

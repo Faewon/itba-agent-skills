@@ -1,16 +1,18 @@
 ---
 name: ba-api-integration-spec
 description: >-
-  エンタープライズ REST & Webhook API 連携仕様書（API-xx）、OpenAPI 3.1 契約、
-  項目マッピング表（Null/初期値・変換ロジック）、HTTP＋業務エラーコード一覧、耐障害設計
-  （Idempotency-Key、タイムアウト、指数バックオフ、HMAC Webhook 署名検証）、および
-  scripts/validate_sequence_puml.py で検証される PlantUML シーケンス図を作成する。
-  「API仕様書」「インターフェース設計」「項目マッピング」「シーケンス図」「OpenAPI契約」「Webhook仕様」の依頼で使用する。
+  「API仕様書」「インターフェース設計」「項目マッピング」「シーケンス図」「OpenAPI契約」
+  「Webhook仕様」の依頼で使用する。エンタープライズ REST & Webhook API
+  連携仕様書（API-xx）、OpenAPI 3.1 契約、項目マッピング表（Null/初期値・変
+  換ロジック）、HTTP＋業務エラーコード一覧、耐障害設計（Idempotency-Key、タイム
+  アウト、指数バックオフ、HMAC Webhook
+  署名検証）、およびscripts/validate_sequence_puml.py
+  で検証される PlantUML シーケンス図を作成する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: technical-design
   sdlc_phase: phase-4-technical-design
 ---

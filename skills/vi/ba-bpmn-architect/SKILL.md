@@ -1,15 +1,16 @@
 ---
 name: ba-bpmn-architect
 description: >-
-  Thiết kế sơ đồ quy trình nghiệp vụ chuẩn BPMN 2.0 (White-box vs. Black-box Pool, Swimlane,
-  Sequence Flow nét liền vs. Message Flow nét đứt, Transaction All-or-Nothing, cân bằng Gateway) và
-  xuất file Draw.io (.drawio mxGraphModel XML) chỉnh sửa được, kiểm chứng bằng ./scripts/validate_drawio_xml.py.
-  Kích hoạt khi cần "vẽ BPMN", "BPMN 2.0", "quy trình nghiệp vụ", "swimlane", "drawio XML".
+  Kích hoạt khi cần "vẽ BPMN", "BPMN 2. Thiết kế sơ đồ quy trình nghiệp vụ chuẩn BPMN 2.0
+  (White-box vs. Black-box Pool, Swimlane, Sequence Flow nét liền vs. Message Flow nét đứt,
+  Transaction All-or-Nothing, cân bằng Gateway) và xuất file Draw.io (.drawio mxGraphModel XML)
+  chỉnh sửa được, kiểm chứng bằng ./scripts/validate_drawio_xml.py. 0", "quy trình nghiệp vụ",
+  "swimlane", "drawio XML".
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: process-modeling
   sdlc_phase: phase-2-analysis
 ---

@@ -1,17 +1,17 @@
 ---
 name: ba-planning-governance
 description: >-
-  Lập Kế hoạch Tiếp cận Phân tích Nghiệp vụ (BA Approach: Dự báo Predictive vs. Thích nghi Adaptive),
-  Quản trị BA (Ra quyết định, Kiểm soát thay đổi, Phê duyệt — BABOK 3.3), Quản lý Thông tin BA
-  (Truy vết RTM, Thuộc tính, Tái sử dụng — BABOK 3.4), Chỉ số Hiệu suất BA & Bài học Kinh nghiệm
-  (BABOK 3.5) và Kiến trúc Yêu cầu (Viewpoints/Views — BABOK 7.4), kiểm định bằng
-  scripts/validate_ba_plan.py. Kích hoạt khi yêu cầu "kế hoạch tiếp cận BA", "quản trị BA",
-  "quản lý thông tin yêu cầu", "kiến trúc yêu cầu", "tái sử dụng yêu cầu", "chỉ số hiệu suất BA".
+  Kích hoạt khi yêu cầu "kế hoạch tiếp cận BA", "quản trị BA", "quản lý thông tin yêu cầu",
+  "kiến trúc yêu cầu", "tái sử dụng yêu cầu", "chỉ số hiệu suất BA". Lập Kế hoạch Tiếp cận Phân
+  tích Nghiệp vụ (BA Approach: Dự báo Predictive vs. Thích nghi Adaptive), Quản trị BA (Ra quyết
+  định, Kiểm soát thay đổi, Phê duyệt — BABOK 3.3), Quản lý Thông tin BA (Truy vết RTM, Thuộc
+  tính, Tái sử dụng — BABOK 3.4), Chỉ số Hiệu suất BA & Bài học Kinh nghiệm (BABOK 3.5) và Kiến
+  trúc Yêu cầu (Viewpoints/Views — BABOK 7.4), kiểm định bằng scripts/validate_ba_plan.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: planning-governance
   sdlc_phase: phase-0-planning
 ---

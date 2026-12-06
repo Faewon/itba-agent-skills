@@ -1,18 +1,18 @@
 ---
 name: ba-event-architecture-spec
 description: >-
-  Specify Event-Driven Architecture (EDA), Kafka/RabbitMQ/PubSub asynchronous
-  messaging contracts, Domain Events catalog (DE-xx), Producer/Consumer topic
-  and partition key maps, AsyncAPI/JSON Schema envelopes (event_id, occurred_at,
-  schema_version), Transactional Outbox and consumer idempotency, Dead-Letter
-  Queue (DLQ) retry/replay runbooks, and Eventual Consistency UX rules. Use when
-  designing async event streams or message broker integrations. Do NOT use for
-  synchronous REST APIs (use ba-api-integration-spec) or ERDs (use ba-erd-data-model).
+  Use when designing async event streams or message broker integrations. Specify Event-Driven
+  Architecture (EDA), Kafka/RabbitMQ/PubSub asynchronous messaging contracts, Domain Events
+  catalog (DE-xx), Producer/Consumer topic and partition key maps, AsyncAPI/JSON Schema
+  envelopes (event_id, occurred_at, schema_version), Transactional Outbox and consumer
+  idempotency, Dead-Letter Queue (DLQ) retry/replay runbooks, and Eventual Consistency UX rules.
+  Do NOT use for synchronous REST APIs (use ba-api-integration-spec) or ERDs (use
+  ba-erd-data-model).
 license: MIT
 compatibility: Designed for AI coding agents supporting the agentskills.io 5-component specification
 metadata:
   author: itba-agent-skills
-  version: \"1.1.0\"
+  version: "1.1.0"
   language: en
   category: business-analysis
 ---

@@ -1,16 +1,18 @@
 ---
 name: ba-project-orchestrator
 description: >-
-  从原始业务构想出发，端到端编排全生命周期 ITBA 项目工作流，横跨 6 大 SDLC 质量关卡，
-  选择最佳交付轨道（新产品建设 Track A、核心系统迁移 Track B 或基线后变更请求 Track C），
-  按序协同调用各专业 BA 技能，并维护经 scripts/validate_master_tracker.py 校验的
-  ba-spec/MASTER.md 总控追踪表。适用于"运行全流程 BA 工作流"、"编排 BA 项目"、
-  "启动 BA 自动导航"、"端到端规划 BA 交付物"或"跟踪 ba-spec MASTER.md"等请求。
+  适用于"运行全流程 BA 工作流"、"编排 BA 项目"、"启动 BA 自动导航"、"端到端规划
+  BA 交付物"或"跟踪 ba-spec
+  MASTER.md"等请求。从原始业务构想出发，端到端编排全生命周期 ITBA 项目工作流，横跨
+  6 大 SDLC 质量关卡，选择最佳交付轨道（新产品建设 Track A、核心系统迁移
+  Track B 或基线后变更请求 Track C），按序协同调用各专业 BA 技能，并维护经
+  scripts/validate_master_tracker.py
+  校验的ba-spec/MASTER.md 总控追踪表。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: orchestration
   sdlc_phase: end-to-end-lifecycle
 ---

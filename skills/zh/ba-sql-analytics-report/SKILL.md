@@ -1,16 +1,18 @@
 ---
 name: ba-sql-analytics-report
 description: >-
-  编写生产环境安全的 BA 数据诊断与财务对账 SQL 查询（孤儿记录检测、ROW_NUMBER 去重审计、
-  空值与卡单剖析、DECIMAL 账本与交易控制总额核对），并撰写可追溯的 BI/运营报表与 KPI 规格
-  说明书（RPT-xx、KPI-xx，含精确分子/分母公式、T+0/T+1 日终截止时间、时区、HALF_UP 舍入、
-  RBAC 脱敏与导出上限）。适用于"对账 SQL"、"BA 数据排查 SQL"、"报表规格书"、"BI 看板需求"、
-  "KPI 公式定义"、"reconciliation SQL"、"report specification"。
+  适用于"对账 SQL"、"BA 数据排查 SQL"、"报表规格书"、"BI 看板需求"、"KPI
+  公式定义"、"reconciliation SQL"、"report
+  specification"。编写生产环境安全的 BA 数据诊断与财务对账 SQL
+  查询（孤儿记录检测、ROW_NUMBER 去重审计、空值与卡单剖析、DECIMAL
+  账本与交易控制总额核对），并撰写可追溯的 BI/运营报表与 KPI
+  规格说明书（RPT-xx、KPI-xx，含精确分子/分母公式、T+0/T+1
+  日终截止时间、时区、HALF_UP 舍入、RBAC 脱敏与导出上限）。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: data-analytics
   sdlc_phase: phase-5-data-cutover
 ---

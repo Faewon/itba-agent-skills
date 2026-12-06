@@ -1,16 +1,17 @@
 ---
 name: ba-user-story
 description: >-
-  スプリント投入可能なアジャイル・ユーザーストーリー（US-xx：＜ロール＞として、＜目的＞のために、
-  ＜機能＞をしたい）および FR-xx / BR-xx と紐付いた検証可能な BDD 受入条件（Given/When/Then
-  または 前提/操作/結果）を作成し、INVEST 垂直分割を徹底して決定論的スクリプトで検証する。
-  「ユーザーストーリー作成」「受入条件 AC」「Given When Then」「BDD」「INVEST 分割」
-  「バックログリファインメント」「user story」の依頼で使用する。
+  「ユーザーストーリー作成」「受入条件 AC」「Given When
+  Then」「BDD」「INVEST 分割」「バックログリファインメント」「user story」
+  の依頼で使用する。スプリント投入可能なアジャイル・ユーザーストーリー（US-xx：＜ロール＞とし
+  て、＜目的＞のために、＜機能＞をしたい）および FR-xx / BR-xx と紐付いた検証可能な
+  BDD 受入条件（Given/When/Thenまたは 前提/操作/結果）を作成し、INVEST
+  垂直分割を徹底して決定論的スクリプトで検証する。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: agile-backlog
   sdlc_phase: phase-3-functional-spec
 ---

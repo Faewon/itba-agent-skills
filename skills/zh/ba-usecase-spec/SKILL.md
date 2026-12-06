@@ -1,16 +1,17 @@
 ---
 name: ba-usecase-spec
 description: >-
-  生成符合 UML 规范的 PlantUML 用例图（严格区分 <<include>>、<<extend>> 与泛化关系）
-  以及标准 13 要素用例规格说明书（UC-xx），清晰分离触发条件（Trigger）与前置条件
-  （Pre-Condition）、备选流程（4a）与异常流程（E1），并由确定性脚本校验。适用于
-  "用例图"、"用例规格说明书"、"UC 规格"、"include 和 extend"、"主流程异常流程"、
-  "use case diagram"、"use case spec"。
+  适用于"用例图"、"用例规格说明书"、"UC 规格"、"include 和
+  extend"、"主流程异常流程"、"use case diagram"、"use case
+  spec"。生成符合 UML 规范的 PlantUML 用例图（严格区分
+  <<include>>、<<extend>> 与泛化关系）以及标准 13 要素用例规格说明书（U
+  C-xx），清晰分离触发条件（Trigger）与前置条件（Pre-Condition）、备选流程
+  （4a）与异常流程（E1），并由确定性脚本校验。
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: functional-spec
   sdlc_phase: phase-3-functional-spec
 ---

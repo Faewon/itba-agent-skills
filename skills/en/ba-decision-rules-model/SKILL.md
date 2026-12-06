@@ -1,18 +1,18 @@
 ---
 name: ba-decision-rules-model
 description: >-
-  Model repeatable operational business decisions and domain semantics using BABOK v3 Business
-  Rules Analysis (10.9: Definitional vs. Behavioural Rules), DMN Decision Modelling (10.17: Decision
-  Tables with Hit Policies Unique/First/Priority/Collect and Decision Requirements), Concept
-  Modelling (10.11: Noun & Verb Concepts), and Data Flow Diagrams (10.13: Context & Level-0 DFD),
-  verified by scripts/validate_decision_rules.py. Trigger when asked for "DMN decision table",
-  "decision modelling", "business rules analysis", "definitional vs behavioural rules", "hit policy",
-  "concept model", or "data flow diagram DFD".
+  Trigger when asked for "DMN decision table", "decision modelling", "business rules analysis",
+  "definitional vs behavioural rules", "hit policy", "concept model", or "data flow diagram
+  DFD". Model repeatable operational business decisions and domain semantics using BABOK v3
+  Business Rules Analysis (10.9: Definitional vs. Behavioural Rules), DMN Decision Modelling
+  (10.17: Decision Tables with Hit Policies Unique/First/Priority/Collect and Decision
+  Requirements), Concept Modelling (10.11: Noun & Verb Concepts), and Data Flow Diagrams (10.13:
+  Context & Level-0 DFD), verified by scripts/validate_decision_rules.py.
 license: MIT
 compatibility: Python 3.9+ (stdlib only, zero external dependencies)
 metadata:
   author: Faewon
-  version: \"1.1.0\"
+  version: "1.1.0"
   category: business-analysis
   sdlc_phase: phase-3-functional-spec
 ---
